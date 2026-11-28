@@ -11,6 +11,7 @@ import type { Centrality } from "../centrality/panel.ts";
 import { showCardReason } from "./card-text.ts";
 import { contributorsFor, type ContribAgg } from "./contributors.ts";
 import { EXPLAINERS } from "./explainer-text.ts";
+import { openingHandLine } from "./opening-hand.ts";
 import * as P from "./explainer-prose.ts";
 import { bodyRow, bodyWrap, headRow, prose, section } from "./layout.ts";
 
@@ -95,9 +96,11 @@ export function showExplainer(ports: ExplainerPorts, key: string): void {
   }
   // Trusted: contributorsFor escapes every name and label (links via cardNameLinkHtml).
   const cards = contrib ? trustedHtml(contrib) : nothing;
+  const simLine = openingHandLine(ports.agg()?.openingHand, key);
+  const sim = simLine ? html`<div class="ex-pct">${simLine}</div>` : nothing;
   showInfoModal(
     html`<h2 class="ex-title">How was this built?</h2>`,
-    html`${bodyWrap(html`${text}${cards}`)}${pct}`,
+    html`${bodyWrap(html`${text}${cards}`)}${sim}${pct}`,
   );
 }
 

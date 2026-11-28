@@ -3,6 +3,7 @@
 // needs first, untapped before tapped), and if there is no land to play and fewer than four in play, cast a
 // tutor for a land. Then cast mana (sources, land ramp) cheapest first, then the commander, then other
 // spells, dearest first, with what is left. One-shot mana is spent only on mana pieces or the commander.
+import { bitCount, colorMask } from "./cards.ts";
 import type { SimCard } from "./cards.ts";
 import { chooseBottom, isKeepable } from "./mulligan.ts";
 import { shuffled } from "./rng.ts";
@@ -28,38 +29,37 @@ export interface GameResult {
   tutoredLand: boolean;
 }
 
-/** A unit of mana: the colours it can be. */
-type Unit = string;
+/** A unit of mana: the colours it can be, as a colour mask (cards.ts colorMask). */
+type Unit = number;
 
-/** Pays `card` from `units` when possible, removing what it used. Pips with the fewest options go first,
- * each from the unit with the fewest colours that can pay it. */
-export function pay(units: Unit[], card: Pick<SimCard, "generic" | "pips">): boolean {
-  if (units.length < card.generic + card.pips.length) return false;
+/** Colours per mask, for the six colour bits. */
+const COUNT = Array.from({ length: 64 }, (_, m) => bitCount(m));
+const width = (u: number) => COUNT[u] as number;
+
+/** Pays `card` from `units` when possible, removing what it used. Pips with the fewest options go first
+ * (`pipMasks` is sorted that way), each from the unit with the fewest colours that can pay it; generic
+ * mana then comes from the least flexible units. */
+export function pay(units: Unit[], card: Pick<SimCard, "generic" | "pipMasks">): boolean {
+  if (units.length < card.generic + card.pipMasks.length) return false;
   const pool = units.slice();
-  const pips = card.pips.slice().sort((a, b) => a.length - b.length);
-  for (const pip of pips) {
+  for (const pip of card.pipMasks) {
     let best = -1;
     for (let i = 0; i < pool.length; i++) {
-      const u = pool[i] as string;
-      if (
-        [...pip].some((ch) => u.includes(ch)) &&
-        (best < 0 || u.length < (pool[best] as string).length)
-      )
-        best = i;
+      const u = pool[i] as number;
+      if (u & pip && (best < 0 || width(u) < width(pool[best] as number))) best = i;
     }
     if (best < 0) return false;
     pool.splice(best, 1);
   }
   if (pool.length < card.generic) return false;
-  // Generic from the least flexible units.
-  pool.sort((a, b) => a.length - b.length);
+  pool.sort((a, b) => width(a) - width(b));
   pool.splice(0, card.generic);
   units.length = 0;
   units.push(...pool);
   return true;
 }
 
-const unitsOf = (c: SimCard): Unit[] => Array(c.output).fill(c.produces || "C");
+const unitsOf = (c: SimCard): Unit[] => Array<number>(c.output).fill(c.prodMask);
 
 function drawOpeningHand(library: readonly SimCard[], rng: () => number) {
   let mulligans = 0;
@@ -103,7 +103,7 @@ export function playGame(
     tutoredLand: false,
   };
   const enteredTapped = new Set<SimCard>();
-  const colorsNeeded = [...deckColors].filter((ch) => ch !== "C");
+  const needMask = colorMask(deckColors.replace(/C/g, ""));
 
   for (let turn = 1; turn <= TURNS; turn++) {
     enteredTapped.clear();
@@ -125,11 +125,10 @@ export function playGame(
     };
 
     // Land drop: a land adding a missing colour first, untapped before tapped.
-    const have = new Set(lands.flatMap((l) => [...l.produces]));
+    let have = 0;
+    for (const l of lands) have |= l.prodMask;
     const handLands = hand.filter((c) => c.kind === "land");
-    const score = (l: SimCard) =>
-      ([...l.produces].some((ch) => colorsNeeded.includes(ch) && !have.has(ch)) ? 2 : 0) +
-      (l.tapped ? 0 : 1);
+    const score = (l: SimCard) => (l.prodMask & needMask & ~have ? 2 : 0) + (l.tapped ? 0 : 1);
     let landPlayed = false;
     if (handLands.length) {
       const best = handLands.sort((a, b) => score(b) - score(a))[0] as SimCard;
@@ -148,7 +147,7 @@ export function playGame(
       const anyLand = landIdx >= 0 ? landIdx : lib.findIndex((c) => c.kind === "land");
       if (tutor && anyLand >= 0) {
         pay(pool, tutor);
-        spent += tutor.generic + tutor.pips.length;
+        spent += tutor.cost;
         hand.splice(hand.indexOf(tutor), 1);
         const [found] = lib.splice(anyLand, 1);
         playLand(found as SimCard);
@@ -181,11 +180,11 @@ export function playGame(
     for (;;) {
       const ramp = hand
         .filter((c) => c.kind === "source" || c.kind === "landRamp")
-        .sort((a, b) => a.generic + a.pips.length - (b.generic + b.pips.length))
+        .sort((a, b) => a.cost - b.cost)
         .find((c) => pay(pool.concat(oneShots().flatMap(unitsOf)), c));
       if (!ramp || !castWithOneShots(ramp)) break;
       hand.splice(hand.indexOf(ramp), 1);
-      spent += ramp.generic + ramp.pips.length;
+      spent += ramp.cost;
       if (ramp.kind === "landRamp") {
         const fetched = { ...ramp, kind: "land" as const, tapped: true };
         playLand(fetched);
@@ -200,19 +199,17 @@ export function playGame(
     // The commander.
     for (const cmd of cmdLeft.slice()) {
       if (castWithOneShots(cmd)) {
-        spent += cmd.generic + cmd.pips.length;
+        spent += cmd.cost;
         cmdLeft.splice(cmdLeft.indexOf(cmd), 1);
         if (!out.commanderTurn) out.commanderTurn = turn;
         if (cmd.kind === "source") sources.push({ card: cmd, sinceTurn: turn });
       }
     }
     // Everything else, dearest first.
-    const spells = hand
-      .filter((c) => c.kind === "spell")
-      .sort((a, b) => b.generic + b.pips.length - (a.generic + a.pips.length));
+    const spells = hand.filter((c) => c.kind === "spell").sort((a, b) => b.cost - a.cost);
     for (const spell of spells) {
       if (pay(pool, spell)) {
-        spent += spell.generic + spell.pips.length;
+        spent += spell.cost;
         hand.splice(hand.indexOf(spell), 1);
       }
     }
@@ -221,10 +218,10 @@ export function playGame(
     out.mana.push(made);
     out.spent.push(spent);
     if (!out.colorsTurn) {
-      const can = new Set(
-        [...lands, ...sources.map((s) => s.card)].flatMap((c) => [...c.produces]),
-      );
-      if (colorsNeeded.every((ch) => can.has(ch))) out.colorsTurn = turn;
+      let can = 0;
+      for (const l of lands) can |= l.prodMask;
+      for (const src of sources) can |= src.card.prodMask;
+      if ((can & needMask) === needMask) out.colorsTurn = turn;
     }
   }
   return out;

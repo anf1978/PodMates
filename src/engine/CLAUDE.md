@@ -59,10 +59,14 @@ with everything else; refitting is still deliberate, never quiet. Reference Spar
 `computeSpark()` of each row (`referenceSparks()`), not a separate table.
 
 - **Spirit bands** (`spark.ts`): re-fitted Oct 12, 2026 against 153 precons, 36 tuned decks and 20 cEDH
-  lists; the tool-signal count carries the bands together with Spark (123/153 precons Core, 34/36 tuned
-  and all cEDH Tuned).
-- **cEDH-capable flag** (`brackets.ts`): not a Bracket 5 band. Fitted Oct 12, 2026; true for 18/20 cEDH,
-  10/36 tuned, 0/153 precons.
+  lists; the tool-signal count carries the bands together with Spark. Re-checked Nov 28, 2026 after 057:
+  136/168 precons Core, 35/36 tuned and all cEDH Tuned.
+- **cEDH-capable flag** (`brackets.ts`): not a Bracket 5 band. Fitted Oct 12, 2026 (18/20 cEDH, 10/36 tuned,
+  0/153 precons); Nov 28, 2026 after 057: 19/20 cEDH, 11/36 tuned, 0/168 precons.
+- **Opening hands** (`opening-hand/`, 057): Speed's early-spending term is centred on 8.5 mana spent on
+  turns 1-4 (`SPEED_SPENT_BASELINE`, precon median 8.4) and Consistency's reliability term on 0.70
+  working-start minus flood (`CONSISTENCY_RELIABILITY_BASELINE`, precon median 0.71). 1,000 games per deck
+  with one shared seed; the game count, seed, keep rule and play pattern all move these figures.
 - **Precon benchmarks** (`benchmarks.ts` data): `PRECON_FINGERPRINTS`, `STAPLES_BASELINE` and
   `MANABASE_BASELINE` were refit Nov 13, 2026 over all 178 samples by
   `pipelines/reference-corpus/benchmark-baselines.mjs`; its test fails when engine changes make them stale.

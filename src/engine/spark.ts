@@ -50,6 +50,8 @@ export function computeSpark(
  * values: 123 of 153 precons Core, 30 Focused, none Tuned; 34 of 36 tuned decks Tuned; all 20 cEDH lists Tuned.
  * Re-checked Nov 28, 2026 on the re-sourced reference decks (055): 134 of 168 precons Core, 34 Focused, none
  * Tuned; 34 of 36 tuned decks Tuned; all 20 cEDH lists Tuned; signal medians unchanged (2 / 5 / 6).
+ * After the opening-hand terms in Speed and Consistency (057): 136 of 168 precons Core, 32 Focused, none
+ * Tuned; 35 of 36 tuned decks Tuned; all 20 cEDH lists Tuned. Thresholds unchanged.
  * There is deliberately no cEDH band (see the "could function at a cEDH level" note in detectBracket). */
 export const SPIRIT_TUNED_SPARK = 6.0,
   SPIRIT_TUNED_SIGNALS = 5;

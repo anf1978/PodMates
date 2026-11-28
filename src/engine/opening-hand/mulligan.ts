@@ -10,7 +10,7 @@
 // mana sources and at least three lands where possible.
 import type { SimCard } from "./cards.ts";
 
-const cost = (c: SimCard) => c.generic + c.pips.length;
+const cost = (c: SimCard) => c.cost;
 const isLand = (c: SimCard) => c.kind === "land";
 const isCheapMana = (c: SimCard) =>
   (c.kind === "source" || c.kind === "oneShot" || c.kind === "landRamp") && cost(c) <= 2;

@@ -43,7 +43,8 @@ describe("committed precon benchmarks", () => {
   };
   const referenceDecks = readReferenceDecks();
   const referenceRows = deckFeatures(referenceDecks, data);
-  const files = buildBenchmarkFiles(deckFeatures(samples, data), referenceRows);
+  const sampleRows = deckFeatures(samples, data);
+  const files = buildBenchmarkFiles(sampleRows, referenceRows);
 
   // A failure means the engine or the samples changed what these files should hold. Refitting
   // moves the Deck Chart's Closest Match, staples and mana-base checks: run
@@ -82,10 +83,10 @@ describe("committed precon benchmarks", () => {
   });
 
   it("refuses implausible input", () => {
-    expect(() =>
-      buildBenchmarkFiles(deckFeatures(samples.slice(0, 10), data), referenceRows),
-    ).toThrow("Only 10 sample decks");
-    expect(() => buildBenchmarkFiles(deckFeatures(samples, data), referenceRows.slice(1))).toThrow(
+    expect(() => buildBenchmarkFiles(sampleRows.slice(0, 10), referenceRows)).toThrow(
+      "Only 10 sample decks",
+    );
+    expect(() => buildBenchmarkFiles(sampleRows, referenceRows.slice(1))).toThrow(
       "Expected 30 tuned and 20 cEDH",
     );
   });

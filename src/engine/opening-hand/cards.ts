@@ -26,6 +26,38 @@ export interface SimCard {
   creature: boolean;
   tutor: boolean;
   isCommander: boolean;
+  /** Fast-path copies for the game loop: total cost, the produced colours as a bitmask (see
+   * colorMask), and the pips' masks sorted narrowest first. */
+  cost: number;
+  prodMask: number;
+  pipMasks: number[];
+}
+
+const BITS: Readonly<Record<string, number>> = { W: 1, U: 2, B: 4, R: 8, G: 16, C: 32 };
+
+/** "WUG" -> W|U|G as bits (W 1, U 2, B 4, R 8, G 16, C 32). */
+export function colorMask(colors: string): number {
+  let m = 0;
+  for (const ch of colors) m |= BITS[ch] || 0;
+  return m;
+}
+
+/** Number of colours in a mask. */
+export function bitCount(mask: number): number {
+  let n = 0;
+  for (let m = mask; m; m &= m - 1) n++;
+  return n;
+}
+
+/** Fills the fast-path fields from the readable ones. */
+export function withMasks(card: Omit<SimCard, "cost" | "prodMask" | "pipMasks">): SimCard {
+  const pipMasks = card.pips.map(colorMask).sort((a, b) => bitCount(a) - bitCount(b));
+  return {
+    ...card,
+    cost: card.generic + card.pips.length,
+    prodMask: colorMask(card.produces || "C"),
+    pipMasks,
+  };
 }
 
 const COLORS = "WUBRG";
@@ -104,7 +136,7 @@ export function buildSimDeck(
     }
     // Spirit Guides are exiled from the hand rather than cast.
     const free = kind === "oneShot" && /exile this card from your hand: add/i.test(oracle);
-    const sim: SimCard = {
+    const sim: SimCard = withMasks({
       name: card.n,
       kind,
       generic: free ? 0 : generic,
@@ -115,7 +147,7 @@ export function buildSimDeck(
       creature,
       tutor: !!traits.tutor,
       isCommander: cmdNames.has(card.n),
-    };
+    });
     if (sim.isCommander) {
       commanderCards.push(sim);
       continue;

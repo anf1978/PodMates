@@ -6,6 +6,7 @@ import type {
   ThemeScore,
   TwoCardLoop,
 } from "./types.ts";
+import type { OpeningHandStats } from "./opening-hand/index.ts";
 
 /** The running totals `analyzeDeck` starts from; every count begins at zero. */
 export function createDeckTallies() {
@@ -58,6 +59,9 @@ export function createDeckTallies() {
     landEngineWeighted: 0,
     costReducerWeighted: 0,
     manaCurveContributors: [] as ManaCurveContributor[],
+    /** Monte Carlo opening hands (opening-hand/): feeds Speed and Consistency; null when the deck is
+     * too small to simulate. */
+    openingHand: null as OpeningHandStats | null,
     counterMagic: 0,
     stax: 0,
     discard: 0,

@@ -13,6 +13,7 @@ import {
   analyzeDeck,
   buildSpellbookIndex,
   createEngineContext,
+  OPENING_HAND_GAMES,
   detectWinCondition,
   parseCommanderField,
   scoreConsistency,
@@ -130,7 +131,7 @@ function main(argv) {
   );
   const report = {
     about:
-      "Monte Carlo opening-hand study (change 056): 2,000 seeded goldfish games of turns 1-6 per deck " +
+      `Monte Carlo opening-hand study (change 056): ${OPENING_HAND_GAMES.toLocaleString("en-US")} seeded goldfish games of turns 1-6 per deck ` +
       "(standard keep rule, free first mulligan, London mulligan; tutors fetch a land when the hand has " +
       "none), next to that day's Speed and Consistency. Tiers: p precons, t tuned, c cEDH. Quartiles are " +
       "[min, p25, median, p75, max].",

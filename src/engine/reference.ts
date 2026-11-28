@@ -8,6 +8,7 @@
 //           Nov 28, 2026), each with its best finish of the last year
 // The 50 tuned and cEDH lists are committed in pipelines/reference-corpus/decks/ (reference-decks.json
 // records their sources) and re-scored by the builder; they replaced 50 rows frozen in October (055).
+// Every row was re-scored again Nov 28, 2026 with the opening-hand terms in Speed and Consistency (057).
 // Regenerated Oct 12, 2026 with the default impact cards in Power and the Commander Spellbook
 // snapshot combos counted (the combo snapshot is part of the standard engine). 15 precons were
 // added Nov 1, 2026 (Fallout x4, Commander Legends: Battle for Baldur's Gate x4, Foundations

@@ -166,7 +166,9 @@ placement against the reference set (`REFERENCE_SCORES` / `REFERENCE_TIERS`; eac
 from its scores by `referenceSparks()`), and `benchmarks.ts` the closest-precon match, staples check and mana-base
 benchmark; `src/services/reference-data.ts` holds their datasets. `opening-hand/` is the seeded Monte Carlo
 opening-hand simulator (`simulateOpeningHands`: card model, standard keep rule, six goldfished turns,
-summary rates; 056). ESLint keeps the engine pure: no page globals, no module-level `let`.
+summary rates; 056). `analyzeDeck` stores its result as `agg.openingHand`; Speed's early-spending term and
+Consistency's mana-base reliability term read it (057), and the Speed and Consistency explainers show the
+deck's own figures (`deck-chart/explainers/opening-hand.ts`). ESLint keeps the engine pure: no page globals, no module-level `let`.
 
 ### Cards (`src/cards`)
 

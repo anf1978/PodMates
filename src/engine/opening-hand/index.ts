@@ -14,8 +14,8 @@ export { parseCost, entersTapped, buildSimDeck } from "./cards.ts";
 export type { SimCard } from "./cards.ts";
 export { TURNS } from "./game.ts";
 
-/** Games per deck: about ±1 percentage point on a rate. */
-export const OPENING_HAND_GAMES = 2000;
+/** Games per deck: about ±1.3 percentage points on a rate; every deck shares the random stream. */
+export const OPENING_HAND_GAMES = 1000;
 
 export interface Spread {
   p25: number;

@@ -1,3 +1,4 @@
+import { simulateOpeningHands } from "./opening-hand/index.ts";
 import { tallyCard } from "./analyze-card.ts";
 import type { CardPassTotals } from "./analyze-card.ts";
 import { detectDeckCombos } from "./analyze-combos.ts";
@@ -66,6 +67,11 @@ export function analyzeDeck(
 
   const frame = { commanderCardNames, colorIdentity: deckColorIdentity };
   for (const entry of matchedCards) tallyCard(agg, t, frame, entry);
+  agg.openingHand = simulateOpeningHands(
+    matchedCards,
+    [...commanderCardNames],
+    [...deckColorIdentity].join(""),
+  );
 
   agg.avgCmc = agg.nonlandCount > 0 ? agg.cmcSum / agg.nonlandCount : 0;
   const nl = Math.max(agg.nonlandCount, 1);

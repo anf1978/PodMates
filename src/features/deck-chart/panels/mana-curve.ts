@@ -10,7 +10,7 @@ import type { ManaCurvePoint } from "../../../engine/types.ts";
 import { howBuilt } from "../view.ts";
 
 const HOW_BUILT =
-  "This isn't a simulation of any specific game — it's a hypergeometric expectation, the same math used to answer \"how many lands should I run.\" It models an idealized deck playing land-and-ramp optimally every turn, with no mulligans and no opponent interaction, so it's a fair comparative number between two decks rather than a prediction of any single game. Turn 4 specifically feeds a bonus into the Speed score: a deck genuinely ahead of the typical curve by then gets real credit here, on top of (not instead of) the existing ramp and fast-mana counts — this is the \"can this deck actually spend the mana it has\" half of the picture that a flat card count can't see.";
+  "This isn't a simulation of any specific game — it's a hypergeometric expectation, the same math used to answer \"how many lands should I run.\" It models an idealized deck playing land-and-ramp optimally every turn, with no mulligans and no opponent interaction, so it's a fair comparative number between two decks rather than a prediction of any single game. Speed and Consistency use a separate simulation of real opening hands instead (see their explainers); this curve is used for Speed only when a deck is too small to simulate, and for combo timing.";
 
 const W = 380;
 const H = 220;

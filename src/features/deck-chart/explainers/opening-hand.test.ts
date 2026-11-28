@@ -1,0 +1,35 @@
+import { describe, expect, it } from "vitest";
+import type { OpeningHandStats } from "../../../engine/index.ts";
+import { openingHandLine } from "./opening-hand.ts";
+
+const spread = (mean: number) => ({ p25: mean, median: mean, p75: mean, mean });
+const stats = {
+  games: 1000,
+  keepFirstSeven: 0.71,
+  mulliganBelowSeven: 0.08,
+  landDropsByTurn3: 0.9,
+  screwTurn4: 0.04,
+  flood: 0.063,
+  colorsByTurn3: 0.92,
+  manaTurn4: spread(4),
+  spentTurns1to4: spread(9.26),
+  commanderTurn: spread(4),
+  commanderByTurn4: 0.65,
+  tutoredLand: 0,
+  manaStallTurn3: 0.081,
+  manaStallTurn4: 0.1,
+  functionalStart: 0.804,
+} satisfies OpeningHandStats;
+
+describe("opening-hand explainer line", () => {
+  it("describes the deck's own simulated starts for Speed and Consistency only", () => {
+    expect(openingHandLine(stats, "speed")).toBe(
+      "In 1,000 simulated starts this deck spent 9.3 mana on average over turns 1-4 (a typical precon spends about 8.5), and cast its commander by turn 4 in 65% of games.",
+    );
+    expect(openingHandLine(stats, "consistency")).toContain(
+      "working start 80% of the time and flooded 6%",
+    );
+    expect(openingHandLine(stats, "power")).toBeNull();
+    expect(openingHandLine(null, "speed")).toBeNull();
+  });
+});

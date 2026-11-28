@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { CardRecord } from "../../cards/tuple.ts";
 import type { DeckEntry } from "../types.ts";
+import { colorMask, withMasks } from "./cards.ts";
 import { pay } from "./game.ts";
 import { chooseBottom } from "./mulligan.ts";
 import { makeRng, shuffled } from "./rng.ts";
@@ -69,18 +70,19 @@ describe("card model", () => {
 });
 
 describe("keep rule and payment", () => {
-  const sim = (kind: SimCard["kind"], generic = 0): SimCard => ({
-    name: kind,
-    kind,
-    generic,
-    pips: [],
-    produces: kind === "spell" ? "" : "G",
-    output: kind === "spell" ? 0 : 1,
-    tapped: false,
-    creature: false,
-    tutor: false,
-    isCommander: false,
-  });
+  const sim = (kind: SimCard["kind"], generic = 0): SimCard =>
+    withMasks({
+      name: kind,
+      kind,
+      generic,
+      pips: [],
+      produces: kind === "spell" ? "" : "G",
+      output: kind === "spell" ? 0 : 1,
+      tapped: false,
+      creature: false,
+      tutor: false,
+      isCommander: false,
+    });
   const hand = (lands: number, extra: SimCard[] = []) => [
     ...Array.from({ length: lands }, () => sim("land")),
     ...extra,
@@ -113,10 +115,15 @@ describe("keep rule and payment", () => {
   });
 
   it("pays coloured pips from the narrowest source first", () => {
-    const units = ["G", "WUBRG", "C"];
-    expect(pay(units, { generic: 1, pips: ["G", "W"] })).toBe(true);
+    const m = colorMask;
+    const units = [m("G"), m("WUBRG"), m("C")];
+    expect(pay(units, { generic: 1, pipMasks: [m("G"), m("W")] })).toBe(true);
     expect(units).toEqual([]);
-    expect(pay(["G", "G"], { generic: 0, pips: ["U"] })).toBe(false);
+    expect(pay([m("G"), m("G")], { generic: 0, pipMasks: [m("U")] })).toBe(false);
+    // The narrow source pays the narrow pip, leaving the flexible one for the hybrid.
+    const left = [m("WUBRG"), m("G")];
+    expect(pay(left, { generic: 0, pipMasks: [m("G")] })).toBe(true);
+    expect(left).toEqual([m("WUBRG")]);
   });
 });
 

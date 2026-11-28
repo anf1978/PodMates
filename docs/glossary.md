@@ -38,7 +38,7 @@ These describe current behaviour, not promises about the refactored architecture
 | Pod view                | The additional profile line reflecting the pod's Impact card settings without changing baseline scores.                         |
 | Spoiler Bait            | Voting on newly revealed cards as "bang" or "bin", with aggregated pod votes.                                                   |
 | Reference corpus        | The calibration collection used for axis percentiles and tiers; separate from the Try a Deck library.                           |
-| Opening-hand simulation | 2,000 seeded goldfish games of turns 1-6 per deck (standard keep rule, free first mulligan, London mulligan).                   |
+| Opening-hand simulation | 1,000 seeded goldfish games of turns 1-6 per deck (standard keep rule, free first mulligan, London mulligan).                   |
 | Working start           | A simulated game that kept seven cards, made 3+ mana on turn 3 and could make every colour by turn 3.                           |
 | Commander Spellbook     | The external combo source whose offline snapshot supplements hand-curated combos.                                               |
 | Commander Track Record  | The panel showing external commander win-rate data from Playgroup.gg, not this pod's Chronicles.                                |

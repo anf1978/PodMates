@@ -1,6 +1,9 @@
 import type { DeckAnalysis } from "../analyze-tallies.ts";
 import { clamp, computeManaCurve } from "./shared.ts";
 
+/** Mean mana spent on turns 1-4 by a typical precon in the opening-hand simulation (057). */
+export const SPEED_SPENT_BASELINE = 8.5;
+
 export function scoreSpeed(agg: DeckAnalysis, hasSpecificWinCon: boolean): number {
   // Ramp + fast mana define speed; early creatures alone do not (avoids tribal inflation).
   const rampPts = Math.min((agg.rampWeighted || agg.ramp) * 0.22, 2.2);
@@ -69,9 +72,25 @@ export function scoreSpeed(agg: DeckAnalysis, hasSpecificWinCon: boolean): numbe
   // the baseline, which is exactly what a flat per-card count can't see:
   // the ABILITY TO SPEND that mana, not just the count of cards that
   // produce it.
-  const manaCurve = computeManaCurve(agg);
-  const manaAtTurn4 = (manaCurve[4] && manaCurve[4].mana) || 0;
-  const curveBonusPts = Math.min(Math.max(manaAtTurn4 - 5.0, 0) * 0.3, 1.0);
+  //
+  // Since change 057 that evidence comes from the Monte Carlo opening hands (opening-hand/): the mean
+  // mana actually SPENT on turns 1-4 over 2,000 simulated starts, mulligans, land screw, tapped lands
+  // and colours included. A typical precon spends about 8.5 (the tier median is 8.4); every mana
+  // above that is worth 0.3, up to +1.0 (the old bonus's cap, reached at about 11.8, the cEDH median),
+  // and a deck that stumbles below it loses up to 0.6 (5.5 or less). Decks too small to simulate keep
+  // the expected-mana curve: credit beyond about 5 mana on turn 4.
+  const oh = agg.openingHand;
+  let curveBonusPts: number;
+  if (oh) {
+    curveBonusPts = Math.min(
+      Math.max((oh.spentTurns1to4.mean - SPEED_SPENT_BASELINE) * 0.3, -0.6),
+      1.0,
+    );
+  } else {
+    const manaCurve = computeManaCurve(agg);
+    const manaAtTurn4 = (manaCurve[4] && manaCurve[4].mana) || 0;
+    curveBonusPts = Math.min(Math.max(manaAtTurn4 - 5.0, 0) * 0.3, 1.0);
+  }
 
   const earlyPts = Math.min((agg.earlyDensity || 0) * 2.0, 1.2); // soft bonus only
   const curvePen = Math.min(
