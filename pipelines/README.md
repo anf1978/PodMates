@@ -147,6 +147,10 @@ artifact builder for the Commander Spellbook snapshot, never a baseline publishe
   (pinned fixtures) next to that day's Speed and Consistency and writes `opening-hand-study.json`, a dated
   research snapshot (056). Nothing reads it and no test pins it.
 
+- `impact-cards.mjs` fits the default impact cards from the stored reference decks (058: 7+ of 20 cEDH, at
+  most 2 of 30 tuned, at most 1 precon; no Game Changers; lands only when fast mana) and prints the list;
+  `impact-cards.test.mjs` fails until `src/data/impact-defaults.ts` matches it.
+
 ## Precon importer (`precons/`)
 
 - Inputs: MTGJSON `DeckList.json`, `SetList.json` and one `decks/<file>.json` per candidate (public, no key),

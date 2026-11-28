@@ -8,7 +8,7 @@ async function chart(page: import("@playwright/test").Page): Promise<void> {
   const sample = samples.find((d) => d.key === "uril")!;
   await page.goto("/");
   await expect(page.locator("#dbStatus")).toContainText(/^Ready /);
-  await page.locator("#decklistInput").fill(`${sample.decklist}\n1 Lotus Petal`);
+  await page.locator("#decklistInput").fill(`${sample.decklist}\n1 Gemstone Caverns`);
   await page.locator("#commanderInput").fill(sample.commander);
   await page.getByRole("button", { name: "Chart Deck", exact: true }).click();
   await expect(page.locator("#status")).toContainText(/^Charted /);

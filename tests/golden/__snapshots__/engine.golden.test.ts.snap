@@ -260620,7 +260620,7 @@ exports[`embedded sample decks > cmd2025-scionsandspellcraft 1`] = `
   "axes": {
     "consistency": 5.3,
     "disruption": 6.7,
-    "powerLevel": 2.6,
+    "powerLevel": 2.8,
     "speed": 4.8,
     "versatility": 6.7
   },
@@ -320356,7 +320356,7 @@ exports[`embedded sample decks > kess 1`] = `
   "axes": {
     "consistency": 7.2,
     "disruption": 10,
-    "powerLevel": 8.8,
+    "powerLevel": 8.3,
     "speed": 9.9,
     "versatility": 8
   },
@@ -325013,7 +325013,7 @@ exports[`embedded sample decks > korvold 1`] = `
   "axes": {
     "consistency": 7.7,
     "disruption": 4.4,
-    "powerLevel": 9.4,
+    "powerLevel": 9.2,
     "speed": 8.2,
     "versatility": 9
   },

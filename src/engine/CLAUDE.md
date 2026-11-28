@@ -94,7 +94,9 @@ reasoning and effect counts are there). Changing any of them is an `/engine-chan
   (Rev. 3.2).
 - **Spellbook combos count in the standard scores** under the "win or warp" rule, at most the 6 strongest lines per
   deck (Rev. 3.4).
-- **Default impact cards** add 0.25 Power each, capped at 2.0 (`IMPACT_PTS_PER_CARD`, `IMPACT_PTS_CAP`). No soft
+- **Default impact cards** add 0.25 Power each, capped at 2.0 (`IMPACT_PTS_PER_CARD`, `IMPACT_PTS_CAP`). The list
+  is fitted by `pipelines/reference-corpus/impact-cards.mjs` from the stored reference decks and pinned by its
+  test (058). No soft
   cap or Game Changer taper: "some decks are just built to break their bracket; we can see that from the scores"
   (Rev. 3.3).
 - **Archetype offsets and staples baselines describe precons**, not the tuned and cEDH tiers, so tier mix does not
