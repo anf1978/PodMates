@@ -164,8 +164,9 @@ through an explicit `EngineContext`. The page's context is `pageContext()` in `s
 memoised on the loaded card DB, Spellbook index and commander win-rates. `reference.ts` computes percentiles and tier
 placement against the reference set (`REFERENCE_SCORES` / `REFERENCE_TIERS`; each row's Spark is computed
 from its scores by `referenceSparks()`), and `benchmarks.ts` the closest-precon match, staples check and mana-base
-benchmark; `src/services/reference-data.ts` holds their datasets. ESLint keeps the engine pure: no page
-globals, no module-level `let`.
+benchmark; `src/services/reference-data.ts` holds their datasets. `opening-hand/` is the seeded Monte Carlo
+opening-hand simulator (`simulateOpeningHands`: card model, standard keep rule, six goldfished turns,
+summary rates; 056). ESLint keeps the engine pure: no page globals, no module-level `let`.
 
 ### Cards (`src/cards`)
 

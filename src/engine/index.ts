@@ -18,6 +18,8 @@ export { scoreConsistency } from "./axes/consistency.ts";
 export { scoreVersatility } from "./axes/versatility.ts";
 export { scoreDisruption } from "./axes/disruption.ts";
 export { scorePowerLevel } from "./axes/power-level.ts";
+export { OPENING_HAND_GAMES, simulateOpeningHands } from "./opening-hand/index.ts";
+export type { OpeningHandStats } from "./opening-hand/index.ts";
 export {
   computeAxisPercentile,
   computeSparkPercentile,

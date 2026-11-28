@@ -143,6 +143,10 @@ artifact builder for the Commander Spellbook snapshot, never a baseline publishe
   `NODE_USE_ENV_PROXY=1` behind a proxy); existing files are kept unless `--refresh`. The reference set scores them (055), and the golden fixtures
   pin their cards (`generate-fixture.mjs` includes them).
 
+- `opening-hand-study.mjs [out.json]` runs the opening-hand simulator over the samples and reference decks
+  (pinned fixtures) next to that day's Speed and Consistency and writes `opening-hand-study.json`, a dated
+  research snapshot (056). Nothing reads it and no test pins it.
+
 ## Precon importer (`precons/`)
 
 - Inputs: MTGJSON `DeckList.json`, `SetList.json` and one `decks/<file>.json` per candidate (public, no key),

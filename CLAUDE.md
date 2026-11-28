@@ -57,6 +57,7 @@ branch without a terminal. Details: `docs/deploy.md`.
   feature's ports. `battle.ts` (current battle + compared decks), `mode.ts` (Deck Chart / MyPods tabs),
   `active-pod.ts` and `analysis.ts` are the shared cross-feature pieces. Import order is behaviour (listener order).
 - `src/engine/` — pure scoring/analysis. No DOM, network or globals. Read [src/engine/CLAUDE.md](src/engine/CLAUDE.md).
+  `opening-hand/` simulates 2,000 seeded opening hands and first turns per deck.
 - `src/shared/` — code run by **both** the app and the pipelines: PriceScry name key/shard hash/day numbers/
   consensus (`pricescry.ts`), the trade plan (`trade-plan.ts`) and mana production (`mana-production.ts`). Node
   runs these files directly (built-in type stripping, Node 22.18+), so only erasable TypeScript, `.ts` on

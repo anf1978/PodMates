@@ -26,6 +26,10 @@ Import from `index.ts`; it is the public surface.
 The app builds its `EngineContext` in `src/services/card-data.ts` (`pageContext()`, memoised on the loaded
 card DB, Spellbook index and commander win-rates) and passes it in. Nothing in the engine reads the page.
 
+`opening-hand/` is the Monte Carlo opening-hand simulator: one fixed seed for every deck (common random
+numbers), the standard keep rule in `mulligan.ts`. Its seed, game count, keep rule and play pattern are
+calibration: changing any of them moves scores once they use it (057).
+
 `reference.ts` (percentiles and tier placement) and `benchmarks.ts` (closest precon, staples check, mana-base
 benchmark) take the reference datasets as arguments; `src/services/reference-data.ts` holds them.
 
