@@ -1,0 +1,77 @@
+/* Matchup Lab panel (prefix mu-), on the MyPods tab. */
+.mu-intro,
+.mu-status,
+.mu-note {
+  font-size: 13px;
+  color: var(--text-soft);
+  margin: 0 0 10px;
+  line-height: 1.5;
+}
+.mu-pickers {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+  margin: 0 0 10px;
+}
+.mu-pick {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.mu-pick-label {
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-soft);
+}
+.mu-pick select {
+  width: 100%;
+  min-width: 0;
+}
+.mu-result {
+  margin: 14px 0 6px;
+}
+.mu-headline {
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 15px;
+  color: var(--gold-bright);
+  margin: 0 0 10px;
+  line-height: 1.4;
+}
+.mu-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  table-layout: fixed;
+}
+.mu-table th,
+.mu-table td {
+  border-bottom: 1px solid var(--line);
+  padding: 6px 8px;
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+.mu-table thead th {
+  color: var(--gold);
+  font-weight: 600;
+}
+.mu-table tbody th {
+  color: var(--text-soft);
+  font-weight: 500;
+  width: 34%;
+}
+.mu-about {
+  margin-top: 12px;
+  font-size: 12.5px;
+  color: var(--text-soft);
+}
+.mu-about summary {
+  cursor: pointer;
+  color: var(--gold);
+}
+.mu-about p {
+  line-height: 1.55;
+  margin: 8px 0 0;
+}

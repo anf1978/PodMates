@@ -19,6 +19,7 @@ export interface ErrorContext {
     | "pricescry"
     | "notifications"
     | "tutorials"
+    | "matchup"
     | "global-error"
     | "unhandled-rejection";
   userTriggered?: boolean;

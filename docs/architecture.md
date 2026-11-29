@@ -167,7 +167,9 @@ placement against the reference set (`REFERENCE_SCORES` / `REFERENCE_TIERS`; eac
 from its scores by `referenceSparks()`), and `benchmarks.ts` the closest-precon match, staples check and mana-base
 benchmark; `src/services/reference-data.ts` holds their datasets. `opening-hand/` is the seeded Monte Carlo
 opening-hand simulator (`simulateOpeningHands`: card model, standard keep rule, six goldfished turns,
-summary rates; 056). `analyzeDeck` stores its result as `agg.openingHand`; Speed's early-spending term and
+summary rates; 056). `matchup/` builds on it: `buildMatchDeck` adds each card's role in a fight (creature
+stats and evasion, removal, wipe, counter, burn, tokens, draw) and its win combos, and `simulateMatchup` plays
+two decks heads-up at 40 life for up to 15 rounds (059). `analyzeDeck` stores its result as `agg.openingHand`; Speed's early-spending term and
 Consistency's mana-base reliability term read it (057), and the Speed and Consistency explainers show the
 deck's own figures (`deck-chart/explainers/opening-hand.ts`). ESLint keeps the engine pure: no page globals, no module-level `let`.
 
@@ -459,6 +461,12 @@ save, counts, last chart, battles (Chronicles entries whose deck carries this `d
 by player and commander as approximate), owner-only wins and the change log (`users/{uid}/decks/{id}/changes`,
 newest 50, written by `saveDeck` when cards change, with Spark before/after from the page via
 `configureDeckLog` in `src/app/deck-log.ts`). Change entries reuse the combo card and chip styles.
+
+`matchups` (prefix `mu-`) is Matchup Lab, a collapsed panel on the MyPods tab (`#matchupsPanel`). Signed-in
+only. Opening it loads the player's saved decks and, as opponents, podmates' shared decks and the Try-a-Deck
+precons and curated decks (`src/app/matchups.ts` supplies them from `services/saved-decks.ts` and
+`services/card-data.ts`). Run turns both decks into `MatchDeck`s (`services/matchup-decks.ts`) and calls the
+engine's `simulateMatchup` (400 games) after a short timeout so "Simulating…" paints first. Nothing is stored.
 
 `deck-notes` (prefix `dn-`) is the Deck Primer and card notes in View Deck. `src/app/card-viewer.ts` builds
 `deckNotesExtras()` from `chartedDeck()` and the signed-in user and passes it to `showDeckViewer()` as its

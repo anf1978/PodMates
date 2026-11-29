@@ -59,14 +59,20 @@ export function pay(units: Unit[], card: Pick<SimCard, "generic" | "pipMasks">):
   return true;
 }
 
-const unitsOf = (c: SimCard): Unit[] => Array<number>(c.output).fill(c.prodMask);
+export const unitsOf = (c: SimCard): Unit[] => Array<number>(c.output).fill(c.prodMask);
 
-function drawOpeningHand(library: readonly SimCard[], rng: () => number) {
+/** Shuffles, mulligans by the standard rule and returns the kept hand and the library (top first).
+ * `depth` is how many cards from the top a game can draw (the rest keep an arbitrary order). */
+export function drawOpeningHand<C extends SimCard>(
+  library: readonly C[],
+  rng: () => number,
+  depth = 7 + TURNS,
+) {
   let mulligans = 0;
   for (;;) {
     // Seven cards, then one draw a turn: only the top 7 + TURNS cards are ever drawn. A tutor's land
     // search reads the rest, in any order.
-    const deck = shuffled(library, rng, 7 + TURNS);
+    const deck = shuffled(library, rng, depth);
     const seven = deck.slice(0, 7);
     const toBottom = Math.max(0, mulligans - 1);
     const keepSize = 7 - toBottom;

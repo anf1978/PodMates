@@ -20,6 +20,8 @@ export { scoreDisruption } from "./axes/disruption.ts";
 export { scorePowerLevel } from "./axes/power-level.ts";
 export { OPENING_HAND_GAMES, simulateOpeningHands } from "./opening-hand/index.ts";
 export type { OpeningHandStats } from "./opening-hand/index.ts";
+export { MATCHUP_GAMES, buildMatchDeck, simulateMatchup } from "./matchup/index.ts";
+export type { MatchDeck, MatchupResult, SideSummary } from "./matchup/index.ts";
 export {
   computeAxisPercentile,
   computeSparkPercentile,

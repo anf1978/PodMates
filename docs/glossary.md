@@ -40,6 +40,7 @@ These describe current behaviour, not promises about the refactored architecture
 | Reference corpus        | The calibration collection used for axis percentiles and tiers; separate from the Try a Deck library.                           |
 | Opening-hand simulation | 1,000 seeded goldfish games of turns 1-6 per deck (standard keep rule, free first mulligan, London mulligan).                   |
 | Working start           | A simulated game that kept seven cards, made 3+ mana on turn 3 and could make every colour by turn 3.                           |
+| Matchup Lab             | MyPods panel that plays a saved deck against a precon or podmate's deck 400 times in the matchup simulator.                     |
 | Commander Spellbook     | The external combo source whose offline snapshot supplements hand-curated combos.                                               |
 | Commander Track Record  | The panel showing external commander win-rate data from Playgroup.gg, not this pod's Chronicles.                                |
 | Colour identity         | The commander's allowed deck colours, used in structure and legality checks.                                                    |

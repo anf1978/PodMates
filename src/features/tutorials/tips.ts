@@ -183,6 +183,12 @@ export const TIPS: readonly Tip[] = [
     title: "Deck preview",
     text: "A deck at a glance. Chart this deck for the full analysis.",
   },
+  {
+    id: "tip-matchups",
+    when: "#muRunBtn",
+    title: "Matchup Lab",
+    text: "Pick one of your decks and an opponent, then run 400 simulated games. It is a model, so use it to compare decks and changes rather than to predict one game.",
+  },
 ];
 
 export interface TipMatch {

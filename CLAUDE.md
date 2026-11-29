@@ -57,7 +57,8 @@ branch without a terminal. Details: `docs/deploy.md`.
   feature's ports. `battle.ts` (current battle + compared decks), `mode.ts` (Deck Chart / MyPods tabs),
   `active-pod.ts` and `analysis.ts` are the shared cross-feature pieces. Import order is behaviour (listener order).
 - `src/engine/` — pure scoring/analysis. No DOM, network or globals. Read [src/engine/CLAUDE.md](src/engine/CLAUDE.md).
-  `opening-hand/` simulates 1,000 seeded opening hands and first turns per deck (Speed and Consistency use it).
+  `opening-hand/` simulates 1,000 seeded opening hands and first turns per deck (Speed and Consistency use it);
+  `matchup/` plays two decks against each other for Matchup Lab.
 - `src/shared/` — code run by **both** the app and the pipelines: PriceScry name key/shard hash/day numbers/
   consensus (`pricescry.ts`), the trade plan (`trade-plan.ts`) and mana production (`mana-production.ts`). Node
   runs these files directly (built-in type stripping, Node 22.18+), so only erasable TypeScript, `.ts` on
@@ -74,7 +75,7 @@ branch without a terminal. Details: `docs/deploy.md`.
     (`reportError(error, { operation, userTriggered })`; preserve rejection/return contracts).
   - `cloud/` — the **only** place that talks to Firebase; one repository per Firestore area; `limits.ts` holds
     `PM_LIMITS`.
-  - Also `deck-analysis`, `reference-data`, `saved-decks`, `deck-rows`, `linked-duplicates`, `decklist-limits`,
+  - Also `deck-analysis`, `matchup-decks` (a decklist as a matchup deck), `reference-data`, `saved-decks`, `deck-rows`, `linked-duplicates`, `decklist-limits`,
     `deck-editing`, `card-art`, `scryfall`, `price-data`, `trade-ledger`, `safe-url` and `pwa` (bounded SW
     registration; Workbox config is in `vite.config.js`; `scripts/sw-kill-switch.js` is the emergency replacement).
 - `src/ui/` — shared primitives: `html.ts` (lit-html), modal, `tad-modal.ts` overlays, confirm, info dialog, toast,
@@ -82,7 +83,7 @@ branch without a terminal. Details: `docs/deploy.md`.
 - `src/styles/` — `tokens.css` (CSS variables) and `base.css`.
 - `src/features/<name>/` — one folder per user-facing area: `index.ts` (mount + ports), `state.ts`, `view.ts` /
   `panels/`, `<name>.css`, `*.test.ts`. Features: `deck-chart`, `deck-form`, `try-a-deck`, `export`, `scan-cards`,
-  `deck-crafter`, `card-viewer`, `saved-decks`, `deck-log`, `deck-notes`, `auth`, `profile`, `pods`, `gatherings`, `chronicles`, `impact`,
+  `deck-crafter`, `card-viewer`, `saved-decks`, `deck-log`, `deck-notes`, `auth`, `profile`, `pods`, `gatherings`, `chronicles`, `impact`, `matchups`,
   `spoiler-bait`, `trades`, `ledger`, `comparison`, `notifications`, `tutorials`, `themes`, `pricescry` (lazy chunk; read
   [src/features/pricescry/CLAUDE.md](src/features/pricescry/CLAUDE.md)). What each owns: `docs/architecture.md`.
 - `public/data/` — committed dataset snapshots (generated); `public/` — icons and manifest.
