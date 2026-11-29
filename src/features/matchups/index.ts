@@ -20,7 +20,8 @@ import {
 } from "./state";
 import { panelView, type MatchupActions } from "./view";
 
-export type { DeckOption, DeckSummary } from "./state";
+export { toDeckOption } from "./state";
+export type { DeckOption, DeckSummary, RawDeck } from "./state";
 
 export interface MatchupPorts {
   /** The card database is loaded. */
@@ -199,6 +200,9 @@ export function mount(panel: HTMLElement, ports: MatchupPorts): MatchupsFeature 
         draw();
       })().catch(failed);
     },
+    retry() {
+      void refresh();
+    },
     open(entry) {
       state = { ...state, current: entry, opponentId: entry.opponent.id, mineId: entry.mine.id };
       draw();
@@ -206,40 +210,49 @@ export function mount(panel: HTMLElement, ports: MatchupPorts): MatchupsFeature 
     },
   };
 
+  /** While the panel is open and the card database is still loading, checks again every second. */
+  let waitTimer: ReturnType<typeof setTimeout> | null = null;
+
   async function refresh(): Promise<void> {
     const run = ++generation;
+    if (waitTimer) clearTimeout(waitTimer);
+    waitTimer = null;
     if (!ports.signedIn()) {
       state = { ...initialState(), phase: "signedOut" };
       draw();
       return;
     }
     if (!ports.ready()) {
-      state = {
-        ...state,
-        phase: "error",
-        message: "Card database still loading — try again in a moment.",
-      };
+      state = { ...state, phase: "loading", message: null };
       draw();
+      waitTimer = setTimeout(() => {
+        waitTimer = null;
+        if (alive && run === generation && (!details || details.open)) void refresh();
+      }, 1000);
       return;
     }
     if (state.phase !== "ready") {
       state = { ...state, phase: "loading", message: null };
       draw();
     }
-    try {
-      const [mine, opponents] = await Promise.all([ports.myDecks(), ports.opponents()]);
-      if (run !== generation) return;
-      state = withDecks({ ...state, progress: null }, mine, opponents);
-      const chosen = deck(state.mine, state.mineId);
-      summarise(chosen);
-      summarise(deck(state.opponents, state.opponentId));
-      draw();
-      await loadSuggestions(chosen);
-    } catch (error) {
-      reportError(error, { operation: "matchup", userTriggered: true });
-      if (run !== generation) return;
-      state = { ...state, phase: "error", message: "Couldn't load the decks. Try again." };
-    }
+    // Your decks and the opponents load on their own, so one failing does not hide the other.
+    const [mineResult, oppResult] = await Promise.allSettled([ports.myDecks(), ports.opponents()]);
+    if (run !== generation) return;
+    for (const r of [mineResult, oppResult])
+      if (r.status === "rejected")
+        reportError(r.reason, { operation: "matchup", userTriggered: true });
+    const mine = mineResult.status === "fulfilled" ? mineResult.value : [];
+    const opponents = oppResult.status === "fulfilled" ? oppResult.value : [];
+    state = withDecks({ ...state, progress: null }, mine, opponents);
+    if (mineResult.status === "rejected")
+      state = { ...state, phase: "error", message: "Couldn't load your saved decks." };
+    else if (oppResult.status === "rejected")
+      state = { ...state, message: "Couldn't load the opponents (precons and podmates' decks)." };
+    const chosen = deck(state.mine, state.mineId);
+    summarise(chosen);
+    summarise(deck(state.opponents, state.opponentId));
+    draw();
+    await loadSuggestions(chosen);
     draw();
   }
 
@@ -253,6 +266,7 @@ export function mount(panel: HTMLElement, ports: MatchupPorts): MatchupsFeature 
     destroy() {
       generation++;
       alive = false;
+      if (waitTimer) clearTimeout(waitTimer);
       details?.removeEventListener("toggle", onToggle);
       render(panelView({ ...initialState(), phase: "closed" }, actions), area);
     },

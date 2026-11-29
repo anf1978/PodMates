@@ -2,7 +2,7 @@
 // podmates' shared decks, each deck's colours, Spark and bracket, closest-precon suggestions and the shared
 // decklist pipeline. Nothing here writes anything.
 import { detectCommander } from "../engine/commanders";
-import { mount, type DeckOption } from "../features/matchups";
+import { mount, toDeckOption, type DeckOption } from "../features/matchups";
 import {
   availableSampleDecks,
   deckLibrary,
@@ -29,6 +29,7 @@ const text = (value: unknown) => (typeof value === "string" ? value : "");
 /** A commander field's colour identity, in WUBRG order. */
 function colorsOf(commander: string): string {
   const found = new Set<string>();
+  if (!commander) return "";
   const names = [commander, ...commander.split(/\s+\/\s+(?!\/)/)];
   for (const name of names) for (const ch of findPageCard(name.trim())?.ci || "") found.add(ch);
   return "WUBRG"
@@ -45,45 +46,63 @@ if (panel) {
     ready: isDbReady,
     signedIn: () => !!getCurrentUser(),
     async myDecks(): Promise<DeckOption[]> {
-      await refreshSavedDecks();
+      const loaded = await refreshSavedDecks();
       const decks = loadSavedDecks();
+      // A failed fetch must not read as "you have no saved decks".
+      if (!loaded && !Object.keys(decks).length) throw new Error("Saved decks did not load");
       const kept = new Set(dropLinkedDuplicates(Object.values(decks)));
       return Object.entries(decks)
         .filter(([, d]) => kept.has(d))
-        .map(([key, d]) => ({
-          id: `mine:${key}`,
-          label: d.deckName || d.commander || "Saved deck",
-          list: d.list,
-          commander: d.commander,
-          group: "mine" as const,
-          colors: colorsOf(d.commander),
-          meta: d.deckName && d.deckName !== d.commander ? d.commander : "Your saved deck",
-        }));
+        .map(([key, d]) => {
+          const name = text(d.deckName);
+          const commander = text(d.commander);
+          return toDeckOption(
+            {
+              id: `mine:${key}`,
+              group: "mine",
+              label: name,
+              list: d.list,
+              commander,
+              meta: name && name !== commander ? commander : "Your saved deck",
+            },
+            colorsOf,
+          );
+        })
+        .filter((d): d is DeckOption => !!d);
     },
     async opponents(): Promise<DeckOption[]> {
-      await Promise.all([loadDeckLibrary(), refreshPodmateDecks()]);
-      const library = (deckLibrary() || []).map((d) => {
+      // Each source on its own: a podmate fetch that fails still leaves the precons.
+      const [library] = await Promise.allSettled([loadDeckLibrary(), refreshPodmateDecks()]);
+      if (library.status === "rejected") throw library.reason;
+      const precons = (deckLibrary() || []).map((d) => {
         const precon = d.source === "precon";
-        return {
-          id: `lib:${text(d.key)}`,
-          label: text(d.flavorName) || d.commander,
-          list: d.decklist,
-          commander: d.commander,
-          group: precon ? ("precon" as const) : ("curated" as const),
-          colors: colorsOf(d.commander),
-          meta: join(d.commander, text(d.archetype), precon ? text(d.setName) : "Curated example"),
-        };
+        const commander = text(d.commander);
+        return toDeckOption(
+          {
+            id: `lib:${text(d.key)}`,
+            group: precon ? "precon" : "curated",
+            label: d.flavorName,
+            list: d.decklist,
+            commander,
+            meta: join(commander, text(d.archetype), precon ? text(d.setName) : "Curated example"),
+          },
+          colorsOf,
+        );
       });
-      const shared = Object.entries(podmateSavedDecks()).map(([key, d]) => ({
-        id: key,
-        label: d.commander || "Shared deck",
-        list: d.list,
-        commander: d.commander,
-        group: "podmate" as const,
-        colors: colorsOf(d.commander),
-        meta: `Shared by ${d.ownerName}`,
-      }));
-      return [...shared, ...library];
+      const shared = Object.entries(podmateSavedDecks()).map(([key, d]) =>
+        toDeckOption(
+          {
+            id: key,
+            group: "podmate",
+            label: d.commander,
+            list: d.list,
+            commander: d.commander,
+            meta: `Shared by ${text(d.ownerName) || "a podmate"}`,
+          },
+          colorsOf,
+        ),
+      );
+      return [...shared, ...precons].filter((d): d is DeckOption => !!d);
     },
     build: (option) =>
       matchDeckFromList(option.list, option.commander, option.label, {

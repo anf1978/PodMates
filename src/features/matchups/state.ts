@@ -17,6 +17,45 @@ export interface DeckOption {
   meta: string;
 }
 
+/** A deck as it arrives from storage or the library, where any field can be missing or not a string
+ * (decks linked from Moxfield or Archidekt, and decks saved by older versions, may lack a commander). */
+export interface RawDeck {
+  id: string;
+  group: DeckGroup;
+  label?: unknown;
+  list?: unknown;
+  commander?: unknown;
+  meta?: unknown;
+}
+
+const str = (value: unknown): string => (typeof value === "string" ? value.trim() : "");
+
+/** A pickable deck, or null when it has no decklist. A missing commander is left empty (the deck's
+ * commander is then detected from its list) and the label falls back to the commander. */
+export function toDeckOption(
+  raw: RawDeck,
+  colorsOf: (commander: string) => string,
+): DeckOption | null {
+  const list = str(raw.list);
+  if (!list) return null;
+  const commander = str(raw.commander);
+  let colors = "";
+  try {
+    colors = commander ? colorsOf(commander) : "";
+  } catch {
+    colors = "";
+  }
+  return {
+    id: raw.id,
+    group: raw.group,
+    list,
+    commander,
+    label: str(raw.label) || commander || "Untitled deck",
+    colors,
+    meta: str(raw.meta),
+  };
+}
+
 /** What the tile shows once a deck has been analysed. */
 export interface DeckSummary {
   spark: number;

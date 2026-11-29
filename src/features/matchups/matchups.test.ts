@@ -12,6 +12,7 @@ import {
   initialState,
   methodShares,
   sortGauntlet,
+  toDeckOption,
   unresolvedNote,
   verdict,
   winBar,
@@ -64,6 +65,42 @@ const entry = (opp: string, rate: number): MatchupEntry => ({
 });
 
 describe("Matchup Lab state", () => {
+  it("reads decks with missing or odd fields instead of failing", () => {
+    const colors = (c: string) =>
+      c === "Boom"
+        ? (() => {
+            throw new Error("x");
+          })()
+        : "G";
+    expect(
+      toDeckOption({ id: "a", group: "mine", list: "1 Forest", commander: undefined }, colors),
+    ).toEqual({
+      id: "a",
+      group: "mine",
+      list: "1 Forest",
+      commander: "",
+      label: "Untitled deck",
+      colors: "",
+      meta: "",
+    });
+    expect(
+      toDeckOption({ id: "b", group: "podmate", list: "", commander: "Lathril" }, colors),
+    ).toBeNull();
+    expect(
+      toDeckOption({ id: "c", group: "mine", list: 42, commander: "Lathril" }, colors),
+    ).toBeNull();
+    expect(
+      toDeckOption({ id: "d", group: "mine", list: "x", commander: " Lathril ", label: 7 }, colors),
+    ).toMatchObject({
+      label: "Lathril",
+      commander: "Lathril",
+      colors: "G",
+    });
+    expect(
+      toDeckOption({ id: "e", group: "mine", list: "x", commander: "Boom" }, colors)?.colors,
+    ).toBe("");
+  });
+
   it("sorts decks, preselects your first deck and leaves the opponent to choose", () => {
     const s = withDecks(
       initialState(),
@@ -245,6 +282,39 @@ describe("Matchup Lab panel", () => {
     expect(area.querySelectorAll(".mu-gauntlet .mu-run-row").length).toBe(2);
     area.querySelector<HTMLButtonElement>(".mu-gauntlet .mu-run-row")!.click();
     expect(area.querySelector(".mu-result")).not.toBeNull();
+    feature.destroy();
+  });
+
+  it("keeps working when one source fails, and offers a retry when your decks fail", async () => {
+    const opp = setup({ opponents: vi.fn(async () => Promise.reject(new Error("offline"))) });
+    await opp.feature.refresh();
+    expect(opp.area.querySelector(".mu-tile.is-mine")?.textContent).toContain("My Bears");
+    expect(opp.area.textContent).toContain("Couldn't load the opponents");
+    opp.feature.destroy();
+
+    const myDecks = vi.fn(async (): Promise<DeckOption[]> => Promise.reject(new Error("offline")));
+    const mine = setup({ myDecks });
+    await mine.feature.refresh();
+    expect(mine.area.textContent).toContain("Couldn't load your saved decks");
+    myDecks.mockResolvedValueOnce([option("m1", "mine", "My Bears")]);
+    mine.area.querySelector<HTMLButtonElement>("#muRetryBtn")!.click();
+    await vi.waitFor(() => expect(mine.area.querySelector(".mu-tile.is-mine")).not.toBeNull());
+    mine.feature.destroy();
+  });
+
+  it("waits for the card database instead of stopping on an error", async () => {
+    vi.useFakeTimers();
+    let ready = false;
+    const { ports, feature, area } = setup({ ready: () => ready });
+    (document.querySelector("details") as HTMLDetailsElement).open = true;
+    await feature.refresh();
+    expect(area.textContent).toContain("Gathering decks");
+    expect(ports.myDecks).not.toHaveBeenCalled();
+    ready = true;
+    await vi.advanceTimersByTimeAsync(1100);
+    expect(ports.myDecks).toHaveBeenCalled();
+    await vi.advanceTimersByTimeAsync(10);
+    expect(area.querySelector(".mu-tile.is-mine")).not.toBeNull();
     feature.destroy();
   });
 

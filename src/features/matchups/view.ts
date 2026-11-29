@@ -11,6 +11,8 @@ export interface MatchupActions extends ResultActions {
   chooseOpponent(): void;
   run(): void;
   gauntlet(): void;
+  /** Loads the decks again after a failure. */
+  retry(): void;
 }
 
 const ABOUT =
@@ -110,6 +112,13 @@ export function panelView(state: MatchupState, actions: MatchupActions): Templat
         : nothing
     }
     ${state.message ? html`<p class="mu-message" role="status">${state.message}</p>` : nothing}
+    ${
+      state.phase === "error" && !state.mine.length && state.message?.startsWith("Couldn't")
+        ? html`<button type="button" class="ghost" id="muRetryBtn" @click=${actions.retry}>
+            ${"Try again"}
+          </button>`
+        : nothing
+    }
     ${!busy && state.current ? resultView(state.current) : nothing}
     ${!busy && state.gauntlet ? gauntletView(state.gauntlet, actions) : nothing}
     ${state.recent.length > 1 ? recentView(state.recent, actions) : nothing}
