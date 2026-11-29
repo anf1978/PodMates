@@ -1,82 +1,51 @@
-// Matchup Lab: the panel's markup. Two deck pickers, a Run button, and the result of the simulated games
-// with a plain explanation of what the model does and leaves out.
-import { html, nothing, type TemplateResult } from "../../ui/html";
-import {
-  GROUP_LABELS,
-  detailRows,
-  headline,
-  unresolvedNote,
-  type DeckGroup,
-  type DeckOption,
-  type MatchupState,
-} from "./state";
+// Matchup Lab: the panel. A "versus" card with a tile per deck (colours, name, Spark and bracket, a
+// Change button), the Run matchup and Gauntlet buttons with a progress bar, then the result, the gauntlet
+// and recent matchups, and a plain explanation of the model.
+import { html, nothing, styleMap, type TemplateResult } from "../../ui/html";
+import { colorPips } from "./picker";
+import { gauntletView, recentView, resultView, type ResultActions } from "./results-view";
+import { GAUNTLET_SIZE, type DeckOption, type DeckSummary, type MatchupState } from "./state";
 
-export interface MatchupActions {
-  pickMine(id: string): void;
-  pickOpponent(id: string): void;
+export interface MatchupActions extends ResultActions {
+  chooseMine(): void;
+  chooseOpponent(): void;
   run(): void;
+  gauntlet(): void;
 }
 
 const ABOUT =
   "PodMates plays your deck against the opponent 400 times, one on one at 40 life, each deck going first in half the games. Both decks mulligan by the same rule as the opening-hand simulation, play lands and ramp, cast their commander, and cast creatures, removal (on the biggest threat), board wipes (only when behind), counterspells (held for the biggest threat or a combo piece), burn, card draw and token makers. Creatures attack and block by simple fixed rules. A deck wins by combat, by direct damage, or by assembling a combo PodMates recognises (tutors find missing pieces). A game still undecided at turn 15 goes to the deck clearly ahead on life and board, shown as \"on points\". It is a model, not a game of Magic: it does not know what most cards' text does beyond these roles, does not play politics, and only knows the combos in PodMates' combo list and Commander Spellbook snapshot. Competitive decks that win through lines it does not recognise are understated. Use it to compare decks and changes, not as a forecast.";
 
-function picker(
-  id: string,
-  label: string,
-  options: readonly DeckOption[],
-  selected: string | null,
-  onPick: (id: string) => void,
-  disabled: boolean,
+function tile(
+  side: "mine" | "theirs",
+  deck: DeckOption | null,
+  summary: DeckSummary | null | undefined,
+  choose: () => void,
+  busy: boolean,
 ): TemplateResult {
-  const groups = [...new Set(options.map((o) => o.group))] as DeckGroup[];
-  return html`<label class="mu-pick" for=${id}
-    ><span class="mu-pick-label">${label}</span
-    ><select
-      id=${id}
-      .value=${selected || ""}
-      ?disabled=${disabled}
-      @change=${(e: Event) => onPick((e.currentTarget as HTMLSelectElement).value)}
+  const role = side === "mine" ? "Your deck" : "Opponent";
+  if (!deck)
+    return html`<button
+      type="button"
+      class="mu-tile is-empty is-${side}"
+      ?disabled=${busy}
+      @click=${choose}
     >
-      ${groups.map(
-        (g) =>
-          html`<optgroup label=${GROUP_LABELS[g]}>
-            ${options
-              .filter((o) => o.group === g)
-              .map(
-                (o) =>
-                  html`<option value=${o.id} ?selected=${o.id === selected}>${o.label}</option>`,
-              )}
-          </optgroup>`,
-      )}
-    </select></label
-  >`;
-}
-
-function results(state: MatchupState): TemplateResult | typeof nothing {
-  if (!state.result || !state.resultFor) return nothing;
-  const note = unresolvedNote(state.result);
-  return html`<div class="mu-result" aria-live="polite">
-    <p class="mu-headline">${headline(state.result)}</p>
-    <table class="mu-table">
-      <thead>
-        <tr>
-          <th scope="col"></th>
-          <th scope="col">${state.resultFor[0]}</th>
-          <th scope="col">${state.resultFor[1]}</th>
-        </tr>
-      </thead>
-      <tbody>
-        ${detailRows(state.result).map(
-          ([label, a, b]) =>
-            html`<tr>
-              <th scope="row">${label}</th>
-              <td>${a}</td>
-              <td>${b}</td>
-            </tr>`,
-        )}
-      </tbody>
-    </table>
-    ${note ? html`<p class="mu-note">${note}</p>` : nothing}
+      <span class="mu-tile-role">${role}</span>
+      <span class="mu-tile-empty"
+        >${side === "mine" ? "Choose your deck" : "Choose an opponent"}</span
+      >
+    </button>`;
+  const facts = summary ? `Spark ${summary.spark.toFixed(1)} · ${summary.bracket}` : "";
+  return html`<div class="mu-tile is-${side}">
+    <span class="mu-tile-role">${role}</span>
+    ${colorPips(deck.colors, 18)}
+    <span class="mu-tile-name">${deck.label}</span>
+    <span class="mu-tile-meta">${deck.meta}</span>
+    ${facts ? html`<span class="mu-tile-facts">${facts}</span>` : nothing}
+    <button type="button" class="ghost mu-change" ?disabled=${busy} @click=${choose}>
+      ${"Change"}
+    </button>
   </div>`;
 }
 
@@ -86,27 +55,64 @@ export function panelView(state: MatchupState, actions: MatchupActions): Templat
       ${"Sign in to test your saved decks against precons and your podmates' decks."}
     </p>`;
   if (state.phase === "loading" || state.phase === "closed")
-    return html`<p class="mu-status">${"Gathering decks…"}</p>`;
-  const busy = state.phase === "running";
-  const canRun = !busy && !!state.mineId && !!state.opponentId;
+    return html`<p class="mu-intro">${"Gathering decks…"}</p>`;
+  const mine = state.mine.find((d) => d.id === state.mineId) || null;
+  const opp = state.opponents.find((d) => d.id === state.opponentId) || null;
+  const busy = !!state.progress;
+  const canRun = !busy && !!mine && !!opp;
+  const runLabel = busy ? "Simulating…" : !opp ? "Choose an opponent to run" : "Run matchup";
   return html`<p class="mu-intro">
-      ${"Test one of your saved decks against a precon or a podmate's shared deck, over hundreds of simulated games."}
+      ${"Pit one of your saved decks against a precon or a podmate's deck and see how hundreds of simulated games go."}
     </p>
     ${
       state.mine.length
-        ? html`<div class="mu-pickers">
-              ${picker("muMine", "Your deck", state.mine, state.mineId, actions.pickMine, busy)}
-              ${picker("muOpponent", "Opponent", state.opponents, state.opponentId, actions.pickOpponent, busy)}
+        ? html`<div class="mu-versus">
+              ${tile("mine", mine, mine ? state.summaries[mine.id] : null, actions.chooseMine, busy)}
+              <span class="mu-vs" aria-hidden="true">${"VS"}</span>
+              ${tile("theirs", opp, opp ? state.summaries[opp.id] : null, actions.chooseOpponent, busy)}
             </div>
-            <div class="row">
-              <button id="muRunBtn" ?disabled=${!canRun} @click=${actions.run}>
-                ${busy ? "Simulating…" : "Run 400 games"}
+            <div class="mu-actions">
+              <button
+                type="button"
+                id="muRunBtn"
+                class="mu-run"
+                ?disabled=${!canRun}
+                @click=${actions.run}
+              >
+                ${runLabel}
               </button>
-            </div>`
+              <button
+                type="button"
+                id="muGauntletBtn"
+                class="ghost mu-gauntlet-btn"
+                ?disabled=${busy || !mine}
+                @click=${actions.gauntlet}
+              >
+                ${`Gauntlet: ${GAUNTLET_SIZE} opponents`}
+              </button>
+            </div>
+            <p class="mu-hint">
+              ${"400 games per matchup, about a second each. The Gauntlet runs your deck against suggested opponents."}
+            </p>`
         : nothing
     }
-    ${state.message ? html`<p class="mu-status" role="status">${state.message}</p>` : nothing}
-    ${busy ? nothing : results(state)}
+    ${
+      state.progress
+        ? html`<div class="mu-progress" role="status">
+            <span class="mu-progress-label">${state.progress.label}</span>
+            <span class="mu-progress-track"
+              ><span
+                class="mu-progress-fill"
+                style=${styleMap({ width: `${Math.round(state.progress.share * 100)}%` })}
+              ></span
+            ></span>
+          </div>`
+        : nothing
+    }
+    ${state.message ? html`<p class="mu-message" role="status">${state.message}</p>` : nothing}
+    ${!busy && state.current ? resultView(state.current) : nothing}
+    ${!busy && state.gauntlet ? gauntletView(state.gauntlet, actions) : nothing}
+    ${state.recent.length > 1 ? recentView(state.recent, actions) : nothing}
     <details class="mu-about">
       <summary>${"How does this work?"}</summary>
       <p>${ABOUT}</p>

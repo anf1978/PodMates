@@ -1,57 +1,367 @@
-/* Matchup Lab panel (prefix mu-), on the MyPods tab. */
+/* Matchup Lab (prefix mu-), on the MyPods tab, and its deck picker dialog. Your deck is gold, the
+   opponent cyan, everywhere: tiles, the win bar, stat cards and legends. */
 .mu-intro,
-.mu-status,
-.mu-note {
+.mu-hint,
+.mu-muted,
+.mu-message,
+.mu-picker-note {
   font-size: 13px;
   color: var(--text-soft);
   margin: 0 0 10px;
   line-height: 1.5;
 }
-.mu-pickers {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 10px;
-  margin: 0 0 10px;
+.mu-hint {
+  font-size: 12px;
+  margin-top: 8px;
 }
-.mu-pick {
+.mu-message {
+  color: var(--text-primary);
+}
+.mu-pips {
+  display: inline-flex;
+  gap: 2px;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+/* The versus card. */
+.mu-versus {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 10px;
+  align-items: stretch;
+  margin: 4px 0 12px;
+}
+.mu-vs {
+  align-self: center;
+  font-family: "Cinzel", Georgia, serif;
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0.08em;
+  color: var(--gold);
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-slot);
+}
+.mu-tile {
+  position: relative;
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
   gap: 4px;
   min-width: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--slot-border);
+  border-top: 3px solid var(--gold);
+  border-radius: 6px;
+  background: var(--bg-slot);
+  text-align: left;
 }
-.mu-pick-label {
+.mu-tile.is-theirs {
+  border-top-color: var(--cyan);
+}
+.mu-tile-role {
   font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-soft);
+}
+.mu-tile-name {
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 15px;
+  color: var(--text-primary);
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.mu-tile-meta,
+.mu-tile-facts {
+  font-size: 12px;
+  color: var(--text-soft);
+  overflow-wrap: anywhere;
+}
+.mu-tile-facts {
+  color: var(--gold);
+}
+.mu-tile.is-theirs .mu-tile-facts {
+  color: var(--cyan);
+}
+.mu-change {
+  margin-top: 6px;
+  padding: 6px 12px;
+  font-size: 11px;
+}
+/* An empty tile is itself the button. */
+button.mu-tile.is-empty {
+  font-family: inherit;
+  text-transform: none;
+  letter-spacing: normal;
+  justify-content: center;
+  min-height: 110px;
+  border-style: dashed;
+  border-top-style: solid;
+  box-shadow: none;
+  color: var(--text-primary);
+  background: var(--bg-slot);
+  cursor: pointer;
+}
+button.mu-tile.is-empty:hover {
+  border-color: var(--cyan);
+  background: rgba(var(--cyan-rgb), 0.06);
+}
+.mu-tile-empty {
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 15px;
+  color: var(--cyan);
+}
+
+/* Actions and progress. */
+.mu-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.mu-run {
+  flex: 1 1 240px;
+  font-size: 14px;
+  padding: 14px 20px;
+}
+.mu-gauntlet-btn {
+  flex: 0 1 auto;
+}
+.mu-progress {
+  margin: 12px 0;
+}
+.mu-progress-label {
+  display: block;
+  font-size: 12.5px;
+  color: var(--text-soft);
+  margin-bottom: 6px;
+}
+.mu-progress-track,
+.mu-method-track {
+  display: block;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--bg-slot);
+  border: 1px solid var(--slot-border);
+  overflow: hidden;
+}
+.mu-progress-fill,
+.mu-method-fill {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--bronze), var(--gold));
+  transition: width 0.15s linear;
+}
+
+/* The result. */
+.mu-result {
+  margin: 18px 0 6px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+.mu-verdict {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.mu-badge {
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 5px 10px;
+  border-radius: 3px;
+  border: 1px solid currentColor;
+}
+.mu-badge.is-favoured {
+  color: var(--success-text);
+  background: var(--success-bg);
+}
+.mu-badge.is-even {
+  color: var(--gold);
+  background: var(--medium-bg);
+}
+.mu-badge.is-underdog {
+  color: var(--text-primary);
+  background: var(--wine);
+  border-color: var(--wine-bright);
+}
+.mu-headline {
+  flex: 1 1 260px;
+  margin: 0;
+  font-size: 14px;
+  color: var(--text-primary);
+  line-height: 1.45;
+}
+.mu-bar {
+  display: flex;
+  height: 26px;
+  border-radius: 4px;
+  overflow: hidden;
+  border: 1px solid var(--slot-border);
+  background: var(--bg-slot);
+}
+.mu-bar.is-compact {
+  height: 10px;
+  flex: 1 1 auto;
+  min-width: 60px;
+}
+.mu-bar-mine,
+.mu-bar-theirs {
+  display: flex;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--bg-main);
+  white-space: nowrap;
+  overflow: hidden;
+}
+.mu-bar-mine {
+  background: var(--gold);
+  padding-left: 8px;
+}
+.mu-bar-theirs {
+  background: var(--cyan);
+  justify-content: flex-end;
+  padding-right: 8px;
+}
+.mu-bar.is-compact .mu-bar-mine,
+.mu-bar.is-compact .mu-bar-theirs {
+  padding: 0;
+}
+.mu-bar-mid {
+  background: repeating-linear-gradient(
+    45deg,
+    var(--slot-border),
+    var(--slot-border) 4px,
+    var(--bg-slot) 4px,
+    var(--bg-slot) 8px
+  );
+}
+.mu-bar-legend {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 12px;
+  margin: 6px 0 14px;
+}
+.mu-legend-mine {
+  color: var(--gold);
+}
+.mu-legend-theirs {
+  color: var(--cyan);
+  text-align: right;
+}
+.mu-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 10px;
+}
+.mu-card {
+  border: 1px solid var(--slot-border);
+  border-left: 3px solid var(--gold);
+  border-radius: 6px;
+  padding: 10px 12px;
+  background: var(--bg-slot);
+  min-width: 0;
+}
+.mu-card.is-theirs {
+  border-left-color: var(--cyan);
+}
+.mu-card-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.mu-card-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 13.5px;
+  overflow-wrap: anywhere;
+}
+.mu-card-rate {
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 20px;
+  color: var(--gold);
+}
+.mu-card.is-theirs .mu-card-rate {
+  color: var(--cyan);
+}
+.mu-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 10px;
+  margin: 0 0 10px;
+}
+.mu-stat dt {
+  font-size: 10.5px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--text-soft);
 }
-.mu-pick select {
-  width: 100%;
-  min-width: 0;
+.mu-stat dd {
+  margin: 1px 0 0;
+  font-size: 14px;
 }
-.mu-result {
-  margin: 14px 0 6px;
+.mu-methods-label {
+  display: block;
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-soft);
+  margin-bottom: 4px;
 }
-.mu-headline {
-  font-family: "Cinzel", Georgia, serif;
-  font-size: 15px;
-  color: var(--gold-bright);
-  margin: 0 0 10px;
-  line-height: 1.4;
+.mu-method {
+  display: grid;
+  grid-template-columns: 92px 1fr 38px;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  margin-bottom: 4px;
+}
+.mu-card.is-theirs .mu-method-fill {
+  background: linear-gradient(90deg, var(--cyan-dim), var(--cyan));
+}
+.mu-method-pct {
+  text-align: right;
+  color: var(--text-soft);
+}
+.mu-details,
+.mu-about {
+  margin-top: 12px;
+  font-size: 12.5px;
+  color: var(--text-soft);
+}
+.mu-details summary,
+.mu-about summary {
+  cursor: pointer;
+  color: var(--gold);
+}
+.mu-about p {
+  line-height: 1.55;
+  margin: 8px 0 0;
 }
 .mu-table {
   width: 100%;
   border-collapse: collapse;
   font-size: 13px;
-  table-layout: fixed;
+  margin-top: 8px;
 }
 .mu-table th,
 .mu-table td {
   border-bottom: 1px solid var(--line);
   padding: 6px 8px;
   text-align: left;
-  vertical-align: top;
-  overflow-wrap: anywhere;
 }
 .mu-table thead th {
   color: var(--gold);
@@ -60,18 +370,168 @@
 .mu-table tbody th {
   color: var(--text-soft);
   font-weight: 500;
-  width: 34%;
 }
-.mu-about {
-  margin-top: 12px;
-  font-size: 12.5px;
-  color: var(--text-soft);
+
+/* Gauntlet and recent matchups. */
+.mu-gauntlet,
+.mu-recent {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
 }
-.mu-about summary {
+.mu-section-title {
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 15px;
+  color: var(--gold);
+  margin: 0 0 4px;
+}
+.mu-runs,
+.mu-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.mu-run-row,
+.mu-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  font-family: inherit;
+  font-size: 13px;
+  text-transform: none;
+  letter-spacing: normal;
+  color: var(--text-primary);
+  background: transparent;
+  border: 1px solid transparent;
+  border-bottom-color: var(--line);
+  border-radius: 0;
+  box-shadow: none;
+  padding: 9px 6px;
   cursor: pointer;
+}
+.mu-run-row:hover,
+.mu-row:hover,
+.mu-row.is-selected {
+  background: rgba(var(--gold-rgb), 0.07);
+  border-color: var(--line-strong);
+  filter: none;
+  box-shadow: none;
+}
+.mu-run-names {
+  flex: 0 1 45%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.mu-run-mine {
+  color: var(--gold);
+  font-size: 12px;
+}
+.mu-run-opp {
+  overflow-wrap: anywhere;
+}
+.mu-run-pct {
+  flex: 0 0 42px;
+  text-align: right;
+  font-weight: 700;
   color: var(--gold);
 }
-.mu-about p {
-  line-height: 1.55;
-  margin: 8px 0 0;
+
+/* The picker dialog. */
+.mu-picker {
+  max-width: 560px;
+}
+.mu-picker-title {
+  margin-bottom: 12px;
+}
+.mu-search {
+  width: 100%;
+  box-sizing: border-box;
+  margin-bottom: 10px;
+}
+.mu-chips,
+.mu-colors {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.mu-chip,
+.mu-color {
+  font-family: inherit;
+  font-size: 12px;
+  text-transform: none;
+  letter-spacing: normal;
+  padding: 6px 11px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: transparent;
+  color: var(--text-soft);
+  box-shadow: none;
+}
+.mu-color {
+  padding: 3px;
+  border-radius: 50%;
+  line-height: 0;
+  opacity: 0.55;
+}
+.mu-chip.is-on {
+  border-color: var(--gold);
+  color: var(--gold);
+  background: rgba(var(--gold-rgb), 0.1);
+}
+.mu-color.is-on {
+  opacity: 1;
+  border-color: var(--gold);
+  box-shadow: 0 0 0 1px var(--gold);
+}
+.mu-list {
+  max-height: min(52vh, 460px);
+  overflow-y: auto;
+  border-top: 1px solid var(--line);
+}
+.mu-row-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.mu-row-name {
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.mu-row-meta {
+  font-size: 12px;
+  color: var(--text-soft);
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 560px) {
+  .mu-versus {
+    grid-template-columns: 1fr;
+  }
+  .mu-vs {
+    justify-self: center;
+    width: 34px;
+    height: 34px;
+    font-size: 13px;
+  }
+  .mu-run,
+  .mu-gauntlet-btn {
+    flex: 1 1 100%;
+  }
+  .mu-method {
+    grid-template-columns: 80px 1fr 36px;
+  }
+}
+
+/* Deck names line up whatever the number of colours. */
+.mu-row .mu-pips {
+  min-width: 90px;
+}
+@media (max-width: 560px) {
+  .mu-row .mu-pips {
+    min-width: 0;
+  }
 }

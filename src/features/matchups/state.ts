@@ -1,18 +1,41 @@
-// Matchup Lab: the pure state and wording. Which decks can be picked, and what a simulated matchup
-// result says in plain English. No DOM.
+// Matchup Lab: pure state and wording. Which decks can be picked and how the picker filters them, what a
+// simulated result says, and the bars and cards it is drawn from. No DOM.
 import type { MatchupResult, SideSummary } from "../../engine";
 
 export type DeckGroup = "mine" | "precon" | "curated" | "podmate";
 
 export interface DeckOption {
   id: string;
+  /** Deck name (or the commander when the deck has none). */
   label: string;
-  list: string;
   commander: string;
+  list: string;
   group: DeckGroup;
+  /** Colour identity letters, WUBRG order ("" for colourless). */
+  colors: string;
+  /** One line under the name: archetype and set, a podmate's name… */
+  meta: string;
 }
 
-export type Phase = "closed" | "signedOut" | "loading" | "ready" | "running" | "done" | "error";
+/** What the tile shows once a deck has been analysed. */
+export interface DeckSummary {
+  spark: number;
+  bracket: string;
+}
+
+export interface MatchupEntry {
+  mine: DeckOption;
+  opponent: DeckOption;
+  result: MatchupResult;
+}
+
+export type Phase = "closed" | "signedOut" | "loading" | "ready" | "error";
+
+export interface Progress {
+  label: string;
+  /** 0..1 */
+  share: number;
+}
 
 export interface MatchupState {
   phase: Phase;
@@ -20,11 +43,21 @@ export interface MatchupState {
   opponents: DeckOption[];
   mineId: string | null;
   opponentId: string | null;
-  result: MatchupResult | null;
-  /** The two labels the result is for. */
-  resultFor: [string, string] | null;
+  summaries: Record<string, DeckSummary | null>;
+  /** Opponent ids suggested for the chosen deck, best first. */
+  suggested: string[];
+  progress: Progress | null;
+  /** The matchup on show. */
+  current: MatchupEntry | null;
+  /** The last gauntlet, toughest opponent first. */
+  gauntlet: MatchupEntry[] | null;
+  /** This visit's single matchups (not gauntlet runs), newest first (at most RECENT_MAX). */
+  recent: MatchupEntry[];
   message: string | null;
 }
+
+export const RECENT_MAX = 6;
+export const GAUNTLET_SIZE = 6;
 
 export const initialState = (): MatchupState => ({
   phase: "closed",
@@ -32,33 +65,38 @@ export const initialState = (): MatchupState => ({
   opponents: [],
   mineId: null,
   opponentId: null,
-  result: null,
-  resultFor: null,
+  summaries: {},
+  suggested: [],
+  progress: null,
+  current: null,
+  gauntlet: null,
+  recent: [],
   message: null,
 });
 
 const byLabel = (a: DeckOption, b: DeckOption) => a.label.localeCompare(b.label);
+const GROUP_ORDER: Record<DeckGroup, number> = { podmate: 0, precon: 1, curated: 2, mine: 3 };
 
-/** Options sorted for the pickers; the first of each list is preselected. */
+/** Stores the deck lists, keeping still-valid choices; your first deck is preselected, the opponent
+ * is left for the player to choose. */
 export function withDecks(
   state: MatchupState,
   mine: DeckOption[],
   opponents: DeckOption[],
 ): MatchupState {
-  const order: Record<DeckGroup, number> = { podmate: 0, precon: 1, curated: 2, mine: 3 };
   const sortedMine = mine.slice().sort(byLabel);
   const sortedOpp = opponents
     .slice()
-    .sort((a, b) => order[a.group] - order[b.group] || byLabel(a, b));
-  const keep = (id: string | null, list: DeckOption[]) =>
-    id && list.some((d) => d.id === id) ? id : (list[0]?.id ?? null);
+    .sort((a, b) => GROUP_ORDER[a.group] - GROUP_ORDER[b.group] || byLabel(a, b));
+  const valid = (id: string | null, list: DeckOption[]) =>
+    id && list.some((d) => d.id === id) ? id : null;
   return {
     ...state,
     phase: sortedMine.length ? "ready" : "error",
     mine: sortedMine,
     opponents: sortedOpp,
-    mineId: keep(state.mineId, sortedMine),
-    opponentId: keep(state.opponentId, sortedOpp),
+    mineId: valid(state.mineId, sortedMine) ?? sortedMine[0]?.id ?? null,
+    opponentId: valid(state.opponentId, sortedOpp),
     message: sortedMine.length
       ? null
       : "Save a deck to your account first (Deck Chart → Save), then test it here.",
@@ -67,59 +105,113 @@ export function withDecks(
 
 export const GROUP_LABELS: Readonly<Record<DeckGroup, string>> = {
   mine: "Your decks",
-  podmate: "Your podmates' decks",
+  podmate: "Podmates",
   precon: "Precons",
-  curated: "Curated decks",
+  curated: "Curated",
 };
 
-const pct = (x: number) => `${Math.round(x * 100)}%`;
+export interface PickerFilter {
+  query: string;
+  group: DeckGroup | "all" | "suggested";
+  /** Colours the deck must include. */
+  colors: string;
+}
 
-/** The headline: who came out ahead, and by how much. */
-export function headline(result: MatchupResult): string {
+/** The decks the picker lists for a filter. "suggested" keeps the suggestion order. */
+export function filterDecks(
+  options: readonly DeckOption[],
+  filter: PickerFilter,
+  suggested: readonly string[] = [],
+): DeckOption[] {
+  const words = filter.query.toLowerCase().split(/\s+/).filter(Boolean);
+  const hay = (d: DeckOption) => `${d.label} ${d.commander} ${d.meta}`.toLowerCase();
+  let list =
+    filter.group === "suggested"
+      ? suggested.map((id) => options.find((d) => d.id === id)).filter((d): d is DeckOption => !!d)
+      : options.filter((d) => filter.group === "all" || d.group === filter.group);
+  if (filter.colors)
+    list = list.filter((d) => [...filter.colors].every((c) => d.colors.includes(c)));
+  if (words.length) list = list.filter((d) => words.every((w) => hay(d).includes(w)));
+  return list;
+}
+
+/** How many decks each group holds, for the filter chips. */
+export function groupCounts(options: readonly DeckOption[]): Partial<Record<DeckGroup, number>> {
+  const out: Partial<Record<DeckGroup, number>> = {};
+  for (const d of options) out[d.group] = (out[d.group] || 0) + 1;
+  return out;
+}
+
+export const pct = (x: number): string => `${Math.round(x * 100)}%`;
+
+export type Tone = "favoured" | "even" | "underdog";
+
+/** The verdict badge and headline. Within 6 points is too close to call. */
+export function verdict(result: MatchupResult): { tone: Tone; badge: string; headline: string } {
   const [me, them] = result.sides;
   const gap = me.winRate - them.winRate;
   const games = `${result.games.toLocaleString("en-US")} simulated games`;
   if (Math.abs(gap) < 0.06)
-    return `Too close to call: your deck won ${pct(me.winRate)} and ${them.name} ${pct(them.winRate)} of ${games}.`;
-  const lead = gap > 0 ? "Your deck is favoured" : `${them.name} is favoured`;
-  return `${lead}: your deck won ${pct(me.winRate)} and ${them.name} ${pct(them.winRate)} of ${games}.`;
+    return {
+      tone: "even",
+      badge: "Even",
+      headline: `Too close to call over ${games}: ${pct(me.winRate)} to ${pct(them.winRate)}.`,
+    };
+  if (gap > 0)
+    return {
+      tone: "favoured",
+      badge: gap >= 0.3 ? "Strong favourite" : "Favoured",
+      headline: `Your deck won ${pct(me.winRate)} of ${games}; the opponent won ${pct(them.winRate)}.`,
+    };
+  return {
+    tone: "underdog",
+    badge: gap <= -0.3 ? "Big underdog" : "Underdog",
+    headline: `The opponent won ${pct(them.winRate)} of ${games}; your deck won ${pct(me.winRate)}.`,
+  };
 }
 
-/** How one side won, as a short phrase ("mostly in combat, 30% by combo"). */
-export function howItWins(side: SideSummary): string {
-  const parts: [string, number][] = [
-    ["in combat", side.methods.combat],
-    ["by combo", side.methods.combo],
-    ["by direct damage", side.methods.burn],
-    ["ahead on points at turn 15", side.methods.points],
+/** The split win bar, in whole percents that add up to 100: yours, undecided, theirs. */
+export function winBar(result: MatchupResult): [number, number, number] {
+  const a = Math.round(result.sides[0].winRate * 100);
+  const b = Math.round(result.sides[1].winRate * 100);
+  return [a, Math.max(0, 100 - a - b), b];
+}
+
+/** How a side's wins split, largest first, leaving out methods under 2%. */
+export function methodShares(side: SideSummary): { label: string; share: number }[] {
+  const parts = [
+    { label: "Combat", share: side.methods.combat },
+    { label: "Combo", share: side.methods.combo },
+    { label: "Direct damage", share: side.methods.burn },
+    { label: "On points", share: side.methods.points },
   ];
-  const shown = parts.filter(([, share]) => share >= 0.05).sort((a, b) => b[1] - a[1]);
-  if (!shown.length) return "no wins";
-  return shown.map(([label, share]) => `${pct(share)} ${label}`).join(", ");
+  return parts.filter((p) => p.share >= 0.02).sort((a, b) => b.share - a.share);
 }
 
-/** The rows of the side-by-side table: label, then each side's value. */
+/** A side's key figures, as label/value pairs for its stat card. */
+export function statCard(side: SideSummary): [string, string][] {
+  const turn = (n: number) => (n ? `Turn ${n}` : "—");
+  return [
+    ["Going first / second", `${pct(side.winRateFirst)} / ${pct(side.winRateSecond)}`],
+    ["Typical winning turn", turn(side.medianWinRound)],
+    ["Commander out", side.medianCommanderTurn > 15 ? "Rarely" : turn(side.medianCommanderTurn)],
+    ["Board power, turn 6", side.boardRound6.toFixed(1)],
+  ];
+}
+
+/** The full figures for the Details table: label, yours, theirs. */
 export function detailRows(result: MatchupResult): [string, string, string][] {
   const [a, b] = result.sides;
-  const turn = (n: number) => (n ? `turn ${n}` : "never");
-  const cmd = (n: number) => (n > 15 ? "not by turn 15" : `turn ${n}`);
+  const both = (f: (s: SideSummary) => string): [string, string] => [f(a), f(b)];
   return [
-    ["Won", pct(a.winRate), pct(b.winRate)],
-    [
-      "Won going first / second",
-      `${pct(a.winRateFirst)} / ${pct(a.winRateSecond)}`,
-      `${pct(b.winRateFirst)} / ${pct(b.winRateSecond)}`,
-    ],
-    ["Typical winning turn", turn(a.medianWinRound), turn(b.medianWinRound)],
-    ["How it won", howItWins(a), howItWins(b)],
-    ["Commander usually cast", cmd(a.medianCommanderTurn), cmd(b.medianCommanderTurn)],
-    ["Board power on turn 6", a.boardRound6.toFixed(1), b.boardRound6.toFixed(1)],
-    [
-      "Removal, wipes, counters per game",
-      `${a.removal} · ${a.wipes} · ${a.counters}`,
-      `${b.removal} · ${b.wipes} · ${b.counters}`,
-    ],
-    ["Mulligans per game", a.mulligans.toFixed(1), b.mulligans.toFixed(1)],
+    ["Won", ...both((s) => pct(s.winRate))],
+    ["Won going first", ...both((s) => pct(s.winRateFirst))],
+    ["Won going second", ...both((s) => pct(s.winRateSecond))],
+    ["Removal per game", ...both((s) => s.removal.toFixed(1))],
+    ["Board wipes per game", ...both((s) => s.wipes.toFixed(1))],
+    ["Counterspells per game", ...both((s) => s.counters.toFixed(1))],
+    ["Combo attempts per game", ...both((s) => s.comboAttempts.toFixed(1))],
+    ["Mulligans per game", ...both((s) => s.mulligans.toFixed(1))],
   ];
 }
 
@@ -128,4 +220,37 @@ export function unresolvedNote(result: MatchupResult): string | null {
   return result.unresolved >= 0.02
     ? `${pct(result.unresolved)} of games were still even at turn 15 and count for neither deck.`
     : null;
+}
+
+/** Adds a matchup to the recent list, replacing an earlier run of the same pair. */
+export function addRecent(recent: readonly MatchupEntry[], entry: MatchupEntry): MatchupEntry[] {
+  const same = (e: MatchupEntry) =>
+    e.mine.id === entry.mine.id && e.opponent.id === entry.opponent.id;
+  return [entry, ...recent.filter((e) => !same(e))].slice(0, RECENT_MAX);
+}
+
+/** The gauntlet's opponents: the suggestions, then podmates' decks, then precons sharing the most
+ * colours with yours, up to GAUNTLET_SIZE and never your own deck. */
+export function gauntletOpponents(
+  mine: DeckOption,
+  opponents: readonly DeckOption[],
+  suggested: readonly string[],
+): DeckOption[] {
+  const out: DeckOption[] = [];
+  const add = (d: DeckOption | undefined) => {
+    if (d && out.length < GAUNTLET_SIZE && !out.includes(d) && d.list !== mine.list) out.push(d);
+  };
+  for (const id of suggested) add(opponents.find((d) => d.id === id));
+  for (const d of opponents.filter((o) => o.group === "podmate").slice(0, 3)) add(d);
+  const shared = (d: DeckOption) => [...d.colors].filter((c) => mine.colors.includes(c)).length;
+  const precons = opponents
+    .filter((o) => o.group === "precon")
+    .sort((a, b) => shared(b) - shared(a) || byLabel(a, b));
+  for (const d of precons) add(d);
+  return out;
+}
+
+/** Gauntlet results, toughest opponent (your lowest win rate) first. */
+export function sortGauntlet(entries: readonly MatchupEntry[]): MatchupEntry[] {
+  return entries.slice().sort((x, y) => x.result.sides[0].winRate - y.result.sides[0].winRate);
 }

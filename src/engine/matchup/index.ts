@@ -88,22 +88,59 @@ function summarise(games: MatchGame[], i: number, name: string): SideSummary {
 const byName = (a: { name: string }, b: { name: string }) =>
   a.name < b.name ? -1 : a.name > b.name ? 1 : 0;
 
+/** A matchup played a few games at a time, so a page can show progress between steps. The games and
+ * their order are exactly those of simulateMatchup. */
+export interface MatchupRun {
+  readonly total: number;
+  /** Games played so far. */
+  readonly played: number;
+  /** Plays up to `count` more games. */
+  step(count: number): void;
+  /** The summary once every game is played, else null. */
+  result(): MatchupResult | null;
+}
+
+/** Starts a matchup of `games` games (rounded up to an even number so each deck starts half), or
+ * null when a deck is too small to play. */
+export function createMatchupRun(
+  a: MatchDeck,
+  b: MatchDeck,
+  games: number = MATCHUP_GAMES,
+): MatchupRun | null {
+  if (a.library.length < 40 || b.library.length < 40) return null;
+  const sortDeck = (d: MatchDeck): MatchDeck => ({ ...d, library: d.library.slice().sort(byName) });
+  const decks: [MatchDeck, MatchDeck] = [sortDeck(a), sortDeck(b)];
+  const rng = makeRng(MATCHUP_SEED);
+  const results: MatchGame[] = [];
+  const total = Math.ceil(games / 2) * 2;
+  return {
+    total,
+    get played() {
+      return results.length;
+    },
+    step(count) {
+      const end = Math.min(total, results.length + Math.max(0, count));
+      while (results.length < end) results.push(playMatch(decks, results.length % 2, rng));
+    },
+    result() {
+      if (results.length < total) return null;
+      return {
+        games: total,
+        unresolved: round3(results.filter((g) => g.winner < 0).length / total),
+        sides: [summarise(results, 0, a.name), summarise(results, 1, b.name)],
+      };
+    },
+  };
+}
+
 /** Plays `games` games of `a` against `b` (rounded up to an even number so each starts half). */
 export function simulateMatchup(
   a: MatchDeck,
   b: MatchDeck,
   games: number = MATCHUP_GAMES,
 ): MatchupResult | null {
-  if (a.library.length < 40 || b.library.length < 40) return null;
-  const sortDeck = (d: MatchDeck): MatchDeck => ({ ...d, library: d.library.slice().sort(byName) });
-  const decks: [MatchDeck, MatchDeck] = [sortDeck(a), sortDeck(b)];
-  const rng = makeRng(MATCHUP_SEED);
-  const results: MatchGame[] = [];
-  const n = Math.ceil(games / 2) * 2;
-  for (let g = 0; g < n; g++) results.push(playMatch(decks, g % 2, rng));
-  return {
-    games: n,
-    unresolved: round3(results.filter((g) => g.winner < 0).length / n),
-    sides: [summarise(results, 0, a.name), summarise(results, 1, b.name)],
-  };
+  const run = createMatchupRun(a, b, games);
+  if (!run) return null;
+  run.step(run.total);
+  return run.result();
 }

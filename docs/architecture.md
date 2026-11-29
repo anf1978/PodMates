@@ -465,8 +465,12 @@ newest 50, written by `saveDeck` when cards change, with Spark before/after from
 `matchups` (prefix `mu-`) is Matchup Lab, a collapsed panel on the MyPods tab (`#matchupsPanel`). Signed-in
 only. Opening it loads the player's saved decks and, as opponents, podmates' shared decks and the Try-a-Deck
 precons and curated decks (`src/app/matchups.ts` supplies them from `services/saved-decks.ts` and
-`services/card-data.ts`). Run turns both decks into `MatchDeck`s (`services/matchup-decks.ts`) and calls the
-engine's `simulateMatchup` (400 games) after a short timeout so "Simulating…" paints first. Nothing is stored.
+`services/card-data.ts`, with each deck's colours, Spark and bracket, and closest-precon suggestions from
+`archetypeMatch`). The panel is a "versus" card of two deck tiles, a deck picker dialog (`picker.ts`: search,
+source and colour filters, suggestions), Run matchup and a six-opponent Gauntlet. Runs turn both decks into
+`MatchDeck`s (`services/matchup-decks.ts`) and step the engine's `createMatchupRun` 40 games at a time between
+paints for the progress bar; results show as a verdict, a split win bar and per-deck cards
+(`results-view.ts`), with this visit's recent runs. Nothing is stored (059, 060).
 
 `deck-notes` (prefix `dn-`) is the Deck Primer and card notes in View Deck. `src/app/card-viewer.ts` builds
 `deckNotesExtras()` from `chartedDeck()` and the signed-in user and passes it to `showDeckViewer()` as its

@@ -1,17 +1,39 @@
 // @vitest-environment happy-dom
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import type { CardRecord } from "../../cards/tuple";
 import { buildMatchDeck, type MatchupResult, type SideSummary } from "../../engine";
+import { closeAllModals } from "../../ui/modal";
 import { mount, type MatchupPorts } from "./index";
-import { detailRows, headline, howItWins, initialState, unresolvedNote, withDecks } from "./state";
-import type { DeckOption } from "./state";
+import {
+  addRecent,
+  filterDecks,
+  gauntletOpponents,
+  groupCounts,
+  initialState,
+  methodShares,
+  sortGauntlet,
+  unresolvedNote,
+  verdict,
+  winBar,
+  withDecks,
+  type DeckOption,
+  type MatchupEntry,
+} from "./state";
 
-const option = (id: string, group: DeckOption["group"], label = id): DeckOption => ({
+const option = (
+  id: string,
+  group: DeckOption["group"],
+  label = id,
+  extra: Partial<DeckOption> = {},
+): DeckOption => ({
   id,
   label,
-  list: "",
-  commander: "",
+  list: id,
+  commander: label,
   group,
+  colors: "G",
+  meta: "",
+  ...extra,
 });
 
 const side = (name: string, winRate: number, over: Partial<SideSummary> = {}): SideSummary => ({
@@ -20,7 +42,7 @@ const side = (name: string, winRate: number, over: Partial<SideSummary> = {}): S
   winRateFirst: winRate,
   winRateSecond: winRate,
   medianWinRound: 9,
-  methods: { combat: 0.7, combo: 0.3, burn: 0, points: 0 },
+  methods: { combat: 0.7, combo: 0.3, burn: 0.01, points: 0 },
   removal: 1,
   wipes: 0.2,
   counters: 0,
@@ -35,11 +57,16 @@ const result = (a: number, b: number, unresolved = 0): MatchupResult => ({
   unresolved,
   sides: [side("Mine", a), side("Theirs", b)],
 });
+const entry = (opp: string, rate: number): MatchupEntry => ({
+  mine: option("m", "mine"),
+  opponent: option(opp, "precon"),
+  result: result(rate, 1 - rate),
+});
 
 describe("Matchup Lab state", () => {
-  it("sorts the pickers (podmates first) and keeps a still-valid choice", () => {
+  it("sorts decks, preselects your first deck and leaves the opponent to choose", () => {
     const s = withDecks(
-      { ...initialState(), opponentId: "p2" },
+      initialState(),
       [option("m2", "mine", "Zur"), option("m1", "mine", "Atraxa")],
       [option("p1", "precon", "B"), option("x", "podmate", "Z"), option("p2", "precon", "A")],
     );
@@ -47,28 +74,67 @@ describe("Matchup Lab state", () => {
     expect(s.mine.map((d) => d.id)).toEqual(["m1", "m2"]);
     expect(s.opponents.map((d) => d.id)).toEqual(["x", "p2", "p1"]);
     expect(s.mineId).toBe("m1");
-    expect(s.opponentId).toBe("p2");
+    expect(s.opponentId).toBeNull();
+    const again = withDecks({ ...s, opponentId: "p2" }, s.mine, s.opponents);
+    expect(again.opponentId).toBe("p2");
+    expect(withDecks(initialState(), [], []).message).toContain("Save a deck");
   });
 
-  it("asks for a saved deck when there are none", () => {
-    const s = withDecks(initialState(), [], [option("p1", "precon")]);
-    expect(s.phase).toBe("error");
-    expect(s.message).toContain("Save a deck");
+  it("filters the picker by search words, source, colours and suggestions", () => {
+    const decks = [
+      option("a", "precon", "Elf Army", { colors: "G", meta: "Lathril · Tribal" }),
+      option("b", "precon", "Dragons", { colors: "BRG", meta: "The Ur-Dragon · Tribal" }),
+      option("c", "podmate", "Ann's Atraxa", { colors: "WUBG" }),
+    ];
+    const f = (over: object) =>
+      filterDecks(decks, { query: "", group: "all", colors: "", ...over }, ["b", "a"]);
+    expect(f({ query: "tribal dragon" }).map((d) => d.id)).toEqual(["b"]);
+    expect(f({ group: "podmate" }).map((d) => d.id)).toEqual(["c"]);
+    expect(f({ colors: "BG" }).map((d) => d.id)).toEqual(["b", "c"]);
+    expect(f({ group: "suggested" }).map((d) => d.id)).toEqual(["b", "a"]);
+    expect(groupCounts(decks)).toEqual({ precon: 2, podmate: 1 });
   });
 
-  it("words the result plainly, calling near-even matchups too close", () => {
-    expect(headline(result(0.62, 0.36))).toBe(
-      "Your deck is favoured: your deck won 62% and Theirs 36% of 400 simulated games.",
-    );
-    expect(headline(result(0.3, 0.68))).toContain("Theirs is favoured");
-    expect(headline(result(0.49, 0.47))).toContain("Too close to call");
-    expect(howItWins(side("x", 0.5))).toBe("70% in combat, 30% by combo");
-    expect(howItWins(side("x", 0, { methods: { combat: 0, combo: 0, burn: 0, points: 0 } }))).toBe(
-      "no wins",
-    );
-    expect(detailRows(result(0.5, 0.4))[0]).toEqual(["Won", "50%", "40%"]);
+  it("gives a verdict, a win bar that adds to 100 and the methods that matter", () => {
+    expect(verdict(result(0.62, 0.36))).toMatchObject({ tone: "favoured", badge: "Favoured" });
+    expect(verdict(result(0.8, 0.18)).badge).toBe("Strong favourite");
+    expect(verdict(result(0.3, 0.68))).toMatchObject({ tone: "underdog", badge: "Big underdog" });
+    expect(verdict(result(0.49, 0.47)).tone).toBe("even");
+    expect(winBar(result(0.5, 0.4))).toEqual([50, 10, 40]);
+    expect(methodShares(side("x", 0.5)).map((m) => m.label)).toEqual(["Combat", "Combo"]);
     expect(unresolvedNote(result(0.5, 0.49, 0.01))).toBeNull();
     expect(unresolvedNote(result(0.4, 0.4, 0.2))).toContain("20% of games");
+  });
+
+  it("keeps recent runs newest first without repeats, and ranks a gauntlet toughest first", () => {
+    let recent: MatchupEntry[] = [];
+    recent = addRecent(recent, entry("a", 0.5));
+    recent = addRecent(recent, entry("b", 0.6));
+    recent = addRecent(recent, entry("a", 0.7));
+    expect(recent.map((e) => [e.opponent.id, e.result.sides[0].winRate])).toEqual([
+      ["a", 0.7],
+      ["b", 0.6],
+    ]);
+    expect(sortGauntlet([entry("x", 0.8), entry("y", 0.2)]).map((e) => e.opponent.id)).toEqual([
+      "y",
+      "x",
+    ]);
+  });
+
+  it("builds a gauntlet from suggestions, podmates, then colour-sharing precons", () => {
+    const mine = option("m", "mine", "Mine", { colors: "G", list: "mine" });
+    const field = gauntletOpponents(
+      mine,
+      [
+        option("p1", "precon", "Blue", { colors: "U" }),
+        option("p2", "precon", "Green", { colors: "G" }),
+        option("x", "podmate", "Pal"),
+        option("s", "precon", "Suggested"),
+        option("same", "precon", "Copy", { list: "mine" }),
+      ],
+      ["s"],
+    );
+    expect(field.map((d) => d.id)).toEqual(["s", "x", "p2", "p1"]);
   });
 });
 
@@ -109,18 +175,33 @@ describe("Matchup Lab panel", () => {
       [],
     );
 
+  afterEach(() => {
+    closeAllModals();
+    vi.useRealTimers();
+  });
+
   function setup(over: Partial<MatchupPorts> = {}) {
     document.body.innerHTML = `<div id="matchupsPanel"><details><summary>Matchup Lab</summary><div id="matchupsArea"></div></details></div>`;
     const ports: MatchupPorts = {
       ready: () => true,
       signedIn: () => true,
       myDecks: vi.fn(async () => [option("m1", "mine", "My Bears")]),
-      opponents: vi.fn(async () => [option("p1", "precon", "Their Bears")]),
+      opponents: vi.fn(async () => [
+        option("p1", "precon", "Their Bears"),
+        option("p2", "precon", "Other Bears"),
+      ]),
       build: vi.fn((o: DeckOption) => deck(o.label)),
+      describe: vi.fn(() => ({ spark: 4.5, bracket: "Bracket 2" })),
+      suggest: vi.fn(async () => ["p2"]),
       ...over,
     };
     const feature = mount(document.getElementById("matchupsPanel")!, ports);
     return { ports, feature, area: document.getElementById("matchupsArea")! };
+  }
+
+  /** Lets the run's paint-between-steps timeouts finish. */
+  async function finish() {
+    for (let i = 0; i < 400; i++) await vi.advanceTimersByTimeAsync(5);
   }
 
   it("asks signed-out visitors to sign in and loads nothing", async () => {
@@ -131,19 +212,40 @@ describe("Matchup Lab panel", () => {
     feature.destroy();
   });
 
-  it("loads the decks, runs the matchup and shows the result", async () => {
+  it("picks an opponent from the dialog, runs with progress and shows the verdict", async () => {
     vi.useFakeTimers();
     const { ports, feature, area } = setup();
     await feature.refresh();
-    expect(area.querySelector<HTMLSelectElement>("#muMine")?.value).toBe("m1");
+    expect(area.querySelector(".mu-tile.is-mine")?.textContent).toContain("My Bears");
+    expect(area.querySelector<HTMLButtonElement>("#muRunBtn")?.disabled).toBe(true);
+    area.querySelector<HTMLButtonElement>(".mu-tile.is-empty")!.click();
+    const dialog = document.querySelector(".mu-picker")!;
+    expect(dialog.querySelector(".mu-chip.is-on")?.textContent).toContain("Suggested");
+    dialog.querySelector<HTMLButtonElement>('[data-deck="p2"]')!.click();
+    expect(document.querySelector(".mu-picker")).toBeNull();
+    expect(area.querySelector(".mu-tile.is-theirs")?.textContent).toContain("Other Bears");
     area.querySelector<HTMLButtonElement>("#muRunBtn")!.click();
-    expect(area.textContent).toContain("Simulating");
-    vi.runAllTimers();
+    await vi.advanceTimersByTimeAsync(1);
+    expect(area.querySelector(".mu-progress")).not.toBeNull();
+    await finish();
     expect(ports.build).toHaveBeenCalledTimes(2);
-    expect(area.querySelector(".mu-headline")?.textContent).toMatch(/400 simulated games/);
-    expect(area.querySelectorAll(".mu-table tbody tr").length).toBe(8);
+    expect(area.querySelector(".mu-badge")?.textContent).toBeTruthy();
+    expect(area.querySelectorAll(".mu-card").length).toBe(2);
+    expect(area.querySelector(".mu-tile-facts")?.textContent).toContain("Spark 4.5");
     feature.destroy();
-    vi.useRealTimers();
+  });
+
+  it("runs a gauntlet and lists it toughest first", async () => {
+    vi.useFakeTimers();
+    const { feature, area } = setup();
+    await feature.refresh();
+    area.querySelector<HTMLButtonElement>("#muGauntletBtn")!.click();
+    await finish();
+    expect(area.querySelector(".mu-gauntlet .mu-section-title")?.textContent).toMatch(/of 2/);
+    expect(area.querySelectorAll(".mu-gauntlet .mu-run-row").length).toBe(2);
+    area.querySelector<HTMLButtonElement>(".mu-gauntlet .mu-run-row")!.click();
+    expect(area.querySelector(".mu-result")).not.toBeNull();
+    feature.destroy();
   });
 
   it("explains when a deck is too small to play", async () => {
@@ -152,10 +254,11 @@ describe("Matchup Lab panel", () => {
       build: () => buildMatchDeck("Tiny", [{ qty: 20, card: forest }], [], "G", []),
     });
     await feature.refresh();
+    area.querySelector<HTMLButtonElement>(".mu-tile.is-empty")!.click();
+    document.querySelector<HTMLButtonElement>('.mu-picker [data-deck="p2"]')!.click();
     area.querySelector<HTMLButtonElement>("#muRunBtn")!.click();
-    vi.runAllTimers();
+    await finish();
     expect(area.textContent).toContain("fewer than 40 cards");
     feature.destroy();
-    vi.useRealTimers();
   });
 });

@@ -3,7 +3,7 @@ import type { CardRecord } from "../../cards/tuple.ts";
 import type { ComboDetail, DeckEntry } from "../types.ts";
 import { resolveCombat, chooseAttackers } from "./combat.ts";
 import type { Creature } from "./combat.ts";
-import { buildMatchDeck, simulateMatchup, statOf, winCombos } from "./index.ts";
+import { buildMatchDeck, createMatchupRun, simulateMatchup, statOf, winCombos } from "./index.ts";
 
 const card = (
   n: string,
@@ -161,5 +161,20 @@ describe("simulateMatchup", () => {
   it("refuses decks too small to play", () => {
     const tiny = build("Tiny", [{ qty: 20, card: forest }]);
     expect(simulateMatchup(tiny, plain)).toBeNull();
+  });
+});
+
+describe("createMatchupRun", () => {
+  it("plays in steps to exactly the games and result of one simulateMatchup call", () => {
+    const a = build("A", deckOf([{ qty: 10, card: giant }]));
+    const b = build("B", deckOf([]));
+    const run = createMatchupRun(a, b, 120)!;
+    expect(run.total).toBe(120);
+    run.step(50);
+    expect(run.played).toBe(50);
+    expect(run.result()).toBeNull();
+    run.step(1000);
+    expect(run.played).toBe(120);
+    expect(run.result()).toEqual(simulateMatchup(a, b, 120));
   });
 });
