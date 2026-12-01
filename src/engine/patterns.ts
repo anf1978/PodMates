@@ -151,7 +151,17 @@ export const PATTERNS = {
     /(discards? (a|that|the) card|discards? \w+ cards|discards? (their|a) hand|each opponent discards|target player discards|opponents?('s)? maximum hand size (is |are )?(reduced|lowered))/i,
   discardSelfGuard:
     /discards? [^.:]{0,50}:|draws? ([\w]+ )?cards?,? (then |and )?discards? ([\w]+ )?cards?|discards? ([\w]+ )?cards?,? (then |and )?draws? ([\w]+ )?cards?|you (may )?discards?\b|additional cost to cast this spell.{0,60}discard|at the beginning of your (next )?(upkeep|end step|draw step).{0,80}discard|discard a card to draw a card/i,
-  mld: /(destroy all .{0,30}lands|each player sacrifices a land|target land.*sacrifice|players? sacrifices? .*lands|exile all lands|nonbasic lands? .*destroy)/i,
+  // Mass land denial as Wizards' brackets define it: destroying, exiling or forcing the sacrifice of
+  // four or more lands per player WITHOUT replacing them. So: "destroy/exile all … lands" (never across a
+  // sentence), and other players sacrificing all, X, four or more lands or a land "for each" card (your
+  // own lands as a cost, as on Gaea's Balance or Overlaid Terrain, are not denial). One land per
+  // player (Tremble), three (Ember Swallower) or a single target (Feast of Worms) is not mass denial
+  // (change 062).
+  mld: /(destroy all [^.]{0,30}lands|exile all lands|(each player|each opponent|each other player|target player|target opponent|players)[^.]{0,80}sacrifices? (all|x|four|five|six|seven|eight|nine|ten) [^.]*lands|(each player|each opponent|each other player|target player|target opponent|players)[^.]{0,80}sacrifices? a land [^.]*for each|nonbasic lands? [^.]*destroy)/i,
+  // …and not when the lands are replaced (From the Ashes, Wave of Vitriol: each player fetches a basic
+  // for each land lost) or lands are the exception (Elspeth Tirel: "all other permanents except for lands").
+  mldGuard:
+    /(except for lands|for each land (destroyed|sacrificed) this way, its controller may search)/i,
   extraTurn: /(takes? an? extra turn|additional turn after this one|extra turn after this)/i,
   // Excludes basic-land-type words (not just the literal word "land") so
   // classic fetchlands ("search for a Forest or Plains card") don't count

@@ -11691,11 +11691,9 @@ exports[`embedded sample decks > cmd2013-natureofthebeast 1`] = `
     },
     "millOpponentCount": 0,
     "millSelfCount": 0,
-    "mld": 1,
-    "mldCards": [
-      "From the Ashes"
-    ],
-    "mldWeighted": 1,
+    "mld": 0,
+    "mldCards": [],
+    "mldWeighted": 0,
     "nonlandCount": 58,
     "openingHand": {
       "colorsByTurn3": 0.802,
@@ -12155,7 +12153,7 @@ exports[`embedded sample decks > cmd2013-natureofthebeast 1`] = `
   },
   "axes": {
     "consistency": 2.7,
-    "disruption": 9.5,
+    "disruption": 7.7,
     "powerLevel": 2.2,
     "speed": 2.9,
     "versatility": 6.6
@@ -19049,11 +19047,9 @@ exports[`embedded sample decks > cmd2014-guidedbynature 1`] = `
     },
     "millOpponentCount": 0,
     "millSelfCount": 0,
-    "mld": 1,
-    "mldCards": [
-      "Wave of Vitriol"
-    ],
-    "mldWeighted": 0.64,
+    "mld": 0,
+    "mldCards": [],
+    "mldWeighted": 0,
     "nonlandCount": 63,
     "openingHand": {
       "colorsByTurn3": 1,
@@ -19529,7 +19525,7 @@ exports[`embedded sample decks > cmd2014-guidedbynature 1`] = `
   },
   "axes": {
     "consistency": 5.4,
-    "disruption": 6.1,
+    "disruption": 5,
     "powerLevel": 2.7,
     "speed": 5.1,
     "versatility": 6
@@ -170009,11 +170005,9 @@ exports[`embedded sample decks > cmd2023-rebellionrising 1`] = `
     },
     "millOpponentCount": 0,
     "millSelfCount": 0,
-    "mld": 1,
-    "mldCards": [
-      "Elspeth Tirel"
-    ],
-    "mldWeighted": 0.88,
+    "mld": 0,
+    "mldCards": [],
+    "mldWeighted": 0,
     "nonlandCount": 62,
     "openingHand": {
       "colorsByTurn3": 0.95,
@@ -171316,7 +171310,7 @@ exports[`embedded sample decks > cmd2023-rebellionrising 1`] = `
   },
   "axes": {
     "consistency": 5.4,
-    "disruption": 9.2,
+    "disruption": 7.6,
     "powerLevel": 2.3,
     "speed": 4.7,
     "versatility": 6.5
