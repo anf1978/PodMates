@@ -116,8 +116,8 @@ export const initialState = (): MatchupState => ({
 const byLabel = (a: DeckOption, b: DeckOption) => a.label.localeCompare(b.label);
 const GROUP_ORDER: Record<DeckGroup, number> = { podmate: 0, precon: 1, curated: 2, mine: 3 };
 
-/** Stores the deck lists, keeping still-valid choices; your first deck is preselected, the opponent
- * is left for the player to choose. */
+/** Stores the deck lists, keeping still-valid choices; on the first load your first deck is
+ * preselected, the opponent is left for the player to choose. */
 export function withDecks(
   state: MatchupState,
   mine: DeckOption[],
@@ -134,7 +134,9 @@ export function withDecks(
     phase: sortedMine.length ? "ready" : "error",
     mine: sortedMine,
     opponents: sortedOpp,
-    mineId: valid(state.mineId, sortedMine) ?? sortedMine[0]?.id ?? null,
+    // Your first deck is chosen for you on the first load only, so a cleared choice stays cleared.
+    mineId:
+      valid(state.mineId, sortedMine) ?? (state.mine.length ? null : (sortedMine[0]?.id ?? null)),
     opponentId: valid(state.opponentId, sortedOpp),
     message: sortedMine.length
       ? null

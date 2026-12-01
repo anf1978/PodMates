@@ -9,6 +9,10 @@ import { GAUNTLET_SIZE, type DeckOption, type DeckSummary, type MatchupState } f
 export interface MatchupActions extends ResultActions {
   chooseMine(): void;
   chooseOpponent(): void;
+  /** Empties one tile. */
+  clear(side: "mine" | "theirs"): void;
+  /** Empties both tiles and removes the results on show. */
+  startOver(): void;
   run(): void;
   gauntlet(): void;
   /** Loads the decks again after a failure. */
@@ -23,6 +27,7 @@ function tile(
   deck: DeckOption | null,
   summary: DeckSummary | null | undefined,
   choose: () => void,
+  clear: () => void,
   busy: boolean,
 ): TemplateResult {
   const role = side === "mine" ? "Your deck" : "Opponent";
@@ -45,9 +50,20 @@ function tile(
     <span class="mu-tile-name">${deck.label}</span>
     <span class="mu-tile-meta">${deck.meta}</span>
     ${facts ? html`<span class="mu-tile-facts">${facts}</span>` : nothing}
-    <button type="button" class="ghost mu-change" ?disabled=${busy} @click=${choose}>
-      ${"Change"}
-    </button>
+    <span class="mu-tile-buttons">
+      <button type="button" class="ghost mu-change" ?disabled=${busy} @click=${choose}>
+        ${"Change"}
+      </button>
+      <button
+        type="button"
+        class="ghost mu-clear"
+        aria-label=${side === "mine" ? "Clear your deck" : "Clear the opponent"}
+        ?disabled=${busy}
+        @click=${clear}
+      >
+        ${"Clear"}
+      </button>
+    </span>
   </div>`;
 }
 
@@ -69,9 +85,9 @@ export function panelView(state: MatchupState, actions: MatchupActions): Templat
     ${
       state.mine.length
         ? html`<div class="mu-versus">
-              ${tile("mine", mine, mine ? state.summaries[mine.id] : null, actions.chooseMine, busy)}
+              ${tile("mine", mine, mine ? state.summaries[mine.id] : null, actions.chooseMine, () => actions.clear("mine"), busy)}
               <span class="mu-vs" aria-hidden="true">${"VS"}</span>
-              ${tile("theirs", opp, opp ? state.summaries[opp.id] : null, actions.chooseOpponent, busy)}
+              ${tile("theirs", opp, opp ? state.summaries[opp.id] : null, actions.chooseOpponent, () => actions.clear("theirs"), busy)}
             </div>
             <div class="mu-actions">
               <button
@@ -92,6 +108,18 @@ export function panelView(state: MatchupState, actions: MatchupActions): Templat
               >
                 ${`Gauntlet: ${GAUNTLET_SIZE} opponents`}
               </button>
+              ${
+                (mine || opp || state.current || state.gauntlet) && !busy
+                  ? html`<button
+                      type="button"
+                      id="muStartOverBtn"
+                      class="ghost mu-start-over"
+                      @click=${actions.startOver}
+                    >
+                      ${"Start over"}
+                    </button>`
+                  : nothing
+              }
             </div>
             <p class="mu-hint">
               ${"400 games per matchup, about a second each. The Gauntlet runs your deck against suggested opponents."}

@@ -272,6 +272,35 @@ describe("Matchup Lab panel", () => {
     feature.destroy();
   });
 
+  it("clears either deck, starts over, and keeps a cleared choice cleared on reload", async () => {
+    vi.useFakeTimers();
+    const { feature, area } = setup();
+    await feature.refresh();
+    area.querySelector<HTMLButtonElement>(".mu-tile.is-empty")!.click();
+    document.querySelector<HTMLButtonElement>('.mu-picker [data-deck="p2"]')!.click();
+    expect(area.querySelector(".mu-tile.is-theirs .mu-tile-name")?.textContent).toBe("Other Bears");
+    area.querySelector<HTMLButtonElement>(".mu-tile.is-theirs .mu-clear")!.click();
+    expect(area.querySelector(".mu-tile.is-theirs")?.classList.contains("is-empty")).toBe(true);
+    area.querySelector<HTMLButtonElement>(".mu-tile.is-mine .mu-clear")!.click();
+    expect(area.querySelector(".mu-tile.is-mine")?.classList.contains("is-empty")).toBe(true);
+    expect(area.querySelector<HTMLButtonElement>("#muGauntletBtn")?.disabled).toBe(true);
+    await feature.refresh();
+    expect(area.querySelector(".mu-tile.is-mine")?.classList.contains("is-empty")).toBe(true);
+
+    area.querySelector<HTMLButtonElement>(".mu-tile.is-mine")!.click();
+    document.querySelector<HTMLButtonElement>('.mu-picker [data-deck="m1"]')!.click();
+    area.querySelector<HTMLButtonElement>(".mu-tile.is-empty")!.click();
+    document.querySelector<HTMLButtonElement>('.mu-picker [data-deck="p1"]')!.click();
+    area.querySelector<HTMLButtonElement>("#muRunBtn")!.click();
+    await finish();
+    expect(area.querySelector(".mu-result")).not.toBeNull();
+    area.querySelector<HTMLButtonElement>("#muStartOverBtn")!.click();
+    expect(area.querySelector(".mu-result")).toBeNull();
+    expect(area.querySelectorAll(".mu-tile.is-empty").length).toBe(2);
+    expect(area.querySelector("#muStartOverBtn")).toBeNull();
+    feature.destroy();
+  });
+
   it("runs a gauntlet and lists it toughest first", async () => {
     vi.useFakeTimers();
     const { feature, area } = setup();

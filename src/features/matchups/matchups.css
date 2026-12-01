@@ -90,10 +90,19 @@
 .mu-tile.is-theirs .mu-tile-facts {
   color: var(--cyan);
 }
-.mu-change {
+.mu-tile-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
   margin-top: 6px;
+}
+.mu-change,
+.mu-clear {
   padding: 6px 12px;
   font-size: 11px;
+}
+.mu-start-over {
+  flex: 0 1 auto;
 }
 /* An empty tile is itself the button. */
 button.mu-tile.is-empty {
@@ -518,7 +527,8 @@ button.mu-tile.is-empty:hover {
     font-size: 13px;
   }
   .mu-run,
-  .mu-gauntlet-btn {
+  .mu-gauntlet-btn,
+  .mu-start-over {
     flex: 1 1 100%;
   }
   .mu-method {

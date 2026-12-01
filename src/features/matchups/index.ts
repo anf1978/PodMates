@@ -200,6 +200,27 @@ export function mount(panel: HTMLElement, ports: MatchupPorts): MatchupsFeature 
         draw();
       })().catch(failed);
     },
+    clear(side) {
+      if (state.progress) return;
+      state =
+        side === "mine"
+          ? { ...state, mineId: null, suggested: [], gauntlet: null }
+          : { ...state, opponentId: null };
+      draw();
+    },
+    startOver() {
+      if (state.progress) return;
+      state = {
+        ...state,
+        mineId: null,
+        opponentId: null,
+        suggested: [],
+        current: null,
+        gauntlet: null,
+        message: null,
+      };
+      draw();
+    },
     retry() {
       void refresh();
     },
