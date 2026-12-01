@@ -224,7 +224,8 @@ export function classifyCard(card: CardRecord): CardTraits {
   if (PATTERNS.staxCreatureDeathLandSac.test(text)) tags.stax = true;
   if (CURATED_STAX.has(card.n)) tags.stax = true;
   if (PATTERNS.discard.test(text) && !PATTERNS.discardSelfGuard.test(text)) tags.discard = true;
-  if (PATTERNS.mld.test(text) && !PATTERNS.mldGuard.test(text)) tags.mld = true;
+  if ((PATTERNS.mld.test(text) || PATTERNS.mldLock.test(text)) && !PATTERNS.mldGuard.test(text))
+    tags.mld = true;
   // Cataclysm-style "choose one of each type, sacrifice the rest" effects
   // are genuine mass land destruction but don't fit the direct "destroy
   // all lands" phrasing above -- requires "land" to actually appear in the

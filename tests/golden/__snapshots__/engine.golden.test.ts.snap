@@ -318059,9 +318059,11 @@ exports[`embedded sample decks > grandarbiter 1`] = `
     },
     "millOpponentCount": 0,
     "millSelfCount": 0,
-    "mld": 0,
-    "mldCards": [],
-    "mldWeighted": 0,
+    "mld": 1,
+    "mldCards": [
+      "Winter Orb"
+    ],
+    "mldWeighted": 1,
     "nonlandCount": 65,
     "openingHand": {
       "colorsByTurn3": 0.976,
@@ -328714,9 +328716,11 @@ exports[`embedded sample decks > purphoros 1`] = `
     },
     "millOpponentCount": 0,
     "millSelfCount": 0,
-    "mld": 0,
-    "mldCards": [],
-    "mldWeighted": 0,
+    "mld": 1,
+    "mldCards": [
+      "Blood Moon"
+    ],
+    "mldWeighted": 1,
     "nonlandCount": 65,
     "openingHand": {
       "colorsByTurn3": 1,
@@ -329740,7 +329744,7 @@ exports[`embedded sample decks > purphoros 1`] = `
   },
   "axes": {
     "consistency": 6,
-    "disruption": 6.7,
+    "disruption": 8.5,
     "powerLevel": 3.9,
     "speed": 8.4,
     "versatility": 6.4

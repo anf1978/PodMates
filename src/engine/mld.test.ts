@@ -85,4 +85,57 @@ describe("mass land denial", () => {
     expect(mld("As an additional cost to cast this spell, sacrifice five lands.")).toBe(false);
     expect(mld("Sacrifice all lands you control: create a token.", "Legendary Land")).toBe(false);
   });
+  it("tags changing what lands make, keeping lands tapped and bouncing them (064)", () => {
+    expect(mld("Nonbasic lands are Mountains.", "Enchantment")).toBe(true);
+    expect(mld("Nonbasic lands are Islands.", "Creature — Merfolk Wizard")).toBe(true);
+    expect(
+      mld(
+        "If a land is tapped for mana, it produces {B} instead of any other type and amount.",
+        "Enchantment",
+      ),
+    ).toBe(true);
+    expect(
+      mld(
+        "As long as this artifact is untapped, players can't untap more than one land during their untap steps.",
+        "Artifact",
+      ),
+    ).toBe(true);
+    expect(
+      mld(
+        "As long as this artifact is untapped, players can't untap more than two permanents during their untap steps.",
+        "Artifact",
+      ),
+    ).toBe(true);
+    expect(
+      mld("Nonbasic lands don't untap during their controllers' untap steps.", "Enchantment"),
+    ).toBe(true);
+    expect(mld("Islands don't untap during their controllers' untap steps.", "Enchantment")).toBe(
+      true,
+    );
+    expect(mld("Return all lands to their owners' hands.")).toBe(true);
+    expect(mld("Return all permanents to their owners' hands.")).toBe(true);
+  });
+
+  it("leaves creature, artifact, own-land and partial effects out", () => {
+    expect(
+      mld("Players can't untap more than one creature during their untap steps.", "Enchantment"),
+    ).toBe(false);
+    expect(
+      mld("Players can't untap more than one artifact during their untap steps.", "Artifact"),
+    ).toBe(false);
+    expect(
+      mld("You can't untap more than one land during your untap step.", "Creature — Wurm"),
+    ).toBe(false);
+    expect(
+      mld("All lands are Islands in addition to their other types.", "Creature — Leviathan"),
+    ).toBe(false);
+    expect(mld("All lands lose all abilities except mana abilities.", "Enchantment")).toBe(false);
+    expect(
+      mld(
+        "Return all permanents to their owners' hands except for Giants, Wizards, and lands.",
+        "Creature — Giant",
+      ),
+    ).toBe(false);
+    expect(mld("Enchant land. Enchanted land is an Island.", "Enchantment — Aura")).toBe(false);
+  });
 });

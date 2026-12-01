@@ -161,7 +161,14 @@ export const PATTERNS = {
   // …and not when the lands are replaced (From the Ashes, Wave of Vitriol: each player fetches a basic
   // for each land lost) or lands are the exception (Elspeth Tirel: "all other permanents except for lands").
   mldGuard:
-    /(except for lands|for each land (destroyed|sacrificed) this way, its controller may search)/i,
+    /(except for [^.]*lands|for each land (destroyed|sacrificed) this way, its controller may search)/i,
+  // The rest of Wizards' definition (change 064): changing what mana lands make (Blood Moon, Magus of the
+  // Moon, Contamination), keeping lands tapped (Winter Orb, Static Orb, Back to Basics, Rising Waters,
+  // Choke) and bouncing them (Sunder, Upheaval). Only effects on every player's or the opponents' lands:
+  // not creatures or artifacts (Smoke, Damping Field), not only your own lands (Mungha Wurm), not lands
+  // that keep their other types (Stormtide Leviathan) and not Blood Sun (mana abilities stay).
+  mldLock:
+    /(nonbasic lands are (mountains|islands|swamps|forests|plains)|if a land is tapped for mana, it produces|(players|your opponents) can't untap more than (one|two) (nonbasic )?(lands?|permanents)|(nonbasic )?lands don't untap during their controllers' untap steps|(islands|swamps|forests|mountains|plains) don't untap during their controllers' untap steps|return all (lands|permanents) to their owners' hands)/i,
   extraTurn: /(takes? an? extra turn|additional turn after this one|extra turn after this)/i,
   // Excludes basic-land-type words (not just the literal word "land") so
   // classic fetchlands ("search for a Forest or Plains card") don't count
