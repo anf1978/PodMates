@@ -1,7 +1,7 @@
 // Mana Maelstrom's Boon catalogue: 50 Boons per tier, written as Oracle-style rules text.
-// `{dN}` marks a die: Maelstrom rolls each distinct die once per Boon and shows the result in its
-// place, so `-{d3}/-{d3}` reads as one roll. "The pace-setter" is named on the Boon card when it is
-// drawn. Mythic Boons are rarer (a third of the weight) and can't be countered.
+// `{dN}` marks a die the player rolls at the table (real dice): each distinct die is rolled once
+// and its result used wherever it appears, so `-{d3}/-{d3}` is one roll. "The pace-setter" is
+// named on the Boon card when it is drawn. Mythic Boons are rarer (a third of the weight) and can't be countered.
 // Design thesis and sizing: docs/proposals/mana-maelstrom.md.
 
 export type BoonTier = "lesser" | "generous" | "extravagant";
@@ -68,7 +68,7 @@ const LESSER = rows("lesser", [
   ["L5", "Untapped Root", "mana", "Untap up to two lands you control."],
   ["L6", "Fertile Shard", "mana", "You may put a land card from your hand onto the battlefield."],
   ["L7", "Glimmer of Insight", "draw", "Scry {d4}, then draw a card."],
-  ["L8", "Whispered Page", "draw", "Draw a card. Storm roll: {d6}. On a 6, draw another card."],
+  ["L8", "Whispered Page", "draw", "Draw a card. Roll {d6}. On a 6, draw another card."],
   ["L9", "Tidecaller's Sift", "draw", "Surveil {d4}."],
   ["L10", "Rummage", "draw", "Discard up to two cards, then draw that many cards."],
   [
@@ -216,7 +216,7 @@ const LESSER = rows("lesser", [
     "L47",
     "Fortune's Spinner",
     "wild",
-    "Storm roll: {d6}. 1–2: create a Treasure token. 3–4: draw a card. 5–6: create a 2/2 green Bear creature token.",
+    "Roll {d6}. 1–2: create a Treasure token. 3–4: draw a card. 5–6: create a 2/2 green Bear creature token.",
   ],
   [
     "L48",
@@ -414,7 +414,7 @@ const GENEROUS = rows("generous", [
     "protection",
     "You and your commander gain hexproof until your next turn.",
   ],
-  ["G41", "Healing Torrent", "life", "Storm roll: {d10}. You gain twice that much life."],
+  ["G41", "Healing Torrent", "life", "Roll {d10}. You gain twice the result in life."],
   [
     "G42",
     "Life Siphon",
@@ -457,7 +457,7 @@ const GENEROUS = rows("generous", [
     "G50",
     "Storm Spinner",
     "wild",
-    "Storm roll: {d6}. 1: create three Treasure tokens. 2: draw three cards. 3: create three 2/2 green Wolf creature tokens. 4: destroy a nonland permanent with mana value 4 or less. 5: you gain 10 life. 6: choose one of the above.",
+    "Roll {d6}. 1: create three Treasure tokens. 2: draw three cards. 3: create three 2/2 green Wolf creature tokens. 4: destroy a nonland permanent with mana value 4 or less. 5: you gain 10 life. 6: choose one of the above.",
   ],
 ]);
 
@@ -735,7 +735,7 @@ const EXTRAVAGANT = rows("extravagant", [
     "X48",
     "Pandemonium",
     "wild",
-    "Storm roll: {d6}. 1: each opponent sacrifices a creature. 2: each opponent mills ten cards. 3: draw three cards. 4: create a 6/6 green Wurm creature token. 5: you gain 15 life. 6: choose one of the above.",
+    "Roll {d6}. 1: each opponent sacrifices a creature. 2: each opponent mills ten cards. 3: draw three cards. 4: create a 6/6 green Wurm creature token. 5: you gain 15 life. 6: choose one of the above.",
   ],
   [
     "X49",
@@ -748,7 +748,7 @@ const EXTRAVAGANT = rows("extravagant", [
     "X50",
     "Eye of the Storm",
     "wild",
-    "Storm roll: {d100}. 01–60: you get two Generous Boons. 61–95: two more Extravagant Boons are drawn; choose one. 96–00: you get two more Extravagant Boons.",
+    "Roll {d100} and enter the result. 01–60: you get two Generous Boons. 61–95: two more Extravagant Boons are drawn; choose one. 96–00: you get two more Extravagant Boons.",
     true,
   ],
 ]);

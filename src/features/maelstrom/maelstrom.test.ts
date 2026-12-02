@@ -3,13 +3,14 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { BOONS, boonById } from "../../data/maelstrom-boons";
 import { closeTryADeckModal } from "../../ui/tad-modal";
-import { diceIn, roll, rollDice, textParts, type Rng } from "./dice";
-import { boonWeight, drawBoon } from "./draw";
+import { diceIn, rollCall, textParts, type Rng } from "./dice";
+import { boonWeight, drawBoon, eyeOfTheStorm } from "./draw";
 import { mountLaunch } from "./index";
 import { openMaelstrom } from "./maelstrom-screen";
 import {
   activeSeat,
   currentRound,
+  enterEyeRoll,
   loadGame,
   newGame,
   phase,
@@ -130,21 +131,16 @@ describe("tiers", () => {
 });
 
 describe("dice", () => {
-  it("rolls within range and rolls each distinct die once", () => {
-    const rng = seeded(1);
-    for (let i = 0; i < 500; i++) {
-      const value = roll(6, rng);
-      expect(value).toBeGreaterThanOrEqual(1);
-      expect(value).toBeLessThanOrEqual(6);
-    }
-    expect(roll(20, () => 0.999999)).toBe(20);
-    const rolls = rollDice("-{d3}/-{d3} and {d6}", fixed(0, 0.99));
-    expect(rolls).toEqual({ d3: 1, d6: 6 });
-    expect(textParts("A creature gets -{d3}/-{d3}.", rolls)).toEqual([
+  it("names the real dice to roll, each once, and keeps them in the text", () => {
+    expect(diceIn("-{d3}/-{d3} and {d6}")).toEqual(["d3", "d6"]);
+    expect(rollCall(["d4"])).toBe("Roll a d4.");
+    expect(rollCall(["d4", "d20"])).toBe("Roll a d4 and a d20.");
+    expect(rollCall([])).toBe("");
+    expect(textParts("A creature gets -{d3}/-{d3}.")).toEqual([
       "A creature gets -",
-      { die: "d3", value: 1 },
+      { die: "d3" },
       "/-",
-      { die: "d3", value: 1 },
+      { die: "d3" },
       ".",
     ]);
   });
@@ -166,15 +162,21 @@ describe("drawing Boons", () => {
     expect(seen.size).toBe(50);
   });
 
-  it("Grand Bazaar adds two Generous Boons; Eye of the Storm follows its d100", () => {
+  it("Grand Bazaar adds two Generous Boons; Eye of the Storm waits for the player's d100", () => {
     const pickLast = 0.999999;
-    // Last Extravagant Boon is X50 (Eye); a high d100 gives two more Extravagant Boons, both kept.
+    // The last Extravagant Boon is X50 (Eye of the Storm).
     const eye = drawBoon("extravagant", [], new Set(), fixed(pickLast));
-    expect(eye.id).toBe("X50");
-    expect(eye.rolls.d100).toBe(100);
-    expect(eye.extras?.map((e) => boonById(e.id)?.tier)).toEqual(["extravagant", "extravagant"]);
-    expect(eye.extras?.some((e) => boonById(e.id)?.special)).toBe(false);
-    expect(eye.chooseOne).toBeUndefined();
+    expect(eye).toEqual({ id: "X50", awaitingRoll: true });
+    const tier = (d100: number) => {
+      const done = eyeOfTheStorm(eye, d100, [], new Set(["X50"]), fixed(pickLast));
+      expect(done.awaitingRoll).toBeUndefined();
+      expect(done.roll).toBe(d100);
+      expect(done.extras?.some((e) => boonById(e.id)?.special)).toBe(false);
+      return [done.extras?.map((e) => boonById(e.id)?.tier), done.chooseOne];
+    };
+    expect(tier(60)).toEqual([["generous", "generous"], undefined]);
+    expect(tier(61)).toEqual([["extravagant", "extravagant"], true]);
+    expect(tier(96)).toEqual([["extravagant", "extravagant"], undefined]);
     const bazaar = drawBoon("extravagant", [], new Set(["X50"]), fixed(pickLast));
     expect(bazaar.id).toBe("X49");
     expect(bazaar.extras?.map((e) => boonById(e.id)?.tier)).toEqual(["generous", "generous"]);
@@ -189,30 +191,45 @@ describe("game", () => {
     const rng = seeded(3);
     expect(phase(game)).toBe("upkeep");
     expect(activeSeat(game)).toBe(0);
-    game = summon(game, 5, rng);
+    game = summon(game, 5, false, rng);
     expect(phase(game)).toBe("stack");
     game = settle(game, "resolved");
     expect(activeSeat(game)).toBe(1);
-    game = summon(game, 1, rng);
+    game = summon(game, 1, false, rng);
     // Ben trails Ana by 2.5 Spark and 4 mana: an Extravagant Boon.
     expect(game.turns[1].reading.tier).toBe("extravagant");
     expect(game.turns[1].reading.sparkLeader).toBe(0);
     game = undo(game);
     expect(game.turns).toHaveLength(1);
-    game = settle(summon(game, 1, rng), "resolved");
+    game = settle(summon(game, 1, false, rng), "resolved");
     game = toggleOut(game, 2);
     expect(activeSeat(game)).toBe(0);
     expect(currentRound(game)).toBe(2);
   });
 
   it("can't counter a mythic Boon", () => {
-    const game = summon(start(newGame("g1", "", decks)), 0, seeded(5));
+    const game = summon(start(newGame("g1", "", decks)), 0, false, seeded(5));
     const as = (id: string) => ({
       ...game,
-      turns: [{ ...game.turns[0], boon: { id, rolls: {} } }],
+      turns: [{ ...game.turns[0], boon: { id } }],
     });
     expect(settle(as("X43"), "countered").turns[0].outcome).toBe("stack");
     expect(settle(as("X1"), "countered").turns[0].outcome).toBe("countered");
+  });
+
+  it("a natural 20 on the real Storm Surge raises the tier", () => {
+    const game = summon(start(newGame("g1", "", decks)), 5, true, seeded(4));
+    expect(game.turns[0]).toMatchObject({ surge: 20, tier: "generous" });
+    expect(game.turns[0].reading.tier).toBe("lesser");
+  });
+
+  it("Eye of the Storm resolves only after its d100 is entered", () => {
+    const base = summon(start(newGame("g1", "", decks)), 0, false, seeded(5));
+    const eye = { ...base, turns: [{ ...base.turns[0], boon: { id: "X50", awaitingRoll: true } }] };
+    expect(settle(eye, "resolved").turns[0].outcome).toBe("stack");
+    const rolled = enterEyeRoll(eye, 30, seeded(6));
+    expect(rolled.turns[0].boon.extras).toHaveLength(2);
+    expect(settle(rolled, "resolved").turns[0].outcome).toBe("resolved");
   });
 
   it("restores a saved game only for the same decks", () => {
@@ -222,7 +239,7 @@ describe("game", () => {
       setItem: (k: string, v: string) => void store.set(k, v),
       removeItem: (k: string) => void store.delete(k),
     } as unknown as Storage;
-    const game = summon(start(newGame("g9", "", decks)), 3, seeded(2));
+    const game = summon(start(newGame("g9", "", decks)), 3, false, seeded(2));
     saveGame(storage, game);
     expect(loadGame(storage, "g9", [...decks].reverse())?.turns).toHaveLength(1);
     expect(loadGame(storage, "g9", decks.slice(0, 2))).toBeNull();
@@ -255,9 +272,11 @@ describe("screens", () => {
     expect(document.querySelector(".mm-title")?.textContent).toBe("Mana Maelstrom");
     click("mmBeginBtn");
     expect(document.querySelector(".mm-player")?.textContent).toBe("Ana");
+    expect(document.querySelector(".mm-surge-check")?.textContent).toContain("roll a d20");
     click("mmSummonBtn");
     expect(document.querySelector(".mm-boon-name")?.textContent).toBeTruthy();
     expect(document.querySelector(".mm-boon-text")?.textContent).not.toContain("{d");
+    expect(document.querySelector("#mmSurgeInput")).toBeNull();
     click("mmResolveBtn");
     expect(document.querySelector(".mm-player")?.textContent).toBe("Ben");
     expect(document.querySelector(".mm-log summary")?.textContent).toBe("Storm log (1)");

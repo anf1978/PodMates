@@ -186,17 +186,30 @@ button.mm-step {
   line-height: 1.5;
 }
 .mm-die {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 4px;
   padding: 0 5px;
   border: 1px solid var(--cyan-dim);
   border-radius: 3px;
   color: var(--cyan);
+  font-weight: 700;
 }
-.mm-die small {
-  font-size: 10px;
-  color: var(--text-soft);
+.mm-roll-call {
+  margin: 0 0 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--cyan);
+}
+.mm-surge-check {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  margin-top: 12px;
+  font-size: 13px;
+}
+.mm-surge-check input {
+  margin-top: 3px;
+}
+.mm-eye {
+  margin: 10px 0;
 }
 .mm-pace,
 .mm-extras-head {

@@ -75,8 +75,7 @@ the pace-setter most and doubles the weight of the matching families:
 | Power Level                | Tokens, pump, combat          |
 
 Mythic Boons have a third of the usual weight (about a 1-in-13 chance per Extravagant Boon). A player never sees the
-same Boon twice in one game. Every roll uses `crypto.getRandomValues`. The screen shows each
-die as it is rolled ("d6 → 4"), so the table can see it.
+same Boon twice in one game. Players roll real dice: the Boon card names each die to roll, and the Storm Surge is the player's own d20 (`067`).
 
 ## 4. The table flow
 
@@ -85,7 +84,7 @@ die as it is rolled ("d6 → 4"), so the table can see it.
 2. **Upkeep screen** for the active player: "Mana available at the start of your upkeep?" with a large number
    stepper. It also shows the other players' last entries.
 3. **Roll**: the tier is shown with its reason ("Spark gap 1.4, mana gap 3 → Generous"), then the Surge d20, then the
-   Boon card with its dice already rolled.
+   Boon card naming the dice to roll.
 4. **On the stack**: the Boon is a triggered ability. It resolves when every player passes priority, and anything
    that counters an ability (like Stifle) can counter it. The card shows **Resolve** and **Countered**. The rare
    **Mythic** Boons (marked ★ below) say "This ability can't be countered" and have no Countered button.
@@ -291,7 +290,7 @@ src/data/maelstrom-boons.ts      curated table: { id, tier, name, text, family, 
 src/features/maelstrom/
   index.ts                       mount(host, ports) + the lazy import of the screen
   tiers.ts                       pure: Spark/mana gaps → points → tier; axis deficit → family weights
-  dice.ts                        pure: roll(dN) over crypto.getRandomValues (injectable for tests)
+  dice.ts                        pure: names the real dice a Boon needs; random source for Boon picks
   state.ts                       pure game reducer: seats, turns, mana entries, drawn Boons, log
   maelstrom-screen.ts / view.ts   lit views: setup, upkeep, roll, stack, log
   maelstrom.css                  tokens only; <link> in index.html + vite.config.js stylesheet loop

@@ -1,11 +1,15 @@
 // Draws a Boon from a tier: weighted towards the player's favoured families, mythics rarer, no
-// Boon twice for the same player in one game. Rolls the Boon's dice and any extra Boons it grants.
+// Boon twice for the same player in one game. Draws any extra Boons it grants; Eye of the Storm
+// waits for the player's real d100.
 import { BOONS, type Boon, type BoonFamily, type BoonTier } from "../../data/maelstrom-boons";
-import { rollDice, type Rng } from "./dice";
+import type { Rng } from "./dice";
 
 export interface DrawnBoon {
   id: string;
-  rolls: Record<string, number>;
+  /** Eye of the Storm: waiting for the player to enter their d100. */
+  awaitingRoll?: boolean;
+  /** The d100 the player entered for Eye of the Storm. */
+  roll?: number;
   /** Boons granted by Grand Bazaar or Eye of the Storm. */
   extras?: DrawnBoon[];
   /** When the extras are a choice rather than a gift. */
@@ -50,19 +54,28 @@ export function drawBoon(
 ): DrawnBoon {
   const boon = pick(tier, favoured, exclude, rng, allowSpecial);
   exclude.add(boon.id);
-  const drawn: DrawnBoon = { id: boon.id, rolls: rollDice(boon.text, rng) };
-  const more = (t: BoonTier): DrawnBoon[] => [
-    drawBoon(t, favoured, exclude, rng, false),
-    drawBoon(t, favoured, exclude, rng, false),
-  ];
-  if (boon.special === "bazaar") drawn.extras = more("generous");
-  if (boon.special === "eye") {
-    const d100 = drawn.rolls.d100;
-    if (d100 <= 60) drawn.extras = more("generous");
-    else {
-      drawn.extras = more("extravagant");
-      if (d100 <= 95) drawn.chooseOne = true;
-    }
-  }
+  const drawn: DrawnBoon = { id: boon.id };
+  if (boon.special === "bazaar") drawn.extras = two("generous", favoured, exclude, rng);
+  if (boon.special === "eye") drawn.awaitingRoll = true;
   return drawn;
+}
+
+const two = (t: BoonTier, favoured: readonly BoonFamily[], exclude: Set<string>, rng: Rng) => [
+  drawBoon(t, favoured, exclude, rng, false),
+  drawBoon(t, favoured, exclude, rng, false),
+];
+
+/** Eye of the Storm, once the player has rolled their d100 (1–100). */
+export function eyeOfTheStorm(
+  drawn: DrawnBoon,
+  d100: number,
+  favoured: readonly BoonFamily[],
+  exclude: Set<string>,
+  rng: Rng,
+): DrawnBoon {
+  const roll = Math.max(1, Math.min(100, Math.round(d100)));
+  const rest: DrawnBoon = { id: drawn.id };
+  if (roll <= 60) return { ...rest, roll, extras: two("generous", favoured, exclude, rng) };
+  const extras = two("extravagant", favoured, exclude, rng);
+  return roll <= 95 ? { ...rest, roll, extras, chooseOne: true } : { ...rest, roll, extras };
 }

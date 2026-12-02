@@ -1,8 +1,8 @@
 // Mana Maelstrom game state and pure transitions: seat order, each upkeep's mana entry, the Boon on
 // the stack and the game log. Saved per tab (sessionStorage) so a reload doesn't lose the game.
 import { boonById, type BoonTier } from "../../data/maelstrom-boons";
-import { roll, type Rng } from "./dice";
-import { drawBoon, type DrawnBoon } from "./draw";
+import type { Rng } from "./dice";
+import { drawBoon, eyeOfTheStorm, type DrawnBoon } from "./draw";
 import { readTier, surgeTier, type Axis, type TierReading } from "./tiers";
 
 export interface MaelstromDeck {
@@ -20,7 +20,7 @@ export interface Turn {
   seat: number;
   round: number;
   mana: number;
-  /** The Storm Surge d20: a natural 20 raises the tier. */
+  /** The Storm Surge: 20 when the player rolled a natural 20 on their real d20 (raises the tier). */
   surge: number;
   reading: TierReading;
   tier: BoonTier;
@@ -101,8 +101,13 @@ export const start = (game: MaelstromGame): MaelstromGame => ({ ...game, started
 
 const boonIds = (boon: DrawnBoon): string[] => [boon.id, ...(boon.extras ?? []).flatMap(boonIds)];
 
-/** Enters the active player's mana, rolls the Surge and draws their Boon onto the stack. */
-export function summon(game: MaelstromGame, mana: number, rng: Rng): MaelstromGame {
+/** Enters the active player's mana and Storm Surge, and draws their Boon onto the stack. */
+export function summon(
+  game: MaelstromGame,
+  mana: number,
+  natural20: boolean,
+  rng: Rng,
+): MaelstromGame {
   const seat = activeSeat(game);
   if (phase(game) !== "upkeep" || seat === null) return game;
   const amount = Math.max(0, Math.min(MANA_MAX, Math.round(mana) || 0));
@@ -111,10 +116,9 @@ export function summon(game: MaelstromGame, mana: number, rng: Rng): MaelstromGa
     .filter((s) => s !== seat)
     .map((s) => ({ seat: s, ...game.seats[s], lastMana: lastMana(game, s) }));
   const reading = readTier({ seat, ...me }, amount, opponents);
-  const surge = roll(20, rng);
+  const surge = natural20 ? 20 : 0;
   const tier = surgeTier(reading.tier, surge);
-  const seen = new Set(game.turns.filter((t) => t.seat === seat).flatMap((t) => boonIds(t.boon)));
-  const boon = drawBoon(tier, reading.favoured, seen, rng);
+  const boon = drawBoon(tier, reading.favoured, seen(game, seat), rng);
   const turn: Turn = {
     seat,
     round: currentRound(game),
@@ -128,10 +132,23 @@ export function summon(game: MaelstromGame, mana: number, rng: Rng): MaelstromGa
   return { ...game, turns: [...game.turns, turn] };
 }
 
-/** Resolves or counters the Boon on the stack. Mythic Boons can't be countered. */
+const seen = (game: MaelstromGame, seat: number): Set<string> =>
+  new Set(game.turns.filter((t) => t.seat === seat).flatMap((t) => boonIds(t.boon)));
+
+/** Eye of the Storm on the stack: the player enters their real d100 and its Boons are drawn. */
+export function enterEyeRoll(game: MaelstromGame, d100: number, rng: Rng): MaelstromGame {
+  const last = lastTurn(game);
+  if (last?.outcome !== "stack" || !last.boon.awaitingRoll) return game;
+  const boon = eyeOfTheStorm(last.boon, d100, last.reading.favoured, seen(game, last.seat), rng);
+  return { ...game, turns: [...game.turns.slice(0, -1), { ...last, boon }] };
+}
+
+/** Resolves or counters the Boon on the stack. Mythic Boons can't be countered, and Eye of the
+ * Storm resolves only once its d100 is in. */
 export function settle(game: MaelstromGame, outcome: "resolved" | "countered"): MaelstromGame {
   const last = lastTurn(game);
   if (!last || last.outcome !== "stack") return game;
+  if (outcome === "resolved" && last.boon.awaitingRoll) return game;
   if (outcome === "countered" && boonById(last.boon.id)?.mythic) return game;
   return { ...game, turns: [...game.turns.slice(0, -1), { ...last, outcome }] };
 }

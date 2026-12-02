@@ -5,6 +5,7 @@ import { cryptoRng, type Rng } from "./dice";
 import {
   activeSeat,
   clearGame,
+  enterEyeRoll,
   lastMana,
   loadGame,
   MANA_MAX,
@@ -40,7 +41,7 @@ export function openMaelstrom(
   const storage = options.storage === undefined ? sessionStore() : options.storage;
   let game: MaelstromGame =
     loadGame(storage, battle.key, decks) ?? newGame(battle.key, battle.title, decks);
-  const ui: ViewState = { mana: 0, confirmingEnd: false };
+  const ui: ViewState = { mana: 0, natural20: false, confirmingEnd: false };
   let endTimer: ReturnType<typeof setTimeout> | undefined;
   const { modal } = openTadOverlay({ modalClass: "tad-modal mm-modal" });
 
@@ -53,7 +54,10 @@ export function openMaelstrom(
     const turnsBefore = game.turns.length;
     game = next;
     saveGame(storage, game);
-    if (activeSeat(game) !== before || game.turns.length !== turnsBefore) ui.mana = defaultMana();
+    if (activeSeat(game) !== before || game.turns.length !== turnsBefore) {
+      ui.mana = defaultMana();
+      ui.natural20 = false;
+    }
     paint();
   };
   const close = (): void => {
@@ -71,13 +75,19 @@ export function openMaelstrom(
           ui.mana = Math.max(0, Math.min(MANA_MAX, Math.round(value) || 0));
           paint();
         },
-        summon: () => update(summon(game, ui.mana, rng)),
+        surge: (natural20) => {
+          ui.natural20 = natural20;
+          paint();
+        },
+        summon: () => update(summon(game, ui.mana, ui.natural20, rng)),
+        eyeRoll: (d100) => update(enterEyeRoll(game, d100, rng)),
         settle: (outcome) => update(settle(game, outcome)),
         undo: () => {
-          const mana = game.turns[game.turns.length - 1]?.mana;
+          const last = game.turns[game.turns.length - 1];
           update(undo(game));
-          if (mana !== undefined && phase(game) === "upkeep") {
-            ui.mana = mana;
+          if (last && phase(game) === "upkeep") {
+            ui.mana = last.mana;
+            ui.natural20 = last.surge === 20;
             paint();
           }
         },

@@ -2,7 +2,7 @@
 // All player and deck text is escaped by lit.
 import { boonById } from "../../data/maelstrom-boons";
 import { html, nothing, type TemplateResult } from "../../ui/html";
-import { textParts } from "./dice";
+import { diceIn, rollCall, textParts } from "./dice";
 import type { DrawnBoon } from "./draw";
 import {
   activeSeat,
@@ -22,7 +22,9 @@ export interface ViewActions {
   move(index: number, delta: -1 | 1): void;
   begin(): void;
   mana(value: number): void;
+  surge(natural20: boolean): void;
   summon(): void;
+  eyeRoll(d100: number): void;
   settle(outcome: "resolved" | "countered"): void;
   undo(): void;
   toggleOut(seat: number): void;
@@ -31,6 +33,8 @@ export interface ViewActions {
 
 export interface ViewState {
   mana: number;
+  /** The player rolled a natural 20 on the Storm Surge d20. */
+  natural20: boolean;
   confirmingEnd: boolean;
 }
 
@@ -133,6 +137,18 @@ function upkeepView(
           : "No one else has entered mana yet, so only deck power counts this time."
       }
     </p>
+    <label class="mm-surge-check">
+      <input
+        id="mmSurgeInput"
+        type="checkbox"
+        .checked=${s.natural20}
+        @change=${(e: Event) => a.surge((e.currentTarget as HTMLInputElement).checked)}
+      />
+      <span
+        ><strong>Storm Surge: roll a d20.</strong> Tick if it lands on a natural 20 and the Boon
+        rises a tier.</span
+      >
+    </label>
     <button type="button" id="mmSummonBtn" class="mm-primary" @click=${a.summon}>
       Summon the Boon
     </button>
@@ -154,25 +170,27 @@ function boonCard(
 ): TemplateResult {
   const boon = boonById(drawn.id)!;
   const pace = boon.text.includes("pace-setter") ? paceSetters(game, turn) : [];
+  const dice = diceIn(boon.text);
   return html`<article
     class=${`mm-boon mm-tier-${boon.tier}${boon.mythic ? " mm-mythic" : ""}${nested ? " mm-nested" : ""}`}
   >
     <p class="mm-boon-tier">${`${TIER_LABEL[boon.tier]} Boon${boon.mythic ? " · Mythic" : ""}`}</p>
     <h3 class="mm-boon-name">${boon.name}</h3>
     <p class="mm-boon-type">Triggered ability — Maelstrom Boon</p>
+    ${dice.length ? html`<p class="mm-roll-call">${rollCall(dice)}</p>` : nothing}
     <p class="mm-boon-text">
-      ${textParts(boon.text, drawn.rolls).map((part) =>
+      ${textParts(boon.text).map((part) =>
         typeof part === "string"
           ? part
-          : html`<span
-              class="mm-die"
-              role="img"
-              aria-label=${`${part.value}, rolled on a ${part.die}`}
-              title=${`Rolled ${part.value} on a ${part.die}`}
-              ><small>${`Roll ${part.die}:`}</small><strong>${String(part.value)}</strong></span
-            >`,
+          : html`<span class="mm-die" title=${`Your ${part.die} roll`}>${part.die}</span>`,
       )}
     </p>
+    ${
+      dice.length && boon.text.split("{d").length - 1 > dice.length
+        ? html`<p class="mm-pace">Roll each die once and use that result everywhere it appears.</p>`
+        : nothing
+    }
+    ${drawn.roll ? html`<p class="mm-pace">${`You rolled ${drawn.roll}.`}</p>` : nothing}
     ${
       pace.length
         ? html`<p class="mm-pace">
@@ -194,8 +212,10 @@ function stackView(game: MaelstromGame, turn: Turn, a: ViewActions): TemplateRes
   const mythic = !!boonById(turn.boon.id)?.mythic;
   const surge =
     turn.surge === 20
-      ? "Storm Surge d20: 20. The storm rises a tier!"
-      : `Storm Surge d20: ${turn.surge}`;
+      ? "Storm Surge: a natural 20! The storm rises a tier."
+      : "Storm Surge: no natural 20.";
+  const awaiting = !!turn.boon.awaitingRoll;
+  let d100 = 0;
   return html`<section class="mm-stack">
     <p class="mm-kicker">
       ${`Round ${turn.round} · ${seatLabel(game, turn.seat)}'s upkeep · ${turn.mana} mana`}
@@ -203,6 +223,35 @@ function stackView(game: MaelstromGame, turn: Turn, a: ViewActions): TemplateRes
     <p class="mm-reading">${readingText(turn)}</p>
     <p class=${turn.surge === 20 ? "mm-surge mm-surge-hit" : "mm-surge"}>${surge}</p>
     ${boonCard(game, turn, turn.boon)}
+    ${
+      awaiting
+        ? html`<div class="mm-eye">
+            <label class="mm-label" for="mmEyeInput">Your d100 roll (1–100)</label>
+            <div class="mm-stepper">
+              <input
+                id="mmEyeInput"
+                class="mm-mana"
+                type="number"
+                inputmode="numeric"
+                min="1"
+                max="100"
+                @input=${(e: Event) => {
+                  d100 = Number((e.currentTarget as HTMLInputElement).value);
+                }}
+              />
+              <button
+                type="button"
+                id="mmEyeBtn"
+                @click=${() => {
+                  if (d100 >= 1 && d100 <= 100) a.eyeRoll(d100);
+                }}
+              >
+                Draw
+              </button>
+            </div>
+          </div>`
+        : nothing
+    }
     <p class="mm-stack-note">
       ${
         mythic
@@ -215,6 +264,7 @@ function stackView(game: MaelstromGame, turn: Turn, a: ViewActions): TemplateRes
         type="button"
         id="mmResolveBtn"
         class="mm-primary"
+        ?disabled=${awaiting}
         @click=${() => a.settle("resolved")}
       >
         Resolve
