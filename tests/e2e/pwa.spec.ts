@@ -86,9 +86,9 @@ test("code update downloads changed chunks, keeps data, and waits for Reload", a
   // main.ts changed. The lazy PriceScry and Mana Maelstrom chunks import main's shared chunk by its hashed name, and
   // Rollup keeps a small main entry facade beside that shared chunk, so all four re-download; no other chunk may.
   expect(chunks.map((chunk) => chunk.path.replace(/-[\w-]{8}\.js$/, "")).sort()).toEqual([
-    "/PodMates/assets/main",
-    "/PodMates/assets/main",
     "/PodMates/assets/maelstrom-screen",
+    "/PodMates/assets/main",
+    "/PodMates/assets/main",
     "/PodMates/assets/pricescry-screen",
   ]);
   const main = chunks.filter((chunk) => /\/main-[\w-]+\.js$/.test(chunk.path));
