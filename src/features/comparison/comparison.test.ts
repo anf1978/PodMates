@@ -14,6 +14,7 @@ import {
 } from "./state";
 import { buildBalanceNudges } from "./guidance";
 import { mount } from "./index";
+import { frameTier } from "./balance-view";
 const cards = [
   cardFromTuple(["Sol Ring", "Artifact", "{T}: Add {C}{C}.", "{1}", "", 1, "", "u"], {
     gameChanger: false,
@@ -90,4 +91,22 @@ it("escapes player/deck text, opens the sorted deck and cancels dismissed async 
   expect(document.querySelector("#tadOverlay h2")?.textContent).toBe("<b>A</b>");
   view.destroy();
   expect(host.textContent).toBe("");
+});
+
+it("frames the table by its balance and crowns only the top deck as Arch Mage", () => {
+  expect(frameTier("Well Balanced")).toBe("calm");
+  expect(frameTier("Moderate Spread")).toBe("gilded");
+  expect(frameTier("High Variance")).toBe("storm");
+  const host = document.createElement("div");
+  document.body.append(host);
+  const view = mount(host, { loadDatasets: () => Promise.resolve(), archetype: () => null });
+  view.show([deck("Low", 3), deck("Top", 8), deck("Mid", 5)]);
+  expect(host.classList.contains("cmp-reveal")).toBe(true);
+  expect(host.querySelector(".cmp-frame-storm")).not.toBeNull();
+  expect(host.querySelectorAll(".cmp-frame-storm .cmp-sparks i").length).toBe(6);
+  const badges = host.querySelectorAll(".cmp-archmage-badge");
+  expect(badges.length).toBe(2);
+  expect(host.querySelector(".cmp-archmage")?.textContent).toContain("Top");
+  expect(host.querySelector(".cmp-archmage-card")?.textContent).toContain("Top");
+  view.destroy();
 });

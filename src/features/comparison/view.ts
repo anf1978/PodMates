@@ -1,5 +1,5 @@
 // Comparison shell and table views; all deck/player text is escaped by lit.
-import { html, type TemplateResult } from "../../ui/html";
+import { html, nothing, type TemplateResult } from "../../ui/html";
 import { AXES, bestTier, generatePodSummary, type ComparisonDeck, type TableState } from "./state";
 export function shellView(): TemplateResult {
   return html`<div id="battleControlsArea"></div>
@@ -82,12 +82,13 @@ export function rankView(state: TableState, open: (index: number) => void): Temp
         ${state.decks.map((d, i) => {
           const delta = d.commandSpark - state.avgSpark,
             tier = bestTier(d);
-          return html`<tr>
+          return html`<tr class=${i === 0 ? "cmp-archmage" : ""}>
             <td>
               <span class="comparison-dot" style=${`background:${d.color}`}></span>
               <strong class="pod-deck-clickable" data-pod-deck-index=${i} @click=${() => open(i)}
                 >${d.name}</strong
               >
+              ${i === 0 ? archMageBadge : nothing}
               <div class="comparison-commander">
                 ${d.commanders.length ? d.commanders.join(" / ") : "—"}
               </div>
@@ -140,8 +141,26 @@ export function axisView(decks: ComparisonDeck[]): TemplateResult {
       much more disruption or speed).
     </p>`;
 }
-export function miniCardView(d: ComparisonDeck, chart: TemplateResult): TemplateResult {
-  return html`<div class="comparison-mini">
+/** The strongest deck at the table: the one Mana Maelstrom's Boons measure against. */
+const archMageBadge = html`<span class="cmp-archmage-badge" title="Strongest deck at the table"
+  ><svg class="cmp-gem" viewBox="0 0 12 14" aria-hidden="true">
+    <path class="cmp-gem-body" d="M6 0 12 5 6 14 0 5Z" />
+    <path class="cmp-gem-facet" d="M6 0 9 5 6 14 3 5Z" /></svg
+  >Arch Mage</span
+>`;
+
+export function miniCardView(
+  d: ComparisonDeck,
+  chart: TemplateResult,
+  archMage = false,
+): TemplateResult {
+  return html`<div class=${archMage ? "comparison-mini cmp-archmage-card" : "comparison-mini"}>
+    ${
+      archMage
+        ? html`<span class="cmp-corners" aria-hidden="true"><i></i><i></i><i></i><i></i></span>`
+        : nothing
+    }
+    ${archMage ? archMageBadge : nothing}
     <div class="comparison-mini-name">
       <span class="comparison-dot comparison-mini-dot" style=${`background:${d.color}`}></span>
       ${d.name}

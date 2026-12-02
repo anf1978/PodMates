@@ -547,6 +547,9 @@ sorts the decks and refreshes the journal; it also supplies the lazy analysis da
 fixed tier colours are tokens and only dynamic seat colours remain inline styles. SVG templates
 retain the original geometry, including the mini radar's containing-block height, without the
 invalid legacy `height="auto"` attribute. Dismissed/replaced details ignore late dataset completions.
+`vfx.ts` and `comparison-vfx.css` (`069`) add the storm effects: a Table Alignment frame per balance
+(calm, gilded, storm), number count-ups (drawn from `data-shown`, never touching lit's text), the Arch Mage badge on
+the top deck, dealt-in mini cards and traced radars; `reveal()` replays them per battle and reduced motion stops them.
 `comparison.modules.spec.ts` exercises the real six-deck sample renderer, all panels, deck detail and mode
 restoration; Ledger's real tab/sign-in/reopen flow runs without authenticated RPCs. Authenticated
 Ledger behavior is repository-mocked in unit tests, not a live-account browser test.

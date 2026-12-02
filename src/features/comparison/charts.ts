@@ -138,12 +138,14 @@ export function miniRadar(d: ComparisonDeck): TemplateResult {
       return svg`<line stroke="rgba(240,233,220,0.12)" stroke-width="1" x1=${cx} y1=${cy} x2=${x} y2=${y}/>`;
     })}
     <polygon
+      class="cmp-radar-shape"
+      pathLength="1"
       fill=${`${d.color}44`}
       stroke=${d.color}
       stroke-width="2"
       points=${shape.map((p) => p.join(",")).join(" ")}
     />
-    ${shape.map(([x, y]) => svg`<circle fill=${d.color} cx=${x} cy=${y} r="3"/>`)}
+    ${shape.map(([x, y]) => svg`<circle class="cmp-radar-dot" fill=${d.color} cx=${x} cy=${y} r="3"/>`)}
     ${AXES.map((axis, i) => {
       const [vx, vy] = point(i, 1),
         cos = Math.cos(angle(i)),

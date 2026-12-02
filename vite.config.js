@@ -61,6 +61,7 @@ export default defineConfig({
           "./src/features/trades/trades.css",
           "./src/features/notifications/notifications.css",
           "./src/features/comparison/comparison.css",
+          "./src/features/comparison/comparison-vfx.css",
           "./src/features/comparison/detail.css",
           "./src/features/ledger/ledger.css",
           "./src/features/themes/themes.css",

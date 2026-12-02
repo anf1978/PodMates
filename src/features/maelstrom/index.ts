@@ -42,14 +42,19 @@ export function mountLaunch(host: HTMLElement, ports: MaelstromPorts): () => voi
     render(
       battle?.isHost && decks.length >= 2
         ? html`<div class="panel mm-launch">
-            <button
-              type="button"
-              id="maelstromLaunchBtn"
-              class="mm-launch-btn"
-              @click=${() => void openMaelstromGame(battle, ports.decks())}
-            >
-              Unleash the Storm
-            </button>
+            <span class="mm-launch-sparks" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            <div class="mm-launch-aura">
+              <div class="mm-launch-ring">
+                <button
+                  type="button"
+                  id="maelstromLaunchBtn"
+                  class="mm-launch-btn"
+                  @click=${() => void openMaelstromGame(battle, ports.decks())}
+                >
+                  Unleash the Storm
+                </button>
+              </div>
+            </div>
             <p class="mm-launch-note">
               Mana Maelstrom: a Boon at every upkeep, bigger for the decks that trail the table.
             </p>

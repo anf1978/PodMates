@@ -1,0 +1,418 @@
+/* Pod Comparison effects, in the style of Mana Maelstrom's Boon frames (`069`).
+ *   Rule Zero banner   one shockwave and a gold-to-cyan sweep across its label as results appear.
+ *   Table Alignment    framed by the table's balance: Well Balanced is calm (green), Moderate
+ *                      Spread is gilded (studs and a sheen), High Variance is a storm (a turning
+ *                      ring, crystal studs, sparks and a pulse). Its numbers count up.
+ *   Seats at a Glance  the strongest deck is the Arch Mage (a badge in a turning ring); the
+ *                      ahead/behind numbers glint once.
+ *   Each Deck's Shape  cards are dealt in one by one; each radar traces itself, then fills.
+ * Entrances replay on each `.cmp-reveal` (vfx.ts). Only the storm frame and the Arch Mage badge keep
+ * moving. Reduced motion stills everything; the frames and badge stay. */
+
+@property --cmp-spin {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+/* ---------- Rule Zero banner ---------- */
+.pod-summary-banner {
+  position: relative;
+}
+.cmp-reveal .pod-summary-banner::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border: 2px solid var(--cyan);
+  border-radius: 2px;
+  pointer-events: none;
+  animation: cmp-shockwave 0.9s ease-out 0.15s both;
+}
+.cmp-reveal .pod-summary-label {
+  background: linear-gradient(90deg, var(--gold) 40%, var(--cyan) 50%, var(--gold) 60%);
+  background-size: 300% 100%;
+  background-position: 100% 0;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  animation: cmp-sweep 1.8s ease-in-out 0.3s both;
+}
+
+/* ---------- Table Alignment frame ---------- */
+.cmp-frame {
+  position: relative;
+  isolation: isolate;
+  padding: 14px 16px;
+  border-radius: 6px;
+}
+.cmp-reveal .cmp-frame {
+  animation: cmp-rise 0.45s ease-out both;
+}
+.cmp-frame-calm {
+  border: 2px solid var(--leaf);
+  outline: 1px solid color-mix(in srgb, var(--leaf) 35%, transparent);
+  outline-offset: -6px;
+}
+.cmp-frame-gilded {
+  border: 5px double var(--gold);
+  box-shadow:
+    0 0 0 1px var(--bronze),
+    0 0 18px rgba(var(--gold-rgb), 0.28);
+}
+.cmp-frame-gilded::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(
+      100deg,
+      transparent 40%,
+      rgba(var(--gold-rgb), 0.22) 48%,
+      rgba(var(--gold-rgb), 0.4) 50%,
+      rgba(var(--gold-rgb), 0.22) 52%,
+      transparent 60%
+    )
+    no-repeat;
+  background-size: 250% 100%;
+  background-position: 150% 0;
+  animation: cmp-sheen 5s ease-in-out 0.8s infinite;
+}
+.cmp-frame-storm {
+  border: 3px solid transparent;
+  border-radius: 10px;
+  background:
+    linear-gradient(var(--bg-panel), var(--bg-panel)) padding-box,
+    conic-gradient(
+        from var(--cmp-spin),
+        var(--cyan),
+        var(--wine-bright),
+        var(--gold-bright),
+        var(--cyan-dim),
+        var(--cyan)
+      )
+      border-box;
+  animation:
+    cmp-spin 5s linear infinite,
+    cmp-pulse 2.6s ease-in-out infinite;
+}
+.cmp-reveal .cmp-frame-storm {
+  animation:
+    cmp-vortex 0.8s cubic-bezier(0.2, 0.9, 0.25, 1.15) both,
+    cmp-spin 5s linear infinite,
+    cmp-pulse 2.6s ease-in-out 0.8s infinite;
+}
+.cmp-frame-calm .cmp-spread {
+  text-shadow: 0 0 10px color-mix(in srgb, var(--leaf) 70%, transparent);
+}
+.cmp-frame-gilded .cmp-spread {
+  text-shadow: 0 0 12px rgba(var(--gold-rgb), 0.8);
+}
+.cmp-frame-storm .cmp-spread {
+  color: var(--cyan);
+  text-shadow: 0 0 12px rgba(var(--cyan-rgb), 0.9);
+}
+
+/* Corner studs: gold on a gilded frame, crystal on a storm frame and the Arch Mage's card. */
+.cmp-corners i {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  transform: rotate(45deg);
+  background: linear-gradient(135deg, var(--gold-bright), var(--bronze));
+  box-shadow: 0 0 0 1px var(--bg-main);
+}
+.cmp-frame-storm > .cmp-corners i,
+.cmp-archmage-card > .cmp-corners i {
+  background: linear-gradient(135deg, var(--text-primary), var(--cyan) 45%, var(--cyan-dim));
+  box-shadow: 0 0 8px rgba(var(--cyan-rgb), 0.8);
+}
+.cmp-corners i:nth-child(1) {
+  top: -8px;
+  left: -8px;
+}
+.cmp-corners i:nth-child(2) {
+  top: -8px;
+  right: -8px;
+}
+.cmp-corners i:nth-child(3) {
+  bottom: -8px;
+  left: -8px;
+}
+.cmp-corners i:nth-child(4) {
+  bottom: -8px;
+  right: -8px;
+}
+.cmp-sparks i {
+  position: absolute;
+  z-index: -1;
+  bottom: 8%;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--gold-bright);
+  box-shadow: 0 0 6px var(--cyan);
+  opacity: 0;
+  pointer-events: none;
+  animation: cmp-spark 3.4s ease-in infinite;
+}
+.cmp-sparks i:nth-child(1) {
+  left: 8%;
+}
+.cmp-sparks i:nth-child(2) {
+  left: 24%;
+  animation-delay: 1.2s;
+}
+.cmp-sparks i:nth-child(3) {
+  left: 41%;
+  animation-delay: 2.4s;
+}
+.cmp-sparks i:nth-child(4) {
+  left: 58%;
+  animation-delay: 0.6s;
+}
+.cmp-sparks i:nth-child(5) {
+  left: 76%;
+  animation-delay: 1.8s;
+}
+.cmp-sparks i:nth-child(6) {
+  left: 91%;
+  animation-delay: 2.9s;
+}
+
+/* Count-up: the real number stays in the page; its animated copy is drawn on top. */
+.cmp-counting {
+  position: relative;
+  color: transparent !important;
+}
+.cmp-counting::after {
+  content: attr(data-shown);
+  position: absolute;
+  inset: 0;
+  color: var(--gold-bright);
+}
+.cmp-frame-storm .cmp-counting.cmp-spread::after {
+  color: var(--cyan);
+}
+
+/* ---------- The Arch Mage ---------- */
+.cmp-archmage td:first-child {
+  background: linear-gradient(90deg, rgba(var(--cyan-rgb), 0.1), transparent);
+}
+.cmp-archmage-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 8px;
+  padding: 1px 8px 1px 6px;
+  border: 1.5px solid transparent;
+  border-radius: 999px;
+  background:
+    linear-gradient(var(--bg-panel-raised), var(--bg-panel-raised)) padding-box,
+    conic-gradient(
+        from var(--cmp-spin),
+        var(--cyan),
+        var(--wine-bright),
+        var(--gold-bright),
+        var(--cyan)
+      )
+      border-box;
+  color: var(--cyan);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  vertical-align: middle;
+  box-shadow: 0 0 10px rgba(var(--cyan-rgb), 0.35);
+  animation: cmp-spin 3s linear infinite;
+}
+.cmp-gem {
+  width: 9px;
+  height: 11px;
+  animation: cmp-twinkle 2.4s ease-in-out infinite;
+}
+.cmp-gem-body {
+  fill: var(--cyan);
+}
+.cmp-gem-facet {
+  fill: var(--text-primary);
+  opacity: 0.35;
+}
+.cmp-archmage-card {
+  position: relative;
+  border-color: var(--cyan-dim);
+  box-shadow: 0 0 16px rgba(var(--cyan-rgb), 0.3);
+}
+.cmp-archmage-card > .cmp-archmage-badge {
+  margin: 0 0 6px;
+}
+
+/* ---------- Ahead / behind numbers glint once ---------- */
+.cmp-reveal td.comparison-ahead,
+.cmp-reveal td.comparison-behind {
+  animation: cmp-glint 1.4s ease-out 0.4s both;
+}
+
+/* ---------- Each Deck's Shape: dealt in, radars trace ---------- */
+.cmp-reveal .comparison-mini {
+  animation: cmp-deal 0.5s cubic-bezier(0.2, 0.8, 0.3, 1.15) var(--cmp-deal, 0s) both;
+}
+#podChartsArea > .comparison-mini:nth-child(2) {
+  --cmp-deal: 0.1s;
+}
+#podChartsArea > .comparison-mini:nth-child(3) {
+  --cmp-deal: 0.2s;
+}
+#podChartsArea > .comparison-mini:nth-child(4) {
+  --cmp-deal: 0.3s;
+}
+#podChartsArea > .comparison-mini:nth-child(5) {
+  --cmp-deal: 0.4s;
+}
+#podChartsArea > .comparison-mini:nth-child(6) {
+  --cmp-deal: 0.5s;
+}
+.cmp-reveal .cmp-radar-shape {
+  stroke-dasharray: 1;
+  animation:
+    cmp-trace 1s ease-out calc(var(--cmp-deal, 0s) + 0.25s) both,
+    cmp-fill 0.5s ease-out calc(var(--cmp-deal, 0s) + 1.1s) both;
+}
+.cmp-reveal .cmp-radar-dot {
+  animation: cmp-fade 0.4s ease-out calc(var(--cmp-deal, 0s) + 1s) both;
+}
+
+/* ---------- Motion ---------- */
+@keyframes cmp-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+@keyframes cmp-deal {
+  from {
+    opacity: 0;
+    transform: translateY(18px) rotate(-3deg) scale(0.94);
+  }
+}
+@keyframes cmp-vortex {
+  from {
+    opacity: 0;
+    transform: scale(0.7) rotate(-6deg);
+    filter: blur(5px) brightness(1.7);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.02) rotate(0.5deg);
+    filter: blur(0) brightness(1.15);
+  }
+}
+@keyframes cmp-spin {
+  to {
+    --cmp-spin: 360deg;
+  }
+}
+@keyframes cmp-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 12px rgba(var(--cyan-rgb), 0.3);
+  }
+  50% {
+    box-shadow: 0 0 28px rgba(var(--cyan-rgb), 0.65);
+  }
+}
+@keyframes cmp-sheen {
+  0% {
+    background-position: 150% 0;
+  }
+  35%,
+  100% {
+    background-position: -50% 0;
+  }
+}
+@keyframes cmp-shockwave {
+  from {
+    opacity: 0.9;
+    transform: scale(0.98);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.06, 1.25);
+  }
+}
+@keyframes cmp-sweep {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0% 0;
+  }
+}
+@keyframes cmp-spark {
+  0% {
+    opacity: 0;
+    transform: translateY(0) scale(0.6);
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-90px) scale(1.2);
+  }
+}
+@keyframes cmp-twinkle {
+  0%,
+  100% {
+    filter: brightness(1);
+  }
+  50% {
+    filter: brightness(1.7) drop-shadow(0 0 3px var(--cyan));
+  }
+}
+@keyframes cmp-glint {
+  0% {
+    text-shadow: none;
+  }
+  40% {
+    text-shadow: 0 0 12px currentColor;
+  }
+  100% {
+    text-shadow: none;
+  }
+}
+@keyframes cmp-trace {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes cmp-fill {
+  from {
+    fill-opacity: 0;
+  }
+}
+@keyframes cmp-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cmp-reveal *,
+  .cmp-reveal *::before,
+  .cmp-reveal *::after,
+  .cmp-frame,
+  .cmp-frame::after,
+  .cmp-archmage-badge,
+  .cmp-gem {
+    animation: none !important;
+  }
+  .cmp-sparks,
+  .cmp-reveal .pod-summary-banner::before {
+    display: none;
+  }
+}
