@@ -1,5 +1,5 @@
 // Mana Maelstrom's public API: the host's "Unleash the Storm" button under a charted Gathering
-// battle. The game itself is a lazy chunk (screen.ts) that loads on the first tap.
+// battle. The game itself is a lazy chunk (maelstrom-screen.ts) that loads on the first tap.
 import "./maelstrom.css";
 import { html, nothing, render } from "../../ui/html";
 import { showToast } from "../../ui/toast";
@@ -25,7 +25,7 @@ export async function openMaelstromGame(
   decks: MaelstromDeck[],
 ): Promise<void> {
   try {
-    const { openMaelstrom } = await import("./screen");
+    const { openMaelstrom } = await import("./maelstrom-screen");
     openMaelstrom(battle, decks);
   } catch (error) {
     reportError(error, { operation: "maelstrom", userTriggered: true });

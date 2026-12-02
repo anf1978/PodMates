@@ -293,7 +293,7 @@ src/features/maelstrom/
   tiers.ts                       pure: Spark/mana gaps → points → tier; axis deficit → family weights
   dice.ts                        pure: roll(dN) over crypto.getRandomValues (injectable for tests)
   state.ts                       pure game reducer: seats, turns, mana entries, drawn Boons, log
-  screen.ts / view-*.ts          lit views: setup, upkeep, roll, stack, log
+  maelstrom-screen.ts / view.ts   lit views: setup, upkeep, roll, stack, log
   maelstrom.css                  tokens only; <link> in index.html + vite.config.js stylesheet loop
   *.test.ts                      tier bands, no repeats per player, dice ranges, reducer
 src/app/maelstrom.ts             composition root: reads podDecks() from app/battle.ts, passes

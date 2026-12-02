@@ -42,9 +42,11 @@ Boons. Dice from d3 to d100 set the numbers. The design thesis and the full cata
     also rolls the dice and any extra Boons.
   - `dice.ts`: `crypto.getRandomValues` dice with an injectable random source for tests.
   - `state.ts`: the pure game reducer (seats, turns, outcomes, players out, undo) and the per-tab save.
-  - `view.ts` and `screen.ts`: the dialog. `screen.ts` and everything it imports (the catalogue included) is a
+  - `view.ts` and `maelstrom-screen.ts`: the dialog. `maelstrom-screen.ts` and everything it imports (the catalogue included) is a
     **lazy chunk** loaded on the first tap.
   - `index.ts`: `mountLaunch()` and the lazy open.
+- A code update re-downloads the `maelstrom-screen` chunk with main, since it imports main's shared chunk
+  (`tests/e2e/pwa.spec.ts` lists it).
 - `src/app/maelstrom.ts` passes the battle (Gathering id, title, isHost) and the charted decks (Spark and axis
   scores) as ports. `src/app/battle.ts` gains `onBattleChange()`, called when the context or decks change. The
   Comparison shell gains an empty `#maelstromLaunchArea` slot.

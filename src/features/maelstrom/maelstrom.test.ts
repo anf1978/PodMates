@@ -6,7 +6,7 @@ import { closeTryADeckModal } from "../../ui/tad-modal";
 import { diceIn, roll, rollDice, textParts, type Rng } from "./dice";
 import { boonWeight, drawBoon } from "./draw";
 import { mountLaunch } from "./index";
-import { openMaelstrom } from "./screen";
+import { openMaelstrom } from "./maelstrom-screen";
 import {
   activeSeat,
   currentRound,

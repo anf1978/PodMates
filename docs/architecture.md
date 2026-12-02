@@ -389,7 +389,7 @@ authentication.
 
 `maelstrom` (prefix `mm-`, `065`) is Mana Maelstrom: Boons at each upkeep for the host of a charted Gathering
 battle. `tiers.ts`, `draw.ts`, `dice.ts` and `state.ts` are pure (an injectable random source; the game is saved
-per tab in `sessionStorage`). `index.ts` renders only the launch button; `screen.ts`/`view.ts` and the Boon
+per tab in `sessionStorage`). `index.ts` renders only the launch button; `maelstrom-screen.ts`/`view.ts` and the Boon
 catalogue (`src/data/maelstrom-boons.ts`) are a lazy chunk. `src/app/maelstrom.ts` supplies the battle and the
 charted decks from `src/app/battle.ts`, whose `onBattleChange()` re-renders the button into the Comparison
 shell's `#maelstromLaunchArea`. No Firestore, no engine changes.
