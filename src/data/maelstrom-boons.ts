@@ -1,6 +1,6 @@
 // Mana Maelstrom's Boon catalogue: 50 Boons per tier, written as Oracle-style rules text.
 // `{dN}` marks a die the player rolls at the table (real dice): each distinct die is rolled once
-// and its result used wherever it appears, so `-{d3}/-{d3}` is one roll. "The pace-setter" is
+// and its result used wherever it appears, so `-{d3}/-{d3}` is one roll. "The Arch Mage" is
 // named on the Boon card when it is drawn. Mythic Boons are rarer (a third of the weight) and can't be countered.
 // Design thesis and sizing: docs/proposals/mana-maelstrom.md.
 
@@ -77,7 +77,7 @@ const LESSER = rows("lesser", [
     "draw",
     "Look at the top {d6} cards of your library. Put one into your hand and the rest on the bottom in a random order.",
   ],
-  ["L12", "Prying Eye", "draw", "Look at the pace-setter's hand, then scry 2."],
+  ["L12", "Prying Eye", "draw", "Look at the Arch Mage's hand, then scry 2."],
   [
     "L13",
     "Echo of Memory",
@@ -184,7 +184,7 @@ const LESSER = rows("lesser", [
     "life",
     "Each opponent loses 1 life. You gain life equal to the life lost this way.",
   ],
-  ["L39", "Drain Dart", "life", "The pace-setter loses {d4} life and you gain that much life."],
+  ["L39", "Drain Dart", "life", "The Arch Mage loses {d4} life and you gain that much life."],
   [
     "L40",
     "Fleetfoot",
@@ -208,9 +208,9 @@ const LESSER = rows("lesser", [
     "L44",
     "Tithe of Delay",
     "disruption",
-    "The first spell the pace-setter casts during their next turn costs {d3} more to cast.",
+    "The first spell the Arch Mage casts during their next turn costs {d3} more to cast.",
   ],
-  ["L45", "Muddled Thoughts", "disruption", "The pace-setter discards a card of their choice."],
+  ["L45", "Muddled Thoughts", "disruption", "The Arch Mage discards a card of their choice."],
   ["L46", "Mill Gust", "disruption", "A player of your choice mills {d6} cards."],
   [
     "L47",
@@ -428,24 +428,24 @@ const GENEROUS = rows("generous", [
     "Creatures you control get +2/+0 and gain trample until end of turn.",
   ],
   ["G44", "Phantom Raid", "combat", "Up to {d3} creatures you control can't be blocked this turn."],
-  ["G45", "Mass Goad", "combat", "Goad each creature the pace-setter controls."],
+  ["G45", "Mass Goad", "combat", "Goad each creature the Arch Mage controls."],
   [
     "G46",
     "Embargo",
     "disruption",
-    "Until your next turn, spells the pace-setter casts cost 2 more to cast.",
+    "Until your next turn, spells the Arch Mage casts cost 2 more to cast.",
   ],
   [
     "G47",
     "Mindscour",
     "disruption",
-    "The pace-setter reveals their hand. You choose a nonland card from it. That player discards that card.",
+    "The Arch Mage reveals their hand. You choose a nonland card from it. That player discards that card.",
   ],
   [
     "G48",
     "Stasis Lock",
     "disruption",
-    "Up to {d3} permanents the pace-setter controls don't untap during their controller's next untap step.",
+    "Up to {d3} permanents the Arch Mage controls don't untap during their controller's next untap step.",
   ],
   [
     "G49",
@@ -615,7 +615,7 @@ const EXTRAVAGANT = rows("extravagant", [
     "X27",
     "Tribute to the Storm",
     "removal",
-    "The pace-setter sacrifices a creature, an artifact, an enchantment and a planeswalker.",
+    "The Arch Mage sacrifices a creature, an artifact, an enchantment and a planeswalker.",
   ],
   [
     "X28",
@@ -634,7 +634,7 @@ const EXTRAVAGANT = rows("extravagant", [
     "X30",
     "Ebb Tide",
     "removal",
-    "Return each nonland permanent the pace-setter controls with mana value {d4} or less to its owner's hand.",
+    "Return each nonland permanent the Arch Mage controls with mana value {d4} or less to its owner's hand.",
   ],
   [
     "X31",
@@ -685,12 +685,12 @@ const EXTRAVAGANT = rows("extravagant", [
     "combat",
     "Goad each creature your opponents control. Until your next turn, creatures can't attack you.",
   ],
-  ["X39", "Time Freeze", "disruption", "The pace-setter skips their next untap step.", true],
+  ["X39", "Time Freeze", "disruption", "The Arch Mage skips their next untap step.", true],
   [
     "X40",
     "Silence of the Storm",
     "disruption",
-    "Your opponents can't cast spells during your turn. Until your next turn, spells the pace-setter casts cost {d3} more to cast.",
+    "Your opponents can't cast spells during your turn. Until your next turn, spells the Arch Mage casts cost {d3} more to cast.",
   ],
   [
     "X41",
@@ -702,7 +702,7 @@ const EXTRAVAGANT = rows("extravagant", [
     "X42",
     "Siphoned Library",
     "disruption",
-    "Exile the top {d6} cards of the pace-setter's library. Until your next end step, you may cast spells from among them, and you may spend mana as though it were mana of any color to cast them.",
+    "Exile the top {d6} cards of the Arch Mage's library. Until your next end step, you may cast spells from among them, and you may spend mana as though it were mana of any color to cast them.",
   ],
   [
     "X43",
@@ -730,7 +730,7 @@ const EXTRAVAGANT = rows("extravagant", [
     "wild",
     "Sacrifice a creature you control. Reveal cards from the top of your library until you reveal a creature card with greater mana value. Put it onto the battlefield and shuffle the rest into your library.",
   ],
-  ["X47", "Reality Swap", "wild", "You may exchange life totals with the pace-setter."],
+  ["X47", "Reality Swap", "wild", "You may exchange life totals with the Arch Mage."],
   [
     "X48",
     "Pandemonium",

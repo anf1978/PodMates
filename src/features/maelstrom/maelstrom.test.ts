@@ -6,6 +6,8 @@ import { closeTryADeckModal } from "../../ui/tad-modal";
 import { diceIn, rollCall, textParts, type Rng } from "./dice";
 import { boonWeight, drawBoon, eyeOfTheStorm } from "./draw";
 import { mountLaunch } from "./index";
+import { maelstromView } from "./view";
+import { render } from "../../ui/html";
 import { openMaelstrom } from "./maelstrom-screen";
 import {
   activeSeat,
@@ -280,5 +282,52 @@ describe("screens", () => {
     click("mmResolveBtn");
     expect(document.querySelector(".mm-player")?.textContent).toBe("Ben");
     expect(document.querySelector(".mm-log summary")?.textContent).toBe("Storm log (1)");
+  });
+
+  it("gives each tier its own frame, and names the Arch Mage", () => {
+    const decks = [deck("Ana", 4), deck("Ben", 7), deck("Cy", 5)];
+    const card = (boon: { id: string; extras?: { id: string }[] }) => {
+      const base = summon(start(newGame("g3", "", decks)), 0, false, seeded(8));
+      const game = { ...base, turns: [{ ...base.turns[0], boon }] };
+      const host = document.createElement("div");
+      const noop = () => {};
+      render(
+        maelstromView(
+          game,
+          { mana: 0, natural20: false, confirmingEnd: false },
+          {
+            close: noop,
+            move: noop,
+            begin: noop,
+            mana: noop,
+            surge: noop,
+            summon: noop,
+            eyeRoll: noop,
+            settle: noop,
+            undo: noop,
+            toggleOut: noop,
+            end: noop,
+          },
+        ),
+        host,
+      );
+      return host.querySelector<HTMLElement>(".mm-boon")!;
+    };
+    const shape = (el: HTMLElement) => ({
+      gems: el.querySelectorAll(":scope > .mm-crest .mm-gem").length,
+      corners: el.querySelectorAll(":scope > .mm-corners i").length,
+      sparks: el.querySelectorAll(":scope > .mm-sparks i").length,
+    });
+    expect(shape(card({ id: "L18" }))).toEqual({ gems: 1, corners: 0, sparks: 0 });
+    expect(shape(card({ id: "G21" }))).toEqual({ gems: 2, corners: 4, sparks: 0 });
+    expect(shape(card({ id: "X17" }))).toEqual({ gems: 3, corners: 4, sparks: 8 });
+    const bazaar = card({ id: "X49", extras: [{ id: "X17" }, { id: "G21" }] });
+    expect(bazaar.classList.contains("mm-mythic")).toBe(true);
+    expect(shape(bazaar.querySelector<HTMLElement>(".mm-nested.mm-tier-extravagant")!).sparks).toBe(
+      0,
+    );
+    const drain = card({ id: "L39" });
+    expect(drain.querySelector(".mm-boon-text")?.textContent).toContain("The Arch Mage loses");
+    expect(drain.textContent).toContain("The Arch Mage: Ben (strongest deck)");
   });
 });

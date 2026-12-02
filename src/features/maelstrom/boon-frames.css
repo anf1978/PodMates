@@ -1,0 +1,395 @@
+/* Mana Maelstrom Boon cards: three frames, one per tier, so the tier reads before the words do.
+ *   Lesser      verdant: a simple leaf-green frame with an inner keyline; rises gently into place.
+ *   Generous    gilded: a double gold frame, gold corner studs and a metal crest; flips in, then a
+ *               sheen of light sweeps across it.
+ *   Extravagant the storm: a ring of cyan, wine and gold that turns around the card, crystal studs,
+ *               drifting sparks and a pulsing glow; arrives as a vortex with a shockwave.
+ *   Mythic      the storm ring takes the five colours of mana and turns faster.
+ * Everything holds still for people who ask for reduced motion; the frames stay distinct. */
+
+@property --mm-spin {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.mm-boon {
+  --mm-accent: var(--leaf);
+  position: relative;
+  isolation: isolate;
+  margin: 10px 0;
+  padding: 0 14px 14px;
+  background: var(--bg-panel-raised);
+  border-radius: 6px;
+}
+.mm-frame {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Crest: the band across the top with one, two or three gems. */
+.mm-crest {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 -14px 10px;
+  padding: 7px 14px;
+  border-radius: 4px 4px 0 0;
+}
+.mm-gems {
+  display: inline-flex;
+  gap: 3px;
+}
+.mm-gem {
+  width: 12px;
+  height: 14px;
+  color: var(--mm-accent);
+}
+.mm-gem-body {
+  fill: currentColor;
+}
+.mm-gem-facet {
+  fill: var(--text-primary);
+  opacity: 0.28;
+}
+.mm-gem-top {
+  fill: var(--text-primary);
+  opacity: 0.45;
+}
+.mm-boon-tier {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+.mm-boon-name {
+  margin: 2px 0;
+  font-size: 18px;
+}
+.mm-boon-type {
+  margin: 0 0 8px;
+  font-size: 11px;
+  font-style: italic;
+  color: var(--text-soft);
+}
+.mm-boon-text {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* ---------- Lesser: verdant ---------- */
+.mm-tier-lesser {
+  border: 2px solid var(--leaf);
+  outline: 1px solid color-mix(in srgb, var(--leaf) 35%, transparent);
+  outline-offset: -6px;
+  animation: mm-rise 0.4s ease-out both;
+}
+.mm-tier-lesser > .mm-crest {
+  background: linear-gradient(90deg, color-mix(in srgb, var(--leaf) 28%, transparent), transparent);
+}
+.mm-tier-lesser > .mm-crest .mm-boon-tier {
+  color: var(--leaf);
+}
+
+/* ---------- Generous: gilded ---------- */
+.mm-tier-generous {
+  --mm-accent: var(--gold-bright);
+  border: 5px double var(--gold);
+  box-shadow:
+    0 0 0 1px var(--bronze),
+    0 0 18px rgba(var(--gold-rgb), 0.3);
+  animation: mm-flip 0.6s cubic-bezier(0.2, 0.8, 0.3, 1.2) both;
+}
+.mm-tier-generous > .mm-crest {
+  background: linear-gradient(180deg, var(--gold-bright), var(--gold) 55%, var(--bronze));
+}
+.mm-tier-generous > .mm-crest .mm-boon-tier {
+  color: var(--bg-main);
+}
+.mm-tier-generous > .mm-crest .mm-gem {
+  color: var(--bg-main);
+}
+.mm-tier-generous > .mm-frame::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 45%;
+  left: -60%;
+  background: linear-gradient(
+    100deg,
+    transparent,
+    rgba(var(--gold-rgb), 0.28) 45%,
+    rgba(var(--gold-rgb), 0.5) 50%,
+    rgba(var(--gold-rgb), 0.28) 55%,
+    transparent
+  );
+  animation: mm-sheen 5s ease-in-out 0.6s infinite;
+}
+
+/* Corner studs (Generous and Extravagant). */
+.mm-corners i {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  transform: rotate(45deg);
+  background: linear-gradient(135deg, var(--gold-bright), var(--bronze));
+  box-shadow: 0 0 0 1px var(--bg-main);
+}
+.mm-corners i:nth-child(1) {
+  top: -8px;
+  left: -8px;
+}
+.mm-corners i:nth-child(2) {
+  top: -8px;
+  right: -8px;
+}
+.mm-corners i:nth-child(3) {
+  bottom: -8px;
+  left: -8px;
+}
+.mm-corners i:nth-child(4) {
+  bottom: -8px;
+  right: -8px;
+}
+
+/* ---------- Extravagant: the storm ---------- */
+.mm-tier-extravagant {
+  --mm-accent: var(--cyan);
+  --mm-ring: var(--cyan), var(--wine-bright), var(--gold-bright), var(--cyan-dim), var(--cyan);
+  border: 3px solid transparent;
+  border-radius: 10px;
+  background:
+    linear-gradient(var(--bg-panel-raised), var(--bg-panel-raised)) padding-box,
+    conic-gradient(from var(--mm-spin), var(--mm-ring)) border-box;
+  animation:
+    mm-vortex 0.8s cubic-bezier(0.2, 0.9, 0.25, 1.15) both,
+    mm-spin 4s linear infinite,
+    mm-pulse 2.6s ease-in-out 0.8s infinite;
+}
+.mm-tier-extravagant > .mm-crest {
+  background: linear-gradient(
+    90deg,
+    rgba(var(--cyan-rgb), 0.22),
+    rgba(var(--gold-rgb), 0.14),
+    rgba(var(--cyan-rgb), 0.22)
+  );
+  background-size: 200% 100%;
+  animation: mm-flow 6s linear infinite;
+}
+.mm-tier-extravagant > .mm-crest .mm-boon-tier {
+  background: linear-gradient(90deg, var(--cyan), var(--gold-bright), var(--cyan));
+  background-size: 200% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  animation: mm-flow 4s linear infinite;
+}
+.mm-tier-extravagant > .mm-crest .mm-gem {
+  animation: mm-twinkle 2.4s ease-in-out infinite;
+}
+.mm-tier-extravagant > .mm-crest .mm-gem:nth-child(2) {
+  animation-delay: 0.4s;
+}
+.mm-tier-extravagant > .mm-crest .mm-gem:nth-child(3) {
+  animation-delay: 0.8s;
+}
+.mm-tier-extravagant > .mm-corners i {
+  background: linear-gradient(135deg, var(--text-primary), var(--cyan) 45%, var(--cyan-dim));
+  box-shadow: 0 0 8px rgba(var(--cyan-rgb), 0.8);
+}
+.mm-tier-extravagant > .mm-boon-name {
+  font-size: 20px;
+  text-shadow: 0 0 12px rgba(var(--cyan-rgb), 0.45);
+}
+/* The shockwave as it lands. */
+.mm-tier-extravagant:not(.mm-nested)::before {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: inherit;
+  border: 2px solid var(--cyan);
+  pointer-events: none;
+  animation: mm-shockwave 0.9s ease-out 0.35s both;
+}
+.mm-sparks i {
+  position: absolute;
+  z-index: -1;
+  bottom: 10%;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--gold-bright);
+  box-shadow: 0 0 6px var(--cyan);
+  opacity: 0;
+  pointer-events: none;
+  animation: mm-spark 3.2s ease-in infinite;
+}
+.mm-sparks i:nth-child(1) {
+  left: 6%;
+}
+.mm-sparks i:nth-child(2) {
+  left: 18%;
+  animation-delay: 1.1s;
+}
+.mm-sparks i:nth-child(3) {
+  left: 31%;
+  animation-delay: 2.3s;
+}
+.mm-sparks i:nth-child(4) {
+  left: 47%;
+  animation-delay: 0.6s;
+}
+.mm-sparks i:nth-child(5) {
+  left: 60%;
+  animation-delay: 1.8s;
+}
+.mm-sparks i:nth-child(6) {
+  left: 73%;
+  animation-delay: 0.3s;
+}
+.mm-sparks i:nth-child(7) {
+  left: 85%;
+  animation-delay: 2.7s;
+}
+.mm-sparks i:nth-child(8) {
+  left: 94%;
+  animation-delay: 1.4s;
+}
+
+/* ---------- Mythic: the five colours of mana ---------- */
+.mm-mythic {
+  border-width: 4px;
+  --mm-ring: var(--w), var(--u), var(--b), var(--r), var(--g), var(--w);
+  animation:
+    mm-vortex 0.8s cubic-bezier(0.2, 0.9, 0.25, 1.15) both,
+    mm-spin 2.4s linear infinite,
+    mm-pulse 2s ease-in-out 0.8s infinite;
+}
+.mm-mythic > .mm-crest .mm-boon-tier {
+  background-image: linear-gradient(90deg, var(--w), var(--u), var(--r), var(--g), var(--w));
+}
+
+/* ---------- Extra Boons inside a Boon (Grand Bazaar, Eye of the Storm) ---------- */
+.mm-nested {
+  margin: 14px 0 0;
+  background: var(--bg-panel);
+}
+.mm-nested.mm-tier-extravagant {
+  background:
+    linear-gradient(var(--bg-panel), var(--bg-panel)) padding-box,
+    conic-gradient(from var(--mm-spin), var(--mm-ring)) border-box;
+}
+.mm-nested.mm-tier-generous,
+.mm-nested.mm-tier-lesser,
+.mm-nested.mm-tier-extravagant {
+  animation-name: mm-rise, mm-spin;
+  animation-duration: 0.4s, 4s;
+  animation-timing-function: ease-out, linear;
+  animation-iteration-count: 1, infinite;
+}
+
+/* ---------- Motion ---------- */
+@keyframes mm-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+@keyframes mm-flip {
+  from {
+    opacity: 0;
+    transform: perspective(700px) rotateY(80deg) scale(0.9);
+  }
+}
+@keyframes mm-sheen {
+  0% {
+    left: -60%;
+  }
+  35%,
+  100% {
+    left: 120%;
+  }
+}
+@keyframes mm-vortex {
+  from {
+    opacity: 0;
+    transform: scale(0.55) rotate(-10deg);
+    filter: blur(6px) brightness(1.8);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.04) rotate(1deg);
+    filter: blur(0) brightness(1.2);
+  }
+}
+@keyframes mm-spin {
+  to {
+    --mm-spin: 360deg;
+  }
+}
+@keyframes mm-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 14px rgba(var(--cyan-rgb), 0.35);
+  }
+  50% {
+    box-shadow: 0 0 30px rgba(var(--cyan-rgb), 0.7);
+  }
+}
+@keyframes mm-flow {
+  to {
+    background-position: 200% 0;
+  }
+}
+@keyframes mm-twinkle {
+  0%,
+  100% {
+    filter: brightness(1);
+  }
+  50% {
+    filter: brightness(1.7) drop-shadow(0 0 3px var(--cyan));
+  }
+}
+@keyframes mm-shockwave {
+  from {
+    opacity: 0.9;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.18);
+  }
+}
+@keyframes mm-spark {
+  0% {
+    opacity: 0;
+    transform: translateY(0) scale(0.6);
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-120px) scale(1.2);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mm-boon,
+  .mm-boon *,
+  .mm-boon::before,
+  .mm-frame::after {
+    animation: none !important;
+  }
+  .mm-tier-extravagant:not(.mm-nested)::before,
+  .mm-sparks {
+    display: none;
+  }
+}

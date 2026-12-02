@@ -1,7 +1,7 @@
 // Mana Maelstrom templates: setup, upkeep, the Boon on the stack, the table and the log.
 // All player and deck text is escaped by lit.
-import { boonById } from "../../data/maelstrom-boons";
-import { html, nothing, type TemplateResult } from "../../ui/html";
+import { boonById, type BoonTier } from "../../data/maelstrom-boons";
+import { html, nothing, svg, type TemplateResult } from "../../ui/html";
 import { diceIn, rollCall, textParts } from "./dice";
 import type { DrawnBoon } from "./draw";
 import {
@@ -9,7 +9,7 @@ import {
   currentRound,
   lastMana,
   lastTurn,
-  paceSetters,
+  archMages,
   phase,
   seatLabel,
   type MaelstromGame,
@@ -162,6 +162,33 @@ function readingText(turn: Turn): string {
   return `Spark gap ${r.deckGap.toFixed(1)} (+${r.deckPoints}) · ${mana} → ${TIER_LABEL[r.tier]}${axis}`;
 }
 
+/** One gem on the crest per tier step: the tier reads at a glance, even in greyscale. */
+const GEMS: Record<BoonTier, readonly number[]> = {
+  lesser: [1],
+  generous: [1, 2],
+  extravagant: [1, 2, 3],
+};
+const gem = svg`<svg class="mm-gem" viewBox="0 0 12 14">
+  <path class="mm-gem-body" d="M6 0 12 5 6 14 0 5Z" />
+  <path class="mm-gem-facet" d="M6 0 9 5 6 14 3 5Z" />
+  <path class="mm-gem-top" d="M0 5h12L9 2H3Z" />
+</svg>`;
+
+/** Decorative frame layers: Lesser is a plain verdant frame; Generous adds gilded corner studs and
+ * a sheen; Extravagant adds crystal studs and drifting sparks around its storm ring. */
+function frame(tier: BoonTier, nested: boolean): TemplateResult | typeof nothing {
+  if (tier === "lesser") return html`<span class="mm-frame" aria-hidden="true"></span>`;
+  return html`<span class="mm-frame" aria-hidden="true"></span>
+    <span class="mm-corners" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    ${
+      tier === "extravagant" && !nested
+        ? html`<span class="mm-sparks" aria-hidden="true"
+            ><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i
+          ></span>`
+        : nothing
+    }`;
+}
+
 function boonCard(
   game: MaelstromGame,
   turn: Turn,
@@ -169,12 +196,18 @@ function boonCard(
   nested = false,
 ): TemplateResult {
   const boon = boonById(drawn.id)!;
-  const pace = boon.text.includes("pace-setter") ? paceSetters(game, turn) : [];
+  const pace = boon.text.includes("Arch Mage") ? archMages(game, turn) : [];
   const dice = diceIn(boon.text);
   return html`<article
     class=${`mm-boon mm-tier-${boon.tier}${boon.mythic ? " mm-mythic" : ""}${nested ? " mm-nested" : ""}`}
   >
-    <p class="mm-boon-tier">${`${TIER_LABEL[boon.tier]} Boon${boon.mythic ? " · Mythic" : ""}`}</p>
+    ${frame(boon.tier, nested)}
+    <header class="mm-crest">
+      <span class="mm-gems" aria-hidden="true">${GEMS[boon.tier].map(() => gem)}</span>
+      <p class="mm-boon-tier">
+        ${`${TIER_LABEL[boon.tier]} Boon${boon.mythic ? " · Mythic" : ""}`}
+      </p>
+    </header>
     <h3 class="mm-boon-name">${boon.name}</h3>
     <p class="mm-boon-type">Triggered ability — Maelstrom Boon</p>
     ${dice.length ? html`<p class="mm-roll-call">${rollCall(dice)}</p>` : nothing}
@@ -194,7 +227,7 @@ function boonCard(
     ${
       pace.length
         ? html`<p class="mm-pace">
-            ${pace.length > 1 ? `The pace-setter: ${pace.join(" or ")}. You choose.` : `The pace-setter: ${pace[0]}.`}
+            ${pace.length > 1 ? `The Arch Mage: ${pace.join(" or ")}. You choose.` : `The Arch Mage: ${pace[0]}.`}
           </p>`
         : nothing
     }

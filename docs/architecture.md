@@ -392,7 +392,8 @@ battle. `tiers.ts`, `draw.ts`, `dice.ts` and `state.ts` are pure (an injectable 
 per tab in `sessionStorage`). `index.ts` renders only the launch button; `maelstrom-screen.ts`/`view.ts` and the Boon
 catalogue (`src/data/maelstrom-boons.ts`) are a lazy chunk. `src/app/maelstrom.ts` supplies the battle and the
 charted decks from `src/app/battle.ts`, whose `onBattleChange()` re-renders the button into the Comparison
-shell's `#maelstromLaunchArea`. No Firestore, no engine changes.
+shell's `#maelstromLaunchArea`. No Firestore, no engine changes. `boon-frames.css` draws a distinct frame and entrance per tier
+(verdant, gilded, storm; `068`), still under `prefers-reduced-motion`.
 
 `chronicles` (prefix `chronicles-`) owns the shared pod journal, newest-first Gathering-title grouping,
 historical entries, participant/leader edit visibility, notes, deletion, leader-only clearing and optional

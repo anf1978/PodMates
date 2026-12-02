@@ -164,8 +164,8 @@ export function toggleOut(game: MaelstromGame, seat: number): MaelstromGame {
   return { ...game, out };
 }
 
-/** Who "the pace-setter" can mean for this Boon: the strongest deck and the most mana. */
-export function paceSetters(game: MaelstromGame, turn: Turn): string[] {
+/** Who "the Arch Mage" can mean for this Boon: the strongest deck and the most mana. */
+export function archMages(game: MaelstromGame, turn: Turn): string[] {
   const names: string[] = [];
   const { sparkLeader, manaLeader } = turn.reading;
   if (sparkLeader !== null) names.push(`${seatLabel(game, sparkLeader)} (strongest deck)`);

@@ -140,51 +140,6 @@ button.mm-step {
   color: var(--cyan);
   font-weight: 700;
 }
-.mm-boon {
-  border: 1px solid var(--line-strong);
-  border-left-width: 4px;
-  background: var(--bg-panel-raised);
-  padding: 12px 14px;
-  margin: 8px 0;
-}
-.mm-tier-lesser {
-  border-left-color: var(--leaf);
-}
-.mm-tier-generous {
-  border-left-color: var(--gold);
-}
-.mm-tier-extravagant {
-  border-left-color: var(--cyan);
-}
-.mm-mythic {
-  box-shadow: 0 0 16px rgba(var(--cyan-rgb), 0.35);
-}
-.mm-nested {
-  margin: 8px 0 0;
-  background: var(--bg-panel);
-}
-.mm-boon-tier {
-  margin: 0;
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--text-soft);
-}
-.mm-boon-name {
-  margin: 2px 0;
-  font-size: 18px;
-}
-.mm-boon-type {
-  margin: 0 0 8px;
-  font-size: 11px;
-  font-style: italic;
-  color: var(--text-soft);
-}
-.mm-boon-text {
-  margin: 0;
-  font-size: 14px;
-  line-height: 1.5;
-}
 .mm-die {
   padding: 0 5px;
   border: 1px solid var(--cyan-dim);

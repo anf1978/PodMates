@@ -55,6 +55,7 @@ export default defineConfig({
           "./src/features/gatherings/gatherings.css",
           "./src/features/chronicles/chronicles.css",
           "./src/features/maelstrom/maelstrom.css",
+          "./src/features/maelstrom/boon-frames.css",
           "./src/features/impact/impact.css",
           "./src/features/spoiler-bait/spoiler-bait.css",
           "./src/features/trades/trades.css",
