@@ -101,6 +101,12 @@ button.mm-icon-btn {
   font-size: 13px;
   margin-bottom: 6px;
 }
+/* Fast taps on − and + must count, not double-tap zoom the page. */
+.mm-stepper,
+.mm-stepper button,
+.mm-modal button {
+  touch-action: manipulation;
+}
 .mm-stepper {
   display: flex;
   align-items: center;
@@ -182,7 +188,7 @@ button.mm-step {
 .mm-die {
   display: inline-flex;
   align-items: baseline;
-  gap: 2px;
+  gap: 4px;
   padding: 0 5px;
   border: 1px solid var(--cyan-dim);
   border-radius: 3px;

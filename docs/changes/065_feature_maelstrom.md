@@ -78,3 +78,5 @@ The feature is local to one device and writes nothing shared. A bad Boon only af
 ## Related
 
 `016` (Gatherings), `023` (Pod Comparison), `017` (battle controls). Proposal: `docs/proposals/mana-maelstrom.md`.
+
+Later changes: 066

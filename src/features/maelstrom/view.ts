@@ -164,8 +164,12 @@ function boonCard(
       ${textParts(boon.text, drawn.rolls).map((part) =>
         typeof part === "string"
           ? part
-          : html`<span class="mm-die" title=${`Rolled on a ${part.die}`}
-              ><strong>${String(part.value)}</strong><small>${part.die}</small></span
+          : html`<span
+              class="mm-die"
+              role="img"
+              aria-label=${`${part.value}, rolled on a ${part.die}`}
+              title=${`Rolled ${part.value} on a ${part.die}`}
+              ><small>${`Roll ${part.die}:`}</small><strong>${String(part.value)}</strong></span
             >`,
       )}
     </p>
