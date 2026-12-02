@@ -51,6 +51,7 @@ button gets a turning storm ring and sparks. No scores, data or wording change.
   - each alignment label maps to its frame;
   - High Variance draws the storm frame and its six sparks;
   - only the top deck carries the Arch Mage badge, on its row and its card.
+- `comparison.modules.spec.ts` counts only the radar SVGs, not the badge gem.
 - `npm run check`.
 - Checked by eye in Chromium:
   - all three frames, mid-count and settled;

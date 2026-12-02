@@ -18,7 +18,7 @@ test("sample table renders all comparison panels and opens a ranked deck", async
   await page.locator("#podResultsSection details").evaluateAll((nodes) => {
     nodes.forEach((node) => ((node as HTMLDetailsElement).open = true));
   });
-  await expect(page.locator("#podChartsArea svg")).toHaveCount(6);
+  await expect(page.locator("#podChartsArea svg:not(.cmp-gem)")).toHaveCount(6);
   await expect(page.locator("#paceRadarArea circle")).toHaveCount(6);
   await expect(page.locator("#podSummaryBanner")).toContainText("Rule Zero Overview");
   await results.screenshot({ path: info.outputPath("comparison.png") });
