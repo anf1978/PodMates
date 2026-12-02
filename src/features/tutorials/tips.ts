@@ -129,6 +129,18 @@ export const TIPS: readonly Tip[] = [
     text: "Each seat gets a player and a deck. Chart the table to see how even it is, then log the battle.",
   },
   {
+    id: "tip-maelstrom-launch",
+    when: "#maelstromLaunchBtn",
+    title: "Unleash the Storm",
+    text: "Hosts only. Mana Maelstrom gives each player a Boon at their upkeep. Decks that trail the table get bigger Boons.",
+  },
+  {
+    id: "tip-maelstrom",
+    when: ".mm-title",
+    title: "Mana Maelstrom",
+    text: "Pass the phone to each player at their upkeep. Enter their mana, then tap Summon the Boon. The Boon goes on the stack. Resolve it when everyone passes.",
+  },
+  {
     id: "tip-comparison",
     when: "#podRankArea",
     title: "Pod Comparison",

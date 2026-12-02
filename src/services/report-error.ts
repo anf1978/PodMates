@@ -20,6 +20,7 @@ export interface ErrorContext {
     | "notifications"
     | "tutorials"
     | "matchup"
+    | "maelstrom"
     | "global-error"
     | "unhandled-rejection";
   userTriggered?: boolean;

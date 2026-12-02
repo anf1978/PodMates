@@ -1,0 +1,251 @@
+/* Mana Maelstrom: the host's launch button and the in-game dialog. Prefix mm-. */
+.mm-launch {
+  text-align: center;
+  border-color: var(--cyan-dim);
+}
+.mm-launch-btn {
+  width: 100%;
+  font-size: 15px;
+  padding: 14px 22px;
+  background: linear-gradient(180deg, var(--cyan), var(--cyan-dim));
+  border-color: var(--cyan);
+  box-shadow: 0 0 18px rgba(var(--cyan-rgb), 0.45);
+}
+.mm-launch-btn:hover {
+  background: linear-gradient(180deg, var(--cyan), var(--cyan));
+  box-shadow: 0 0 24px rgba(var(--cyan-rgb), 0.6);
+}
+.mm-launch-note {
+  margin: 8px 0 0;
+  font-size: 12px;
+  color: var(--text-soft);
+}
+
+.mm-modal {
+  max-width: 520px;
+}
+.mm-title {
+  margin: 0 0 2px;
+  color: var(--cyan);
+}
+.mm-sub,
+.mm-kicker,
+.mm-deck,
+.mm-others,
+.mm-small,
+.mm-stack-note {
+  font-size: 12px;
+  color: var(--text-soft);
+}
+.mm-sub {
+  margin: 0 0 14px;
+}
+.mm-kicker {
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.mm-intro {
+  font-size: 13px;
+  color: var(--text-dim);
+}
+.mm-primary {
+  width: 100%;
+  margin-top: 12px;
+}
+
+.mm-seats {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0;
+}
+.mm-seat {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+}
+.mm-seat-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--line-strong);
+  flex: none;
+}
+.mm-seat-name {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.mm-seat-name small {
+  color: var(--text-soft);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+button.mm-icon-btn {
+  padding: 6px 10px;
+}
+
+.mm-player {
+  margin: 4px 0 0;
+  font-size: 22px;
+}
+.mm-deck {
+  margin: 2px 0 14px;
+}
+.mm-label {
+  display: block;
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+.mm-stepper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+button.mm-step {
+  padding: 10px 16px;
+  font-size: 18px;
+}
+.mm-mana {
+  width: 80px;
+  text-align: center;
+  font-size: 24px;
+  padding: 6px;
+  background: var(--bg-main);
+  color: var(--text-primary);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+}
+
+.mm-reading {
+  font-size: 13px;
+  margin: 6px 0 2px;
+}
+.mm-surge {
+  font-size: 12px;
+  margin: 0 0 10px;
+  color: var(--text-soft);
+}
+.mm-surge-hit {
+  color: var(--cyan);
+  font-weight: 700;
+}
+.mm-boon {
+  border: 1px solid var(--line-strong);
+  border-left-width: 4px;
+  background: var(--bg-panel-raised);
+  padding: 12px 14px;
+  margin: 8px 0;
+}
+.mm-tier-lesser {
+  border-left-color: var(--leaf);
+}
+.mm-tier-generous {
+  border-left-color: var(--gold);
+}
+.mm-tier-extravagant {
+  border-left-color: var(--cyan);
+}
+.mm-mythic {
+  box-shadow: 0 0 16px rgba(var(--cyan-rgb), 0.35);
+}
+.mm-nested {
+  margin: 8px 0 0;
+  background: var(--bg-panel);
+}
+.mm-boon-tier {
+  margin: 0;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-soft);
+}
+.mm-boon-name {
+  margin: 2px 0;
+  font-size: 18px;
+}
+.mm-boon-type {
+  margin: 0 0 8px;
+  font-size: 11px;
+  font-style: italic;
+  color: var(--text-soft);
+}
+.mm-boon-text {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.mm-die {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 2px;
+  padding: 0 5px;
+  border: 1px solid var(--cyan-dim);
+  border-radius: 3px;
+  color: var(--cyan);
+}
+.mm-die small {
+  font-size: 10px;
+  color: var(--text-soft);
+}
+.mm-pace,
+.mm-extras-head {
+  margin: 8px 0 0;
+  font-size: 12px;
+  color: var(--text-dim);
+}
+.mm-uncounterable {
+  margin: 8px 0 0;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--cyan);
+}
+.mm-actions {
+  display: flex;
+  gap: 8px;
+}
+.mm-actions button {
+  flex: 1;
+}
+button.mm-small {
+  width: 100%;
+  margin-top: 8px;
+  padding: 8px;
+  font-size: 11px;
+}
+
+.mm-table,
+.mm-log {
+  margin-top: 14px;
+  font-size: 13px;
+}
+.mm-table summary,
+.mm-log summary {
+  cursor: pointer;
+  color: var(--text-dim);
+}
+.mm-out {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 4px 0;
+}
+.mm-log-list {
+  padding-left: 18px;
+  margin: 6px 0 0;
+}
+.mm-log-list li {
+  margin: 3px 0;
+}
+.mm-log-countered {
+  color: var(--text-soft);
+  text-decoration: line-through;
+}
+button.mm-end {
+  width: 100%;
+  margin-top: 14px;
+}

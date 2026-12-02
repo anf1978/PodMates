@@ -64,3 +64,5 @@ Display only. Roll back with `git revert`.
 ## Related
 
 `004`, `005` (the same scores), `016` (Gatherings and the sample table), `017` (battle controls and journal).
+
+Later changes: 065

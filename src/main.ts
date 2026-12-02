@@ -24,6 +24,7 @@ import "./app/profile.ts";
 import "./app/auth.ts";
 import "./app/gatherings.ts";
 import "./app/chronicles.ts";
+import "./app/maelstrom.ts";
 import "./app/saved-decks.ts";
 import "./app/matchups.ts";
 import "./app/chronicles-auth.ts";

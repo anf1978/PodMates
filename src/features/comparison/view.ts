@@ -3,6 +3,7 @@ import { html, type TemplateResult } from "../../ui/html";
 import { AXES, bestTier, generatePodSummary, type ComparisonDeck, type TableState } from "./state";
 export function shellView(): TemplateResult {
   return html`<div id="battleControlsArea"></div>
+    <div id="maelstromLaunchArea"></div>
     <div id="podSummaryBanner" class="pod-summary-banner" hidden></div>
     <div class="panel">
       <details class="panel-collapsible">

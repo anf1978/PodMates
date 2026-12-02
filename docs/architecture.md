@@ -387,6 +387,13 @@ Repository-mocked interaction tests cover authenticated host/RSVP/chart/end flow
 `gatherings.modules.spec.ts` covers sample loading/cancellation and the six-deck handoff without
 authentication.
 
+`maelstrom` (prefix `mm-`, `065`) is Mana Maelstrom: Boons at each upkeep for the host of a charted Gathering
+battle. `tiers.ts`, `draw.ts`, `dice.ts` and `state.ts` are pure (an injectable random source; the game is saved
+per tab in `sessionStorage`). `index.ts` renders only the launch button; `screen.ts`/`view.ts` and the Boon
+catalogue (`src/data/maelstrom-boons.ts`) are a lazy chunk. `src/app/maelstrom.ts` supplies the battle and the
+charted decks from `src/app/battle.ts`, whose `onBattleChange()` re-renders the button into the Comparison
+shell's `#maelstromLaunchArea`. No Firestore, no engine changes.
+
 `chronicles` (prefix `chronicles-`) owns the shared pod journal, newest-first Gathering-title grouping,
 historical entries, participant/leader edit visibility, notes, deletion, leader-only clearing and optional
 post-battle ratings/highlights. It uses cloud repositories directly and preserves document paths/fields.
