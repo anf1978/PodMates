@@ -321,7 +321,7 @@ describe("screens", () => {
     expect(document.querySelector(".mm-log summary")?.textContent).toBe("Storm log (1)");
   });
 
-  it("gives each tier its own frame, and names the Arch Mage", () => {
+  it("gives each tier its own frame, and names the Archmage", () => {
     const decks = [deck("Ana", 4), deck("Ben", 7), deck("Cy", 5)];
     const card = (boon: { id: string; extras?: { id: string }[] }) => {
       const base = summon(start(newGame("g3", "", decks)), 0, false, seeded(8));
@@ -364,7 +364,7 @@ describe("screens", () => {
       0,
     );
     const drain = card({ id: "L39" });
-    expect(drain.querySelector(".mm-boon-text")?.textContent).toContain("The Arch Mage loses");
-    expect(drain.textContent).toContain("The Arch Mage: Ben (strongest deck)");
+    expect(drain.querySelector(".mm-boon-text")?.textContent).toContain("The Archmage loses");
+    expect(drain.textContent).toContain("The Archmage: Ben (strongest deck)");
   });
 });

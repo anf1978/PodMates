@@ -88,7 +88,7 @@ export function rankView(state: TableState, open: (index: number) => void): Temp
               <strong class="pod-deck-clickable" data-pod-deck-index=${i} @click=${() => open(i)}
                 >${d.name}</strong
               >
-              ${i === 0 ? archMageBadge : nothing}
+              ${i === 0 ? archmageBadge : nothing}
               <div class="comparison-commander">
                 ${d.commanders.length ? d.commanders.join(" / ") : "—"}
               </div>
@@ -142,25 +142,25 @@ export function axisView(decks: ComparisonDeck[]): TemplateResult {
     </p>`;
 }
 /** The strongest deck at the table: the one Mana Maelstrom's Boons measure against. */
-const archMageBadge = html`<span class="cmp-archmage-badge" title="Strongest deck at the table"
+const archmageBadge = html`<span class="cmp-archmage-badge" title="Strongest deck at the table"
   ><svg class="cmp-gem" viewBox="0 0 12 14" aria-hidden="true">
     <path class="cmp-gem-body" d="M6 0 12 5 6 14 0 5Z" />
     <path class="cmp-gem-facet" d="M6 0 9 5 6 14 3 5Z" /></svg
-  >Arch Mage</span
+  >Archmage</span
 >`;
 
 export function miniCardView(
   d: ComparisonDeck,
   chart: TemplateResult,
-  archMage = false,
+  archmage = false,
 ): TemplateResult {
-  return html`<div class=${archMage ? "comparison-mini cmp-archmage-card" : "comparison-mini"}>
+  return html`<div class=${archmage ? "comparison-mini cmp-archmage-card" : "comparison-mini"}>
     ${
-      archMage
+      archmage
         ? html`<span class="cmp-corners" aria-hidden="true"><i></i><i></i><i></i><i></i></span>`
         : nothing
     }
-    ${archMage ? archMageBadge : nothing}
+    ${archmage ? archmageBadge : nothing}
     <div class="comparison-mini-name">
       <span class="comparison-dot comparison-mini-dot" style=${`background:${d.color}`}></span>
       ${d.name}

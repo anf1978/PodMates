@@ -1,4 +1,4 @@
-# 068: Mana Maelstrom: a frame for each Boon tier, and the Arch Mage
+# 068: Mana Maelstrom: a frame for each Boon tier, and the Archmage
 
 Date: 2026-12-02
 
@@ -7,7 +7,7 @@ Date: 2026-12-02
 The three Boon tiers now look different at a glance, mostly through their frames. Lesser Boons have a simple green
 frame. Generous Boons have a gilded double frame. Extravagant Boons have a turning storm ring with sparks. Each tier
 also has its own entrance animation. Mythic Boons take the five colours of mana. The opponent a Boon measures against
-or targets, previously "the pace-setter", is now **the Arch Mage**.
+or targets, previously "the pace-setter", is now **the Archmage**.
 
 ## What users see
 
@@ -23,7 +23,7 @@ or targets, previously "the pace-setter", is now **the Arch Mage**.
 - Extra Boons inside a Boon (Grand Bazaar, Eye of the Storm) keep their own tier's frame, but only rise in, with no
   sparks or shockwave.
 - With the system's "reduce motion" setting on, nothing moves, but the frames still differ.
-- Boon text and the card line now say "The Arch Mage", for example "The Arch Mage: Ben (strongest deck) or Cy (most
+- Boon text and the card line now say "The Archmage", for example "The Archmage: Ben (strongest deck) or Cy (most
   mana). You choose."
 
 ## How it works
@@ -39,7 +39,7 @@ or targets, previously "the pace-setter", is now **the Arch Mage**.
 - `view.ts`: each card gets decorative layers (`aria-hidden`): `.mm-frame`, plus `.mm-corners` (Generous and
   Extravagant) and `.mm-sparks` (top-level Extravagant), and a `.mm-crest` with one to three SVG gems.
 - `maelstrom.css`: the old left-stripe card styles moved out.
-- Rename: "the pace-setter" became "the Arch Mage" in 15 Boon texts (`src/data/maelstrom-boons.ts`), `archMages()`
+- Rename: "the pace-setter" became "the Archmage" in 15 Boon texts (`src/data/maelstrom-boons.ts`), `archmages()`
   in `state.ts`, the card line, the glossary and the proposal. Earlier change docs keep the old word as history.
 - No data changes. Size: `boon-frames.css` is 2.6 KB gzipped; the code budget stays under its limit (732,015 of
   750,000 gzip bytes).

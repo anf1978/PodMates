@@ -8,7 +8,7 @@ import {
   activeSeat,
   lastMana,
   lastTurn,
-  archMages,
+  archmages,
   phase,
   seatLabel,
   type MaelstromGame,
@@ -196,7 +196,7 @@ function boonCard(
   nested = false,
 ): TemplateResult {
   const boon = boonById(drawn.id)!;
-  const pace = boon.text.includes("Arch Mage") ? archMages(game, turn) : [];
+  const pace = boon.text.includes("Archmage") ? archmages(game, turn) : [];
   const dice = diceIn(boon.text);
   return html`<article
     class=${`mm-boon mm-tier-${boon.tier}${boon.mythic ? " mm-mythic" : ""}${nested ? " mm-nested" : ""}`}
@@ -227,7 +227,7 @@ function boonCard(
     ${
       pace.length
         ? html`<p class="mm-pace">
-            ${pace.length > 1 ? `The Arch Mage: ${pace.join(" or ")}. You choose.` : `The Arch Mage: ${pace[0]}.`}
+            ${pace.length > 1 ? `The Archmage: ${pace.join(" or ")}. You choose.` : `The Archmage: ${pace[0]}.`}
           </p>`
         : nothing
     }

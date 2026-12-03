@@ -26,7 +26,7 @@ cost**, and by **how far it moves the game**:
 
 Three design rules apply to all of them:
 
-1. **Catch-up, not kingmaking.** Hostile Boons aim at **the Arch Mage** (the player with the strongest deck) or let
+1. **Catch-up, not kingmaking.** Hostile Boons aim at **the Archmage** (the player with the strongest deck) or let
    the player choose a target. A lesser Boon never hurts a specific opponent by much.
 2. **Everything is MTG-native.** Each Boon is written as Oracle-style rules text that resolves with real game objects
    (tokens, counters, emblems, the monarch, the initiative), so no rulings are invented at the table. "Until your
@@ -45,7 +45,7 @@ proliferate, goad, cascade, flashback, the monarch, the initiative, emblems, Clu
 Everything comes from data the app already has. **Command Spark** (the 1–10 deck score) is on every deck in the Pod
 Comparison, and the five axis scores sit beside it. The only new input is the mana count.
 
-**Deck gap** = the Arch Mage's Spark minus this player's Spark. (The Pod Comparison already calls a spread of 0.8
+**Deck gap** = the Archmage's Spark minus this player's Spark. (The Pod Comparison already calls a spread of 0.8
 "well balanced" and 1.6 "high variance", so the bands below sit around those values.)
 
 | Spark gap | < 0.6 | 0.6–1.19 | 1.2–1.99 | ≥ 2.0 |
@@ -64,7 +64,7 @@ Surge**: a natural 20 raises the tier one step. In the first round, before other
 gap counts.
 
 **Which Boon.** Within a tier, the deck's stats also steer the draw. Maelstrom finds the axis where this deck trails
-the Arch Mage most and doubles the weight of the matching families:
+the Archmage most and doubles the weight of the matching families:
 
 | Weakest axis vs the leader | Favoured families             |
 | -------------------------- | ----------------------------- |
@@ -96,7 +96,7 @@ which is a separate decision.
 
 ## 5. The Boon catalogue (150)
 
-"You" is the Boon's player. "The Arch Mage" is the opponent whose deck has the highest Spark. Write `dN` as "roll an
+"You" is the Boon's player. "The Archmage" is the opponent whose deck has the highest Spark. Write `dN` as "roll an
 N-sided die". Roll once per Boon and use that one result everywhere the Boon mentions it.
 
 ### Lesser (50)
@@ -114,7 +114,7 @@ N-sided die". Roll once per Boon and use that one result everywhere the Boon men
 | L9  | Tidecaller's Sift  | Surveil d4.                                                                                                                           | Draw       |
 | L10 | Rummage            | Discard up to two cards, then draw that many.                                                                                         | Draw       |
 | L11 | Peek the Pile      | Look at the top d6 cards of your library. Put one into your hand and the rest on the bottom in a random order.                        | Draw       |
-| L12 | Prying Eye         | Look at the Arch Mage's hand, then scry 2.                                                                                            | Draw       |
+| L12 | Prying Eye         | Look at the Archmage's hand, then scry 2.                                                                                             | Draw       |
 | L13 | Echo of Memory     | Exile the top card of your library. You may play it until the end of your next turn.                                                  | Draw       |
 | L14 | Shallow Grave      | Return a creature card with mana value d4 or less from your graveyard to your hand.                                                   | Recursion  |
 | L15 | Recollection       | Return an instant or sorcery card with mana value d4 or less from your graveyard to your hand.                                        | Recursion  |
@@ -141,13 +141,13 @@ N-sided die". Roll once per Boon and use that one result everywhere the Boon men
 | L36 | Graveward          | Exile up to d3 cards from graveyards.                                                                                                 | Disruption |
 | L37 | Wellspring Sip     | You gain d6 life.                                                                                                                     | Life       |
 | L38 | Leech Breath       | Each opponent loses 1 life. You gain life equal to the life lost this way.                                                            | Life       |
-| L39 | Drain Dart         | The Arch Mage loses d4 life and you gain that much life.                                                                              | Life       |
+| L39 | Drain Dart         | The Archmage loses d4 life and you gain that much life.                                                                               | Life       |
 | L40 | Fleetfoot          | A creature you control gains haste and vigilance until end of turn.                                                                   | Combat     |
 | L41 | Shadowstep         | A creature you control with power 3 or less can't be blocked this turn.                                                               | Combat     |
 | L42 | Vampire's Edge     | A creature you control gains first strike and lifelink until end of turn.                                                             | Combat     |
 | L43 | Goad Whisper       | Goad a creature an opponent controls.                                                                                                 | Combat     |
-| L44 | Tithe of Delay     | The first spell the Arch Mage casts during their next turn costs {d3} more.                                                           | Disruption |
-| L45 | Muddled Thoughts   | The Arch Mage discards a card of their choice.                                                                                        | Disruption |
+| L44 | Tithe of Delay     | The first spell the Archmage casts during their next turn costs {d3} more.                                                            | Disruption |
+| L45 | Muddled Thoughts   | The Archmage discards a card of their choice.                                                                                         | Disruption |
 | L46 | Mill Gust          | A player of your choice mills d6 cards.                                                                                               | Disruption |
 | L47 | Fortune's Spinner  | Roll a d6. 1–2: create a Treasure. 3–4: draw a card. 5–6: create a 2/2 green Bear creature token.                                     | Wild       |
 | L48 | Mirror Glint       | When you next cast an instant or sorcery spell with mana value 2 or less this turn, copy it. You may choose new targets for the copy. | Copy       |
@@ -202,10 +202,10 @@ N-sided die". Roll once per Boon and use that one result everywhere the Boon men
 | G42 | Life Siphon         | Each opponent loses d4 life. You gain life equal to the total life lost this way.                                                                                                             | Life       |
 | G43 | Battle Fury         | Creatures you control get +2/+0 and gain trample until end of turn.                                                                                                                           | Combat     |
 | G44 | Phantom Raid        | Up to d3 creatures you control can't be blocked this turn.                                                                                                                                    | Combat     |
-| G45 | Mass Goad           | Goad each creature the Arch Mage controls.                                                                                                                                                    | Combat     |
-| G46 | Embargo             | Until your next turn, spells the Arch Mage casts cost {2} more.                                                                                                                               | Disruption |
-| G47 | Mindscour           | The Arch Mage reveals their hand. You choose a nonland card from it. They discard that card.                                                                                                  | Disruption |
-| G48 | Stasis Lock         | Up to d3 permanents the Arch Mage controls don't untap during their next untap step.                                                                                                          | Disruption |
+| G45 | Mass Goad           | Goad each creature the Archmage controls.                                                                                                                                                     | Combat     |
+| G46 | Embargo             | Until your next turn, spells the Archmage casts cost {2} more.                                                                                                                                | Disruption |
+| G47 | Mindscour           | The Archmage reveals their hand. You choose a nonland card from it. They discard that card.                                                                                                   | Disruption |
+| G48 | Stasis Lock         | Up to d3 permanents the Archmage controls don't untap during their next untap step.                                                                                                           | Disruption |
 | G49 | Threaten the Storm  | Gain control of a creature an opponent controls until end of turn. Untap it. It gains haste until end of turn.                                                                                | Wild       |
 | G50 | Storm Spinner       | Roll a d6. 1: create three Treasures. 2: draw three cards. 3: create three 2/2 Wolves. 4: destroy a nonland permanent with mana value 4 or less. 5: gain 10 life. 6: choose one of the above. | Wild       |
 
@@ -241,10 +241,10 @@ N-sided die". Roll once per Boon and use that one result everywhere the Boon men
 | X24 | Ultimatum Spark          | Roll a d4. Put that many +1/+1 counters on each creature you control and that many loyalty counters on each planeswalker you control.                                                                     | Counters    |
 | X25 | Unravelling              | Destroy up to d3 nonland permanents your opponents control.                                                                                                                                               | Removal     |
 | X26 | Oblivion Roll            | Roll a d6. Exile each nonland permanent your opponents control with mana value equal to the result.                                                                                                       | Removal     |
-| X27 | Tribute to the Storm     | The Arch Mage sacrifices a creature, an artifact, an enchantment and a planeswalker.                                                                                                                      | Removal     |
+| X27 | Tribute to the Storm     | The Archmage sacrifices a creature, an artifact, an enchantment and a planeswalker.                                                                                                                       | Removal     |
 | X28 | Thunder Judgment         | Roll a d20. Deal that much damage divided as you choose among any number of creatures, planeswalkers and opponents.                                                                                       | Removal     |
 | X29 | ★ Steal Thunder          | Roll a d8. Gain control of a nonland permanent with mana value up to the result that an opponent controls.                                                                                                | Removal     |
-| X30 | Ebb Tide                 | Roll a d4. Return each nonland permanent the Arch Mage controls with mana value up to the result to its owner's hand.                                                                                     | Removal     |
+| X30 | Ebb Tide                 | Roll a d4. Return each nonland permanent the Archmage controls with mana value up to the result to its owner's hand.                                                                                      | Removal     |
 | X31 | Storm's Sanctuary        | Permanents you control gain hexproof and indestructible until your next turn.                                                                                                                             | Protection  |
 | X32 | ★ Platinum Shell         | Until your next turn, you can't lose the game and your opponents can't win the game.                                                                                                                      | Protection  |
 | X33 | Spell Ward               | Until your next turn, the first two spells an opponent casts that target you or a permanent you control are countered.                                                                                    | Counter     |
@@ -253,15 +253,15 @@ N-sided die". Roll once per Boon and use that one result everywhere the Boon men
 | X36 | Second Onslaught         | After the first combat phase this turn, there is an additional combat phase followed by an additional main phase. Untap all creatures you control at the start of that combat.                            | Extra phase |
 | X37 | Unstoppable Host         | Creatures you control get +d4/+0 and gain trample and haste until end of turn.                                                                                                                            | Combat      |
 | X38 | Grand Goad               | Goad each creature your opponents control. Until your next turn, creatures can't attack you.                                                                                                              | Combat      |
-| X39 | ★ Time Freeze            | The Arch Mage skips their next untap step.                                                                                                                                                                | Disruption  |
-| X40 | Silence of the Storm     | Your opponents can't cast spells during your turn. Until your next turn, spells the Arch Mage casts cost {d3} more.                                                                                       | Disruption  |
+| X39 | ★ Time Freeze            | The Archmage skips their next untap step.                                                                                                                                                                 | Disruption  |
+| X40 | Silence of the Storm     | Your opponents can't cast spells during your turn. Until your next turn, spells the Archmage casts cost {d3} more.                                                                                        | Disruption  |
 | X41 | Mind Shatter             | Each opponent reveals their hand. For each of them, you choose a nonland card from it, and that player discards it.                                                                                       | Disruption  |
-| X42 | Siphoned Library         | Exile the top d6 cards of the Arch Mage's library. Until your next end step, you may cast spells from among them, and you may spend mana as though it were mana of any color to cast them.                | Disruption  |
+| X42 | Siphoned Library         | Exile the top d6 cards of the Archmage's library. Until your next end step, you may cast spells from among them, and you may spend mana as though it were mana of any color to cast them.                 | Disruption  |
 | X43 | ★ Borrowed Time          | Take an extra turn after this one. You don't receive a Boon during it.                                                                                                                                    | Extra turn  |
 | X44 | ★ Echo Chamber           | Whenever you cast an instant or sorcery spell this turn, copy it. You may choose new targets for the copies.                                                                                              | Copy        |
 | X45 | Rewind the Clock         | At the beginning of your postcombat main phase this turn, untap all lands you control.                                                                                                                    | Extra phase |
 | X46 | Ascendant Shift          | Sacrifice a creature you control. Reveal cards from the top of your library until you reveal a creature card with greater mana value. Put it onto the battlefield and shuffle the rest into your library. | Wild        |
-| X47 | Reality Swap             | You may exchange life totals with the Arch Mage.                                                                                                                                                          | Wild        |
+| X47 | Reality Swap             | You may exchange life totals with the Archmage.                                                                                                                                                           | Wild        |
 | X48 | Pandemonium              | Roll a d6. 1: each opponent sacrifices a creature. 2: each opponent mills ten cards. 3: draw three cards. 4: create a 6/6 green Wurm. 5: gain 15 life. 6: choose one of the above.                        | Wild        |
 | X49 | ★ Grand Bazaar           | You get two Generous Boons as well (Maelstrom draws them).                                                                                                                                                | Wild        |
 | X50 | ★ Eye of the Storm       | Roll a d100. 01–60: you get two Generous Boons. 61–95: two more Extravagant Boons are drawn; choose one. 96–00: you get two more Extravagant Boons.                                                       | Wild        |
@@ -305,16 +305,16 @@ src/app/maelstrom.ts             composition root: reads podDecks() from app/bat
 - **Engine untouched.** Maelstrom reads `commandSpark` and the five axis scores; it never changes them.
 - **Tutorial tip** in `src/features/tutorials/tips.ts`, keyed on the Maelstrom heading.
 - **Docs**: `NNN_feature_maelstrom.md`, the CLAUDE.md Map, `docs/architecture.md`, and new terms in
-  `docs/glossary.md` (Boon, Arch Mage, Storm Surge).
+  `docs/glossary.md` (Boon, Archmage, Storm Surge).
 - **Tests**: unit tests in `check`; one `*.modules.spec.ts` e2e that charts sample decks and plays a round;
   accessibility spec extended to the Maelstrom dialog.
 
 ## 8. Decisions (2026-12-02)
 
-1. **Arch Mage: both.** The deck gap is measured against the strongest deck and the mana gap against the most
-   mana, which can be two different players. When a Boon says "the Arch Mage" and they differ, the Boon's player
+1. **Archmage: both.** The deck gap is measured against the strongest deck and the mana gap against the most
+   mana, which can be two different players. When a Boon says "the Archmage" and they differ, the Boon's player
    chooses between them.
-2. **The Arch Mage gets a Boon**, usually a Lesser one, as described.
+2. **The Archmage gets a Boon**, usually a Lesser one, as described.
 3. **Boons go on the stack as triggered abilities and can be countered.** The rarest Extravagant Boons (Mythics,
    ★) can't be countered.
 4. **Launch from the Gathering**, clearly visible to the host: the panel sits at the top of the charted Gathering

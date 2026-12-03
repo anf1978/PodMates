@@ -93,7 +93,7 @@ it("escapes player/deck text, opens the sorted deck and cancels dismissed async 
   expect(host.textContent).toBe("");
 });
 
-it("frames the table by its balance and crowns only the top deck as Arch Mage", () => {
+it("frames the table by its balance and crowns only the top deck as Archmage", () => {
   expect(frameTier("Well Balanced")).toBe("calm");
   expect(frameTier("Moderate Spread")).toBe("gilded");
   expect(frameTier("High Variance")).toBe("storm");

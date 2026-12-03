@@ -3,10 +3,10 @@
  *   Table Alignment    framed by the table's balance: Well Balanced is calm (green), Moderate
  *                      Spread is gilded (studs and a sheen), High Variance is a storm (a turning
  *                      ring, crystal studs, sparks and a pulse). Its numbers count up.
- *   Seats at a Glance  the strongest deck is the Arch Mage (a badge in a turning ring); the
+ *   Seats at a Glance  the strongest deck is the Archmage (a badge in a turning ring); the
  *                      ahead/behind numbers glint once.
  *   Each Deck's Shape  cards are dealt in one by one; each radar traces itself, then fills.
- * Entrances replay on each `.cmp-reveal` (vfx.ts). Only the storm frame and the Arch Mage badge keep
+ * Entrances replay on each `.cmp-reveal` (vfx.ts). Only the storm frame and the Archmage badge keep
  * moving. Reduced motion stills everything; the frames and badge stay. */
 
 @property --cmp-spin {
@@ -113,7 +113,7 @@
   text-shadow: 0 0 12px rgba(var(--cyan-rgb), 0.9);
 }
 
-/* Corner studs: gold on a gilded frame, crystal on a storm frame and the Arch Mage's card. */
+/* Corner studs: gold on a gilded frame, crystal on a storm frame and the Archmage's card. */
 .cmp-corners i {
   position: absolute;
   width: 10px;
@@ -195,7 +195,7 @@
   color: var(--cyan);
 }
 
-/* ---------- The Arch Mage ---------- */
+/* ---------- The Archmage ---------- */
 .cmp-archmage td:first-child {
   background: linear-gradient(90deg, rgba(var(--cyan-rgb), 0.1), transparent);
 }
