@@ -1,0 +1,42 @@
+/* The "Collapse −" button at the bottom of a long open panel (collapse-footer.ts, 074). It mirrors
+ * the panel's own heading toggle: same lettering, the "−" on the right, a rule above. */
+.panel-collapse-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin: 18px 0 0;
+  padding: 12px 0 2px;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  clip-path: none; /* the site's bevelled buttons would clip the rule's left end */
+  color: var(--gold);
+  font-family: "Cinzel", "Trajan Pro", Georgia, serif;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-align: left;
+  cursor: pointer;
+}
+.panel-collapse-foot::after {
+  content: "\2212";
+  font-family: inherit;
+  font-size: 19px;
+  letter-spacing: 0;
+  color: var(--text-soft);
+}
+.panel-collapse-foot:hover,
+.panel-collapse-foot:focus-visible,
+.panel-collapse-foot:active {
+  background: none;
+  color: var(--gold-bright);
+  box-shadow: none;
+  filter: none;
+  transform: none;
+}
+.panel-collapse-foot[hidden] {
+  display: none;
+}

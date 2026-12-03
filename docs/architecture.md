@@ -250,7 +250,8 @@ tests record unresolved policy/limit gaps rather than changing the deployed beha
 
 Modules import the primitives directly (`modal.ts`, `tabs.ts`, `toast.ts`, `status.ts`, `tooltip.ts`).
 `confirm.ts` holds the Delete and action confirms,
-`sticky-close.ts` the pinned-Close safety net that `main.ts` installs, and `decks-table.ts`/`.css` the
+`sticky-close.ts` the pinned-Close safety net that `main.ts` installs, `collapse-footer.ts`/`.css` the
+"Collapse −" button `main.ts` adds to the bottom of any open `details.panel-collapsible` taller than the screen, and `decks-table.ts`/`.css` the
 sortable saved-decks table shared by Build Table and My Profile. The page-wide tooltip wiring waits for
 `DOMContentLoaded`. `html.ts` re-exports lit-html; its `trustedHtml()` is the only raw-markup path, and ESLint
 forbids importing lit-html anywhere else. `tokens.css` and `base.css` are linked before the first

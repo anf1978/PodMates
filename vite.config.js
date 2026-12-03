@@ -43,6 +43,7 @@ export default defineConfig({
           "./src/ui/tad-modal.css",
           "./src/ui/card-search.css",
           "./src/ui/decks-table.css",
+          "./src/ui/collapse-footer.css",
           "./src/features/try-a-deck/try-a-deck.css",
           "./src/features/export/export.css",
           "./src/features/card-viewer/card-viewer.css",

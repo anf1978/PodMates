@@ -32,11 +32,13 @@ import "./app/pods.ts";
 import "./app/ja-hint.ts";
 import { installGlobalErrorHandlers } from "./services/report-error";
 import { installStickyCloseNet } from "./ui/sticky-close";
+import { installCollapseFooters } from "./ui/collapse-footer";
 import { mount as mountNotifications } from "./features/notifications";
 import { mount as mountTutorials } from "./features/tutorials";
 
 installGlobalErrorHandlers();
 installStickyCloseNet();
+installCollapseFooters();
 const authBar = document.getElementById("authBar");
 if (authBar) {
   mountNotifications(authBar);

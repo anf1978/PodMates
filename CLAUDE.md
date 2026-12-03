@@ -80,7 +80,7 @@ branch without a terminal. Details: `docs/deploy.md`.
     registration; Workbox config is in `vite.config.js`; `scripts/sw-kill-switch.js` is the emergency replacement).
 - `src/ui/` — shared primitives: `html.ts` (lit-html), modal, `tad-modal.ts` overlays, confirm, info dialog, toast,
   status, tooltip, tabs, radar, mana symbols, card search list, decks table, sticky Close, count-up (numbers that
-  count up into view).
+  count up into view), collapse footer (a bottom "Collapse −" on open panels taller than the screen).
 - `src/styles/` — `tokens.css` (CSS variables) and `base.css`.
 - `src/features/<name>/` — one folder per user-facing area: `index.ts` (mount + ports), `state.ts`, `view.ts` /
   `panels/`, `<name>.css`, `*.test.ts`. Features: `deck-chart`, `deck-form`, `try-a-deck`, `export`, `scan-cards`,
@@ -208,7 +208,7 @@ p, r, pm, rt, pw, tg, x, ly, ob, bt`), matching `build-card-db.mjs`. Use its acc
   `vite.config.js`'s stylesheet loop.
 - Close overlays with `closeTryADeckModal()` / `closeModal(el)`, not `el.remove()`; set width via
   `modalStyle`, not `style.cssText`.
-- **The code budget is nearly full** (745,373 of 750,000 gzip bytes after `072`; see `docs/deploy.md`). Before
+- **The code budget is nearly full** (746,689 of 750,000 gzip bytes after `074`; see `docs/deploy.md`). Before
   adding visible features or effects, tell the human how much headroom is left and that further work will need
   trimming (for example shared CSS, or lighter effects) or an agreed higher limit. The human asked to be reminded.
 - **New user-facing features get a first-use tip** in `src/features/tutorials/tips.ts` (short, plain text). Tips key
