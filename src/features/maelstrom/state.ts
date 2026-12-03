@@ -26,6 +26,9 @@ export interface Turn {
   tier: BoonTier;
   boon: DrawnBoon;
   outcome: Outcome;
+  /** False while the player is still taking their turn, after their Boon has settled. Games
+   * saved before the End turn button have no value here, which counts as ended. */
+  ended?: boolean;
 }
 
 export interface MaelstromGame {
@@ -40,7 +43,7 @@ export interface MaelstromGame {
   turns: Turn[];
 }
 
-export type Phase = "setup" | "upkeep" | "stack" | "over";
+export type Phase = "setup" | "upkeep" | "stack" | "turn" | "over";
 
 export const MANA_MAX = 99;
 
@@ -61,13 +64,18 @@ const live = (game: MaelstromGame): number[] =>
 export function phase(game: MaelstromGame): Phase {
   if (!game.started) return "setup";
   if (lastTurn(game)?.outcome === "stack") return "stack";
-  return live(game).length < 2 ? "over" : "upkeep";
+  if (live(game).length < 2) return "over";
+  return lastTurn(game)?.ended === false ? "turn" : "upkeep";
 }
 
-/** The seat whose upkeep it is (or whose Boon is on the stack). */
+/** The player's turn is still going: their Boon is on the stack, or they haven't tapped End turn. */
+const inProgress = (turn: Turn | undefined): boolean =>
+  turn?.outcome === "stack" || turn?.ended === false;
+
+/** The seat whose upkeep or turn it is (or whose Boon is on the stack). */
 export function activeSeat(game: MaelstromGame): number | null {
   const last = lastTurn(game);
-  if (last?.outcome === "stack") return last.seat;
+  if (last && inProgress(last)) return last.seat;
   const seats = live(game);
   if (!seats.length) return null;
   if (!last) return seats[0];
@@ -77,7 +85,7 @@ export function activeSeat(game: MaelstromGame): number | null {
 export function currentRound(game: MaelstromGame): number {
   const last = lastTurn(game);
   if (!last) return 1;
-  if (last.outcome === "stack") return last.round;
+  if (inProgress(last)) return last.round;
   const next = activeSeat(game);
   return next !== null && next <= last.seat ? last.round + 1 : last.round;
 }
@@ -152,6 +160,7 @@ export function summon(
     tier,
     boon,
     outcome: "stack",
+    ended: false,
   };
   return { ...game, turns: [...game.turns, turn] };
 }
@@ -177,6 +186,13 @@ export function settle(game: MaelstromGame, outcome: "resolved" | "countered"): 
   return { ...game, turns: [...game.turns.slice(0, -1), { ...last, outcome }] };
 }
 
+/** The player has finished their turn: the next player's upkeep comes up. */
+export function endTurn(game: MaelstromGame): MaelstromGame {
+  const last = lastTurn(game);
+  if (phase(game) !== "turn" || !last) return game;
+  return { ...game, turns: [...game.turns.slice(0, -1), { ...last, ended: true }] };
+}
+
 /** Takes the Boon back off the stack, for a mistyped mana count. */
 export function undo(game: MaelstromGame): MaelstromGame {
   return lastTurn(game)?.outcome === "stack" ? { ...game, turns: game.turns.slice(0, -1) } : game;
@@ -184,8 +200,15 @@ export function undo(game: MaelstromGame): MaelstromGame {
 
 export function toggleOut(game: MaelstromGame, seat: number): MaelstromGame {
   if (phase(game) === "stack") return game;
-  const out = game.out.includes(seat) ? game.out.filter((s) => s !== seat) : [...game.out, seat];
-  return { ...game, out };
+  const leaving = !game.out.includes(seat);
+  const out = leaving ? [...game.out, seat] : game.out.filter((s) => s !== seat);
+  // A player who leaves during their own turn ends it.
+  const last = lastTurn(game);
+  const turns =
+    leaving && last?.seat === seat && last.ended === false
+      ? [...game.turns.slice(0, -1), { ...last, ended: true }]
+      : game.turns;
+  return { ...game, out, turns };
 }
 
 /** Who "the Archmage" can mean for this Boon: the strongest deck and the most mana. */

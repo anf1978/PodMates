@@ -15,6 +15,7 @@ import {
   type Turn,
 } from "./state";
 import { AXIS_LABEL, TIER_LABEL } from "./tiers";
+import { logView, tableView } from "./game-log";
 import { turnTrackerView } from "./turn-tracker";
 
 export interface ViewActions {
@@ -27,6 +28,7 @@ export interface ViewActions {
   eyeRoll(d100: number): void;
   settle(outcome: "resolved" | "countered"): void;
   undo(): void;
+  endTurn(): void;
   toggleOut(seat: number): void;
   end(): void;
 }
@@ -249,8 +251,12 @@ function stackView(game: MaelstromGame, turn: Turn, a: ViewActions): TemplateRes
       : "Storm Surge: no natural 20.";
   const awaiting = !!turn.boon.awaitingRoll;
   let d100 = 0;
-  return html`<section class="mm-stack">
-    <p class="mm-kicker">${`${seatLabel(game, turn.seat)}'s upkeep · ${turn.mana} mana`}</p>
+  const settled = turn.outcome !== "stack";
+  const who = seatLabel(game, turn.seat);
+  return html`<section class=${`mm-stack mm-stack-${turn.outcome}`}>
+    <p class="mm-kicker">
+      ${settled ? `${who}'s turn · ${turn.mana} mana` : `${who}'s upkeep · ${turn.mana} mana`}
+    </p>
     <p class="mm-reading">${readingText(turn)}</p>
     <p class=${turn.surge === 20 ? "mm-surge mm-surge-hit" : "mm-surge"}>${surge}</p>
     ${boonCard(game, turn, turn.boon)}
@@ -283,7 +289,31 @@ function stackView(game: MaelstromGame, turn: Turn, a: ViewActions): TemplateRes
           </div>`
         : nothing
     }
-    <p class="mm-stack-note">
+    ${settled ? turnEnd(who, turn, a) : stackActions(turn, mythic, awaiting, a)}
+  </section>`;
+}
+
+/** After the Boon settles, the player takes their turn and taps End turn. */
+function turnEnd(who: string, turn: Turn, a: ViewActions): TemplateResult {
+  return html`<p class="mm-stack-note">
+      ${
+        turn.outcome === "countered"
+          ? "The Boon was countered. Play your turn, then end it here."
+          : "The Boon resolved. Play your turn, then end it here."
+      }
+    </p>
+    <button type="button" id="mmEndTurnBtn" class="mm-primary" @click=${a.endTurn}>
+      ${`End ${who}'s turn`}
+    </button>`;
+}
+
+function stackActions(
+  turn: Turn,
+  mythic: boolean,
+  awaiting: boolean,
+  a: ViewActions,
+): TemplateResult {
+  return html`<p class="mm-stack-note">
       ${
         mythic
           ? "The Boon is on the stack. When every player passes priority, it resolves."
@@ -315,55 +345,7 @@ function stackView(game: MaelstromGame, turn: Turn, a: ViewActions): TemplateRes
     </div>
     <button type="button" id="mmUndoBtn" class="ghost mm-small" @click=${a.undo}>
       Wrong mana? Take the Boon back
-    </button>
-  </section>`;
-}
-
-const OUTCOME: Record<Turn["outcome"], string> = {
-  stack: "on the stack",
-  resolved: "resolved",
-  countered: "countered",
-};
-
-function logView(game: MaelstromGame): TemplateResult {
-  const name = (d: DrawnBoon): string =>
-    [boonById(d.id)?.name ?? d.id, ...(d.extras ?? []).map(name)].join(" + ");
-  return html`<details class="mm-log">
-    <summary>${`Storm log (${game.turns.length})`}</summary>
-    ${
-      game.turns.length
-        ? html`<ol class="mm-log-list">
-            ${[...game.turns]
-              .reverse()
-              .map(
-                (t) =>
-                  html`<li class=${`mm-log-${t.outcome}`}>
-                    ${`Turn ${t.round} · ${seatLabel(game, t.seat)} · ${TIER_LABEL[t.tier]} · ${name(t.boon)} (${OUTCOME[t.outcome]})`}
-                  </li>`,
-              )}
-          </ol>`
-        : html`<p class="mm-small">No Boons yet.</p>`
-    }
-  </details>`;
-}
-
-function tableView(game: MaelstromGame, a: ViewActions): TemplateResult {
-  const locked = phase(game) === "stack";
-  return html`<details class="mm-table">
-    <summary>Players still in the game</summary>
-    ${game.seats.map(
-      (deck, i) =>
-        html`<label class="mm-out">
-          <input
-            type="checkbox"
-            .checked=${!game.out.includes(i)}
-            ?disabled=${locked}
-            @change=${() => a.toggleOut(i)}
-          />
-          ${`${seatLabel(game, i)} · ${deck.commander}`}
-        </label>`,
-    )}
-  </details>`;
+    </button>`;
 }
 
 export function maelstromView(game: MaelstromGame, s: ViewState, a: ViewActions): TemplateResult {
@@ -372,7 +354,7 @@ export function maelstromView(game: MaelstromGame, s: ViewState, a: ViewActions)
   const turn = lastTurn(game);
   let body: TemplateResult;
   if (p === "setup") body = setupView(game, a);
-  else if (p === "stack" && turn) body = stackView(game, turn, a);
+  else if ((p === "stack" || p === "turn") && turn) body = stackView(game, turn, a);
   else if (p === "upkeep" && seat !== null) body = upkeepView(game, seat, s, a);
   else body = html`<p class="mm-intro">The storm has passed: fewer than two players remain.</p>`;
   return html`<button class="tad-close" id="tadCloseBtn" @click=${a.close}>Close ×</button>

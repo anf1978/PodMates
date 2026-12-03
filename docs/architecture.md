@@ -394,8 +394,9 @@ catalogue (`src/data/maelstrom-boons.ts`) are a lazy chunk. `src/app/maelstrom.t
 charted decks from `src/app/battle.ts`, whose `onBattleChange()` re-renders the button into the Comparison
 shell's `#maelstromLaunchArea`. No Firestore, no engine changes. `boon-frames.css` draws a distinct frame and entrance per tier
 (verdant, gilded, storm; `068`), still under `prefers-reduced-motion`.
-`turn-tracker.ts`/`.css` (`070`) show the game turn (`gameTurn()`, up by one once every player still in has had
-their upkeep) and a pip per player (`turnProgress()`).
+`turn-tracker.ts`/`.css` (`070`) show the game turn (`gameTurn()`, up by one once every player still in has
+ended their turn) and a pip per player (`turnProgress()`). After a Boon settles the game is in the `turn` phase
+until the player taps End turn (`endTurn()`, `071`); `game-log.ts` holds the player list and Storm log.
 
 `chronicles` (prefix `chronicles-`) owns the shared pod journal, newest-first Gathering-title grouping,
 historical entries, participant/leader edit visibility, notes, deletion, leader-only clearing and optional

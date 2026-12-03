@@ -5,6 +5,7 @@ import { cryptoRng, type Rng } from "./dice";
 import {
   activeSeat,
   clearGame,
+  endTurn,
   enterEyeRoll,
   lastMana,
   loadGame,
@@ -91,6 +92,7 @@ export function openMaelstrom(
             paint();
           }
         },
+        endTurn: () => update(endTurn(game)),
         toggleOut: (seat) => update(toggleOut(game, seat)),
         end: () => {
           if (!ui.confirmingEnd) {

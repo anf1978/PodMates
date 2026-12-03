@@ -13,7 +13,7 @@ These describe current behaviour, not promises about the refactored architecture
 | Boon                    | A Mana Maelstrom effect written like card text; Lesser, Generous or Extravagant. It goes on the stack as a triggered ability.   |
 | Archmage                | The opponent a Boon measures against or targets: the strongest deck (Spark) or the one with the most mana last upkeep.          |
 | Storm Surge             | The real d20 a player rolls with every Boon; a natural 20 raises the Boon one tier.                                             |
-| Game turn               | A Mana Maelstrom round: it goes up by one once every player still in the game has had their turn.                               |
+| Game turn               | A Mana Maelstrom round: it goes up by one once every player still in the game has ended their turn.                             |
 | Chronicle               | A pod's saved match record: results, notes, lessons and feedback; the UI also calls these Chronicles & Stories.                 |
 | Bracket                 | Official Commander Brackets signals inferred from deck contents, separate from the app's five-axis profile.                     |
 | Game Changer            | A card on the official Commander Game Changers list used in bracket checks; not a pod-defined Impact card.                      |

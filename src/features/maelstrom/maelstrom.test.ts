@@ -13,6 +13,7 @@ import { openMaelstrom } from "./maelstrom-screen";
 import {
   activeSeat,
   currentRound,
+  endTurn,
   enterEyeRoll,
   gameTurn,
   loadGame,
@@ -199,6 +200,11 @@ describe("game", () => {
     game = summon(game, 5, false, rng);
     expect(phase(game)).toBe("stack");
     game = settle(game, "resolved");
+    // Ana plays her turn; Ben's upkeep comes up only when she ends it.
+    expect(phase(game)).toBe("turn");
+    expect(activeSeat(game)).toBe(0);
+    expect(summon(game, 1, false, rng)).toBe(game);
+    game = endTurn(game);
     expect(activeSeat(game)).toBe(1);
     game = summon(game, 1, false, rng);
     // Ben trails Ana by 2.5 Spark and 4 mana: an Extravagant Boon.
@@ -206,40 +212,53 @@ describe("game", () => {
     expect(game.turns[1].reading.sparkLeader).toBe(0);
     game = undo(game);
     expect(game.turns).toHaveLength(1);
-    game = settle(summon(game, 1, false, rng), "resolved");
+    game = endTurn(settle(summon(game, 1, false, rng), "resolved"));
     game = toggleOut(game, 2);
     expect(activeSeat(game)).toBe(0);
     expect(currentRound(game)).toBe(2);
   });
 
-  it("counts a game turn once every player still in has had theirs", () => {
+  it("counts a game turn once every player still in has ended theirs", () => {
     const rng = seeded(4);
     const marks = (g: ReturnType<typeof start>) => turnProgress(g).map((p) => p.mark);
+    const play = (g: ReturnType<typeof start>, outcome: "resolved" | "countered" = "resolved") =>
+      endTurn(settle(summon(g, 3, false, rng), outcome));
     let game = start(newGame("g4", "", decks));
     expect(gameTurn(game)).toBe(1);
     expect(marks(game)).toEqual(["now", "waiting", "waiting"]);
-    game = settle(summon(game, 3, false, rng), "resolved");
+    game = play(game);
     expect(marks(game)).toEqual(["done", "now", "waiting"]);
-    game = summon(game, 3, false, rng);
-    expect(marks(game)).toEqual(["done", "now", "waiting"]);
-    game = settle(game, "countered");
+    game = play(game, "countered");
+    // Cy's Boon resolves, but the game turn holds until Cy ends their turn.
     game = settle(summon(game, 3, false, rng), "resolved");
+    expect(gameTurn(game)).toBe(1);
+    expect(marks(game)).toEqual(["done", "done", "now"]);
+    game = endTurn(game);
     expect(gameTurn(game)).toBe(2);
     expect(marks(game)).toEqual(["now", "waiting", "waiting"]);
     // A player who leaves drops off the tracker, and the turn still ends with the last one in.
     game = toggleOut(game, 2);
-    game = settle(summon(game, 3, false, rng), "resolved");
-    game = settle(summon(game, 3, false, rng), "resolved");
+    game = play(play(game));
     expect(gameTurn(game)).toBe(3);
     expect(turnProgress(game).map((p) => p.seat)).toEqual([0, 1]);
-    // When the storm passes, the tracker keeps the last turn played and nobody is up.
-    game = toggleOut(game, 1);
+    // Leaving during your own turn ends it.
+    game = settle(summon(game, 3, false, rng), "resolved");
+    game = toggleOut(game, 0);
+    expect(game.turns.at(-1)?.ended).toBe(true);
+    // When the storm passes, the tracker keeps the last turn played and nobody is up (Ben never
+    // got to play turn 3).
     expect(phase(game)).toBe("over");
-    expect(gameTurn(game)).toBe(2);
-    expect(marks(game)).toEqual(["done"]);
+    expect(gameTurn(game)).toBe(3);
+    expect(marks(game)).toEqual(["waiting"]);
+    // A game saved before End turn existed (no "ended") counts its turns as ended.
+    const mid = settle(summon(start(newGame("g6", "", decks)), 3, false, rng), "resolved");
+    expect(phase(mid)).toBe("turn");
+    const saved = { ...mid.turns[0] };
+    delete saved.ended;
+    expect(phase({ ...mid, turns: [saved] })).toBe("upkeep");
     const host = document.createElement("div");
     render(turnTrackerView(game), host);
-    expect(host.querySelector(".mm-turn-label")?.textContent).toBe("Final turn 2");
+    expect(host.querySelector(".mm-turn-label")?.textContent).toBe("Final turn 3");
     render(turnTrackerView(newGame("g5", "", decks)), host);
     expect(host.querySelector("#mmTurnTracker")).toBeNull();
   });
@@ -315,6 +334,10 @@ describe("screens", () => {
     expect(document.querySelector(".mm-boon-text")?.textContent).not.toContain("{d");
     expect(document.querySelector("#mmSurgeInput")).toBeNull();
     click("mmResolveBtn");
+    expect(document.querySelector(".mm-kicker")?.textContent?.trim()).toMatch(/^Ana's turn/);
+    expect(document.querySelector("#mmEndTurnBtn")?.textContent?.trim()).toBe("End Ana's turn");
+    expect(document.querySelector(".mm-boon-name")?.textContent).toBeTruthy();
+    click("mmEndTurnBtn");
     expect(document.querySelector(".mm-player")?.textContent).toBe("Ben");
     expect(document.querySelector(".mm-turn-label")?.textContent).toBe("Game turn 1");
     expect(document.querySelectorAll(".mm-pip-done")).toHaveLength(1);
@@ -343,6 +366,7 @@ describe("screens", () => {
             settle: noop,
             undo: noop,
             toggleOut: noop,
+            endTurn: noop,
             end: noop,
           },
         ),
