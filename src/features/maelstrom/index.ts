@@ -2,6 +2,7 @@
 // battle. The game itself is a lazy chunk (maelstrom-screen.ts) that loads on the first tap.
 import "./maelstrom.css";
 import "./boon-frames.css";
+import "./turn-tracker.css";
 import { html, nothing, render } from "../../ui/html";
 import { showToast } from "../../ui/toast";
 import { reportError } from "../../services/report-error";

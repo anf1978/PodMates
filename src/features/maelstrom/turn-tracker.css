@@ -1,0 +1,156 @@
+/* Mana Maelstrom turn tracker (070): the game turn on a dial ringed by the
+ * storm, and a pip per player. A new game turn replays the dial's entrance (the number is keyed). */
+.mm-turns {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0 0 14px;
+  padding: 10px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background: var(--bg-panel-raised);
+}
+.mm-turn-dial {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border: 3px solid transparent;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, var(--bg-panel-raised) 60%, var(--bg-main)) padding-box,
+    conic-gradient(
+        from var(--mm-spin),
+        var(--cyan),
+        var(--wine-bright),
+        var(--gold-bright),
+        var(--cyan-dim),
+        var(--cyan)
+      )
+      border-box;
+  animation: mm-spin 6s linear infinite;
+}
+.mm-turn-info {
+  min-width: 0;
+}
+.mm-turn-label {
+  margin: 0 0 6px;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+}
+.mm-turn-num {
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1;
+  background: linear-gradient(135deg, var(--gold-bright), var(--cyan));
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  animation: mm-turn-tick 0.7s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+/* A new game turn sends a shockwave out from the dial. */
+.mm-turn-shock {
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  border: 2px solid var(--cyan);
+  opacity: 0;
+  pointer-events: none;
+  animation: mm-turn-shock 0.9s ease-out 0.15s;
+}
+.mm-turns-over .mm-turn-dial {
+  animation: none;
+  filter: grayscale(0.6);
+}
+
+.mm-turn-pips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  min-width: 0;
+}
+.mm-pip {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  color: var(--text-soft);
+  min-width: 0;
+}
+.mm-pip-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 9em;
+}
+.mm-pip-dot {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 2px solid var(--line-strong);
+}
+.mm-pip-done .mm-pip-dot {
+  border-color: var(--gold);
+  background: var(--gold-bright);
+}
+.mm-pip-done {
+  color: var(--text-dim);
+}
+.mm-pip-now {
+  color: var(--cyan);
+  font-weight: 700;
+}
+.mm-pip-now .mm-pip-dot {
+  border-color: var(--cyan);
+  background: var(--cyan);
+  box-shadow: 0 0 8px var(--cyan);
+  animation: mm-pip-glow 1.6s ease-in-out infinite;
+}
+
+@keyframes mm-turn-tick {
+  0% {
+    opacity: 0;
+    transform: scale(2.2) rotate(-25deg);
+    filter: blur(4px);
+  }
+  60% {
+    opacity: 1;
+    filter: blur(0);
+  }
+  100% {
+    transform: none;
+  }
+}
+@keyframes mm-turn-shock {
+  0% {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.7);
+  }
+}
+@keyframes mm-pip-glow {
+  50% {
+    box-shadow: 0 0 2px var(--cyan);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mm-turn-dial,
+  .mm-turn-num,
+  .mm-pip-now .mm-pip-dot {
+    animation: none;
+  }
+  .mm-turn-shock {
+    display: none;
+  }
+}

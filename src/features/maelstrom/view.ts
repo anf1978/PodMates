@@ -6,7 +6,6 @@ import { diceIn, rollCall, textParts } from "./dice";
 import type { DrawnBoon } from "./draw";
 import {
   activeSeat,
-  currentRound,
   lastMana,
   lastTurn,
   archMages,
@@ -16,6 +15,7 @@ import {
   type Turn,
 } from "./state";
 import { AXIS_LABEL, TIER_LABEL } from "./tiers";
+import { turnTrackerView } from "./turn-tracker";
 
 export interface ViewActions {
   close(): void;
@@ -98,7 +98,7 @@ function upkeepView(
     .filter((o) => o.mana !== null);
   const input = (e: Event): void => a.mana(Number((e.currentTarget as HTMLInputElement).value));
   return html`<section class="mm-upkeep">
-    <p class="mm-kicker">${`Round ${currentRound(game)} · Upkeep`}</p>
+    <p class="mm-kicker">Upkeep</p>
     <h3 class="mm-player">${seatLabel(game, seat)}</h3>
     <p class="mm-deck">${`${deck.commander} · ${spark(deck.spark)}`}</p>
     <label class="mm-label" for="mmManaInput">Mana available at the start of your upkeep</label>
@@ -250,9 +250,7 @@ function stackView(game: MaelstromGame, turn: Turn, a: ViewActions): TemplateRes
   const awaiting = !!turn.boon.awaitingRoll;
   let d100 = 0;
   return html`<section class="mm-stack">
-    <p class="mm-kicker">
-      ${`Round ${turn.round} · ${seatLabel(game, turn.seat)}'s upkeep · ${turn.mana} mana`}
-    </p>
+    <p class="mm-kicker">${`${seatLabel(game, turn.seat)}'s upkeep · ${turn.mana} mana`}</p>
     <p class="mm-reading">${readingText(turn)}</p>
     <p class=${turn.surge === 20 ? "mm-surge mm-surge-hit" : "mm-surge"}>${surge}</p>
     ${boonCard(game, turn, turn.boon)}
@@ -340,7 +338,7 @@ function logView(game: MaelstromGame): TemplateResult {
               .map(
                 (t) =>
                   html`<li class=${`mm-log-${t.outcome}`}>
-                    ${`R${t.round} · ${seatLabel(game, t.seat)} · ${TIER_LABEL[t.tier]} · ${name(t.boon)} (${OUTCOME[t.outcome]})`}
+                    ${`Turn ${t.round} · ${seatLabel(game, t.seat)} · ${TIER_LABEL[t.tier]} · ${name(t.boon)} (${OUTCOME[t.outcome]})`}
                   </li>`,
               )}
           </ol>`
@@ -380,7 +378,7 @@ export function maelstromView(game: MaelstromGame, s: ViewState, a: ViewActions)
   return html`<button class="tad-close" id="tadCloseBtn" @click=${a.close}>Close ×</button>
     <h2 class="mm-title">Mana Maelstrom</h2>
     <p class="mm-sub">${game.title || "This battle"}</p>
-    ${body}
+    ${turnTrackerView(game)} ${body}
     ${
       p === "setup"
         ? nothing

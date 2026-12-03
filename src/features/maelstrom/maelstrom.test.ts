@@ -7,12 +7,14 @@ import { diceIn, rollCall, textParts, type Rng } from "./dice";
 import { boonWeight, drawBoon, eyeOfTheStorm } from "./draw";
 import { mountLaunch } from "./index";
 import { maelstromView } from "./view";
+import { turnTrackerView } from "./turn-tracker";
 import { render } from "../../ui/html";
 import { openMaelstrom } from "./maelstrom-screen";
 import {
   activeSeat,
   currentRound,
   enterEyeRoll,
+  gameTurn,
   loadGame,
   newGame,
   phase,
@@ -21,6 +23,7 @@ import {
   start,
   summon,
   toggleOut,
+  turnProgress,
   undo,
   type MaelstromDeck,
 } from "./state";
@@ -209,6 +212,38 @@ describe("game", () => {
     expect(currentRound(game)).toBe(2);
   });
 
+  it("counts a game turn once every player still in has had theirs", () => {
+    const rng = seeded(4);
+    const marks = (g: ReturnType<typeof start>) => turnProgress(g).map((p) => p.mark);
+    let game = start(newGame("g4", "", decks));
+    expect(gameTurn(game)).toBe(1);
+    expect(marks(game)).toEqual(["now", "waiting", "waiting"]);
+    game = settle(summon(game, 3, false, rng), "resolved");
+    expect(marks(game)).toEqual(["done", "now", "waiting"]);
+    game = summon(game, 3, false, rng);
+    expect(marks(game)).toEqual(["done", "now", "waiting"]);
+    game = settle(game, "countered");
+    game = settle(summon(game, 3, false, rng), "resolved");
+    expect(gameTurn(game)).toBe(2);
+    expect(marks(game)).toEqual(["now", "waiting", "waiting"]);
+    // A player who leaves drops off the tracker, and the turn still ends with the last one in.
+    game = toggleOut(game, 2);
+    game = settle(summon(game, 3, false, rng), "resolved");
+    game = settle(summon(game, 3, false, rng), "resolved");
+    expect(gameTurn(game)).toBe(3);
+    expect(turnProgress(game).map((p) => p.seat)).toEqual([0, 1]);
+    // When the storm passes, the tracker keeps the last turn played and nobody is up.
+    game = toggleOut(game, 1);
+    expect(phase(game)).toBe("over");
+    expect(gameTurn(game)).toBe(2);
+    expect(marks(game)).toEqual(["done"]);
+    const host = document.createElement("div");
+    render(turnTrackerView(game), host);
+    expect(host.querySelector(".mm-turn-label")?.textContent).toBe("Final turn 2");
+    render(turnTrackerView(newGame("g5", "", decks)), host);
+    expect(host.querySelector("#mmTurnTracker")).toBeNull();
+  });
+
   it("can't counter a mythic Boon", () => {
     const game = summon(start(newGame("g1", "", decks)), 0, false, seeded(5));
     const as = (id: string) => ({
@@ -281,6 +316,8 @@ describe("screens", () => {
     expect(document.querySelector("#mmSurgeInput")).toBeNull();
     click("mmResolveBtn");
     expect(document.querySelector(".mm-player")?.textContent).toBe("Ben");
+    expect(document.querySelector(".mm-turn-label")?.textContent).toBe("Game turn 1");
+    expect(document.querySelectorAll(".mm-pip-done")).toHaveLength(1);
     expect(document.querySelector(".mm-log summary")?.textContent).toBe("Storm log (1)");
   });
 

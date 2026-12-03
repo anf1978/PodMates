@@ -82,6 +82,30 @@ export function currentRound(game: MaelstromGame): number {
   return next !== null && next <= last.seat ? last.round + 1 : last.round;
 }
 
+/** The game turn shown on the turn tracker. It goes up by one once every player still in the game
+ * has had their upkeep; when the storm has passed it stays on the last turn played. */
+export function gameTurn(game: MaelstromGame): number {
+  if (phase(game) === "over") return lastTurn(game)?.round ?? 1;
+  return currentRound(game);
+}
+
+export type TurnMark = "done" | "now" | "waiting";
+
+/** Each player still in, in turn order, and where they are in this game turn. */
+export function turnProgress(game: MaelstromGame): { seat: number; mark: TurnMark }[] {
+  const turn = gameTurn(game);
+  const now = phase(game) === "over" ? null : activeSeat(game);
+  return live(game).map((seat) => ({
+    seat,
+    mark:
+      seat === now
+        ? "now"
+        : game.turns.some((t) => t.round === turn && t.seat === seat)
+          ? "done"
+          : "waiting",
+  }));
+}
+
 /** Mana the seat entered at the start of its most recent turn. */
 export function lastMana(game: MaelstromGame, seat: number): number | null {
   for (let i = game.turns.length - 1; i >= 0; i--)
