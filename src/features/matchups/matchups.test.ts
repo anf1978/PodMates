@@ -7,7 +7,8 @@ import { mount, type MatchupPorts } from "./index";
 import {
   addRecent,
   filterDecks,
-  gauntletOpponents,
+  gauntletOrder,
+  nextGauntlet,
   groupCounts,
   initialState,
   methodShares,
@@ -158,11 +159,12 @@ describe("Matchup Lab state", () => {
     ]);
   });
 
-  it("builds a gauntlet from suggestions, podmates, then colour-sharing precons", () => {
+  it("orders gauntlet opponents: suggestions, podmates, colour-sharing precons, curated", () => {
     const mine = option("m", "mine", "Mine", { colors: "G", list: "mine" });
-    const field = gauntletOpponents(
+    const order = gauntletOrder(
       mine,
       [
+        option("c", "curated", "Curated"),
         option("p1", "precon", "Blue", { colors: "U" }),
         option("p2", "precon", "Green", { colors: "G" }),
         option("x", "podmate", "Pal"),
@@ -171,7 +173,29 @@ describe("Matchup Lab state", () => {
       ],
       ["s"],
     );
-    expect(field.map((d) => d.id)).toEqual(["s", "x", "p2", "p1"]);
+    expect(order.map((d) => d.id)).toEqual(["s", "x", "p2", "p1", "c"]);
+  });
+
+  it("brings six new opponents each press, then starts a new cycle without the last six", () => {
+    const mine = option("m", "mine", "Mine", { list: "mine" });
+    const field = Array.from({ length: 15 }, (_, i) =>
+      option(`p${String(i).padStart(2, "0")}`, "precon"),
+    );
+    const ids = (r: { field: DeckOption[] }) => r.field.map((d) => d.id);
+    const r1 = nextGauntlet(mine, field, [], null);
+    const r2 = nextGauntlet(mine, field, [], r1.history);
+    const r3 = nextGauntlet(mine, field, [], r2.history);
+    expect(ids(r1)).toEqual(["p00", "p01", "p02", "p03", "p04", "p05"]);
+    expect(ids(r2)).toEqual(["p06", "p07", "p08", "p09", "p10", "p11"]);
+    // Three fresh, then three from earlier rounds (never the six just played).
+    expect(ids(r3)).toEqual(["p12", "p13", "p14", "p00", "p01", "p02"]);
+    expect(r3.history.round).toBe(3);
+    const r4 = nextGauntlet(mine, field, [], r3.history);
+    expect(ids(r4).some((id) => r3.history.last.includes(id))).toBe(false);
+    expect(ids(r4)).toHaveLength(6);
+    // Another deck starts its own cycle.
+    const other = option("o", "mine", "Other", { list: "other" });
+    expect(ids(nextGauntlet(other, field, [], r4.history))).toEqual(ids(r1));
   });
 });
 
@@ -307,10 +331,19 @@ describe("Matchup Lab panel", () => {
     await feature.refresh();
     area.querySelector<HTMLButtonElement>("#muGauntletBtn")!.click();
     await finish();
-    expect(area.querySelector(".mu-gauntlet .mu-section-title")?.textContent).toMatch(/of 2/);
+    expect(area.querySelector(".mu-gauntlet .mu-section-title")?.textContent).toMatch(
+      /Gauntlet 1: .* of 2/,
+    );
     expect(area.querySelectorAll(".mu-gauntlet .mu-run-row").length).toBe(2);
+    expect(area.querySelector("#muGauntletBtn")?.textContent).toContain("next 6");
     area.querySelector<HTMLButtonElement>(".mu-gauntlet .mu-run-row")!.click();
     expect(area.querySelector(".mu-result")).not.toBeNull();
+    // A second press still runs (only two opponents exist, so they come round again).
+    area.querySelector<HTMLButtonElement>("#muGauntletBtn")!.click();
+    await finish();
+    expect(area.querySelector(".mu-gauntlet .mu-section-title")?.textContent).toMatch(
+      /Gauntlet 2:/,
+    );
     feature.destroy();
   });
 

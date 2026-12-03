@@ -9,7 +9,7 @@ import { render } from "../../ui/html";
 import { openDeckPicker } from "./picker";
 import {
   addRecent,
-  gauntletOpponents,
+  nextGauntlet,
   initialState,
   sortGauntlet,
   withDecks,
@@ -180,10 +180,15 @@ export function mount(panel: HTMLElement, ports: MatchupPorts): MatchupsFeature 
     gauntlet() {
       const mine = deck(state.mine, state.mineId);
       if (!mine || state.progress) return;
-      const field = gauntletOpponents(mine, state.opponents, state.suggested);
+      const { field, history } = nextGauntlet(
+        mine,
+        state.opponents,
+        state.suggested,
+        state.gauntletHistory,
+      );
       if (!field.length) return;
       const run = ++generation;
-      state = { ...state, message: null, current: null, gauntlet: null };
+      state = { ...state, message: null, current: null, gauntlet: null, gauntletHistory: history };
       (async () => {
         const entries: MatchupEntry[] = [];
         for (const [i, opponent] of field.entries()) {
@@ -217,6 +222,7 @@ export function mount(panel: HTMLElement, ports: MatchupPorts): MatchupsFeature 
         suggested: [],
         current: null,
         gauntlet: null,
+        gauntletHistory: null,
         message: null,
       };
       draw();

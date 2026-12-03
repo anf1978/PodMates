@@ -134,12 +134,17 @@ function entryRow(entry: MatchupEntry, actions: ResultActions, showMine: boolean
 
 export function gauntletView(
   entries: readonly MatchupEntry[],
+  round: number,
   actions: ResultActions,
 ): TemplateResult {
   const wins = entries.filter((e) => e.result.sides[0].winRate > e.result.sides[1].winRate).length;
   return html`<section class="mu-gauntlet">
-    <h3 class="mu-section-title">${`Gauntlet: favoured in ${wins} of ${entries.length}`}</h3>
-    <p class="mu-muted">${"Toughest first. Tap a matchup for the full result."}</p>
+    <h3 class="mu-section-title">
+      ${`Gauntlet ${round}: favoured in ${wins} of ${entries.length}`}
+    </h3>
+    <p class="mu-muted">
+      ${"Toughest first. Tap a matchup for the full result, or run the Gauntlet again for six new opponents."}
+    </p>
     <ul class="mu-runs">
       ${entries.map((e) => entryRow(e, actions, false))}
     </ul>

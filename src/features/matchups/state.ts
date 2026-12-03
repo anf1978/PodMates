@@ -90,6 +90,8 @@ export interface MatchupState {
   current: MatchupEntry | null;
   /** The last gauntlet, toughest opponent first. */
   gauntlet: MatchupEntry[] | null;
+  /** Which opponents your deck's gauntlets have used, so each press brings a fresh six. */
+  gauntletHistory: GauntletHistory | null;
   /** This visit's single matchups (not gauntlet runs), newest first (at most RECENT_MAX). */
   recent: MatchupEntry[];
   message: string | null;
@@ -109,6 +111,7 @@ export const initialState = (): MatchupState => ({
   progress: null,
   current: null,
   gauntlet: null,
+  gauntletHistory: null,
   recent: [],
   message: null,
 });
@@ -270,25 +273,75 @@ export function addRecent(recent: readonly MatchupEntry[], entry: MatchupEntry):
   return [entry, ...recent.filter((e) => !same(e))].slice(0, RECENT_MAX);
 }
 
-/** The gauntlet's opponents: the suggestions, then podmates' decks, then precons sharing the most
- * colours with yours, up to GAUNTLET_SIZE and never your own deck. */
-export function gauntletOpponents(
+/** Every possible gauntlet opponent, best first: the suggestions, then podmates' decks, then precons
+ * sharing the most colours with yours, then curated decks; never your own list. */
+export function gauntletOrder(
   mine: DeckOption,
   opponents: readonly DeckOption[],
   suggested: readonly string[],
 ): DeckOption[] {
   const out: DeckOption[] = [];
   const add = (d: DeckOption | undefined) => {
-    if (d && out.length < GAUNTLET_SIZE && !out.includes(d) && d.list !== mine.list) out.push(d);
+    if (d && !out.includes(d) && d.list !== mine.list) out.push(d);
   };
   for (const id of suggested) add(opponents.find((d) => d.id === id));
-  for (const d of opponents.filter((o) => o.group === "podmate").slice(0, 3)) add(d);
+  for (const d of opponents.filter((o) => o.group === "podmate")) add(d);
   const shared = (d: DeckOption) => [...d.colors].filter((c) => mine.colors.includes(c)).length;
-  const precons = opponents
-    .filter((o) => o.group === "precon")
-    .sort((a, b) => shared(b) - shared(a) || byLabel(a, b));
-  for (const d of precons) add(d);
+  const byColours = (group: DeckGroup) =>
+    opponents
+      .filter((o) => o.group === group)
+      .sort((a, b) => shared(b) - shared(a) || byLabel(a, b));
+  for (const d of byColours("precon")) add(d);
+  for (const d of byColours("curated")) add(d);
   return out;
+}
+
+/** Which gauntlet rounds a deck has played: the opponents faced since the cycle began and the last round. */
+export interface GauntletHistory {
+  mineId: string;
+  round: number;
+  faced: string[];
+  last: string[];
+}
+
+/** The next GAUNTLET_SIZE opponents: ones not faced yet in this cycle, best first. When every opponent has
+ * been faced the cycle starts again, leaving out the round just played where possible (a pool too small
+ * for that repeats it rather than playing nothing). */
+export function nextGauntlet(
+  mine: DeckOption,
+  opponents: readonly DeckOption[],
+  suggested: readonly string[],
+  history: GauntletHistory | null,
+): { field: DeckOption[]; history: GauntletHistory } {
+  const order = gauntletOrder(mine, opponents, suggested);
+  const past = history && history.mineId === mine.id ? history : null;
+  let faced = new Set(past?.faced ?? []);
+  const last = new Set(past?.last ?? []);
+  let fresh = order.filter((d) => !faced.has(d.id));
+  if (!fresh.length) {
+    faced = new Set();
+    fresh = order.filter((d) => !last.has(d.id));
+  }
+  const field = fresh.slice(0, GAUNTLET_SIZE);
+  for (const d of order) {
+    if (field.length >= GAUNTLET_SIZE) break;
+    if (!field.includes(d) && !last.has(d.id)) field.push(d);
+  }
+  // Too few opponents to avoid a repeat: play the last ones again rather than nothing.
+  for (const d of order) {
+    if (field.length >= GAUNTLET_SIZE) break;
+    if (!field.includes(d)) field.push(d);
+  }
+  const ids = field.map((d) => d.id);
+  return {
+    field,
+    history: {
+      mineId: mine.id,
+      round: (past?.round ?? 0) + 1,
+      faced: [...faced, ...ids],
+      last: ids,
+    },
+  };
 }
 
 /** Gauntlet results, toughest opponent (your lowest win rate) first. */

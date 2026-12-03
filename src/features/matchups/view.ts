@@ -106,7 +106,11 @@ export function panelView(state: MatchupState, actions: MatchupActions): Templat
                 ?disabled=${busy || !mine}
                 @click=${actions.gauntlet}
               >
-                ${`Gauntlet: ${GAUNTLET_SIZE} opponents`}
+                ${
+                  state.gauntletHistory && mine && state.gauntletHistory.mineId === mine.id
+                    ? `Gauntlet: next ${GAUNTLET_SIZE}`
+                    : `Gauntlet: ${GAUNTLET_SIZE} opponents`
+                }
               </button>
               ${
                 (mine || opp || state.current || state.gauntlet) && !busy
@@ -122,7 +126,7 @@ export function panelView(state: MatchupState, actions: MatchupActions): Templat
               }
             </div>
             <p class="mu-hint">
-              ${"400 games per matchup, about a second each. The Gauntlet runs your deck against suggested opponents."}
+              ${"400 games per matchup, about a second each. The Gauntlet runs your deck against six suggested opponents; press it again for six more."}
             </p>`
         : nothing
     }
@@ -148,7 +152,11 @@ export function panelView(state: MatchupState, actions: MatchupActions): Templat
         : nothing
     }
     ${!busy && state.current ? resultView(state.current) : nothing}
-    ${!busy && state.gauntlet ? gauntletView(state.gauntlet, actions) : nothing}
+    ${
+      !busy && state.gauntlet
+        ? gauntletView(state.gauntlet, state.gauntletHistory?.round ?? 1, actions)
+        : nothing
+    }
     ${state.recent.length > 1 ? recentView(state.recent, actions) : nothing}
     <details class="mu-about">
       <summary>${"How does this work?"}</summary>
