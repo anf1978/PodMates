@@ -9,6 +9,7 @@ import type { TemplateResult } from "../../../ui/html.ts";
 import { bracketTemplate, type BracketAgg } from "./bracket.ts";
 import { archetypeMatchTemplate, tableFeelTemplate, winConditionTemplate } from "./callouts.ts";
 import { notFoundTemplate } from "./notices.ts";
+import { radarTemplate, tierOf } from "./radar.ts";
 
 function paint(template: TemplateResult): HTMLElement {
   const host = document.createElement("div");
@@ -149,5 +150,59 @@ describe("not found", () => {
     );
     expect(host.querySelector("summary")?.textContent).toBe("2 cards not found");
     expect(host.querySelector("img")).toBeNull();
+  });
+});
+
+describe("radar and Spark seal", () => {
+  const input = (spark: number, sparkPct: number) => ({
+    scores: { speed: 6.2, consistency: 7, versatility: 5.5, disruption: 3.8, powerLevel: 3.4 },
+    commandSpark: spark,
+    tierDiscrepancy: null,
+    withImpact: false,
+    boxWidth: 390,
+    textZoom: 1,
+    axisPercentile: (key: string) => (key === "consistency" ? 83 : key === "speed" ? 50 : 4),
+    sparkPercentile: () => sparkPct,
+    referenceSummary: () => "224 decks",
+  });
+
+  it("bands the Spark percentile into the three looks", () => {
+    expect([tierOf(null), tierOf(39), tierOf(40), tierOf(79), tierOf(80)]).toEqual([
+      "verdant",
+      "verdant",
+      "gilded",
+      "gilded",
+      "storm",
+    ]);
+  });
+
+  it("dresses the radar, Spark seal and score bars without changing the numbers", () => {
+    const host = paint(radarTemplate(input(4.8, 61)));
+    expect(host.querySelector("svg.radar")?.getAttribute("class")).toBe("radar radar-tier-gilded");
+    const seal = host.querySelector(".command-spark")!;
+    expect(seal.classList.contains("spark-tier-gilded")).toBe(true);
+    expect(seal.querySelector(".num")?.textContent).toBe("4.8");
+    expect(seal.querySelector(".num")?.getAttribute("data-count")).toBe("4.8");
+    expect(seal.querySelector(".spark-arc-fill")?.getAttribute("stroke-dasharray")).toBe("61 100");
+    expect(seal.querySelectorAll(".spark-studs i")).toHaveLength(4);
+    expect(seal.querySelector(".spark-percentile")?.textContent).toContain("61st percentile");
+    const bars = [...host.querySelectorAll<HTMLElement>(".score-bar")];
+    expect(bars.map((b) => b.className.split(" ")[1])).toEqual([
+      "score-bar-gilded",
+      "score-bar-storm",
+      "score-bar-verdant",
+      "score-bar-verdant",
+      "score-bar-verdant",
+    ]);
+    expect(bars.map((b) => b.querySelector("i")!.style.width)).toEqual([
+      "62%",
+      "70%",
+      "55%",
+      "38%",
+      "34%",
+    ]);
+    // A verdant seal has no studs; a storm seal does.
+    expect(paint(radarTemplate(input(2, 10))).querySelectorAll(".spark-studs")).toHaveLength(0);
+    expect(paint(radarTemplate(input(8, 95))).querySelector(".spark-tier-storm")).not.toBeNull();
   });
 });

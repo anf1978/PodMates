@@ -1,0 +1,447 @@
+/* Deck Chart storm effects (072). The radar, the Spark seal and the score bars take one of three
+ * looks from the deck's Spark percentile (radar.ts `tierOf`):
+ *   verdant (below the 40th), gilded (40th to 80th) and the storm (80th and up).
+ * Persistent effects: the outer ring's chasing colours, the strongest axis's crystal and the
+ * seal's turning ring. Entrances run only under `#chartArea.dc-reveal`, which render.ts sets
+ * for a new chart (not for a redraw after a resize). Reduced motion stops every animation. */
+@property --dc-spin {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.radar-tier-verdant,
+.spark-tier-verdant,
+.score-bar-verdant {
+  --dc-tier: var(--leaf);
+}
+.radar-tier-gilded,
+.spark-tier-gilded,
+.score-bar-gilded {
+  --dc-tier: var(--gold-bright);
+}
+.radar-tier-storm,
+.spark-tier-storm,
+.score-bar-storm {
+  --dc-tier: var(--cyan);
+}
+
+/* ---------- The radar ---------- */
+.radar .grid-ring-outer {
+  stroke: color-mix(in srgb, var(--dc-tier, var(--gold)) 45%, transparent);
+  stroke-width: 1.5;
+}
+.radar .ring-flow {
+  fill: none;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 0.14 0.86;
+  opacity: 0.5;
+  animation: dc-ring-flow 12s linear infinite;
+}
+.radar .ring-flow-1 {
+  stroke: var(--cyan);
+}
+.radar .ring-flow-2 {
+  stroke: var(--wine-bright);
+  animation-delay: -4s;
+}
+.radar .ring-flow-3 {
+  stroke: var(--gold-bright);
+  animation-delay: -8s;
+}
+.radar-tier-gilded .ring-flow {
+  opacity: 0.75;
+}
+.radar-tier-storm .ring-flow {
+  opacity: 1;
+  animation-duration: 7s;
+}
+.radar-tier-storm .ring-flow-1 {
+  animation-delay: -2.33s;
+}
+.radar-tier-storm .ring-flow-3 {
+  animation-delay: -4.67s;
+}
+.radar-tier-storm .grid-ring-outer {
+  animation: dc-ring-pulse 3s ease-in-out infinite;
+}
+
+.radar .deck-shape {
+  fill: color-mix(in srgb, var(--dc-tier) 20%, transparent);
+  stroke: var(--dc-tier);
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--dc-tier) 45%, transparent));
+}
+.radar-tier-storm .deck-shape {
+  filter: drop-shadow(0 0 10px color-mix(in srgb, var(--cyan) 65%, transparent));
+}
+.radar .axis-label-top {
+  fill: var(--gold-bright);
+  filter: drop-shadow(0 0 4px rgba(var(--gold-rgb), 0.55));
+}
+
+/* The strongest axis's crystal. */
+.radar .deck-crystal polygon {
+  fill: var(--dc-tier);
+  stroke: var(--text-primary);
+  stroke-width: 1.2;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: dc-twinkle 2.4s ease-in-out infinite;
+}
+.radar .deck-crystal .deck-crystal-facet {
+  fill: var(--text-primary);
+  stroke: none;
+  opacity: 0.45;
+}
+.radar .deck-point-top {
+  opacity: 0;
+}
+
+/* ---------- The Spark seal ---------- */
+#chartArea .command-spark {
+  position: relative;
+  flex-direction: row;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 18px 10px 12px;
+  text-align: left;
+  border-color: color-mix(in srgb, var(--dc-tier) 55%, transparent);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--dc-tier) 18%, transparent);
+}
+#chartArea .spark-tier-gilded {
+  border: 3px double var(--gold);
+}
+#chartArea .spark-tier-storm {
+  animation: dc-seal-pulse 3s ease-in-out infinite;
+}
+.spark-dial {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  border: 3px solid transparent;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, var(--bg-panel-raised) 62%, var(--bg-main)) padding-box,
+    conic-gradient(
+        from var(--dc-spin),
+        var(--cyan),
+        var(--wine-bright),
+        var(--gold-bright),
+        var(--cyan-dim),
+        var(--cyan)
+      )
+      border-box;
+  animation: dc-spin 8s linear infinite;
+}
+.spark-tier-storm .spark-dial {
+  animation-duration: 4s;
+}
+.spark-arc {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+.spark-arc circle {
+  fill: none;
+  stroke-width: 4;
+}
+.spark-arc-track {
+  stroke: var(--line);
+}
+.spark-arc-fill {
+  stroke: var(--dc-tier);
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 3px var(--dc-tier));
+}
+#chartArea .command-spark .num {
+  position: relative;
+  font-size: 24px;
+  color: var(--text-primary);
+  text-shadow: 0 0 10px color-mix(in srgb, var(--dc-tier) 70%, transparent);
+}
+#chartArea .command-spark .spark-main {
+  align-items: center;
+}
+#chartArea .command-spark .spark-percentile {
+  margin-top: 4px;
+}
+.spark-shock {
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  border: 2px solid var(--dc-tier);
+  opacity: 0;
+  pointer-events: none;
+}
+.spark-studs i {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  background: linear-gradient(135deg, var(--gold-bright), var(--bronze));
+  transform: rotate(45deg);
+}
+.spark-tier-storm .spark-studs i {
+  background: linear-gradient(135deg, var(--text-primary), var(--cyan) 50%, var(--cyan-dim));
+  box-shadow: 0 0 6px var(--cyan);
+}
+.spark-studs i:nth-child(1) {
+  top: -5px;
+  left: -5px;
+}
+.spark-studs i:nth-child(2) {
+  top: -5px;
+  right: -5px;
+}
+.spark-studs i:nth-child(3) {
+  bottom: -5px;
+  left: -5px;
+}
+.spark-studs i:nth-child(4) {
+  bottom: -5px;
+  right: -5px;
+}
+
+/* ---------- The score list ---------- */
+#chartArea .chart-scores .score-bar {
+  grid-column: 1 / -1;
+  height: 4px;
+  margin: -2px 0 4px;
+  border-radius: 2px;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--line) 70%, transparent);
+}
+.score-bar i {
+  display: block;
+  height: 100%;
+  border-radius: 2px;
+  background: var(--dc-tier);
+  box-shadow: 0 0 6px var(--dc-tier);
+  transform-origin: left center;
+}
+
+/* Count-ups (src/ui/count-up.ts): the real number stays under the counting one, its glyphs hidden
+ * with the fill colour, so its colour (and an accessibility check's contrast reading) is kept. */
+.dc-counting {
+  position: relative;
+  -webkit-text-fill-color: transparent;
+  text-shadow: none !important;
+}
+.dc-counting::after {
+  content: attr(data-shown);
+  position: absolute;
+  inset: 0;
+  color: var(--gold-bright);
+  -webkit-text-fill-color: currentColor;
+  text-align: inherit;
+}
+.command-spark .num.dc-counting::after {
+  color: var(--text-primary);
+  text-align: center;
+}
+
+/* ---------- Entrances for a new chart ---------- */
+.dc-reveal .deck-shape {
+  transform-box: view-box;
+  transform-origin: 50% 50%;
+  animation:
+    dc-grow 0.9s cubic-bezier(0.2, 1.3, 0.4, 1) both,
+    dc-trace 1.1s ease-out 0.1s both;
+}
+.dc-reveal .deck-point {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: dc-pop 0.45s cubic-bezier(0.2, 1.6, 0.4, 1) both;
+}
+/* Text only moves into place, it never fades: the text is readable (and checkable) at once. */
+.dc-reveal .axis-value {
+  animation: dc-rise 0.5s ease-out both;
+}
+.dc-reveal .score-bar i {
+  animation: dc-bar 0.8s cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+.dc-reveal .axis-n0 {
+  animation-delay: 0.6s;
+}
+.dc-reveal .axis-n1 {
+  animation-delay: 0.72s;
+}
+.dc-reveal .axis-n2 {
+  animation-delay: 0.84s;
+}
+.dc-reveal .axis-n3 {
+  animation-delay: 0.96s;
+}
+.dc-reveal .axis-n4 {
+  animation-delay: 1.08s;
+}
+.dc-reveal .score-bar.axis-n0 i {
+  animation-delay: 0.3s;
+}
+.dc-reveal .score-bar.axis-n1 i {
+  animation-delay: 0.42s;
+}
+.dc-reveal .score-bar.axis-n2 i {
+  animation-delay: 0.54s;
+}
+.dc-reveal .score-bar.axis-n3 i {
+  animation-delay: 0.66s;
+}
+.dc-reveal .score-bar.axis-n4 i {
+  animation-delay: 0.78s;
+}
+/* The crystal only fades: its position is a transform attribute that CSS must not override. */
+.dc-reveal .deck-crystal {
+  animation: dc-appear 0.5s ease-out 1.3s both;
+}
+.dc-reveal .spark-arc-fill {
+  animation: dc-arc 1.2s ease-out 0.3s both;
+}
+.dc-reveal .spark-shock {
+  animation: dc-shock 0.9s ease-out 1.1s;
+}
+.dc-reveal .rs-disc-badge {
+  position: relative;
+  overflow: hidden;
+}
+.dc-reveal .rs-disc-badge::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    transparent 35%,
+    color-mix(in srgb, var(--text-primary) 35%, transparent),
+    transparent 65%
+  );
+  transform: translateX(-120%);
+  animation: dc-glint 0.9s ease-in-out 1.5s both;
+  pointer-events: none;
+}
+
+/* ---------- Result panels: a gilded corner and a gentle rise when opened ---------- */
+#resultsSection .panel:has(details.panel-collapsible[open])::after {
+  width: 18px;
+  height: 18px;
+  border-color: var(--gold-bright);
+  opacity: 1;
+  filter: drop-shadow(0 0 4px rgba(var(--gold-rgb), 0.6));
+}
+#resultsSection .panel:has(details.panel-collapsible[open])::before {
+  border-color: rgba(var(--gold-rgb), 0.42);
+}
+#resultsSection details.panel-collapsible[open] > :not(summary) {
+  animation: dc-rise 0.4s ease-out both;
+}
+
+@keyframes dc-ring-flow {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes dc-ring-pulse {
+  50% {
+    stroke-opacity: 0.4;
+  }
+}
+@keyframes dc-spin {
+  to {
+    --dc-spin: 360deg;
+  }
+}
+@keyframes dc-twinkle {
+  50% {
+    transform: scale(1.18);
+    filter: drop-shadow(0 0 5px var(--dc-tier));
+  }
+}
+@keyframes dc-seal-pulse {
+  50% {
+    box-shadow: 0 0 22px color-mix(in srgb, var(--cyan) 40%, transparent);
+  }
+}
+@keyframes dc-grow {
+  from {
+    transform: scale(0);
+  }
+}
+@keyframes dc-trace {
+  from {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    fill-opacity: 0;
+  }
+  70% {
+    fill-opacity: 0.4;
+  }
+  to {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes dc-pop {
+  from {
+    opacity: 0;
+    transform: scale(0);
+  }
+}
+@keyframes dc-appear {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes dc-rise {
+  from {
+    transform: translateY(8px);
+  }
+}
+@keyframes dc-bar {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes dc-arc {
+  from {
+    stroke-dasharray: 0 100;
+  }
+}
+@keyframes dc-shock {
+  0% {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.6);
+  }
+}
+@keyframes dc-glint {
+  to {
+    transform: translateX(120%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .radar .ring-flow,
+  .radar .grid-ring-outer,
+  .radar .deck-crystal polygon,
+  #chartArea .command-spark,
+  .spark-dial,
+  .dc-reveal *,
+  .dc-reveal .rs-disc-badge::after,
+  #resultsSection details.panel-collapsible[open] > :not(summary) {
+    animation: none !important;
+  }
+  .spark-shock,
+  .dc-reveal .rs-disc-badge::after {
+    display: none;
+  }
+}

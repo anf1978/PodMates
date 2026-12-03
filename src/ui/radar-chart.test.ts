@@ -4,10 +4,10 @@ import { radarChartSvg, type RadarChartInput } from "./radar-chart.ts";
 
 const AXES = [
   { key: "speed", label: "Speed" },
-  { key: "consistency", label: "Consistency" },
-  { key: "versatility", label: "Versatility" },
-  { key: "disruption", label: "Disruption" },
-  { key: "powerLevel", label: "Power Level" },
+  { key: "consistency", label: "Consistency", short: "Consist." },
+  { key: "versatility", label: "Versatility", short: "Versat." },
+  { key: "disruption", label: "Disruption", short: "Disrupt." },
+  { key: "powerLevel", label: "Power Level", short: "Power" },
 ];
 const SCORES = { speed: 6.2, consistency: 7.45, versatility: 5, disruption: 0, powerLevel: 9.9 };
 
@@ -69,6 +69,42 @@ describe("radarChartSvg", () => {
   it("leaves the numbers to the plain list when text is enlarged on a narrow screen", () => {
     expect(texts(chart({ boxWidth: 320, textZoom: 1.3 }), "axis-value")).toEqual([]);
     expect(texts(chart({ boxWidth: 560, textZoom: 1.3 }), "axis-value")).toHaveLength(5);
+  });
+
+  it("dresses the chart in its tier, rings the outer edge and crowns the strongest axis", () => {
+    const svg = chart({ tier: "storm" });
+    expect(svg.getAttribute("class")).toBe("radar radar-tier-storm");
+    expect(svg.querySelectorAll("polygon.grid-ring-outer")).toHaveLength(1);
+    expect(svg.querySelectorAll("polygon.ring-flow")).toHaveLength(3);
+    // Power Level (9.9) is the strongest axis: its label glows and its point wears the crystal.
+    expect(svg.querySelector(".axis-label-top")?.textContent).toBe("Power Level ⓘ");
+    const top = svg.querySelector("circle.deck-point-top")!;
+    expect(top.classList.contains("axis-n4")).toBe(true);
+    expect(svg.querySelector(".deck-crystal")?.getAttribute("transform")).toBe(
+      `translate(${top.getAttribute("cx")} ${top.getAttribute("cy")})`,
+    );
+    expect(chart().getAttribute("class")).toBe("radar");
+  });
+
+  it("draws a bigger shape on phones, with short labels and the percentiles left to the list", () => {
+    const reach = (svg: Element) => {
+      // Speed (6.2) points straight up from the centre.
+      const speed = svg.querySelector("circle.deck-point")!;
+      return (280 - Number(speed.getAttribute("cy"))) / 0.62;
+    };
+    expect(reach(chart({ boxWidth: 390 }))).toBeGreaterThan(160);
+    expect(reach(chart({ boxWidth: 320 }))).toBeGreaterThan(135);
+    expect(reach(chart({ boxWidth: 320 }))).toBeLessThanOrEqual(165);
+    const narrow = chart({ boxWidth: 390 });
+    expect(texts(narrow, "axis-label")).toEqual([
+      "Speed ⓘ",
+      "Consist. ⓘ",
+      "Versat. ⓘ",
+      "Disrupt. ⓘ",
+      "Power ⓘ",
+    ]);
+    expect(texts(narrow, "axis-percentile")).toEqual([]);
+    expect(texts(narrow, "axis-value")).toHaveLength(5);
   });
 
   it("keeps the exact desktop markup", () => {

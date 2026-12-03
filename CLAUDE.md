@@ -79,7 +79,8 @@ branch without a terminal. Details: `docs/deploy.md`.
     `deck-editing`, `card-art`, `scryfall`, `price-data`, `trade-ledger`, `safe-url` and `pwa` (bounded SW
     registration; Workbox config is in `vite.config.js`; `scripts/sw-kill-switch.js` is the emergency replacement).
 - `src/ui/` — shared primitives: `html.ts` (lit-html), modal, `tad-modal.ts` overlays, confirm, info dialog, toast,
-  status, tooltip, tabs, radar, mana symbols, card search list, decks table, sticky Close.
+  status, tooltip, tabs, radar, mana symbols, card search list, decks table, sticky Close, count-up (numbers that
+  count up into view).
 - `src/styles/` — `tokens.css` (CSS variables) and `base.css`.
 - `src/features/<name>/` — one folder per user-facing area: `index.ts` (mount + ports), `state.ts`, `view.ts` /
   `panels/`, `<name>.css`, `*.test.ts`. Features: `deck-chart`, `deck-form`, `try-a-deck`, `export`, `scan-cards`,

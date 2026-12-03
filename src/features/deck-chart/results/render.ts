@@ -16,6 +16,7 @@ import {
   sparkPercentile,
   type SampleDeck,
 } from "../../../services/reference-data.ts";
+import { countUpsIn, replayClass } from "../../../ui/count-up.ts";
 import { nothing, render } from "../../../ui/html.ts";
 import type { TemplateResult } from "../../../ui/html.ts";
 import { archetypeMatchTemplate, tableFeelTemplate, winConditionTemplate } from "./callouts.ts";
@@ -44,11 +45,15 @@ export function renderTableFeel(tableFeel: TableFeel, deckCraft: SpiritBand | nu
 
 type ChartAgg = NonNullable<CurrentChart["agg"]>;
 
+let stopCountUps = (): void => {};
+
 export function renderChart(
   scores: AxisScores,
   commandSpark: number,
   agg: ChartAgg | null,
   tierDiscrepancy: SparkDiscrepancy | null,
+  /** Play the entrance (chart-vfx.css) and count-ups: a new chart, not a redraw for a resize. */
+  reveal = true,
 ): void {
   updateChart({ agg: agg || null, scores: scores || null, commandSpark });
   const area = document.getElementById("chartArea");
@@ -70,6 +75,13 @@ export function renderChart(
       referenceSummary,
     }),
   );
+  stopCountUps();
+  if (area) {
+    if (reveal) {
+      replayClass(area, "dc-reveal");
+      stopCountUps = countUpsIn(area, "dc-counting");
+    } else area.classList.remove("dc-reveal");
+  }
   if (agg) emit("chart:radar", agg);
 }
 
@@ -80,7 +92,7 @@ export function bindChartRedraw(): void {
   const redo = () => {
     const { scores, agg, commandSpark, tierDiscrepancy } = currentChart();
     try {
-      if (scores && agg) renderChart(scores, commandSpark as number, agg, tierDiscrepancy);
+      if (scores && agg) renderChart(scores, commandSpark as number, agg, tierDiscrepancy, false);
     } catch {
       /* the chart stays as it was */
     }

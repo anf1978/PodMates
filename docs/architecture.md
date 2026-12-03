@@ -290,7 +290,11 @@ Synergy panel inserts it with a commented `trustedHtml`. The explainers own the 
 `[data-go-key-pieces]`, `[data-explain]` and `[data-gc-card]` clicks; the page-wide card/type delegate
 (`src/app/card-clicks.ts`, registered first) skips them so the old precedence holds. `deck-chart/index.ts` binds Chart Deck; `run-analysis.ts` reads the form, analyses the list
 and paints every panel, and `results/` (`results.css`, prefix `rs-`, scoped to each panel's id) renders Win
-Condition, Closest Match, Table Vibe, the radar area, Bracket, the not-found box and the legality dialog. The
+Condition, Closest Match, Table Vibe, the radar area, Bracket, the not-found box and the legality dialog.
+`results/chart-vfx.css` (`072`) dresses the radar, Spark seal and score bars in a tier from the Spark percentile
+(`tierOf()`: verdant, gilded, storm); `renderChart()` replays the entrance and count-ups (`src/ui/count-up.ts`) only
+for a new chart, not a redraw. On phones `src/ui/radar-chart.ts` uses short axis names, leaves percentiles to the
+score list and grows the shape into the freed room. The
 deck being charted lives in `src/services/current-chart.ts` for Impact, export, the type galleries and the
 explainers; the commander portraits and Impact caption follow the typed `chart:commanders` / `chart:radar`
 events. The shared read-only dialog is `src/ui/info-modal.ts`; `try-a-deck` (`tad-`) — all library browsing/navigation; `export` (`export-`) —
@@ -551,7 +555,7 @@ fixed tier colours are tokens and only dynamic seat colours remain inline styles
 retain the original geometry, including the mini radar's containing-block height, without the
 invalid legacy `height="auto"` attribute. Dismissed/replaced details ignore late dataset completions.
 `vfx.ts` and `comparison-vfx.css` (`069`) add the storm effects: a Table Alignment frame per balance
-(calm, gilded, storm), number count-ups (drawn from `data-shown`, never touching lit's text), the Archmage badge on
+(calm, gilded, storm), number count-ups (`src/ui/count-up.ts`, drawn from `data-shown`, never touching lit's text), the Archmage badge on
 the top deck, dealt-in mini cards and traced radars; `reveal()` replays them per battle and reduced motion stops them.
 `comparison.modules.spec.ts` exercises the real six-deck sample renderer, all panels, deck detail and mode
 restoration; Ledger's real tab/sign-in/reopen flow runs without authenticated RPCs. Authenticated

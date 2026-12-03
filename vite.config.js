@@ -39,6 +39,7 @@ export default defineConfig({
           "./src/features/deck-chart/deck-chart.css",
           "./src/features/deck-chart/report.css",
           "./src/features/deck-chart/results/results.css",
+          "./src/features/deck-chart/results/chart-vfx.css",
           "./src/ui/tad-modal.css",
           "./src/ui/card-search.css",
           "./src/ui/decks-table.css",
