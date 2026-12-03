@@ -232,7 +232,7 @@ gzip bytes and the eager Spellbook is another 377,778; caching cannot make that 
 The script prints the measured total and exact gap on every run. Meeting §10 requires a separately agreed
 card/Spellbook payload or loading redesign, not an unexplained relaxed definition of "initial".
 
-**Headroom (2026-12-03, after `074`):** code is 746,689 of 750,000 gzip bytes, about 3.3 KB left. The owner
+**Headroom (2026-12-03, after `074`):** code is 746,768 of 750,000 gzip bytes, about 3.3 KB left. The owner
 chose to keep the limit for now and asked to be reminded before further feature or visual work. Raising the
 interim code limit is a decision for them; trimming (shared CSS for the storm effects, fewer layers) is the
 alternative.

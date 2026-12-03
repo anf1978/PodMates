@@ -5,6 +5,8 @@
 // heading. Styles: collapse-footer.css.
 
 const FOOT_CLASS = "panel-collapse-foot";
+/** The footer's top margin in collapse-footer.css. */
+const FOOT_MARGIN = 18;
 
 function footerOf(details: HTMLDetailsElement): HTMLButtonElement {
   const last = details.lastElementChild;
@@ -31,7 +33,10 @@ function footerOf(details: HTMLDetailsElement): HTMLButtonElement {
 function update(details: HTMLDetailsElement): void {
   if (!details.open) return;
   const footer = footerOf(details);
-  footer.hidden = details.getBoundingClientRect().height <= window.innerHeight;
+  // Measure without the footer, so showing it can't change the answer (and flip it back).
+  const own = footer.hidden ? 0 : footer.getBoundingClientRect().height + FOOT_MARGIN;
+  const hidden = details.getBoundingClientRect().height - own <= window.innerHeight;
+  if (footer.hidden !== hidden) footer.hidden = hidden;
 }
 
 const isPanel = (node: unknown): node is HTMLDetailsElement =>
@@ -42,7 +47,10 @@ export function installCollapseFooters(root: Document = document): () => void {
   const resize =
     typeof ResizeObserver === "function"
       ? new ResizeObserver((entries) => {
-          for (const entry of entries) if (isPanel(entry.target)) update(entry.target);
+          // Next frame: showing the footer resizes the panel being observed, and doing that inside
+          // the callback raises "ResizeObserver loop completed with undelivered notifications".
+          const panels = entries.map((entry) => entry.target).filter(isPanel);
+          requestAnimationFrame(() => panels.forEach(update));
         })
       : null;
   const watch = (details: HTMLDetailsElement): void => {

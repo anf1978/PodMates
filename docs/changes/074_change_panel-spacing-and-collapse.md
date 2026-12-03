@@ -30,7 +30,9 @@ Date: 2026-12-03
 - `src/ui/collapse-footer.ts` (new), installed from `main.ts`:
   - It listens for `toggle` in the capture phase, so it covers panels that features render later.
   - It appends one `button.panel-collapse-foot` to an open panel and hides it while the panel fits the screen.
-  - It re-checks on a ResizeObserver and on window resize.
+  - It re-checks on a ResizeObserver (in the next animation frame, because showing the footer resizes the observed
+    panel and doing that inside the callback raises a "ResizeObserver loop" error) and on window resize.
+  - It measures the panel without the footer, so showing the footer can't flip the answer back.
 - `src/ui/collapse-footer.css` (new): a `<link>` in `index.html` and an entry in the `vite.config.js` stylesheet loop.
   It resets the site's bevelled button look (clip-path, gradient, shadow).
 
@@ -44,7 +46,7 @@ Date: 2026-12-03
 
 ## Risks and rollback
 
-- The button adds about 1.3 KB of gzip code and CSS: the code budget is now 746,689 of 750,000 bytes (`docs/deploy.md`).
+- The button adds about 1.3 KB of gzip code and CSS: the code budget is now 746,768 of 750,000 bytes (`docs/deploy.md`).
 - Roll back with `git revert`.
 
 ## Follow-ups
