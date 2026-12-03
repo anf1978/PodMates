@@ -89,6 +89,7 @@ The Deck Chart results take on the look of the Mana Maelstrom and the charted de
   - the desktop snapshot was updated: classes and elements only, no coordinates changed.
 - `results.test.ts`: the tier bands; the seal (number, `data-count`, arc length, studs) and the bars (tier per axis,
   widths).
+- `smoke.spec.ts` looks for the radar as `svg.radar`, since the Spark arc is a second SVG in the chart area.
 - `npm run check`.
 - Checked by eye in Chromium at 320, 390 and 430px and on desktop: mid-entrance, settled, the count-up and an opened
   panel.

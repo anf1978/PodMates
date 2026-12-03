@@ -4,7 +4,7 @@ import { test, expect } from "./offline";
 async function expectAnalysis(page: Page) {
   await expect(page.getByRole("heading", { name: /Deck Profile$/ })).toBeVisible();
   const chart = page.locator("#chartArea");
-  await expect(chart.locator("svg")).toBeVisible();
+  await expect(chart.locator("svg.radar")).toBeVisible();
   await expect(chart.locator("svg polygon.deck-shape")).toBeVisible();
   await expect(chart.locator("svg .deck-point")).toHaveCount(5);
   await expect(chart.locator("svg .axis-label")).toHaveText([
