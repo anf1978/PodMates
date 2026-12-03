@@ -208,6 +208,9 @@ p, r, pm, rt, pw, tg, x, ly, ob, bt`), matching `build-card-db.mjs`. Use its acc
   `vite.config.js`'s stylesheet loop.
 - Close overlays with `closeTryADeckModal()` / `closeModal(el)`, not `el.remove()`; set width via
   `modalStyle`, not `style.cssText`.
+- **The code budget is nearly full** (745,373 of 750,000 gzip bytes after `072`; see `docs/deploy.md`). Before
+  adding visible features or effects, tell the human how much headroom is left and that further work will need
+  trimming (for example shared CSS, or lighter effects) or an agreed higher limit. The human asked to be reminded.
 - **New user-facing features get a first-use tip** in `src/features/tutorials/tips.ts` (short, plain text). Tips key
   on markup (a dialog heading class or an id), and a test fails if that class or id disappears, so renaming a
   heading means updating its tip.

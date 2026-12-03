@@ -232,6 +232,11 @@ gzip bytes and the eager Spellbook is another 377,778; caching cannot make that 
 The script prints the measured total and exact gap on every run. Meeting §10 requires a separately agreed
 card/Spellbook payload or loading redesign, not an unexplained relaxed definition of "initial".
 
+**Headroom (2026-12-03, after `072`):** code is 745,373 of 750,000 gzip bytes, about 4.6 KB left. The owner
+chose to keep the limit for now and asked to be reminded before further feature or visual work. Raising the
+interim code limit is a decision for them; trimming (shared CSS for the storm effects, fewer layers) is the
+alternative.
+
 The PWA e2e reports first-install and update gzip response-body bytes with a gzip/ETag local server.
 First install includes icons, shell precaching and duplicate initial uncontrolled requests; it is larger
 than the budget's JS/CSS + boot-data metric. A code-change test builds a genuinely changed `main` chunk
