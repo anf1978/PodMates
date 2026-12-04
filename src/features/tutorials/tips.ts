@@ -141,6 +141,12 @@ export const TIPS: readonly Tip[] = [
     text: "Enter the first player's mana and tap Summon the Boon. Play the Boon like a triggered ability. At the end of each turn, enter the next player's mana and their Boon appears.",
   },
   {
+    id: "tip-maelstrom-lasting",
+    when: "#mmLasting",
+    title: "Still in effect",
+    text: "Boons that last until a player's next turn stay listed here until they wear off.",
+  },
+  {
     id: "tip-comparison",
     when: "#podRankArea",
     title: "Pod Comparison",

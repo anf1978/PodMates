@@ -16,7 +16,7 @@ import {
   type Turn,
 } from "./state";
 import { AXIS_LABEL, TIER_LABEL } from "./tiers";
-import { logView, tableView } from "./game-log";
+import { lastingView, logView, tableView } from "./game-log";
 import { turnTrackerView } from "./turn-tracker";
 
 export interface ViewActions {
@@ -312,7 +312,7 @@ export function maelstromView(game: MaelstromGame, s: ViewState, a: ViewActions)
   return html`<button class="tad-close" id="tadCloseBtn" @click=${a.close}>Close ×</button>
     <h2 class="mm-title">Mana Maelstrom</h2>
     <p class="mm-sub">${game.title || "This battle"}</p>
-    ${turnTrackerView(game)} ${body}
+    ${turnTrackerView(game)} ${p === "over" ? nothing : lastingView(game)} ${body}
     ${
       p === "setup"
         ? nothing

@@ -288,3 +288,24 @@ button.mm-end {
   width: 100%;
   margin-top: 14px;
 }
+/* Boons from earlier turns still in effect (lasting.ts), under the turn tracker. */
+.mm-lasting {
+  margin: 0 0 14px;
+  padding: 8px 12px;
+  border: 1px solid var(--cyan-dim);
+  border-radius: 10px;
+}
+.mm-lasting ul {
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.mm-lasting li {
+  margin: 6px 0 0;
+  font-size: 13px;
+}
+.mm-lasting small,
+.mm-lasting span {
+  display: block;
+  color: var(--text-soft);
+}

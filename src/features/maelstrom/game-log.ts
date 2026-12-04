@@ -1,8 +1,10 @@
-// Mana Maelstrom's lower panels: the players still in the game and the Storm log.
+// Mana Maelstrom's panels: Boons still in effect, the players still in the game and the Storm log.
 import { boonById } from "../../data/maelstrom-boons";
-import { html, type TemplateResult } from "../../ui/html";
+import { html, nothing, type TemplateResult } from "../../ui/html";
+import { textParts } from "./dice";
 import type { DrawnBoon } from "./draw";
 import { phase, seatLabel, type MaelstromGame, type Turn } from "./state";
+import { lastingEffects, type LastingEnd } from "./lasting";
 import { TIER_LABEL } from "./tiers";
 import type { ViewActions } from "./view";
 
@@ -52,4 +54,34 @@ export function tableView(game: MaelstromGame, a: ViewActions): TemplateResult {
         </label>`,
     )}
   </details>`;
+}
+
+const ENDS: Record<LastingEnd, string> = {
+  next: "until their next turn",
+  through: "through their next turn",
+};
+
+/** Boons from earlier turns still in effect, always on view under the turn tracker. */
+export function lastingView(game: MaelstromGame): TemplateResult | typeof nothing {
+  const effects = lastingEffects(game);
+  if (!effects.length) return nothing;
+  return html`<section class="mm-lasting" id="mmLasting">
+    <p class="mm-kicker">Still in effect</p>
+    <ul>
+      ${effects.map((e) => {
+        const boon = boonById(e.id)!;
+        return html`<li>
+          <strong>${boon.name}</strong>
+          <small
+            >${`${seatLabel(game, e.seat)} · ${ENDS[e.end]}${e.ifChosen ? " · if chosen" : ""}`}</small
+          >
+          <span
+            >${textParts(boon.text).map((part) =>
+              typeof part === "string" ? part : html`<b class="mm-die">${part.die}</b>`,
+            )}</span
+          >
+        </li>`;
+      })}
+    </ul>
+  </section>`;
 }

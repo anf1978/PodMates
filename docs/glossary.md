@@ -11,6 +11,7 @@ These describe current behaviour, not promises about the refactored architecture
 | Gathering               | A scheduled game night with invitations, RSVPs, seats, table formations and live/end states.                                    |
 | Mana Maelstrom          | In-game catch-up feature for a charted Gathering battle: a Boon at each player's upkeep, sized by how far they trail.           |
 | Boon                    | A Mana Maelstrom effect written like card text; Lesser, Generous or Extravagant. It goes on the stack as a triggered ability.   |
+| Still in effect         | Mana Maelstrom Boons from earlier turns that last until (or through) their player's next turn, listed under the tracker.        |
 | Archmage                | The opponent a Boon measures against or targets: the strongest deck (Spark) or the one with the most mana last upkeep.          |
 | Game turn               | A Mana Maelstrom round: it goes up by one once every player still in the game has ended their turn.                             |
 | Chronicle               | A pod's saved match record: results, notes, lessons and feedback; the UI also calls these Chronicles & Stories.                 |

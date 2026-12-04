@@ -69,7 +69,7 @@ export function phase(game: MaelstromGame): Phase {
 }
 
 /** The player's turn is still going: their Boon is on the stack, or they haven't tapped End turn. */
-const inProgress = (turn: Turn | undefined): boolean =>
+export const inProgress = (turn: Turn | undefined): boolean =>
   turn?.outcome === "stack" || turn?.ended === false;
 
 /** The seat whose upkeep or turn it is (or whose Boon is on the stack). */
