@@ -250,13 +250,6 @@ button.mm-step {
   font-weight: 700;
   color: var(--cyan);
 }
-.mm-actions {
-  display: flex;
-  gap: 8px;
-}
-.mm-actions button {
-  flex: 1;
-}
 button.mm-small {
   width: 100%;
   margin-top: 8px;
@@ -294,9 +287,4 @@ button.mm-small {
 button.mm-end {
   width: 100%;
   margin-top: 14px;
-}
-/* A countered Boon stays on screen for the player's turn, greyed out. */
-.mm-stack-countered > .mm-boon {
-  opacity: 0.5;
-  filter: grayscale(0.7);
 }

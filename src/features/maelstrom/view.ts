@@ -26,7 +26,6 @@ export interface ViewActions {
   mana(value: number): void;
   summon(): void;
   eyeRoll(d100: number): void;
-  settle(outcome: "resolved" | "countered"): void;
   undo(): void;
   /** Ends the turn and summons the next player's Boon with the mana entered. */
   passTurn(): void;
@@ -237,14 +236,12 @@ function boonCard(
 }
 
 function stackView(game: MaelstromGame, turn: Turn, s: ViewState, a: ViewActions): TemplateResult {
-  const mythic = !!boonById(turn.boon.id)?.mythic;
   const awaiting = !!turn.boon.awaitingRoll;
   let d100 = 0;
-  const settled = turn.outcome !== "stack";
   const who = seatLabel(game, turn.seat);
-  return html`<section class=${`mm-stack mm-stack-${turn.outcome}`}>
+  return html`<section class="mm-stack">
     <p class="mm-kicker">
-      ${settled ? `${who}'s turn · ${turn.mana} mana` : `${who}'s upkeep · ${turn.mana} mana`}
+      ${awaiting ? `${who}'s upkeep · ${turn.mana} mana` : `${who}'s turn · ${turn.mana} mana`}
     </p>
     <p class="mm-reading">${readingText(turn)}</p>
     ${boonCard(game, turn, turn.boon)}
@@ -275,29 +272,21 @@ function stackView(game: MaelstromGame, turn: Turn, s: ViewState, a: ViewActions
               </button>
             </div>
           </div>`
-        : nothing
+        : turnEnd(game, who, s, a)
     }
-    ${settled ? turnEnd(game, who, turn, s, a) : stackActions(turn, mythic, awaiting, a)}
+    <button type="button" id="mmUndoBtn" class="ghost mm-small" @click=${a.undo}>
+      Wrong mana? Take the Boon back
+    </button>
   </section>`;
 }
 
-/** After the Boon settles, the player takes their turn. Ending it takes the next player's mana
- * and summons their Boon in the same tap. */
-function turnEnd(
-  game: MaelstromGame,
-  who: string,
-  turn: Turn,
-  s: ViewState,
-  a: ViewActions,
-): TemplateResult {
+/** The Boon is dealt and the table plays it (and any counter) for real. Ending the turn takes the
+ * next player's mana and summons their Boon in the same tap. */
+function turnEnd(game: MaelstromGame, who: string, s: ViewState, a: ViewActions): TemplateResult {
   const next = nextSeat(game);
   const nextName = next === null ? "" : seatLabel(game, next);
   return html`<p class="mm-stack-note">
-      ${
-        turn.outcome === "countered"
-          ? "The Boon was countered. Play your turn, then pass to the next player."
-          : "The Boon resolved. Play your turn, then pass to the next player."
-      }
+      Put the Boon on the stack and play your turn, then pass to the next player.
     </p>
     ${
       next === null
@@ -309,47 +298,6 @@ function turnEnd(
             </button>
           </div>`
     }`;
-}
-
-function stackActions(
-  turn: Turn,
-  mythic: boolean,
-  awaiting: boolean,
-  a: ViewActions,
-): TemplateResult {
-  return html`<p class="mm-stack-note">
-      ${
-        mythic
-          ? "The Boon is on the stack. When every player passes priority, it resolves."
-          : "The Boon is on the stack. When every player passes priority, it resolves. Anything that counters an ability (like Stifle) can counter it."
-      }
-    </p>
-    <div class="mm-actions">
-      <button
-        type="button"
-        id="mmResolveBtn"
-        class="mm-primary"
-        ?disabled=${awaiting}
-        @click=${() => a.settle("resolved")}
-      >
-        Resolve
-      </button>
-      ${
-        mythic
-          ? nothing
-          : html`<button
-              type="button"
-              id="mmCounterBtn"
-              class="ghost"
-              @click=${() => a.settle("countered")}
-            >
-              Countered
-            </button>`
-      }
-    </div>
-    <button type="button" id="mmUndoBtn" class="ghost mm-small" @click=${a.undo}>
-      Wrong mana? Take the Boon back
-    </button>`;
 }
 
 export function maelstromView(game: MaelstromGame, s: ViewState, a: ViewActions): TemplateResult {

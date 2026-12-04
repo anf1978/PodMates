@@ -60,3 +60,5 @@ None.
 ## Related
 
 `065` (Mana Maelstrom), `067` (the Storm Surge d20 this removes), `071` (End turn, now merged with the next Summon).
+
+Later changes: 079

@@ -22,7 +22,6 @@ import {
   passTurn,
   phase,
   saveGame,
-  settle,
   start,
   summon,
   toggleOut,
@@ -190,15 +189,13 @@ describe("drawing Boons", () => {
 describe("game", () => {
   const decks = [deck("Ana", 7), deck("Ben", 4.5), deck("Cy", 5.5)];
 
-  it("cycles upkeeps, puts each Boon on the stack and counts rounds", () => {
+  it("cycles upkeeps, deals each Boon and counts rounds", () => {
     let game = start(newGame("g1", "Friday", decks));
     const rng = seeded(3);
     expect(phase(game)).toBe("upkeep");
     expect(activeSeat(game)).toBe(0);
     game = summon(game, 5, rng);
-    expect(phase(game)).toBe("stack");
-    game = settle(game, "resolved");
-    // Ana plays her turn; Ben's upkeep comes up only when she ends it.
+    // The Boon is dealt (the table plays the stack); Ben's upkeep comes up only when Ana ends her turn.
     expect(phase(game)).toBe("turn");
     expect(activeSeat(game)).toBe(0);
     expect(summon(game, 1, rng)).toBe(game);
@@ -210,7 +207,7 @@ describe("game", () => {
     expect(game.turns[1].reading.sparkLeader).toBe(0);
     game = undo(game);
     expect(game.turns).toHaveLength(1);
-    game = endTurn(settle(summon(game, 1, rng), "resolved"));
+    game = endTurn(summon(game, 1, rng));
     game = toggleOut(game, 2);
     expect(activeSeat(game)).toBe(0);
     expect(currentRound(game)).toBe(2);
@@ -219,16 +216,15 @@ describe("game", () => {
   it("counts a game turn once every player still in has ended theirs", () => {
     const rng = seeded(4);
     const marks = (g: ReturnType<typeof start>) => turnProgress(g).map((p) => p.mark);
-    const play = (g: ReturnType<typeof start>, outcome: "resolved" | "countered" = "resolved") =>
-      endTurn(settle(summon(g, 3, rng), outcome));
+    const play = (g: ReturnType<typeof start>) => endTurn(summon(g, 3, rng));
     let game = start(newGame("g4", "", decks));
     expect(gameTurn(game)).toBe(1);
     expect(marks(game)).toEqual(["now", "waiting", "waiting"]);
     game = play(game);
     expect(marks(game)).toEqual(["done", "now", "waiting"]);
-    game = play(game, "countered");
-    // Cy's Boon resolves, but the game turn holds until Cy ends their turn.
-    game = settle(summon(game, 3, rng), "resolved");
+    game = play(game);
+    // Cy's Boon is dealt, but the game turn holds until Cy ends their turn.
+    game = summon(game, 3, rng);
     expect(gameTurn(game)).toBe(1);
     expect(marks(game)).toEqual(["done", "done", "now"]);
     game = endTurn(game);
@@ -240,7 +236,7 @@ describe("game", () => {
     expect(gameTurn(game)).toBe(3);
     expect(turnProgress(game).map((p) => p.seat)).toEqual([0, 1]);
     // Leaving during your own turn ends it.
-    game = settle(summon(game, 3, rng), "resolved");
+    game = summon(game, 3, rng);
     game = toggleOut(game, 0);
     expect(game.turns.at(-1)?.ended).toBe(true);
     // When the storm passes, the tracker keeps the last turn played and nobody is up (Ben never
@@ -249,7 +245,7 @@ describe("game", () => {
     expect(gameTurn(game)).toBe(3);
     expect(marks(game)).toEqual(["waiting"]);
     // A game saved before End turn existed (no "ended") counts its turns as ended.
-    const mid = settle(summon(start(newGame("g6", "", decks)), 3, rng), "resolved");
+    const mid = summon(start(newGame("g6", "", decks)), 3, rng);
     expect(phase(mid)).toBe("turn");
     const saved = { ...mid.turns[0] };
     delete saved.ended;
@@ -259,16 +255,6 @@ describe("game", () => {
     expect(host.querySelector(".mm-turn-label")?.textContent).toBe("Final turn 3");
     render(turnTrackerView(newGame("g5", "", decks)), host);
     expect(host.querySelector("#mmTurnTracker")).toBeNull();
-  });
-
-  it("can't counter a mythic Boon", () => {
-    const game = summon(start(newGame("g1", "", decks)), 0, seeded(5));
-    const as = (id: string) => ({
-      ...game,
-      turns: [{ ...game.turns[0], boon: { id } }],
-    });
-    expect(settle(as("X43"), "countered").turns[0].outcome).toBe("stack");
-    expect(settle(as("X1"), "countered").turns[0].outcome).toBe("countered");
   });
 
   it("the Boon's tier is the tier the table reads", () => {
@@ -283,32 +269,38 @@ describe("game", () => {
     expect(nextSeat(game)).toBe(0);
     game = summon(game, 5, rng);
     expect(nextSeat(game)).toBe(1);
-    // Only once the Boon has settled and the player is taking their turn.
-    expect(passTurn(game, 2, rng)).toBe(game);
-    game = settle(game, "resolved");
+    // Not before a turn has started.
+    expect(passTurn(start(newGame("g8", "", decks)), 2, rng).turns).toHaveLength(0);
     game = passTurn(game, 2, rng);
     expect(game.turns[0].ended).toBe(true);
-    expect(game.turns[1]).toMatchObject({ seat: 1, mana: 2, outcome: "stack", ended: false });
-    expect(phase(game)).toBe("stack");
+    expect(game.turns[1]).toMatchObject({ seat: 1, mana: 2, outcome: "resolved", ended: false });
+    expect(phase(game)).toBe("turn");
     expect(nextSeat(game)).toBe(2);
     // Taking the Boon back leaves Ben at his upkeep.
     game = undo(game);
     expect(phase(game)).toBe("upkeep");
     expect(activeSeat(game)).toBe(1);
     // A player who has left is skipped.
-    game = settle(summon(game, 2, rng), "resolved");
+    game = summon(game, 2, rng);
     game = toggleOut(game, 2);
     expect(nextSeat(game)).toBe(0);
     expect(passTurn(game, 6, rng).turns.at(-1)).toMatchObject({ seat: 0, round: 2, mana: 6 });
   });
 
-  it("Eye of the Storm resolves only after its d100 is entered", () => {
+  it("Eye of the Storm holds the turn until its d100 is entered", () => {
     const base = summon(start(newGame("g1", "", decks)), 0, seeded(5));
-    const eye = { ...base, turns: [{ ...base.turns[0], boon: { id: "X50", awaitingRoll: true } }] };
-    expect(settle(eye, "resolved").turns[0].outcome).toBe("stack");
+    const eye = {
+      ...base,
+      turns: [
+        { ...base.turns[0], outcome: "stack" as const, boon: { id: "X50", awaitingRoll: true } },
+      ],
+    };
+    expect(phase(eye)).toBe("stack");
+    expect(passTurn(eye, 3, seeded(6))).toBe(eye);
     const rolled = enterEyeRoll(eye, 30, seeded(6));
     expect(rolled.turns[0].boon.extras).toHaveLength(2);
-    expect(settle(rolled, "resolved").turns[0].outcome).toBe("resolved");
+    expect(rolled.turns[0].outcome).toBe("resolved");
+    expect(phase(rolled)).toBe("turn");
   });
 
   it("restores a saved game only for the same decks", () => {
@@ -355,7 +347,8 @@ describe("screens", () => {
     click("mmSummonBtn");
     expect(document.querySelector(".mm-boon-name")?.textContent).toBeTruthy();
     expect(document.querySelector(".mm-boon-text")?.textContent).not.toContain("{d");
-    click("mmResolveBtn");
+    expect(document.querySelector("#mmResolveBtn")).toBeNull();
+    expect(document.querySelector("#mmCounterBtn")).toBeNull();
     expect(document.querySelector(".mm-kicker")?.textContent?.trim()).toMatch(/^Ana's turn/);
     expect(document.querySelector("#mmEndTurnBtn")?.textContent?.trim()).toBe(
       "End Ana's turn · Summon Ben's Boon",
@@ -367,11 +360,15 @@ describe("screens", () => {
     click("mmEndTurnBtn");
     // Ben's Boon is summoned straight away, with no upkeep screen in between.
     expect(document.querySelector(".mm-player")).toBeNull();
-    expect(document.querySelector(".mm-kicker")?.textContent?.trim()).toBe("Ben's upkeep · 0 mana");
-    expect(document.querySelector("#mmResolveBtn")).not.toBeNull();
+    expect(document.querySelector(".mm-kicker")?.textContent?.trim()).toBe("Ben's turn · 0 mana");
+    expect(document.querySelector("#mmEndTurnBtn")?.textContent?.trim()).toBe(
+      "End Ben's turn · Summon Ana's Boon",
+    );
+    click("mmUndoBtn");
+    expect(document.querySelector(".mm-player")?.textContent).toBe("Ben");
     expect(document.querySelector(".mm-turn-label")?.textContent).toBe("Game turn 1");
     expect(document.querySelectorAll(".mm-pip-done")).toHaveLength(1);
-    expect(document.querySelector(".mm-log summary")?.textContent).toBe("Storm log (2)");
+    expect(document.querySelector(".mm-log summary")?.textContent).toBe("Storm log (1)");
   });
 
   it("gives each tier its own frame, and names the Archmage", () => {
@@ -392,7 +389,6 @@ describe("screens", () => {
             mana: noop,
             summon: noop,
             eyeRoll: noop,
-            settle: noop,
             undo: noop,
             toggleOut: noop,
             passTurn: noop,

@@ -6,10 +6,11 @@ import { phase, seatLabel, type MaelstromGame, type Turn } from "./state";
 import { TIER_LABEL } from "./tiers";
 import type { ViewActions } from "./view";
 
+// Boons are dealt "resolved"; the table plays any counter for real. "countered" is from older games.
 const OUTCOME: Record<Turn["outcome"], string> = {
-  stack: "on the stack",
-  resolved: "resolved",
-  countered: "countered",
+  stack: " (waiting for the d100)",
+  resolved: "",
+  countered: " (countered)",
 };
 
 export function logView(game: MaelstromGame): TemplateResult {
@@ -25,7 +26,7 @@ export function logView(game: MaelstromGame): TemplateResult {
               .map(
                 (t) =>
                   html`<li class=${`mm-log-${t.outcome}`}>
-                    ${`Turn ${t.round} · ${seatLabel(game, t.seat)} · ${TIER_LABEL[t.tier]} · ${name(t.boon)} (${OUTCOME[t.outcome]})`}
+                    ${`Turn ${t.round} · ${seatLabel(game, t.seat)} · ${TIER_LABEL[t.tier]} · ${name(t.boon)}${OUTCOME[t.outcome]}`}
                   </li>`,
               )}
           </ol>`

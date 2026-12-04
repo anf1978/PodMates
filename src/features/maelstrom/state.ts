@@ -14,6 +14,8 @@ export interface MaelstromDeck {
   color?: string;
 }
 
+/** "stack" only while Eye of the Storm waits for its d100; every other Boon is dealt "resolved".
+ * "countered" comes from games saved when the app tracked counters. */
 export type Outcome = "stack" | "resolved" | "countered";
 
 export interface Turn {
@@ -24,7 +26,7 @@ export interface Turn {
   tier: BoonTier;
   boon: DrawnBoon;
   outcome: Outcome;
-  /** False while the player is still taking their turn, after their Boon has settled. Games
+  /** False while the player is still taking their turn, after their Boon is dealt. Games
    * saved before the End turn button have no value here, which counts as ended. */
   ended?: boolean;
 }
@@ -161,7 +163,7 @@ export function summon(game: MaelstromGame, mana: number, rng: Rng): MaelstromGa
     reading,
     tier,
     boon,
-    outcome: "stack",
+    outcome: boon.awaitingRoll ? "stack" : "resolved",
     ended: false,
   };
   return { ...game, turns: [...game.turns, turn] };
@@ -170,22 +172,15 @@ export function summon(game: MaelstromGame, mana: number, rng: Rng): MaelstromGa
 const seen = (game: MaelstromGame, seat: number): Set<string> =>
   new Set(game.turns.filter((t) => t.seat === seat).flatMap((t) => boonIds(t.boon)));
 
-/** Eye of the Storm on the stack: the player enters their real d100 and its Boons are drawn. */
+/** Eye of the Storm: the player enters their real d100 and its Boons are drawn. */
 export function enterEyeRoll(game: MaelstromGame, d100: number, rng: Rng): MaelstromGame {
   const last = lastTurn(game);
   if (last?.outcome !== "stack" || !last.boon.awaitingRoll) return game;
   const boon = eyeOfTheStorm(last.boon, d100, last.reading.favoured, seen(game, last.seat), rng);
-  return { ...game, turns: [...game.turns.slice(0, -1), { ...last, boon }] };
-}
-
-/** Resolves or counters the Boon on the stack. Mythic Boons can't be countered, and Eye of the
- * Storm resolves only once its d100 is in. */
-export function settle(game: MaelstromGame, outcome: "resolved" | "countered"): MaelstromGame {
-  const last = lastTurn(game);
-  if (!last || last.outcome !== "stack") return game;
-  if (outcome === "resolved" && last.boon.awaitingRoll) return game;
-  if (outcome === "countered" && boonById(last.boon.id)?.mythic) return game;
-  return { ...game, turns: [...game.turns.slice(0, -1), { ...last, outcome }] };
+  return {
+    ...game,
+    turns: [...game.turns.slice(0, -1), { ...last, boon, outcome: "resolved" }],
+  };
 }
 
 /** The player has finished their turn: the next player's upkeep comes up. */
@@ -201,9 +196,9 @@ export function passTurn(game: MaelstromGame, mana: number, rng: Rng): Maelstrom
   return summon(endTurn(game), mana, rng);
 }
 
-/** Takes the Boon back off the stack, for a mistyped mana count. */
+/** Takes the player's Boon back while their turn is still going, for a mistyped mana count. */
 export function undo(game: MaelstromGame): MaelstromGame {
-  return lastTurn(game)?.outcome === "stack" ? { ...game, turns: game.turns.slice(0, -1) } : game;
+  return inProgress(lastTurn(game)) ? { ...game, turns: game.turns.slice(0, -1) } : game;
 }
 
 export function toggleOut(game: MaelstromGame, seat: number): MaelstromGame {

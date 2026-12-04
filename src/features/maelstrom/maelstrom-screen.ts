@@ -14,7 +14,6 @@ import {
   passTurn,
   phase,
   saveGame,
-  settle,
   start,
   summon,
   toggleOut,
@@ -76,7 +75,6 @@ export function openMaelstrom(
         },
         summon: () => update(summon(game, ui.mana, rng)),
         eyeRoll: (d100) => update(enterEyeRoll(game, d100, rng)),
-        settle: (outcome) => update(settle(game, outcome)),
         undo: () => {
           const last = game.turns[game.turns.length - 1];
           update(undo(game));

@@ -403,8 +403,9 @@ charted decks from `src/app/battle.ts`, whose `onBattleChange()` re-renders the 
 shell's `#maelstromLaunchArea`. No Firestore, no engine changes. `boon-frames.css` draws a distinct frame and entrance per tier
 (verdant, gilded, storm; `068`), still under `prefers-reduced-motion`.
 `turn-tracker.ts`/`.css` (`070`) show the game turn (`gameTurn()`, up by one once every player still in has
-ended their turn) and a pip per player (`turnProgress()`). After a Boon settles the game is in the `turn` phase
-until the player ends it. Ending a turn takes the next player's mana (`nextSeat()`) and summons their Boon in one
+ended their turn) and a pip per player (`turnProgress()`). A Boon is dealt straight into the `turn` phase (the
+table plays the stack and any counter itself, `079`; only Eye of the Storm waits in `stack` for its d100) until the
+player ends it. Ending a turn takes the next player's mana (`nextSeat()`) and summons their Boon in one
 tap (`passTurn()`, `078`); only the first upkeep (or one after a take-back) has its own screen. `game-log.ts` holds
 the player list and Storm log.
 
