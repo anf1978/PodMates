@@ -60,7 +60,7 @@ what this player just entered.
 | Points   | 0   | 1   | 2   | 3   |
 
 **Tier** from the total: **0–1 Lesser · 2–3 Generous · 4–6 Extravagant.** Then the player rolls a **d20 Storm
-Surge**: a natural 20 raises the tier one step. In the first round, before others have entered mana, only the deck
+Surge**: a natural 20 raises the tier one step (removed in `078`). In the first round, before others have entered mana, only the deck
 gap counts.
 
 **Which Boon.** Within a tier, the deck's stats also steer the draw. Maelstrom finds the axis where this deck trails

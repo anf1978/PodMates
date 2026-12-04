@@ -3,7 +3,7 @@
 import { boonById, type BoonTier } from "../../data/maelstrom-boons";
 import type { Rng } from "./dice";
 import { drawBoon, eyeOfTheStorm, type DrawnBoon } from "./draw";
-import { readTier, surgeTier, type Axis, type TierReading } from "./tiers";
+import { readTier, type Axis, type TierReading } from "./tiers";
 
 export interface MaelstromDeck {
   name: string;
@@ -20,8 +20,6 @@ export interface Turn {
   seat: number;
   round: number;
   mana: number;
-  /** The Storm Surge: 20 when the player rolled a natural 20 on their real d20 (raises the tier). */
-  surge: number;
   reading: TierReading;
   tier: BoonTier;
   boon: DrawnBoon;
@@ -114,6 +112,17 @@ export function turnProgress(game: MaelstromGame): { seat: number; mark: TurnMar
   }));
 }
 
+/** The seat whose mana is entered next: the player at their upkeep, or, while a player's Boon is
+ * on the stack or they take their turn, the next player still in. */
+export function nextSeat(game: MaelstromGame): number | null {
+  const p = phase(game);
+  if (p === "upkeep") return activeSeat(game);
+  const last = lastTurn(game);
+  if ((p !== "stack" && p !== "turn") || !last) return null;
+  const seats = live(game).filter((s) => s !== last.seat);
+  return seats.find((s) => s > last.seat) ?? seats[0] ?? null;
+}
+
 /** Mana the seat entered at the start of its most recent turn. */
 export function lastMana(game: MaelstromGame, seat: number): number | null {
   for (let i = game.turns.length - 1; i >= 0; i--)
@@ -133,13 +142,8 @@ export const start = (game: MaelstromGame): MaelstromGame => ({ ...game, started
 
 const boonIds = (boon: DrawnBoon): string[] => [boon.id, ...(boon.extras ?? []).flatMap(boonIds)];
 
-/** Enters the active player's mana and Storm Surge, and draws their Boon onto the stack. */
-export function summon(
-  game: MaelstromGame,
-  mana: number,
-  natural20: boolean,
-  rng: Rng,
-): MaelstromGame {
+/** Enters the active player's mana and draws their Boon onto the stack. */
+export function summon(game: MaelstromGame, mana: number, rng: Rng): MaelstromGame {
   const seat = activeSeat(game);
   if (phase(game) !== "upkeep" || seat === null) return game;
   const amount = Math.max(0, Math.min(MANA_MAX, Math.round(mana) || 0));
@@ -148,14 +152,12 @@ export function summon(
     .filter((s) => s !== seat)
     .map((s) => ({ seat: s, ...game.seats[s], lastMana: lastMana(game, s) }));
   const reading = readTier({ seat, ...me }, amount, opponents);
-  const surge = natural20 ? 20 : 0;
-  const tier = surgeTier(reading.tier, surge);
+  const tier = reading.tier;
   const boon = drawBoon(tier, reading.favoured, seen(game, seat), rng);
   const turn: Turn = {
     seat,
     round: currentRound(game),
     mana: amount,
-    surge,
     reading,
     tier,
     boon,
@@ -191,6 +193,12 @@ export function endTurn(game: MaelstromGame): MaelstromGame {
   const last = lastTurn(game);
   if (phase(game) !== "turn" || !last) return game;
   return { ...game, turns: [...game.turns.slice(0, -1), { ...last, ended: true }] };
+}
+
+/** Ends the player's turn and, with the next player's mana, puts their Boon on the stack. */
+export function passTurn(game: MaelstromGame, mana: number, rng: Rng): MaelstromGame {
+  if (phase(game) !== "turn") return game;
+  return summon(endTurn(game), mana, rng);
 }
 
 /** Takes the Boon back off the stack, for a mistyped mana count. */

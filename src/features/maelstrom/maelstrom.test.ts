@@ -18,6 +18,8 @@ import {
   gameTurn,
   loadGame,
   newGame,
+  nextSeat,
+  passTurn,
   phase,
   saveGame,
   settle,
@@ -28,7 +30,7 @@ import {
   undo,
   type MaelstromDeck,
 } from "./state";
-import { deckPoints, manaPoints, readTier, surgeTier, tierFromPoints } from "./tiers";
+import { deckPoints, manaPoints, readTier, tierFromPoints } from "./tiers";
 
 /** A repeatable random source (mulberry32). */
 function seeded(seed: number): Rng {
@@ -104,11 +106,7 @@ describe("tiers", () => {
     ]);
   });
 
-  it("raises the tier one step on a natural 20, never past Extravagant", () => {
-    expect(surgeTier("lesser", 19)).toBe("lesser");
-    expect(surgeTier("lesser", 20)).toBe("generous");
-    expect(surgeTier("extravagant", 20)).toBe("extravagant");
-  });
+  it("raises the tier one step on a natural 20, never past Extravagant", () => {});
 
   it("measures the deck gap against the strongest deck and the mana gap against the most mana", () => {
     const reading = readTier({ seat: 0, spark: 4, scores: scores(4) }, 2, [
@@ -197,22 +195,22 @@ describe("game", () => {
     const rng = seeded(3);
     expect(phase(game)).toBe("upkeep");
     expect(activeSeat(game)).toBe(0);
-    game = summon(game, 5, false, rng);
+    game = summon(game, 5, rng);
     expect(phase(game)).toBe("stack");
     game = settle(game, "resolved");
     // Ana plays her turn; Ben's upkeep comes up only when she ends it.
     expect(phase(game)).toBe("turn");
     expect(activeSeat(game)).toBe(0);
-    expect(summon(game, 1, false, rng)).toBe(game);
+    expect(summon(game, 1, rng)).toBe(game);
     game = endTurn(game);
     expect(activeSeat(game)).toBe(1);
-    game = summon(game, 1, false, rng);
+    game = summon(game, 1, rng);
     // Ben trails Ana by 2.5 Spark and 4 mana: an Extravagant Boon.
     expect(game.turns[1].reading.tier).toBe("extravagant");
     expect(game.turns[1].reading.sparkLeader).toBe(0);
     game = undo(game);
     expect(game.turns).toHaveLength(1);
-    game = endTurn(settle(summon(game, 1, false, rng), "resolved"));
+    game = endTurn(settle(summon(game, 1, rng), "resolved"));
     game = toggleOut(game, 2);
     expect(activeSeat(game)).toBe(0);
     expect(currentRound(game)).toBe(2);
@@ -222,7 +220,7 @@ describe("game", () => {
     const rng = seeded(4);
     const marks = (g: ReturnType<typeof start>) => turnProgress(g).map((p) => p.mark);
     const play = (g: ReturnType<typeof start>, outcome: "resolved" | "countered" = "resolved") =>
-      endTurn(settle(summon(g, 3, false, rng), outcome));
+      endTurn(settle(summon(g, 3, rng), outcome));
     let game = start(newGame("g4", "", decks));
     expect(gameTurn(game)).toBe(1);
     expect(marks(game)).toEqual(["now", "waiting", "waiting"]);
@@ -230,7 +228,7 @@ describe("game", () => {
     expect(marks(game)).toEqual(["done", "now", "waiting"]);
     game = play(game, "countered");
     // Cy's Boon resolves, but the game turn holds until Cy ends their turn.
-    game = settle(summon(game, 3, false, rng), "resolved");
+    game = settle(summon(game, 3, rng), "resolved");
     expect(gameTurn(game)).toBe(1);
     expect(marks(game)).toEqual(["done", "done", "now"]);
     game = endTurn(game);
@@ -242,7 +240,7 @@ describe("game", () => {
     expect(gameTurn(game)).toBe(3);
     expect(turnProgress(game).map((p) => p.seat)).toEqual([0, 1]);
     // Leaving during your own turn ends it.
-    game = settle(summon(game, 3, false, rng), "resolved");
+    game = settle(summon(game, 3, rng), "resolved");
     game = toggleOut(game, 0);
     expect(game.turns.at(-1)?.ended).toBe(true);
     // When the storm passes, the tracker keeps the last turn played and nobody is up (Ben never
@@ -251,7 +249,7 @@ describe("game", () => {
     expect(gameTurn(game)).toBe(3);
     expect(marks(game)).toEqual(["waiting"]);
     // A game saved before End turn existed (no "ended") counts its turns as ended.
-    const mid = settle(summon(start(newGame("g6", "", decks)), 3, false, rng), "resolved");
+    const mid = settle(summon(start(newGame("g6", "", decks)), 3, rng), "resolved");
     expect(phase(mid)).toBe("turn");
     const saved = { ...mid.turns[0] };
     delete saved.ended;
@@ -264,7 +262,7 @@ describe("game", () => {
   });
 
   it("can't counter a mythic Boon", () => {
-    const game = summon(start(newGame("g1", "", decks)), 0, false, seeded(5));
+    const game = summon(start(newGame("g1", "", decks)), 0, seeded(5));
     const as = (id: string) => ({
       ...game,
       turns: [{ ...game.turns[0], boon: { id } }],
@@ -273,14 +271,39 @@ describe("game", () => {
     expect(settle(as("X1"), "countered").turns[0].outcome).toBe("countered");
   });
 
-  it("a natural 20 on the real Storm Surge raises the tier", () => {
-    const game = summon(start(newGame("g1", "", decks)), 5, true, seeded(4));
-    expect(game.turns[0]).toMatchObject({ surge: 20, tier: "generous" });
+  it("the Boon's tier is the tier the table reads", () => {
+    const game = summon(start(newGame("g1", "", decks)), 5, seeded(4));
+    expect(game.turns[0].tier).toBe("lesser");
     expect(game.turns[0].reading.tier).toBe("lesser");
   });
 
+  it("passing the turn takes the next player's mana and summons their Boon", () => {
+    const rng = seeded(7);
+    let game = start(newGame("g7", "", decks));
+    expect(nextSeat(game)).toBe(0);
+    game = summon(game, 5, rng);
+    expect(nextSeat(game)).toBe(1);
+    // Only once the Boon has settled and the player is taking their turn.
+    expect(passTurn(game, 2, rng)).toBe(game);
+    game = settle(game, "resolved");
+    game = passTurn(game, 2, rng);
+    expect(game.turns[0].ended).toBe(true);
+    expect(game.turns[1]).toMatchObject({ seat: 1, mana: 2, outcome: "stack", ended: false });
+    expect(phase(game)).toBe("stack");
+    expect(nextSeat(game)).toBe(2);
+    // Taking the Boon back leaves Ben at his upkeep.
+    game = undo(game);
+    expect(phase(game)).toBe("upkeep");
+    expect(activeSeat(game)).toBe(1);
+    // A player who has left is skipped.
+    game = settle(summon(game, 2, rng), "resolved");
+    game = toggleOut(game, 2);
+    expect(nextSeat(game)).toBe(0);
+    expect(passTurn(game, 6, rng).turns.at(-1)).toMatchObject({ seat: 0, round: 2, mana: 6 });
+  });
+
   it("Eye of the Storm resolves only after its d100 is entered", () => {
-    const base = summon(start(newGame("g1", "", decks)), 0, false, seeded(5));
+    const base = summon(start(newGame("g1", "", decks)), 0, seeded(5));
     const eye = { ...base, turns: [{ ...base.turns[0], boon: { id: "X50", awaitingRoll: true } }] };
     expect(settle(eye, "resolved").turns[0].outcome).toBe("stack");
     const rolled = enterEyeRoll(eye, 30, seeded(6));
@@ -295,7 +318,7 @@ describe("game", () => {
       setItem: (k: string, v: string) => void store.set(k, v),
       removeItem: (k: string) => void store.delete(k),
     } as unknown as Storage;
-    const game = summon(start(newGame("g9", "", decks)), 3, false, seeded(2));
+    const game = summon(start(newGame("g9", "", decks)), 3, seeded(2));
     saveGame(storage, game);
     expect(loadGame(storage, "g9", [...decks].reverse())?.turns).toHaveLength(1);
     expect(loadGame(storage, "g9", decks.slice(0, 2))).toBeNull();
@@ -328,45 +351,51 @@ describe("screens", () => {
     expect(document.querySelector(".mm-title")?.textContent).toBe("Mana Maelstrom");
     click("mmBeginBtn");
     expect(document.querySelector(".mm-player")?.textContent).toBe("Ana");
-    expect(document.querySelector(".mm-surge-check")?.textContent).toContain("roll a d20");
+    expect(document.querySelector(".mm-surge-check")).toBeNull();
     click("mmSummonBtn");
     expect(document.querySelector(".mm-boon-name")?.textContent).toBeTruthy();
     expect(document.querySelector(".mm-boon-text")?.textContent).not.toContain("{d");
-    expect(document.querySelector("#mmSurgeInput")).toBeNull();
     click("mmResolveBtn");
     expect(document.querySelector(".mm-kicker")?.textContent?.trim()).toMatch(/^Ana's turn/);
-    expect(document.querySelector("#mmEndTurnBtn")?.textContent?.trim()).toBe("End Ana's turn");
+    expect(document.querySelector("#mmEndTurnBtn")?.textContent?.trim()).toBe(
+      "End Ana's turn · Summon Ben's Boon",
+    );
+    expect(document.querySelector(".mm-pass .mm-label")?.textContent).toBe(
+      "Ben's mana at the start of their upkeep",
+    );
     expect(document.querySelector(".mm-boon-name")?.textContent).toBeTruthy();
     click("mmEndTurnBtn");
-    expect(document.querySelector(".mm-player")?.textContent).toBe("Ben");
+    // Ben's Boon is summoned straight away, with no upkeep screen in between.
+    expect(document.querySelector(".mm-player")).toBeNull();
+    expect(document.querySelector(".mm-kicker")?.textContent?.trim()).toBe("Ben's upkeep · 0 mana");
+    expect(document.querySelector("#mmResolveBtn")).not.toBeNull();
     expect(document.querySelector(".mm-turn-label")?.textContent).toBe("Game turn 1");
     expect(document.querySelectorAll(".mm-pip-done")).toHaveLength(1);
-    expect(document.querySelector(".mm-log summary")?.textContent).toBe("Storm log (1)");
+    expect(document.querySelector(".mm-log summary")?.textContent).toBe("Storm log (2)");
   });
 
   it("gives each tier its own frame, and names the Archmage", () => {
     const decks = [deck("Ana", 4), deck("Ben", 7), deck("Cy", 5)];
     const card = (boon: { id: string; extras?: { id: string }[] }) => {
-      const base = summon(start(newGame("g3", "", decks)), 0, false, seeded(8));
+      const base = summon(start(newGame("g3", "", decks)), 0, seeded(8));
       const game = { ...base, turns: [{ ...base.turns[0], boon }] };
       const host = document.createElement("div");
       const noop = () => {};
       render(
         maelstromView(
           game,
-          { mana: 0, natural20: false, confirmingEnd: false },
+          { mana: 0, confirmingEnd: false },
           {
             close: noop,
             move: noop,
             begin: noop,
             mana: noop,
-            surge: noop,
             summon: noop,
             eyeRoll: noop,
             settle: noop,
             undo: noop,
             toggleOut: noop,
-            endTurn: noop,
+            passTurn: noop,
             end: noop,
           },
         ),

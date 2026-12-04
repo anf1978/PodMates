@@ -138,7 +138,7 @@ export const TIPS: readonly Tip[] = [
     id: "tip-maelstrom",
     when: ".mm-title",
     title: "Mana Maelstrom",
-    text: "Pass the phone to each player at their upkeep. Enter their mana, then tap Summon the Boon. The Boon goes on the stack. Resolve it when everyone passes.",
+    text: "Enter the first player's mana and tap Summon the Boon. Resolve it when everyone passes. At the end of each turn, enter the next player's mana and their Boon appears.",
   },
   {
     id: "tip-comparison",

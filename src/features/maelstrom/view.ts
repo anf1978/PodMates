@@ -7,6 +7,7 @@ import type { DrawnBoon } from "./draw";
 import {
   activeSeat,
   lastMana,
+  nextSeat,
   lastTurn,
   archmages,
   phase,
@@ -23,20 +24,19 @@ export interface ViewActions {
   move(index: number, delta: -1 | 1): void;
   begin(): void;
   mana(value: number): void;
-  surge(natural20: boolean): void;
   summon(): void;
   eyeRoll(d100: number): void;
   settle(outcome: "resolved" | "countered"): void;
   undo(): void;
-  endTurn(): void;
+  /** Ends the turn and summons the next player's Boon with the mana entered. */
+  passTurn(): void;
   toggleOut(seat: number): void;
   end(): void;
 }
 
 export interface ViewState {
+  /** The mana being entered for the next player's upkeep. */
   mana: number;
-  /** The player rolled a natural 20 on the Storm Surge d20. */
-  natural20: boolean;
   confirmingEnd: boolean;
 }
 
@@ -86,24 +86,10 @@ function setupView(game: MaelstromGame, a: ViewActions): TemplateResult {
     </button>`;
 }
 
-function upkeepView(
-  game: MaelstromGame,
-  seat: number,
-  s: ViewState,
-  a: ViewActions,
-): TemplateResult {
-  const deck = game.seats[seat];
-  const others = game.seats
-    .map((_, i) => i)
-    .filter((i) => i !== seat && !game.out.includes(i))
-    .map((i) => ({ name: seatLabel(game, i), mana: lastMana(game, i) }))
-    .filter((o) => o.mana !== null);
+/** The mana stepper for the player whose upkeep is next. */
+function manaStepper(label: string, s: ViewState, a: ViewActions): TemplateResult {
   const input = (e: Event): void => a.mana(Number((e.currentTarget as HTMLInputElement).value));
-  return html`<section class="mm-upkeep">
-    <p class="mm-kicker">Upkeep</p>
-    <h3 class="mm-player">${seatLabel(game, seat)}</h3>
-    <p class="mm-deck">${`${deck.commander} · ${spark(deck.spark)}`}</p>
-    <label class="mm-label" for="mmManaInput">Mana available at the start of your upkeep</label>
+  return html`<label class="mm-label" for="mmManaInput">${label}</label>
     <div class="mm-stepper">
       <button
         type="button"
@@ -131,7 +117,26 @@ function upkeepView(
       >
         +
       </button>
-    </div>
+    </div>`;
+}
+
+function upkeepView(
+  game: MaelstromGame,
+  seat: number,
+  s: ViewState,
+  a: ViewActions,
+): TemplateResult {
+  const deck = game.seats[seat];
+  const others = game.seats
+    .map((_, i) => i)
+    .filter((i) => i !== seat && !game.out.includes(i))
+    .map((i) => ({ name: seatLabel(game, i), mana: lastMana(game, i) }))
+    .filter((o) => o.mana !== null);
+  return html`<section class="mm-upkeep">
+    <p class="mm-kicker">Upkeep</p>
+    <h3 class="mm-player">${seatLabel(game, seat)}</h3>
+    <p class="mm-deck">${`${deck.commander} · ${spark(deck.spark)}`}</p>
+    ${manaStepper("Mana available at the start of your upkeep", s, a)}
     <p class="mm-others">
       ${
         others.length
@@ -139,18 +144,6 @@ function upkeepView(
           : "No one else has entered mana yet, so only deck power counts this time."
       }
     </p>
-    <label class="mm-surge-check">
-      <input
-        id="mmSurgeInput"
-        type="checkbox"
-        .checked=${s.natural20}
-        @change=${(e: Event) => a.surge((e.currentTarget as HTMLInputElement).checked)}
-      />
-      <span
-        ><strong>Storm Surge: roll a d20.</strong> Tick if it lands on a natural 20 and the Boon
-        rises a tier.</span
-      >
-    </label>
     <button type="button" id="mmSummonBtn" class="mm-primary" @click=${a.summon}>
       Summon the Boon
     </button>
@@ -243,12 +236,8 @@ function boonCard(
   </article>`;
 }
 
-function stackView(game: MaelstromGame, turn: Turn, a: ViewActions): TemplateResult {
+function stackView(game: MaelstromGame, turn: Turn, s: ViewState, a: ViewActions): TemplateResult {
   const mythic = !!boonById(turn.boon.id)?.mythic;
-  const surge =
-    turn.surge === 20
-      ? "Storm Surge: a natural 20! The storm rises a tier."
-      : "Storm Surge: no natural 20.";
   const awaiting = !!turn.boon.awaitingRoll;
   let d100 = 0;
   const settled = turn.outcome !== "stack";
@@ -258,7 +247,6 @@ function stackView(game: MaelstromGame, turn: Turn, a: ViewActions): TemplateRes
       ${settled ? `${who}'s turn · ${turn.mana} mana` : `${who}'s upkeep · ${turn.mana} mana`}
     </p>
     <p class="mm-reading">${readingText(turn)}</p>
-    <p class=${turn.surge === 20 ? "mm-surge mm-surge-hit" : "mm-surge"}>${surge}</p>
     ${boonCard(game, turn, turn.boon)}
     ${
       awaiting
@@ -289,22 +277,38 @@ function stackView(game: MaelstromGame, turn: Turn, a: ViewActions): TemplateRes
           </div>`
         : nothing
     }
-    ${settled ? turnEnd(who, turn, a) : stackActions(turn, mythic, awaiting, a)}
+    ${settled ? turnEnd(game, who, turn, s, a) : stackActions(turn, mythic, awaiting, a)}
   </section>`;
 }
 
-/** After the Boon settles, the player takes their turn and taps End turn. */
-function turnEnd(who: string, turn: Turn, a: ViewActions): TemplateResult {
+/** After the Boon settles, the player takes their turn. Ending it takes the next player's mana
+ * and summons their Boon in the same tap. */
+function turnEnd(
+  game: MaelstromGame,
+  who: string,
+  turn: Turn,
+  s: ViewState,
+  a: ViewActions,
+): TemplateResult {
+  const next = nextSeat(game);
+  const nextName = next === null ? "" : seatLabel(game, next);
   return html`<p class="mm-stack-note">
       ${
         turn.outcome === "countered"
-          ? "The Boon was countered. Play your turn, then end it here."
-          : "The Boon resolved. Play your turn, then end it here."
+          ? "The Boon was countered. Play your turn, then pass to the next player."
+          : "The Boon resolved. Play your turn, then pass to the next player."
       }
     </p>
-    <button type="button" id="mmEndTurnBtn" class="mm-primary" @click=${a.endTurn}>
-      ${`End ${who}'s turn`}
-    </button>`;
+    ${
+      next === null
+        ? nothing
+        : html`<div class="mm-pass">
+            ${manaStepper(`${nextName}'s mana at the start of their upkeep`, s, a)}
+            <button type="button" id="mmEndTurnBtn" class="mm-primary" @click=${a.passTurn}>
+              ${`End ${who}'s turn · Summon ${nextName}'s Boon`}
+            </button>
+          </div>`
+    }`;
 }
 
 function stackActions(
@@ -354,7 +358,7 @@ export function maelstromView(game: MaelstromGame, s: ViewState, a: ViewActions)
   const turn = lastTurn(game);
   let body: TemplateResult;
   if (p === "setup") body = setupView(game, a);
-  else if ((p === "stack" || p === "turn") && turn) body = stackView(game, turn, a);
+  else if ((p === "stack" || p === "turn") && turn) body = stackView(game, turn, s, a);
   else if (p === "upkeep" && seat !== null) body = upkeepView(game, seat, s, a);
   else body = html`<p class="mm-intro">The storm has passed: fewer than two players remain.</p>`;
   return html`<button class="tad-close" id="tadCloseBtn" @click=${a.close}>Close ×</button>

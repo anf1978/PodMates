@@ -217,16 +217,7 @@ button.mm-step {
 
 .mm-reading {
   font-size: 13px;
-  margin: 6px 0 2px;
-}
-.mm-surge {
-  font-size: 12px;
-  margin: 0 0 10px;
-  color: var(--text-soft);
-}
-.mm-surge-hit {
-  color: var(--cyan);
-  font-weight: 700;
+  margin: 6px 0 10px;
 }
 .mm-die {
   padding: 0 5px;
@@ -241,15 +232,8 @@ button.mm-step {
   font-weight: 700;
   color: var(--cyan);
 }
-.mm-surge-check {
-  display: flex;
-  gap: 8px;
-  align-items: flex-start;
+.mm-pass {
   margin-top: 12px;
-  font-size: 13px;
-}
-.mm-surge-check input {
-  margin-top: 3px;
 }
 .mm-eye {
   margin: 10px 0;

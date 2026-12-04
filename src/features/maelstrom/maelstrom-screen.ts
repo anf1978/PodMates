@@ -3,15 +3,15 @@ import { render } from "../../ui/html";
 import { closeTryADeckModal, openTadOverlay } from "../../ui/tad-modal";
 import { cryptoRng, type Rng } from "./dice";
 import {
-  activeSeat,
   clearGame,
-  endTurn,
   enterEyeRoll,
   lastMana,
   loadGame,
   MANA_MAX,
   moveSeat,
   newGame,
+  nextSeat,
+  passTurn,
   phase,
   saveGame,
   settle,
@@ -42,23 +42,21 @@ export function openMaelstrom(
   const storage = options.storage === undefined ? sessionStore() : options.storage;
   let game: MaelstromGame =
     loadGame(storage, battle.key, decks) ?? newGame(battle.key, battle.title, decks);
-  const ui: ViewState = { mana: 0, natural20: false, confirmingEnd: false };
+  const ui: ViewState = { mana: 0, confirmingEnd: false };
   let endTimer: ReturnType<typeof setTimeout> | undefined;
   const { modal } = openTadOverlay({ modalClass: "tad-modal mm-modal" });
 
+  // The mana stepper starts at what the next player entered at their last upkeep.
   const defaultMana = (): number => {
-    const seat = activeSeat(game);
+    const seat = nextSeat(game);
     return seat === null ? 0 : (lastMana(game, seat) ?? 0);
   };
   const update = (next: MaelstromGame): void => {
-    const before = activeSeat(game);
+    const before = nextSeat(game);
     const turnsBefore = game.turns.length;
     game = next;
     saveGame(storage, game);
-    if (activeSeat(game) !== before || game.turns.length !== turnsBefore) {
-      ui.mana = defaultMana();
-      ui.natural20 = false;
-    }
+    if (nextSeat(game) !== before || game.turns.length !== turnsBefore) ui.mana = defaultMana();
     paint();
   };
   const close = (): void => {
@@ -76,11 +74,7 @@ export function openMaelstrom(
           ui.mana = Math.max(0, Math.min(MANA_MAX, Math.round(value) || 0));
           paint();
         },
-        surge: (natural20) => {
-          ui.natural20 = natural20;
-          paint();
-        },
-        summon: () => update(summon(game, ui.mana, ui.natural20, rng)),
+        summon: () => update(summon(game, ui.mana, rng)),
         eyeRoll: (d100) => update(enterEyeRoll(game, d100, rng)),
         settle: (outcome) => update(settle(game, outcome)),
         undo: () => {
@@ -88,11 +82,10 @@ export function openMaelstrom(
           update(undo(game));
           if (last && phase(game) === "upkeep") {
             ui.mana = last.mana;
-            ui.natural20 = last.surge === 20;
             paint();
           }
         },
-        endTurn: () => update(endTurn(game)),
+        passTurn: () => update(passTurn(game, ui.mana, rng)),
         toggleOut: (seat) => update(toggleOut(game, seat)),
         end: () => {
           if (!ui.confirmingEnd) {

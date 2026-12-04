@@ -58,3 +58,5 @@ None.
 ## Related
 
 `065` (Mana Maelstrom), `070` (turn tracker).
+
+Later changes: 078

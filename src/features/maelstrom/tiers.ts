@@ -80,12 +80,6 @@ export function tierFromPoints(points: number): BoonTier {
   return "lesser";
 }
 
-/** A natural 20 on the Storm Surge raises the tier one step. */
-export function surgeTier(tier: BoonTier, surge: number): BoonTier {
-  if (surge !== 20) return tier;
-  return TIERS[Math.min(TIERS.length - 1, TIERS.indexOf(tier) + 1)];
-}
-
 const round1 = (value: number): number => Math.round(value * 10) / 10;
 
 export function readTier(
