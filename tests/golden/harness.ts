@@ -107,7 +107,7 @@ export function createHarness(
         axes: {
           speed: scoreSpeed(analysis, hasSpecificWinCon),
           consistency: scoreConsistency(analysis),
-          versatility: scoreVersatility(analysis, winCons.length),
+          versatility: scoreVersatility(analysis),
           disruption: scoreDisruption(analysis),
           powerLevel: scorePowerLevel(analysis),
         },

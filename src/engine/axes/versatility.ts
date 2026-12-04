@@ -1,29 +1,24 @@
 import type { DeckAnalysis } from "../analyze-tallies.ts";
 import { clamp } from "./shared.ts";
+import { comboGroupCredit, versatilityPathCount } from "./versatility-paths.ts";
 
-export function scoreVersatility(agg: DeckAnalysis, winConCount: number): number {
+export function scoreVersatility(agg: DeckAnalysis): number {
   // Blended: how many ways can this deck win, AND how many different jobs can
-  // it do along the way. Win-condition count still anchors the score (a deck
-  // with two real win paths should clearly outscore one with a single fragile
-  // plan), but functional breadth (ramp/draw/removal/tutor/protection/theme
-  // roles/modal cards) now meaningfully separates decks that share the same
-  // win-con count — a toolbox deck reads as more versatile than a one-note
-  // beatdown pile, even if both "just" attack to win.
+  // it do along the way. Win paths still anchor the score (a deck with two
+  // real win paths should clearly outscore one with a single fragile plan),
+  // but functional breadth (ramp/draw/removal/tutor/protection/theme roles/
+  // modal cards) separates decks that share the same number of win paths.
   //
-  // Non-combo win conditions (alt-win, mill, infect, burn, Voltron,
-  // aristocrats, extra turns) get flat, now-capped credit per entry —
-  // capped because this was previously the only uncapped term in the whole
-  // formula, letting a deck with several detected win conditions blow past
-  // every other term's scale. Combos get their own, reliability-weighted
-  // credit instead of flat per-entry credit: a combo sitting unsupported in
-  // a low-draw, low-tutor pile is a real but fragile plan, while one that's
-  // commander-anchored, tutored-for, redundant, and protected is a much
-  // more genuine second win path — see detectedComboDetails.reliability.
-  const comboDetails = agg.detectedComboDetails || [];
-  const nonComboWinConCount = Math.max(0, (winConCount || 0) - comboDetails.length);
-  const winPts = Math.min(nonComboWinConCount * 1.5, 3.0);
-  const comboReliabilitySum = comboDetails.reduce((s, c) => s + (c.reliability || 1), 0);
-  const comboVersatilityPts = Math.min(comboReliabilitySum * 0.7, 2.5);
+  // Non-combo win paths (mill, infect, burn, Voltron, drain, extra turns, and
+  // alternate wins at half weight) get flat, capped credit, with each card
+  // counted toward one path only and combo pieces not counted again here.
+  // Combos get reliability-weighted credit per *group*: combos sharing a
+  // non-commander card are one engine, credited at its best line, and each
+  // further group counts less (COMBO_GROUP_DECAY). See versatility-paths.ts
+  // (change 076) for why: overlapping detections let ordinary tuned decks
+  // max both terms and reach 10.
+  const winPts = Math.min(versatilityPathCount(agg) * 1.5, 3.0);
+  const comboVersatilityPts = Math.min(comboGroupCredit(agg) * 0.7, 2.5);
   const featurePts = Math.min((agg.versatilityFeatures || 0) * 0.18, 3.0);
   const modePts = Math.min((agg.versatilityModes || 0) * 0.08, 1.0);
   const drawPts = Math.min((agg.drawWeighted || agg.draw) * 0.04, 0.6);

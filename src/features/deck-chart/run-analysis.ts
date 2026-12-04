@@ -153,7 +153,7 @@ export async function runAnalysis(ports: ChartPorts, panels: ReportPorts): Promi
   const hasSpecificWinCon = winCons.length > 0 && winCons[0]?.confidence !== "fallback";
   const speed = scoreSpeed(agg, hasSpecificWinCon);
   const consistency = scoreConsistency(agg);
-  const versatility = scoreVersatility(agg, winCons.length);
+  const versatility = scoreVersatility(agg);
   const disruption = scoreDisruption(agg);
   const powerLevel = scorePowerLevel(agg);
   const commandSpark = computeSpark(speed, consistency, versatility, disruption, powerLevel);

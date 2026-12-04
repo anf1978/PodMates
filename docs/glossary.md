@@ -29,6 +29,8 @@ These describe current behaviour, not promises about the refactored architecture
 | Speed                   | Profile axis describing how quickly a deck develops and threatens its game plan.                                                |
 | Consistency             | Profile axis describing how reliably a deck accesses and executes its plan.                                                     |
 | Versatility             | Profile axis describing the range of situations a deck can handle.                                                              |
+| Win path                | One separate way a deck can win, as Versatility counts it: each card counts toward one path, an alternate win is half (076).    |
+| Combo group             | Combos that share a card other than the commander; Versatility credits each group once, at its best combo (076).                |
 | Disruption              | Profile axis describing the deck's tools for interfering with opponents.                                                        |
 | Power Level             | Profile axis describing the deck's strength signals; not interchangeable with its bracket or Spark.                             |
 | Deck Crafter            | In-app search-and-add deck builder, also labelled Build a Deck.                                                                 |

@@ -65,6 +65,7 @@ export function analyzeDeck(
     versatilityModes: 0,
   };
 
+  agg.commanderNames = [...commanderCardNames];
   const frame = { commanderCardNames, colorIdentity: deckColorIdentity };
   for (const entry of matchedCards) tallyCard(agg, t, frame, entry);
   agg.openingHand = simulateOpeningHands(

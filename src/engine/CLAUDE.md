@@ -74,6 +74,10 @@ with everything else; refitting is still deliberate, never quiet. Reference Spar
   decks, re-fitted Nov 3, 2026; the band thresholds' expected distributions are noted beside them.
 - **Power Level** (`axes/power-level.ts`): Game Changers alone must not saturate the axis (about 16 reach
   the per-term cap).
+- **Versatility win paths** (`axes/versatility-paths.ts`, 076): a card counts toward one win path, an alternate
+  win is half a path, a plan's credit rises from half its card count to the full count (`PATH_RAMP_START`), and
+  combos sharing a non-commander card are one group (each further group × 0.6). Dec 4, 2026: one of 224
+  reference decks at 10 (was 3), five at 9+ (was 15); precon median 6.3 unchanged.
 - **Expected Spark by win-rate tier** (`commander-tiers.ts`): the band is deliberately wide. Archetype
   offsets (regenerated Oct 12, 2026) only nudge its centre, damped because the corpus is precon-weighted.
 - Pod "Impact card" edits only affect the separate Pod view line, never these scores.

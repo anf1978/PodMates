@@ -171,7 +171,10 @@ summary rates; 056). `matchup/` builds on it: `buildMatchDeck` adds each card's 
 stats and evasion, removal, wipe, counter, burn, tokens, draw) and its win combos, and `simulateMatchup` plays
 two decks heads-up at 40 life for up to 15 rounds (059). `analyzeDeck` stores its result as `agg.openingHand`; Speed's early-spending term and
 Consistency's mana-base reliability term read it (057), and the Speed and Consistency explainers show the
-deck's own figures (`deck-chart/explainers/opening-hand.ts`). ESLint keeps the engine pure: no page globals, no module-level `let`.
+deck's own figures (`deck-chart/explainers/opening-hand.ts`). Versatility's win-path and combo-group inputs are
+`axes/versatility-paths.ts`: each card counts toward one win path (from `agg.winPathCards`), an alternate win
+is half a path, a plan's credit rises on a slope up to its card count, and combos sharing a
+non-commander card are one group (076). ESLint keeps the engine pure: no page globals, no module-level `let`.
 
 ### Cards (`src/cards`)
 

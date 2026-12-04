@@ -424,6 +424,9 @@ exports[`embedded sample decks > cmd2011-counterpunch 1`] = `
       }
     ],
     "commanderAlignment": 0.4918032786885246,
+    "commanderNames": [
+      "Ghave, Guru of Spores"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [],
@@ -2319,6 +2322,24 @@ exports[`embedded sample decks > cmd2011-counterpunch 1`] = `
     "untapper": 0,
     "versatilityFeatures": 13,
     "versatilityModes": 2,
+    "winPathCards": {
+      "burnFace": [
+        "Acorn Catapult"
+      ],
+      "drain": [
+        "Acorn Catapult"
+      ],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": [
+        "Skullclamp",
+        "Fists of Ironwood",
+        "Vow of Duty",
+        "Vow of Malice",
+        "Vow of Wildness"
+      ]
+    },
     "wipe": 2,
     "wipeWeighted": 1.6400000000000001
   },
@@ -2821,6 +2842,9 @@ exports[`embedded sample decks > cmd2011-devourforpower 1`] = `
       }
     ],
     "commanderAlignment": 0.26666666666666666,
+    "commanderNames": [
+      "The Mimeoplasm"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [
@@ -3687,6 +3711,23 @@ exports[`embedded sample decks > cmd2011-devourforpower 1`] = `
     "untapper": 0,
     "versatilityFeatures": 17,
     "versatilityModes": 5,
+    "winPathCards": {
+      "burnFace": [
+        "Triskelavus"
+      ],
+      "drain": [
+        "Scythe Specter",
+        "Triskelavus"
+      ],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": [
+        "Vow of Flight",
+        "Vow of Malice",
+        "Vow of Wildness"
+      ]
+    },
     "wipe": 1,
     "wipeWeighted": 1
   },
@@ -4212,6 +4253,9 @@ exports[`embedded sample decks > cmd2011-heavenlyinferno 1`] = `
       }
     ],
     "commanderAlignment": 0,
+    "commanderNames": [
+      "Kaalia of the Vast"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [],
@@ -4712,6 +4756,18 @@ exports[`embedded sample decks > cmd2011-heavenlyinferno 1`] = `
     "untapper": 0,
     "versatilityFeatures": 17,
     "versatilityModes": 3,
+    "winPathCards": {
+      "burnFace": [],
+      "drain": [],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": [
+        "Vow of Duty",
+        "Vow of Lightning",
+        "Vow of Malice"
+      ]
+    },
     "wipe": 7,
     "wipeWeighted": 5.779999999999999
   },
@@ -5239,6 +5295,9 @@ exports[`embedded sample decks > cmd2011-mirrormastery 1`] = `
       }
     ],
     "commanderAlignment": 0.0847457627118644,
+    "commanderNames": [
+      "Riku of Two Reflections"
+    ],
     "costReducer": 1,
     "costReducerWeighted": 1,
     "counterCards": [
@@ -5926,6 +5985,24 @@ exports[`embedded sample decks > cmd2011-mirrormastery 1`] = `
     "untapper": 1,
     "versatilityFeatures": 19,
     "versatilityModes": 7,
+    "winPathCards": {
+      "burnFace": [
+        "Magmatic Force",
+        "Prophetic Bolt"
+      ],
+      "drain": [
+        "Magmatic Force",
+        "Prophetic Bolt"
+      ],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": [
+        "Vow of Flight",
+        "Vow of Lightning",
+        "Vow of Wildness"
+      ]
+    },
     "wipe": 5,
     "wipeWeighted": 4.64
   },
@@ -6434,6 +6511,9 @@ exports[`embedded sample decks > cmd2011-politicalpuppets 1`] = `
       }
     ],
     "commanderAlignment": 0,
+    "commanderNames": [
+      "Zedruu the Greathearted"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [
@@ -6904,6 +6984,24 @@ exports[`embedded sample decks > cmd2011-politicalpuppets 1`] = `
     "untapper": 2,
     "versatilityFeatures": 15,
     "versatilityModes": 3,
+    "winPathCards": {
+      "burnFace": [
+        "Punishing Fire"
+      ],
+      "drain": [
+        "Punishing Fire"
+      ],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": [
+        "Champion's Helm",
+        "Prison Term",
+        "Vow of Duty",
+        "Vow of Flight",
+        "Vow of Lightning"
+      ]
+    },
     "wipe": 3,
     "wipeWeighted": 2.76
   },
@@ -7499,6 +7597,9 @@ exports[`embedded sample decks > cmd2013-eternalbargain 1`] = `
       }
     ],
     "commanderAlignment": 0.3728813559322034,
+    "commanderNames": [
+      "Oloro, Ageless Ascetic"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [
@@ -8731,6 +8832,22 @@ exports[`embedded sample decks > cmd2013-eternalbargain 1`] = `
     "untapper": 3,
     "versatilityFeatures": 15,
     "versatilityModes": 1,
+    "winPathCards": {
+      "burnFace": [],
+      "drain": [
+        "Oloro, Ageless Ascetic",
+        "Vizkopa Guildmage",
+        "Sanguine Bond"
+      ],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": [
+        "Curse of Inertia",
+        "Curse of Shallow Graves",
+        "Curse of the Forsaken"
+      ]
+    },
     "wipe": 3,
     "wipeWeighted": 2.88
   },
@@ -8739,7 +8856,7 @@ exports[`embedded sample decks > cmd2013-eternalbargain 1`] = `
     "disruption": 6.3,
     "powerLevel": 4.8,
     "speed": 3.4,
-    "versatility": 6.6
+    "versatility": 5.5
   },
   "commanders": [
     "Oloro, Ageless Ascetic"
@@ -9279,6 +9396,9 @@ exports[`embedded sample decks > cmd2013-evasivemaneuvers 1`] = `
       }
     ],
     "commanderAlignment": 0,
+    "commanderNames": [
+      "Derevi, Empyrial Tactician"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [
@@ -9790,6 +9910,27 @@ exports[`embedded sample decks > cmd2013-evasivemaneuvers 1`] = `
     "untapper": 4,
     "versatilityFeatures": 15,
     "versatilityModes": 4,
+    "winPathCards": {
+      "burnFace": [
+        "Thornwind Faeries"
+      ],
+      "drain": [
+        "Thornwind Faeries"
+      ],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": [
+        "Sword of the Paruns",
+        "Flickerform",
+        "Curse of Inertia",
+        "Curse of Predation",
+        "Curse of the Forsaken",
+        "Presence of Gond",
+        "Control Magic",
+        "Leafdrake Roost"
+      ]
+    },
     "wipe": 2,
     "wipeWeighted": 1.52
   },
@@ -10331,6 +10472,9 @@ exports[`embedded sample decks > cmd2013-mindseize 1`] = `
       }
     ],
     "commanderAlignment": 0.11666666666666667,
+    "commanderNames": [
+      "Jeleva, Nephalia's Scourge"
+    ],
     "costReducer": 1,
     "costReducerWeighted": 0.88,
     "counterCards": [
@@ -10884,6 +11028,29 @@ exports[`embedded sample decks > cmd2013-mindseize 1`] = `
     "untapper": 1,
     "versatilityFeatures": 16,
     "versatilityModes": 6,
+    "winPathCards": {
+      "burnFace": [
+        "Guttersnipe",
+        "Nekusar, the Mindrazer",
+        "Incendiary Command",
+        "Spiteful Visions"
+      ],
+      "drain": [
+        "Guttersnipe",
+        "Nekusar, the Mindrazer",
+        "Incendiary Command",
+        "Phthisis",
+        "Spiteful Visions"
+      ],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": [
+        "Curse of Chaos",
+        "Curse of Inertia",
+        "Curse of Shallow Graves"
+      ]
+    },
     "wipe": 5,
     "wipeWeighted": 4.4
   },
@@ -11417,6 +11584,9 @@ exports[`embedded sample decks > cmd2013-natureofthebeast 1`] = `
       }
     ],
     "commanderAlignment": 0.13793103448275862,
+    "commanderNames": [
+      "Marath, Will of the Wild"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [],
@@ -12148,6 +12318,30 @@ exports[`embedded sample decks > cmd2013-natureofthebeast 1`] = `
     "untapper": 0,
     "versatilityFeatures": 16,
     "versatilityModes": 7,
+    "winPathCards": {
+      "burnFace": [
+        "Boros Charm",
+        "Fireball",
+        "Fiery Justice",
+        "Where Ancients Tread"
+      ],
+      "drain": [
+        "Boros Charm",
+        "Fireball",
+        "Fiery Justice",
+        "Where Ancients Tread"
+      ],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": [
+        "Behemoth Sledge",
+        "Curse of Chaos",
+        "Curse of Predation",
+        "Curse of the Forsaken",
+        "Spawning Grounds"
+      ]
+    },
     "wipe": 4,
     "wipeWeighted": 3.76
   },
@@ -12726,6 +12920,9 @@ exports[`embedded sample decks > cmd2013-powerhungry 1`] = `
       }
     ],
     "commanderAlignment": 0.46774193548387094,
+    "commanderNames": [
+      "Prossh, Skyraider of Kher"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [],
@@ -15817,6 +16014,30 @@ exports[`embedded sample decks > cmd2013-powerhungry 1`] = `
     "untapper": 0,
     "versatilityFeatures": 14,
     "versatilityModes": 5,
+    "winPathCards": {
+      "burnFace": [
+        "Goblin Sharpshooter",
+        "Deathbringer Thoctar",
+        "Goblin Bombardment",
+        "Furnace Celebration",
+        "Blood Rites"
+      ],
+      "drain": [
+        "Goblin Sharpshooter",
+        "Deathbringer Thoctar",
+        "Goblin Bombardment",
+        "Furnace Celebration",
+        "Blood Rites"
+      ],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": [
+        "Curse of Chaos",
+        "Curse of Predation",
+        "Curse of Shallow Graves"
+      ]
+    },
     "wipe": 5,
     "wipeWeighted": 4.4
   },
@@ -16334,6 +16555,9 @@ exports[`embedded sample decks > cmd2014-builtfromscratch 1`] = `
       }
     ],
     "commanderAlignment": 0.1016949152542373,
+    "commanderNames": [
+      "Daretti, Scrap Savant"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [],
@@ -17126,6 +17350,18 @@ exports[`embedded sample decks > cmd2014-builtfromscratch 1`] = `
     "untapper": 1,
     "versatilityFeatures": 13,
     "versatilityModes": 2,
+    "winPathCards": {
+      "burnFace": [
+        "Bogardan Hellkite"
+      ],
+      "drain": [
+        "Bogardan Hellkite"
+      ],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": []
+    },
     "wipe": 3,
     "wipeWeighted": 2.5
   },
@@ -17473,6 +17709,9 @@ exports[`embedded sample decks > cmd2014-forgedinstone 1`] = `
       }
     ],
     "commanderAlignment": 0.3442622950819672,
+    "commanderNames": [
+      "Nahiri, the Lithomancer"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [],
@@ -18320,6 +18559,25 @@ exports[`embedded sample decks > cmd2014-forgedinstone 1`] = `
     "untapper": 0,
     "versatilityFeatures": 17,
     "versatilityModes": 3,
+    "winPathCards": {
+      "burnFace": [],
+      "drain": [],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": [
+        "Masterwork of Ingenuity",
+        "Skullclamp",
+        "Mask of Memory",
+        "Loxodon Warhammer",
+        "Strata Scythe",
+        "Sword of Vengeance",
+        "Assault Suit",
+        "Bonehoard",
+        "Moonsilver Spear",
+        "Argentum Armor"
+      ]
+    },
     "wipe": 3,
     "wipeWeighted": 2.64
   },
@@ -18777,6 +19035,9 @@ exports[`embedded sample decks > cmd2014-guidedbynature 1`] = `
       }
     ],
     "commanderAlignment": 0.19047619047619047,
+    "commanderNames": [
+      "Freyalise, Llanowar's Fury"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [],
@@ -19520,6 +19781,18 @@ exports[`embedded sample decks > cmd2014-guidedbynature 1`] = `
     "untapper": 0,
     "versatilityFeatures": 13,
     "versatilityModes": 2,
+    "winPathCards": {
+      "burnFace": [],
+      "drain": [],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": [
+        "Skullclamp",
+        "Assault Suit",
+        "Song of the Dryads"
+      ]
+    },
     "wipe": 3,
     "wipeWeighted": 2.52
   },
@@ -19975,6 +20248,9 @@ exports[`embedded sample decks > cmd2014-peerthroughtime 1`] = `
       }
     ],
     "commanderAlignment": 0,
+    "commanderNames": [
+      "Teferi, Temporal Archmage"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [
@@ -20598,6 +20874,18 @@ exports[`embedded sample decks > cmd2014-peerthroughtime 1`] = `
     "untapper": 1,
     "versatilityFeatures": 13,
     "versatilityModes": 5,
+    "winPathCards": {
+      "burnFace": [],
+      "drain": [],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": [
+        "Assault Suit",
+        "Fool's Demise",
+        "Infinite Reflection"
+      ]
+    },
     "wipe": 2,
     "wipeWeighted": 2
   },
@@ -21009,6 +21297,9 @@ exports[`embedded sample decks > cmd2014-sworntodarkness 1`] = `
       }
     ],
     "commanderAlignment": 0.26666666666666666,
+    "commanderNames": [
+      "Ob Nixilis of the Black Oath"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [],
@@ -22423,6 +22714,21 @@ exports[`embedded sample decks > cmd2014-sworntodarkness 1`] = `
     "untapper": 0,
     "versatilityFeatures": 15,
     "versatilityModes": 4,
+    "winPathCards": {
+      "burnFace": [],
+      "drain": [
+        "Ob Nixilis of the Black Oath",
+        "Crypt Ghast",
+        "Pontiff of Blight",
+        "Xathrid Demon"
+      ],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": [
+        "Lashwrithe"
+      ]
+    },
     "wipe": 3,
     "wipeWeighted": 2.16
   },
@@ -22858,6 +23164,9 @@ exports[`embedded sample decks > cmd2015-callthespirits 1`] = `
       }
     ],
     "commanderAlignment": 0.21311475409836064,
+    "commanderNames": [
+      "Daxos the Returned"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [],
@@ -23802,6 +24111,27 @@ exports[`embedded sample decks > cmd2015-callthespirits 1`] = `
     "untapper": 0,
     "versatilityFeatures": 15,
     "versatilityModes": 5,
+    "winPathCards": {
+      "burnFace": [
+        "Fate Unraveler"
+      ],
+      "drain": [
+        "Underworld Coinsmith",
+        "Fate Unraveler",
+        "Treasury Thrull",
+        "Deadly Tempest"
+      ],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": [
+        "Cage of Hands",
+        "Vow of Duty",
+        "Fallen Ideal",
+        "Vow of Malice",
+        "Underworld Connections"
+      ]
+    },
     "wipe": 1,
     "wipeWeighted": 0.76
   },
@@ -24259,6 +24589,9 @@ exports[`embedded sample decks > cmd2015-plunderthegraves 1`] = `
       }
     ],
     "commanderAlignment": 0.41935483870967744,
+    "commanderNames": [
+      "Meren of Clan Nel Toth"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [],
@@ -26464,6 +26797,19 @@ exports[`embedded sample decks > cmd2015-plunderthegraves 1`] = `
     "untapper": 0,
     "versatilityFeatures": 14,
     "versatilityModes": 4,
+    "winPathCards": {
+      "burnFace": [],
+      "drain": [
+        "Jarad, Golgari Lich Lord"
+      ],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": [
+        "Skullclamp",
+        "Bonehoard"
+      ]
+    },
     "wipe": 2,
     "wipeWeighted": 1.76
   },
@@ -26983,6 +27329,9 @@ exports[`embedded sample decks > cmd2015-seizecontrol 1`] = `
       }
     ],
     "commanderAlignment": 0.08196721311475409,
+    "commanderNames": [
+      "Mizzix of the Izmagnus"
+    ],
     "costReducer": 2,
     "costReducerWeighted": 2,
     "counterCards": [
@@ -27526,6 +27875,21 @@ exports[`embedded sample decks > cmd2015-seizecontrol 1`] = `
     "untapper": 3,
     "versatilityFeatures": 17,
     "versatilityModes": 2,
+    "winPathCards": {
+      "burnFace": [
+        "Urza's Rage",
+        "Prophetic Bolt"
+      ],
+      "drain": [
+        "Psychosis Crawler",
+        "Urza's Rage",
+        "Prophetic Bolt"
+      ],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": []
+    },
     "wipe": 4,
     "wipeWeighted": 4
   },
@@ -27987,6 +28351,9 @@ exports[`embedded sample decks > cmd2015-swellthehost 1`] = `
       }
     ],
     "commanderAlignment": 0.1694915254237288,
+    "commanderNames": [
+      "Ezuri, Claw of Progress"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [
@@ -28485,6 +28852,17 @@ exports[`embedded sample decks > cmd2015-swellthehost 1`] = `
     "untapper": 0,
     "versatilityFeatures": 12,
     "versatilityModes": 1,
+    "winPathCards": {
+      "burnFace": [],
+      "drain": [],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": [
+        "Sword of Vengeance",
+        "Scytheclaw"
+      ]
+    },
     "wipe": 3,
     "wipeWeighted": 2.16
   },
@@ -29015,6 +29393,9 @@ exports[`embedded sample decks > cmd2015-wadeintobattle 1`] = `
       }
     ],
     "commanderAlignment": 0.08196721311475409,
+    "commanderNames": [
+      "Kalemne, Disciple of Iroas"
+    ],
     "costReducer": 1,
     "costReducerWeighted": 1,
     "counterCards": [],
@@ -29765,6 +30146,25 @@ exports[`embedded sample decks > cmd2015-wadeintobattle 1`] = `
     "untapper": 0,
     "versatilityFeatures": 15,
     "versatilityModes": 2,
+    "winPathCards": {
+      "burnFace": [
+        "Staff of Nin",
+        "Fiery Confluence"
+      ],
+      "drain": [
+        "Staff of Nin",
+        "Fiery Confluence"
+      ],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": [
+        "Blade of Selves",
+        "Loxodon Warhammer",
+        "Curse of the Nightly Hunt",
+        "Faith's Fetters"
+      ]
+    },
     "wipe": 7,
     "wipeWeighted": 6.04
   },
@@ -30330,6 +30730,9 @@ exports[`embedded sample decks > cmd2016-breedlethality 1`] = `
       }
     ],
     "commanderAlignment": 0.5409836065573771,
+    "commanderNames": [
+      "Atraxa, Praetors' Voice"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [
@@ -30986,6 +31389,14 @@ exports[`embedded sample decks > cmd2016-breedlethality 1`] = `
     "untapper": 0,
     "versatilityFeatures": 13,
     "versatilityModes": 6,
+    "winPathCards": {
+      "burnFace": [],
+      "drain": [],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": []
+    },
     "wipe": 4,
     "wipeWeighted": 3.4
   },
@@ -31497,6 +31908,9 @@ exports[`embedded sample decks > cmd2016-entropicuprising 1`] = `
       }
     ],
     "commanderAlignment": 0,
+    "commanderNames": [
+      "Yidris, Maelstrom Wielder"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [],
@@ -32135,6 +32549,18 @@ exports[`embedded sample decks > cmd2016-entropicuprising 1`] = `
     "untapper": 1,
     "versatilityFeatures": 13,
     "versatilityModes": 2,
+    "winPathCards": {
+      "burnFace": [],
+      "drain": [],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [
+        "Consuming Aberration"
+      ],
+      "voltron": [
+        "Frenzied Fugue"
+      ]
+    },
     "wipe": 2,
     "wipeWeighted": 1.5
   },
@@ -32775,6 +33201,9 @@ exports[`embedded sample decks > cmd2016-inventsuperiority 1`] = `
       }
     ],
     "commanderAlignment": 0.19047619047619047,
+    "commanderNames": [
+      "Breya, Etherium Shaper"
+    ],
     "costReducer": 1,
     "costReducerWeighted": 1,
     "counterCards": [],
@@ -34025,6 +34454,24 @@ exports[`embedded sample decks > cmd2016-inventsuperiority 1`] = `
     "untapper": 0,
     "versatilityFeatures": 15,
     "versatilityModes": 2,
+    "winPathCards": {
+      "burnFace": [
+        "Breya, Etherium Shaper"
+      ],
+      "drain": [
+        "Breya, Etherium Shaper"
+      ],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": [
+        "Skullclamp",
+        "Cranial Plating",
+        "Loxodon Warhammer",
+        "Bonehoard",
+        "Curse of Vengeance"
+      ]
+    },
     "wipe": 2,
     "wipeWeighted": 1.76
   },
@@ -34603,6 +35050,9 @@ exports[`embedded sample decks > cmd2016-openhostility 1`] = `
       }
     ],
     "commanderAlignment": 0,
+    "commanderNames": [
+      "Saskia the Unyielding"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [],
@@ -35344,6 +35794,31 @@ exports[`embedded sample decks > cmd2016-openhostility 1`] = `
     "untapper": 2,
     "versatilityFeatures": 15,
     "versatilityModes": 6,
+    "winPathCards": {
+      "burnFace": [
+        "Zhur-Taa Druid",
+        "Boros Charm",
+        "Crackling Doom"
+      ],
+      "drain": [
+        "Zhur-Taa Druid",
+        "Blind Obedience",
+        "Boros Charm",
+        "Crackling Doom"
+      ],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [
+        "Divergent Transformations"
+      ],
+      "voltron": [
+        "Skullclamp",
+        "Conqueror's Flail",
+        "Sunforger",
+        "Frenzied Fugue",
+        "Breath of Fury"
+      ]
+    },
     "wipe": 0,
     "wipeWeighted": 0
   },
@@ -35903,6 +36378,9 @@ exports[`embedded sample decks > cmd2016-stalwartunity 1`] = `
       }
     ],
     "commanderAlignment": 0,
+    "commanderNames": [
+      "Kynaios and Tiro of Meletis"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [
@@ -36457,6 +36935,21 @@ exports[`embedded sample decks > cmd2016-stalwartunity 1`] = `
     "untapper": 2,
     "versatilityFeatures": 15,
     "versatilityModes": 7,
+    "winPathCards": {
+      "burnFace": [],
+      "drain": [
+        "Psychosis Crawler"
+      ],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [
+        "Keening Stone"
+      ],
+      "voltron": [
+        "Empyrial Plate",
+        "Assault Suit"
+      ]
+    },
     "wipe": 1,
     "wipeWeighted": 0.5
   },
@@ -37018,6 +37511,9 @@ exports[`embedded sample decks > cmd2017-arcanewizardry 1`] = `
       }
     ],
     "commanderAlignment": 0.11290322580645161,
+    "commanderNames": [
+      "Inalla, Archmage Ritualist"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [
@@ -38266,6 +38762,26 @@ exports[`embedded sample decks > cmd2017-arcanewizardry 1`] = `
     "untapper": 0,
     "versatilityFeatures": 18,
     "versatilityModes": 5,
+    "winPathCards": {
+      "burnFace": [
+        "Niv-Mizzet, the Firemind"
+      ],
+      "drain": [
+        "Inalla, Archmage Ritualist",
+        "Vindictive Lich",
+        "Niv-Mizzet, the Firemind",
+        "Vela the Night-Clad"
+      ],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": [
+        "Curse of Opulence",
+        "Curse of Disturbance",
+        "Curse of Verbosity",
+        "Shifting Shadow"
+      ]
+    },
     "wipe": 4,
     "wipeWeighted": 2.8
   },
@@ -38831,6 +39347,9 @@ exports[`embedded sample decks > cmd2017-draconicdomination 1`] = `
       }
     ],
     "commanderAlignment": 0,
+    "commanderNames": [
+      "The Ur-Dragon"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [],
@@ -39625,6 +40144,23 @@ exports[`embedded sample decks > cmd2017-draconicdomination 1`] = `
     "untapper": 1,
     "versatilityFeatures": 17,
     "versatilityModes": 5,
+    "winPathCards": {
+      "burnFace": [
+        "Niv-Mizzet, Dracogenius"
+      ],
+      "drain": [
+        "Niv-Mizzet, Dracogenius",
+        "Palace Siege"
+      ],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": [
+        "Curse of Opulence",
+        "Curse of Bounty",
+        "Curse of Verbosity"
+      ]
+    },
     "wipe": 5,
     "wipeWeighted": 4.16
   },
@@ -40192,6 +40728,9 @@ exports[`embedded sample decks > cmd2017-felineferocity 1`] = `
       }
     ],
     "commanderAlignment": 0,
+    "commanderNames": [
+      "Arahbo, Roar of the World"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [],
@@ -40891,6 +41430,33 @@ exports[`embedded sample decks > cmd2017-felineferocity 1`] = `
     "untapper": 1,
     "versatilityFeatures": 15,
     "versatilityModes": 6,
+    "winPathCards": {
+      "burnFace": [
+        "Staff of Nin"
+      ],
+      "drain": [
+        "Staff of Nin"
+      ],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": [
+        "Bloodforged Battle-Axe",
+        "Hammer of Nazahn",
+        "Argentum Armor",
+        "Grappling Hook",
+        "Quietus Spike",
+        "Sword of the Animist",
+        "Sword of Vengeance",
+        "Heirloom Blade",
+        "Behemoth Sledge",
+        "Hero's Blade",
+        "Loxodon Warhammer",
+        "Skullclamp",
+        "Curse of Vitality",
+        "Curse of Bounty"
+      ]
+    },
     "wipe": 1,
     "wipeWeighted": 0.88
   },
@@ -41478,6 +42044,9 @@ exports[`embedded sample decks > cmd2017-vampiricbloodlust 1`] = `
       }
     ],
     "commanderAlignment": 0.2222222222222222,
+    "commanderNames": [
+      "Edgar Markov"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [],
@@ -43170,6 +43739,35 @@ exports[`embedded sample decks > cmd2017-vampiricbloodlust 1`] = `
     "untapper": 0,
     "versatilityFeatures": 16,
     "versatilityModes": 2,
+    "winPathCards": {
+      "burnFace": [
+        "Crimson Honor Guard",
+        "Crackling Doom",
+        "Outpost Siege"
+      ],
+      "drain": [
+        "Crimson Honor Guard",
+        "Malakir Bloodwitch",
+        "Blood Artist",
+        "Falkenrath Noble",
+        "Tithe Drinker",
+        "Crackling Doom",
+        "Blind Obedience",
+        "Sanguine Bond",
+        "Outpost Siege"
+      ],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": [
+        "Blade of the Bloodchief",
+        "Heirloom Blade",
+        "Skullclamp",
+        "Underworld Connections",
+        "Curse of Vitality",
+        "Curse of Disturbance"
+      ]
+    },
     "wipe": 2,
     "wipeWeighted": 1.6400000000000001
   },
@@ -43178,7 +43776,7 @@ exports[`embedded sample decks > cmd2017-vampiricbloodlust 1`] = `
     "disruption": 6.2,
     "powerLevel": 4.1,
     "speed": 4,
-    "versatility": 7.1
+    "versatility": 7.8
   },
   "commanders": [
     "Edgar Markov"
@@ -43729,6 +44327,9 @@ exports[`embedded sample decks > cmd2018-adaptiveenchantment 1`] = `
       }
     ],
     "commanderAlignment": 0.16393442622950818,
+    "commanderNames": [
+      "Estrid, the Masked"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [
@@ -44299,6 +44900,30 @@ exports[`embedded sample decks > cmd2018-adaptiveenchantment 1`] = `
     "untapper": 2,
     "versatilityFeatures": 13,
     "versatilityModes": 2,
+    "winPathCards": {
+      "burnFace": [],
+      "drain": [],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": [
+        "Wild Growth",
+        "Eel Umbra",
+        "Fertile Ground",
+        "Overgrowth",
+        "Snake Umbra",
+        "Unflinching Courage",
+        "Vow of Flight",
+        "Vow of Wildness",
+        "Bear Umbra",
+        "Dawn's Reflection",
+        "Sage's Reverie",
+        "Octopus Umbra",
+        "Righteous Authority",
+        "Epic Proportions",
+        "Spawning Grounds"
+      ]
+    },
     "wipe": 3,
     "wipeWeighted": 2.6399999999999997
   },
@@ -44919,6 +45544,9 @@ exports[`embedded sample decks > cmd2018-exquisiteinvention 1`] = `
       }
     ],
     "commanderAlignment": 0.16129032258064516,
+    "commanderNames": [
+      "Saheeli, the Gifted"
+    ],
     "costReducer": 1,
     "costReducerWeighted": 1,
     "counterCards": [],
@@ -46069,6 +46697,20 @@ exports[`embedded sample decks > cmd2018-exquisiteinvention 1`] = `
     "untapper": 1,
     "versatilityFeatures": 12,
     "versatilityModes": 1,
+    "winPathCards": {
+      "burnFace": [
+        "Scuttling Doom Engine"
+      ],
+      "drain": [
+        "Psychosis Crawler",
+        "Scuttling Doom Engine",
+        "Enchanter's Bane"
+      ],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": []
+    },
     "wipe": 2,
     "wipeWeighted": 1.5
   },
@@ -46543,6 +47185,9 @@ exports[`embedded sample decks > cmd2018-naturesvengeance 1`] = `
       }
     ],
     "commanderAlignment": 0.29310344827586204,
+    "commanderNames": [
+      "Lord Windgrace"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [],
@@ -47849,6 +48494,17 @@ exports[`embedded sample decks > cmd2018-naturesvengeance 1`] = `
     "untapper": 0,
     "versatilityFeatures": 15,
     "versatilityModes": 10,
+    "winPathCards": {
+      "burnFace": [],
+      "drain": [
+        "Loyal Subordinate",
+        "Retreat to Hagra"
+      ],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": []
+    },
     "wipe": 3,
     "wipeWeighted": 2.76
   },
@@ -48326,6 +48982,9 @@ exports[`embedded sample decks > cmd2018-subjectivereality 1`] = `
       }
     ],
     "commanderAlignment": 0.016666666666666666,
+    "commanderNames": [
+      "Aminatou, the Fateshifter"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [],
@@ -48936,6 +49595,21 @@ exports[`embedded sample decks > cmd2018-subjectivereality 1`] = `
     "untapper": 0,
     "versatilityFeatures": 17,
     "versatilityModes": 5,
+    "winPathCards": {
+      "burnFace": [],
+      "drain": [
+        "Sower of Discord",
+        "Yuriko, the Tiger's Shadow",
+        "Duskmantle Seer",
+        "Loyal Subordinate"
+      ],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [
+        "Predict"
+      ],
+      "voltron": []
+    },
     "wipe": 2,
     "wipeWeighted": 1.6400000000000001
   },
@@ -49485,6 +50159,9 @@ exports[`embedded sample decks > cmd2019-facelessmenace 1`] = `
       }
     ],
     "commanderAlignment": 0,
+    "commanderNames": [
+      "Kadena, Slinking Sorcerer"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [
@@ -50154,6 +50831,14 @@ exports[`embedded sample decks > cmd2019-facelessmenace 1`] = `
     "untapper": 1,
     "versatilityFeatures": 14,
     "versatilityModes": 6,
+    "winPathCards": {
+      "burnFace": [],
+      "drain": [],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": []
+    },
     "wipe": 1,
     "wipeWeighted": 1
   },
@@ -50625,6 +51310,9 @@ exports[`embedded sample decks > cmd2019-mercilessrage 1`] = `
       }
     ],
     "commanderAlignment": 0,
+    "commanderNames": [
+      "Anje Falkenrath"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [],
@@ -51877,6 +52565,29 @@ exports[`embedded sample decks > cmd2019-mercilessrage 1`] = `
     "untapper": 1,
     "versatilityFeatures": 16,
     "versatilityModes": 7,
+    "winPathCards": {
+      "burnFace": [
+        "Bloodhall Priest",
+        "Fiery Temper",
+        "Violent Eruption",
+        "Avacyn's Judgment"
+      ],
+      "drain": [
+        "Bloodhall Priest",
+        "Archfiend of Spite",
+        "Fiery Temper",
+        "Violent Eruption",
+        "Avacyn's Judgment",
+        "Faith of the Devoted"
+      ],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": [
+        "Bloodthirsty Blade",
+        "Curse of Fool's Wisdom"
+      ]
+    },
     "wipe": 2,
     "wipeWeighted": 1.5
   },
@@ -52452,6 +53163,9 @@ exports[`embedded sample decks > cmd2019-mysticintellect 1`] = `
       }
     ],
     "commanderAlignment": 0.559322033898305,
+    "commanderNames": [
+      "Sevinne, the Chronoclasm"
+    ],
     "costReducer": 1,
     "costReducerWeighted": 1,
     "counterCards": [
@@ -54173,6 +54887,26 @@ exports[`embedded sample decks > cmd2019-mysticintellect 1`] = `
     "untapper": 1,
     "versatilityFeatures": 20,
     "versatilityModes": 3,
+    "winPathCards": {
+      "burnFace": [
+        "Ral Zarek",
+        "Guttersnipe",
+        "Burning Vengeance"
+      ],
+      "drain": [
+        "Ral Zarek",
+        "Guttersnipe",
+        "Burning Vengeance"
+      ],
+      "extraTurn": [
+        "Ral Zarek"
+      ],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": [
+        "Bloodthirsty Blade"
+      ]
+    },
     "wipe": 3,
     "wipeWeighted": 2.5
   },
@@ -54604,6 +55338,9 @@ exports[`embedded sample decks > cmd2019-primalgenesis 1`] = `
       }
     ],
     "commanderAlignment": 0.5737704918032787,
+    "commanderNames": [
+      "Ghired, Conclave Exile"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [],
@@ -57107,6 +57844,14 @@ exports[`embedded sample decks > cmd2019-primalgenesis 1`] = `
     "untapper": 0,
     "versatilityFeatures": 13,
     "versatilityModes": 4,
+    "winPathCards": {
+      "burnFace": [],
+      "drain": [],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": []
+    },
     "wipe": 2,
     "wipeWeighted": 1.4
   },
@@ -57662,6 +58407,9 @@ exports[`embedded sample decks > cmd2020-arcanemaelstrom 1`] = `
       }
     ],
     "commanderAlignment": 0.27419354838709675,
+    "commanderNames": [
+      "Kalamax, the Stormsire"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [
@@ -58548,6 +59296,26 @@ exports[`embedded sample decks > cmd2020-arcanemaelstrom 1`] = `
     "untapper": 1,
     "versatilityFeatures": 15,
     "versatilityModes": 9,
+    "winPathCards": {
+      "burnFace": [
+        "Prophetic Bolt"
+      ],
+      "drain": [
+        "Prophetic Bolt"
+      ],
+      "extraTurn": [
+        "Eon Frolicker"
+      ],
+      "infect": [],
+      "millOpponent": [
+        "Nascent Metamorph"
+      ],
+      "voltron": [
+        "Psychic Impetus",
+        "Shiny Impetus",
+        "Predatory Impetus"
+      ]
+    },
     "wipe": 2,
     "wipeWeighted": 2
   },
@@ -59005,6 +59773,9 @@ exports[`embedded sample decks > cmd2020-armforbattle 1`] = `
       }
     ],
     "commanderAlignment": 0,
+    "commanderNames": [
+      "Wyleth, Soul of Steel"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [
@@ -59408,6 +60179,35 @@ exports[`embedded sample decks > cmd2020-armforbattle 1`] = `
     "untapper": 2,
     "versatilityFeatures": 16,
     "versatilityModes": 8,
+    "winPathCards": {
+      "burnFace": [
+        "Boros Charm"
+      ],
+      "drain": [
+        "Boros Charm"
+      ],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": [
+        "Blazing Sunsteel",
+        "Blackblade Reforged",
+        "Loxodon Warhammer",
+        "Sunforger",
+        "Sword of Vengeance",
+        "Bonesplitter",
+        "Explorer's Scope",
+        "Fireshrieker",
+        "Haunted Cloak",
+        "Hero's Blade",
+        "Mask of Avacyn",
+        "Ring of Thune",
+        "Ring of Valkas",
+        "Faith Unbroken",
+        "On Serra's Wings",
+        "Spirit Mantle"
+      ]
+    },
     "wipe": 3,
     "wipeWeighted": 2.88
   },
@@ -59867,6 +60667,9 @@ exports[`embedded sample decks > cmd2020-enhancedevolution 1`] = `
       }
     ],
     "commanderAlignment": 0.12698412698412698,
+    "commanderNames": [
+      "Otrimi, the Ever-Playful"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [],
@@ -60509,6 +61312,20 @@ exports[`embedded sample decks > cmd2020-enhancedevolution 1`] = `
     "untapper": 0,
     "versatilityFeatures": 15,
     "versatilityModes": 6,
+    "winPathCards": {
+      "burnFace": [],
+      "drain": [
+        "Deadly Tempest"
+      ],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": [
+        "Parasitic Impetus",
+        "Psychic Impetus",
+        "Predatory Impetus"
+      ]
+    },
     "wipe": 1,
     "wipeWeighted": 0.76
   },
@@ -60919,6 +61736,9 @@ exports[`embedded sample decks > cmd2020-landswrath 1`] = `
       }
     ],
     "commanderAlignment": 0.3968253968253968,
+    "commanderNames": [
+      "Obuun, Mul Daya Ancestor"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [],
@@ -63700,6 +64520,20 @@ exports[`embedded sample decks > cmd2020-landswrath 1`] = `
     "untapper": 0,
     "versatilityFeatures": 15,
     "versatilityModes": 17,
+    "winPathCards": {
+      "burnFace": [
+        "Living Twister",
+        "Omnath, Locus of Rage"
+      ],
+      "drain": [
+        "Living Twister",
+        "Omnath, Locus of Rage"
+      ],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": []
+    },
     "wipe": 2,
     "wipeWeighted": 1.6400000000000001
   },
@@ -64217,6 +65051,9 @@ exports[`embedded sample decks > cmd2020-reapthetides 1`] = `
       }
     ],
     "commanderAlignment": 0.16071428571428573,
+    "commanderNames": [
+      "Aesi, Tyrant of Gyre Strait"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [
@@ -65101,6 +65938,14 @@ exports[`embedded sample decks > cmd2020-reapthetides 1`] = `
     "untapper": 0,
     "versatilityFeatures": 17,
     "versatilityModes": 10,
+    "winPathCards": {
+      "burnFace": [],
+      "drain": [],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": []
+    },
     "wipe": 0,
     "wipeWeighted": 0
   },
@@ -65600,6 +66445,9 @@ exports[`embedded sample decks > cmd2020-ruthlessregiment 1`] = `
       }
     ],
     "commanderAlignment": 0.15625,
+    "commanderNames": [
+      "Jirina Kudro"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [
@@ -67198,6 +68046,35 @@ exports[`embedded sample decks > cmd2020-ruthlessregiment 1`] = `
     "untapper": 1,
     "versatilityFeatures": 16,
     "versatilityModes": 2,
+    "winPathCards": {
+      "burnFace": [
+        "Titan Hunter",
+        "Titan of Eternal Fire",
+        "Crackling Doom",
+        "Outpost Siege",
+        "Vigilante Justice"
+      ],
+      "drain": [
+        "Zulaport Cutthroat",
+        "Titan Hunter",
+        "Titan of Eternal Fire",
+        "Crackling Doom",
+        "Bastion of Remembrance",
+        "Outpost Siege",
+        "Vigilante Justice"
+      ],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": [
+        "Skullclamp",
+        "Sanctuary Blade",
+        "Heirloom Blade",
+        "Martial Impetus",
+        "Parasitic Impetus",
+        "Shiny Impetus"
+      ]
+    },
     "wipe": 3,
     "wipeWeighted": 2.88
   },
@@ -67206,7 +68083,7 @@ exports[`embedded sample decks > cmd2020-ruthlessregiment 1`] = `
     "disruption": 8.2,
     "powerLevel": 3,
     "speed": 4.4,
-    "versatility": 6.3
+    "versatility": 6.5
   },
   "commanders": [
     "Jirina Kudro"
@@ -67665,6 +68542,9 @@ exports[`embedded sample decks > cmd2020-sneakattack 1`] = `
       }
     ],
     "commanderAlignment": 0.12903225806451613,
+    "commanderNames": [
+      "Anowon, the Ruin Thief"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [
@@ -68709,6 +69589,30 @@ exports[`embedded sample decks > cmd2020-sneakattack 1`] = `
     "untapper": 1,
     "versatilityFeatures": 15,
     "versatilityModes": 4,
+    "winPathCards": {
+      "burnFace": [
+        "Syr Konrad, the Grim"
+      ],
+      "drain": [
+        "Syr Konrad, the Grim",
+        "Zulaport Cutthroat"
+      ],
+      "extraTurn": [
+        "Notorious Throng"
+      ],
+      "infect": [],
+      "millOpponent": [
+        "Consuming Aberration",
+        "Soaring Thought-Thief"
+      ],
+      "voltron": [
+        "Whispersteel Dagger",
+        "Blackblade Reforged",
+        "Bonehoard",
+        "Scytheclaw",
+        "Heirloom Blade"
+      ]
+    },
     "wipe": 2,
     "wipeWeighted": 1.1400000000000001
   },
@@ -69111,6 +70015,9 @@ exports[`embedded sample decks > cmd2020-symbioticswarm 1`] = `
     "colorlessNonlandCount": 6,
     "comboNear": [],
     "commanderAlignment": 0.46774193548387094,
+    "commanderNames": [
+      "Kathril, Aspect Warper"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [],
@@ -70272,6 +71179,18 @@ exports[`embedded sample decks > cmd2020-symbioticswarm 1`] = `
     "untapper": 0,
     "versatilityFeatures": 13,
     "versatilityModes": 7,
+    "winPathCards": {
+      "burnFace": [],
+      "drain": [],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": [
+        "Martial Impetus",
+        "Parasitic Impetus",
+        "Predatory Impetus"
+      ]
+    },
     "wipe": 1,
     "wipeWeighted": 0.76
   },
@@ -70886,6 +71805,9 @@ exports[`embedded sample decks > cmd2020-timelesswisdom 1`] = `
       }
     ],
     "commanderAlignment": 0.21311475409836064,
+    "commanderNames": [
+      "Gavi, Nest Warden"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [
@@ -71868,6 +72790,27 @@ exports[`embedded sample decks > cmd2020-timelesswisdom 1`] = `
     "untapper": 1,
     "versatilityFeatures": 15,
     "versatilityModes": 2,
+    "winPathCards": {
+      "burnFace": [
+        "Brallin, Skyshark Rider",
+        "Niv-Mizzet, the Firemind",
+        "Lightning Rift"
+      ],
+      "drain": [
+        "Brallin, Skyshark Rider",
+        "Psychosis Crawler",
+        "Niv-Mizzet, the Firemind",
+        "Lightning Rift"
+      ],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": [
+        "Martial Impetus",
+        "Psychic Impetus",
+        "Shiny Impetus"
+      ]
+    },
     "wipe": 5,
     "wipeWeighted": 4.04
   },
@@ -72442,6 +73385,9 @@ exports[`embedded sample decks > cmd2021-auraofcourage 1`] = `
       }
     ],
     "commanderAlignment": 0,
+    "commanderNames": [
+      "Galea, Kindler of Hope"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [
@@ -72984,6 +73930,48 @@ exports[`embedded sample decks > cmd2021-auraofcourage 1`] = `
     "untapper": 0,
     "versatilityFeatures": 14,
     "versatilityModes": 7,
+    "winPathCards": {
+      "burnFace": [
+        "Viridian Longbow"
+      ],
+      "drain": [
+        "Winged Boots",
+        "Viridian Longbow"
+      ],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": [
+        "Holy Avenger",
+        "Robe of Stars",
+        "Winged Boots",
+        "Belt of Giant Strength",
+        "Argentum Armor",
+        "Basilisk Collar",
+        "Masterwork of Ingenuity",
+        "Moonsilver Spear",
+        "Sword of the Animist",
+        "Sword of Hours",
+        "Behemoth Sledge",
+        "Colossus Hammer",
+        "Explorer's Scope",
+        "Viridian Longbow",
+        "Mantle of the Ancients",
+        "Imprisoned in the Moon",
+        "Verdant Embrace",
+        "Angelic Gift",
+        "Gryff's Boon",
+        "Curse of Verbosity",
+        "Eel Umbra",
+        "Psychic Impetus",
+        "Abundant Growth",
+        "Fertile Ground",
+        "Kenrith's Transformation",
+        "Rancor",
+        "Utopia Sprawl",
+        "Wild Growth"
+      ]
+    },
     "wipe": 1,
     "wipeWeighted": 0.88
   },
@@ -73433,6 +74421,9 @@ exports[`embedded sample decks > cmd2021-covencounters 1`] = `
       }
     ],
     "commanderAlignment": 0.38095238095238093,
+    "commanderNames": [
+      "Leinore, Autumn Sovereign"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [],
@@ -74187,6 +75178,17 @@ exports[`embedded sample decks > cmd2021-covencounters 1`] = `
     "untapper": 0,
     "versatilityFeatures": 12,
     "versatilityModes": 7,
+    "winPathCards": {
+      "burnFace": [],
+      "drain": [],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": [
+        "Curse of Conformity",
+        "Curse of Clinging Webs"
+      ]
+    },
     "wipe": 2,
     "wipeWeighted": 1.52
   },
@@ -74713,6 +75715,9 @@ exports[`embedded sample decks > cmd2021-draconicrage 1`] = `
       }
     ],
     "commanderAlignment": 0.08196721311475409,
+    "commanderNames": [
+      "Vrondiss, Rage of Ancients"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [],
@@ -75252,6 +76257,32 @@ exports[`embedded sample decks > cmd2021-draconicrage 1`] = `
     "untapper": 0,
     "versatilityFeatures": 13,
     "versatilityModes": 6,
+    "winPathCards": {
+      "burnFace": [
+        "Bogardan Hellkite",
+        "Demanding Dragon",
+        "Shivan Hellkite",
+        "Thunderbreak Regent",
+        "Outpost Siege"
+      ],
+      "drain": [
+        "Neverwinter Hydra",
+        "Bogardan Hellkite",
+        "Demanding Dragon",
+        "Shivan Hellkite",
+        "Thunderbreak Regent",
+        "Outpost Siege"
+      ],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": [
+        "Sword of Hours",
+        "Heirloom Blade",
+        "Maddening Hex",
+        "Indomitable Might"
+      ]
+    },
     "wipe": 3,
     "wipeWeighted": 3
   },
@@ -75843,6 +76874,9 @@ exports[`embedded sample decks > cmd2021-dungeonsofdeath 1`] = `
       }
     ],
     "commanderAlignment": 0.22950819672131148,
+    "commanderNames": [
+      "Sefris of the Hidden Ways"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [],
@@ -77552,6 +78586,17 @@ exports[`embedded sample decks > cmd2021-dungeonsofdeath 1`] = `
     "untapper": 0,
     "versatilityFeatures": 14,
     "versatilityModes": 5,
+    "winPathCards": {
+      "burnFace": [],
+      "drain": [],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": [
+        "Wand of Orcus",
+        "Minimus Containment"
+      ]
+    },
     "wipe": 3,
     "wipeWeighted": 2.4
   },
@@ -78011,6 +79056,9 @@ exports[`embedded sample decks > cmd2021-elvenempire 1`] = `
       }
     ],
     "commanderAlignment": 0.2698412698412698,
+    "commanderNames": [
+      "Lathril, Blade of the Elves"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [],
@@ -79099,6 +80147,22 @@ exports[`embedded sample decks > cmd2021-elvenempire 1`] = `
     "untapper": 0,
     "versatilityFeatures": 11,
     "versatilityModes": 5,
+    "winPathCards": {
+      "burnFace": [],
+      "drain": [
+        "Lathril, Blade of the Elves",
+        "Ruthless Winnower",
+        "Poison-Tip Archer",
+        "Shaman of the Pack",
+        "Elderfang Venom"
+      ],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": [
+        "Crown of Skemfar"
+      ]
+    },
     "wipe": 0,
     "wipeWeighted": 0
   },
@@ -79621,6 +80685,9 @@ exports[`embedded sample decks > cmd2021-loreholdlegacies 1`] = `
       }
     ],
     "commanderAlignment": 0.1935483870967742,
+    "commanderNames": [
+      "Osgir, the Reconstructor"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [],
@@ -80827,6 +81894,21 @@ exports[`embedded sample decks > cmd2021-loreholdlegacies 1`] = `
     "untapper": 1,
     "versatilityFeatures": 14,
     "versatilityModes": 10,
+    "winPathCards": {
+      "burnFace": [
+        "Boros Charm"
+      ],
+      "drain": [
+        "Bronze Guardian",
+        "Boros Charm"
+      ],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": [
+        "Battlemage's Bracers"
+      ]
+    },
     "wipe": 3,
     "wipeWeighted": 2.76
   },
@@ -81353,6 +82435,9 @@ exports[`embedded sample decks > cmd2021-phantompremonition 1`] = `
       }
     ],
     "commanderAlignment": 0.15625,
+    "commanderNames": [
+      "Ranar the Ever-Watchful"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [
@@ -81991,6 +83076,14 @@ exports[`embedded sample decks > cmd2021-phantompremonition 1`] = `
     "untapper": 0,
     "versatilityFeatures": 16,
     "versatilityModes": 5,
+    "winPathCards": {
+      "burnFace": [],
+      "drain": [],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": []
+    },
     "wipe": 3,
     "wipeWeighted": 2.2800000000000002
   },
@@ -82460,6 +83553,9 @@ exports[`embedded sample decks > cmd2021-planarportal 1`] = `
       }
     ],
     "commanderAlignment": 0.2786885245901639,
+    "commanderNames": [
+      "Prosper, Tome-Bound"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [],
@@ -83879,6 +84975,28 @@ exports[`embedded sample decks > cmd2021-planarportal 1`] = `
     "untapper": 0,
     "versatilityFeatures": 14,
     "versatilityModes": 6,
+    "winPathCards": {
+      "burnFace": [
+        "Tectonic Giant",
+        "Theater of Horrors"
+      ],
+      "drain": [
+        "Tectonic Giant",
+        "Marionette Master",
+        "Pontiff of Blight",
+        "Phthisis",
+        "Warlock Class",
+        "Theater of Horrors"
+      ],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": [
+        "Fiendlash",
+        "Dead Man's Chest",
+        "Shiny Impetus"
+      ]
+    },
     "wipe": 1,
     "wipeWeighted": 1
   },
@@ -84447,6 +85565,9 @@ exports[`embedded sample decks > cmd2021-prismariperformance 1`] = `
       }
     ],
     "commanderAlignment": 0.30158730158730157,
+    "commanderNames": [
+      "Zaffai, Thunder Conductor"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [
@@ -86223,6 +87344,14 @@ exports[`embedded sample decks > cmd2021-prismariperformance 1`] = `
     "untapper": 0,
     "versatilityFeatures": 12,
     "versatilityModes": 2,
+    "winPathCards": {
+      "burnFace": [],
+      "drain": [],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": []
+    },
     "wipe": 1,
     "wipeWeighted": 0.5
   },
@@ -86776,6 +87905,9 @@ exports[`embedded sample decks > cmd2021-quantumquandrix 1`] = `
       }
     ],
     "commanderAlignment": 0.26666666666666666,
+    "commanderNames": [
+      "Adrix and Nev, Twincasters"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [],
@@ -87559,6 +88691,18 @@ exports[`embedded sample decks > cmd2021-quantumquandrix 1`] = `
     "untapper": 0,
     "versatilityFeatures": 15,
     "versatilityModes": 5,
+    "winPathCards": {
+      "burnFace": [],
+      "drain": [
+        "Adrix and Nev, Twincasters"
+      ],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": [
+        "Fractal Harness"
+      ]
+    },
     "wipe": 2,
     "wipeWeighted": 1.76
   },
@@ -87921,6 +89065,9 @@ exports[`embedded sample decks > cmd2021-silverquillstatement 1`] = `
     "colorlessNonlandCount": 9,
     "comboNear": [],
     "commanderAlignment": 0.2,
+    "commanderNames": [
+      "Breena, the Demagogue"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [],
@@ -88648,6 +89795,20 @@ exports[`embedded sample decks > cmd2021-silverquillstatement 1`] = `
     "untapper": 0,
     "versatilityFeatures": 13,
     "versatilityModes": 3,
+    "winPathCards": {
+      "burnFace": [],
+      "drain": [],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": [
+        "Bloodthirsty Blade",
+        "Martial Impetus",
+        "Vow of Duty",
+        "Curse of Disturbance",
+        "Parasitic Impetus"
+      ]
+    },
     "wipe": 2,
     "wipeWeighted": 1.4
   },
@@ -89055,6 +90216,9 @@ exports[`embedded sample decks > cmd2021-spiritsquadron 1`] = `
       }
     ],
     "commanderAlignment": 0.27692307692307694,
+    "commanderNames": [
+      "Millicent, Restless Revenant"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [
@@ -90327,6 +91491,16 @@ exports[`embedded sample decks > cmd2021-spiritsquadron 1`] = `
     "untapper": 0,
     "versatilityFeatures": 16,
     "versatilityModes": 5,
+    "winPathCards": {
+      "burnFace": [],
+      "drain": [],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": [
+        "Imprisoned in the Moon"
+      ]
+    },
     "wipe": 2,
     "wipeWeighted": 1.6400000000000001
   },
@@ -90738,6 +91912,9 @@ exports[`embedded sample decks > cmd2021-undeadunleashed 1`] = `
       }
     ],
     "commanderAlignment": 0.5166666666666667,
+    "commanderNames": [
+      "Wilhelt, the Rotcleaver"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [],
@@ -94909,6 +96086,22 @@ exports[`embedded sample decks > cmd2021-undeadunleashed 1`] = `
     "untapper": 0,
     "versatilityFeatures": 13,
     "versatilityModes": 4,
+    "winPathCards": {
+      "burnFace": [],
+      "drain": [
+        "Diregraf Captain"
+      ],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [
+        "Curse of Unbinding",
+        "Drown in Dreams"
+      ],
+      "voltron": [
+        "Curse of Unbinding",
+        "Curse of the Restless Dead"
+      ]
+    },
     "wipe": 3,
     "wipeWeighted": 2.64
   },
@@ -95442,6 +96635,9 @@ exports[`embedded sample decks > cmd2021-vampiricbloodline 1`] = `
       }
     ],
     "commanderAlignment": 0.2698412698412698,
+    "commanderNames": [
+      "Strefan, Maurer Progenitor"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [],
@@ -97333,6 +98529,27 @@ exports[`embedded sample decks > cmd2021-vampiricbloodline 1`] = `
     "untapper": 0,
     "versatilityFeatures": 15,
     "versatilityModes": 4,
+    "winPathCards": {
+      "burnFace": [
+        "Crimson Honor Guard",
+        "Avacyn's Judgment"
+      ],
+      "drain": [
+        "Malakir Bloodwitch",
+        "Sanctum Seeker",
+        "Crimson Honor Guard",
+        "Blood Artist",
+        "Falkenrath Noble",
+        "Avacyn's Judgment",
+        "Glass-Cast Heart"
+      ],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": [
+        "Underworld Connections"
+      ]
+    },
     "wipe": 2,
     "wipeWeighted": 1.5
   },
@@ -97792,6 +99009,9 @@ exports[`embedded sample decks > cmd2021-witherbloomwitchcraft 1`] = `
       }
     ],
     "commanderAlignment": 0.08333333333333333,
+    "commanderNames": [
+      "Willowdusk, Essence Seer"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [],
@@ -98746,6 +99966,23 @@ exports[`embedded sample decks > cmd2021-witherbloomwitchcraft 1`] = `
     "untapper": 0,
     "versatilityFeatures": 13,
     "versatilityModes": 4,
+    "winPathCards": {
+      "burnFace": [],
+      "drain": [
+        "Defiant Bloodlord",
+        "Dina, Soul Steeper",
+        "Epicure of Blood",
+        "Deadly Tempest",
+        "Sanguine Bond"
+      ],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": [
+        "Loxodon Warhammer",
+        "Gift of Paradise"
+      ]
+    },
     "wipe": 2,
     "wipeWeighted": 1.76
   },
@@ -99338,6 +100575,9 @@ exports[`embedded sample decks > cmd2022-bedeckedbrokers 1`] = `
       }
     ],
     "commanderAlignment": 0.6290322580645161,
+    "commanderNames": [
+      "Perrie, the Pulverizer"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [
@@ -100049,6 +101289,16 @@ exports[`embedded sample decks > cmd2022-bedeckedbrokers 1`] = `
     "untapper": 0,
     "versatilityFeatures": 15,
     "versatilityModes": 4,
+    "winPathCards": {
+      "burnFace": [],
+      "drain": [],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": [
+        "Gavel of the Righteous"
+      ]
+    },
     "wipe": 2,
     "wipeWeighted": 1.76
   },
@@ -100552,6 +101802,9 @@ exports[`embedded sample decks > cmd2022-buckleup 1`] = `
       }
     ],
     "commanderAlignment": 0.031746031746031744,
+    "commanderNames": [
+      "Kotori, Pilot Prodigy"
+    ],
     "costReducer": 2,
     "costReducerWeighted": 2,
     "counterCards": [
@@ -101023,6 +102276,16 @@ exports[`embedded sample decks > cmd2022-buckleup 1`] = `
     "untapper": 1,
     "versatilityFeatures": 12,
     "versatilityModes": 4,
+    "winPathCards": {
+      "burnFace": [],
+      "drain": [],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": [
+        "Swift Reconfiguration"
+      ]
+    },
     "wipe": 1,
     "wipeWeighted": 0.5
   },
@@ -101488,6 +102751,9 @@ exports[`embedded sample decks > cmd2022-cabarettccacophony 1`] = `
       }
     ],
     "commanderAlignment": 0.45161290322580644,
+    "commanderNames": [
+      "Kitt Kanto, Mayhem Diva"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [],
@@ -102849,6 +104115,25 @@ exports[`embedded sample decks > cmd2022-cabarettccacophony 1`] = `
     "untapper": 0,
     "versatilityFeatures": 15,
     "versatilityModes": 5,
+    "winPathCards": {
+      "burnFace": [
+        "Outpost Siege",
+        "Zurzoth, Chaos Rider",
+        "Boros Charm"
+      ],
+      "drain": [
+        "Outpost Siege",
+        "Zurzoth, Chaos Rider",
+        "Boros Charm"
+      ],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": [
+        "Scepter of Celebration",
+        "Bloodthirsty Blade"
+      ]
+    },
     "wipe": 2,
     "wipeWeighted": 1.88
   },
@@ -103345,6 +104630,9 @@ exports[`embedded sample decks > cmd2022-chaosincarnate 1`] = `
       }
     ],
     "commanderAlignment": 0.25,
+    "commanderNames": [
+      "Kardur, Doomscourge"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [],
@@ -104408,6 +105696,41 @@ exports[`embedded sample decks > cmd2022-chaosincarnate 1`] = `
     "untapper": 0,
     "versatilityFeatures": 17,
     "versatilityModes": 8,
+    "winPathCards": {
+      "burnFace": [
+        "Titan Hunter",
+        "Fiery Confluence",
+        "Magmatic Force",
+        "Tectonic Giant",
+        "Spiteful Visions",
+        "Theater of Horrors",
+        "Stensia Bloodhall",
+        "Explosion of Riches",
+        "Guttersnipe",
+        "Thermo-Alchemist",
+        "Breath of Malfegor"
+      ],
+      "drain": [
+        "Kardur, Doomscourge",
+        "Deadly Tempest",
+        "Scythe Specter",
+        "Titan Hunter",
+        "Fiery Confluence",
+        "Magmatic Force",
+        "Tectonic Giant",
+        "Spiteful Visions",
+        "Theater of Horrors",
+        "Stensia Bloodhall",
+        "Explosion of Riches",
+        "Guttersnipe",
+        "Thermo-Alchemist",
+        "Breath of Malfegor"
+      ],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": []
+    },
     "wipe": 4,
     "wipeWeighted": 3.02
   },
@@ -104831,6 +106154,9 @@ exports[`embedded sample decks > cmd2022-draconicdestruction 1`] = `
       }
     ],
     "commanderAlignment": 0,
+    "commanderNames": [
+      "Atarka, World Render"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [],
@@ -105376,6 +106702,26 @@ exports[`embedded sample decks > cmd2022-draconicdestruction 1`] = `
     "untapper": 0,
     "versatilityFeatures": 14,
     "versatilityModes": 5,
+    "winPathCards": {
+      "burnFace": [
+        "Akoum Hellkite",
+        "Demanding Dragon",
+        "Drakuseth, Maw of Flames",
+        "Thunderbreak Regent",
+        "Provoke the Trolls"
+      ],
+      "drain": [
+        "Akoum Hellkite",
+        "Demanding Dragon",
+        "Drakuseth, Maw of Flames",
+        "Thunderbreak Regent",
+        "Provoke the Trolls"
+      ],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": []
+    },
     "wipe": 6,
     "wipeWeighted": 5.76
   },
@@ -105927,6 +107273,10 @@ exports[`embedded sample decks > cmd2022-draconicdissent 1`] = `
       }
     ],
     "commanderAlignment": 0.25806451612903225,
+    "commanderNames": [
+      "Firkraag, Cunning Instigator",
+      "Baeloth Barrityl, Entertainer"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [],
@@ -107036,6 +108386,26 @@ exports[`embedded sample decks > cmd2022-draconicdissent 1`] = `
     "untapper": 1,
     "versatilityFeatures": 14,
     "versatilityModes": 5,
+    "winPathCards": {
+      "burnFace": [
+        "Drakuseth, Maw of Flames",
+        "Niv-Mizzet, Parun"
+      ],
+      "drain": [
+        "Drakuseth, Maw of Flames",
+        "Niv-Mizzet, Parun"
+      ],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": [
+        "Psychic Impetus",
+        "Shiny Impetus",
+        "Curse of Verbosity",
+        "Curse of Opulence",
+        "Bloodthirsty Blade"
+      ]
+    },
     "wipe": 4,
     "wipeWeighted": 2.9
   },
@@ -107508,6 +108878,10 @@ exports[`embedded sample decks > cmd2022-exitfromexile 1`] = `
       }
     ],
     "commanderAlignment": 0.29508196721311475,
+    "commanderNames": [
+      "Faldorn, Dread Wolf Herald",
+      "Durnan of the Yawning Portal"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [
@@ -108557,6 +109931,22 @@ exports[`embedded sample decks > cmd2022-exitfromexile 1`] = `
     "untapper": 0,
     "versatilityFeatures": 18,
     "versatilityModes": 6,
+    "winPathCards": {
+      "burnFace": [
+        "Delayed Blast Fireball",
+        "Outpost Siege",
+        "Tectonic Giant"
+      ],
+      "drain": [
+        "Delayed Blast Fireball",
+        "Outpost Siege",
+        "Tectonic Giant"
+      ],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": []
+    },
     "wipe": 2,
     "wipeWeighted": 1.88
   },
@@ -108973,6 +110363,9 @@ exports[`embedded sample decks > cmd2022-firstflight 1`] = `
       }
     ],
     "commanderAlignment": 0,
+    "commanderNames": [
+      "Isperia, Supreme Judge"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [
@@ -109496,6 +110889,17 @@ exports[`embedded sample decks > cmd2022-firstflight 1`] = `
     "untapper": 1,
     "versatilityFeatures": 12,
     "versatilityModes": 3,
+    "winPathCards": {
+      "burnFace": [],
+      "drain": [],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": [
+        "Vow of Duty",
+        "Staggering Insight"
+      ]
+    },
     "wipe": 2,
     "wipeWeighted": 1.76
   },
@@ -109985,6 +111389,9 @@ exports[`embedded sample decks > cmd2022-forcesoftheimperium 1`] = `
       }
     ],
     "commanderAlignment": 0.3968253968253968,
+    "commanderNames": [
+      "Inquisitor Greyfax"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [
@@ -111702,6 +113109,26 @@ exports[`embedded sample decks > cmd2022-forcesoftheimperium 1`] = `
     "untapper": 0,
     "versatilityFeatures": 14,
     "versatilityModes": 4,
+    "winPathCards": {
+      "burnFace": [
+        "Sanguinary Priest",
+        "Knight Paladin",
+        "Reaver Titan"
+      ],
+      "drain": [
+        "Sanguinary Priest",
+        "Deny the Witch",
+        "Knight Paladin",
+        "Reaver Titan"
+      ],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": [
+        "Skullclamp",
+        "Inquisitorial Rosette"
+      ]
+    },
     "wipe": 4,
     "wipeWeighted": 3.16
   },
@@ -112117,6 +113544,9 @@ exports[`embedded sample decks > cmd2022-gravedanger 1`] = `
       }
     ],
     "commanderAlignment": 0.2786885245901639,
+    "commanderNames": [
+      "Gisa and Geralf"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [
@@ -114469,6 +115899,29 @@ exports[`embedded sample decks > cmd2022-gravedanger 1`] = `
     "untapper": 0,
     "versatilityFeatures": 14,
     "versatilityModes": 2,
+    "winPathCards": {
+      "burnFace": [
+        "Lotleth Giant"
+      ],
+      "drain": [
+        "Liliana, Untouched by Death",
+        "Vela the Night-Clad",
+        "Lotleth Giant",
+        "Loyal Subordinate",
+        "Vengeful Dead",
+        "Diregraf Captain"
+      ],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [
+        "Geralf's Mindcrusher",
+        "Enter the God-Eternals",
+        "Pilfered Plans"
+      ],
+      "voltron": [
+        "Curse of Disturbance"
+      ]
+    },
     "wipe": 3,
     "wipeWeighted": 2.4
   },
@@ -114477,7 +115930,7 @@ exports[`embedded sample decks > cmd2022-gravedanger 1`] = `
     "disruption": 6.2,
     "powerLevel": 1.3,
     "speed": 4.8,
-    "versatility": 5.7
+    "versatility": 6.5
   },
   "commanders": [
     "Gisa and Geralf"
@@ -115033,6 +116486,9 @@ exports[`embedded sample decks > cmd2022-legendslegacy 1`] = `
       }
     ],
     "commanderAlignment": 0.3770491803278688,
+    "commanderNames": [
+      "Dihada, Binder of Wills"
+    ],
     "costReducer": 3,
     "costReducerWeighted": 3,
     "counterCards": [],
@@ -115958,6 +117414,24 @@ exports[`embedded sample decks > cmd2022-legendslegacy 1`] = `
     "untapper": 0,
     "versatilityFeatures": 16,
     "versatilityModes": 1,
+    "winPathCards": {
+      "burnFace": [
+        "Shivan Gorge"
+      ],
+      "drain": [
+        "Bontu's Monument",
+        "Shivan Gorge"
+      ],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": [
+        "The Reaver Cleaver",
+        "Blackblade Reforged",
+        "Hero's Blade",
+        "Tenza, Godo's Maul"
+      ]
+    },
     "wipe": 2,
     "wipeWeighted": 2
   },
@@ -116487,6 +117961,9 @@ exports[`embedded sample decks > cmd2022-maestrosmassacre 1`] = `
       }
     ],
     "commanderAlignment": 0.07936507936507936,
+    "commanderNames": [
+      "Anhelo, the Painter"
+    ],
     "costReducer": 1,
     "costReducerWeighted": 1,
     "counterCards": [
@@ -117878,6 +119355,17 @@ exports[`embedded sample decks > cmd2022-maestrosmassacre 1`] = `
     "untapper": 0,
     "versatilityFeatures": 17,
     "versatilityModes": 7,
+    "winPathCards": {
+      "burnFace": [],
+      "drain": [
+        "Parnesse, the Subtle Brush",
+        "Maestros Charm"
+      ],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": []
+    },
     "wipe": 2,
     "wipeWeighted": 1.76
   },
@@ -118431,6 +119919,10 @@ exports[`embedded sample decks > cmd2022-mindflayarrrs 1`] = `
       }
     ],
     "commanderAlignment": 0.1774193548387097,
+    "commanderNames": [
+      "Captain N'ghathrod",
+      "Zellix, Sanity Flayer"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [
@@ -119426,6 +120918,24 @@ exports[`embedded sample decks > cmd2022-mindflayarrrs 1`] = `
     "untapper": 0,
     "versatilityFeatures": 16,
     "versatilityModes": 4,
+    "winPathCards": {
+      "burnFace": [],
+      "drain": [
+        "Psychosis Crawler",
+        "Mindcrank"
+      ],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [
+        "Zellix, Sanity Flayer",
+        "Fractured Sanity",
+        "Consuming Aberration",
+        "Nephalia Drownyard"
+      ],
+      "voltron": [
+        "Endless Evil"
+      ]
+    },
     "wipe": 2,
     "wipeWeighted": 1.5
   },
@@ -120123,6 +121633,9 @@ exports[`embedded sample decks > cmd2022-mishrasburnishedbanner 1`] = `
       }
     ],
     "commanderAlignment": 0.12698412698412698,
+    "commanderNames": [
+      "Mishra, Eminent One"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [],
@@ -121810,6 +123323,18 @@ exports[`embedded sample decks > cmd2022-mishrasburnishedbanner 1`] = `
     "untapper": 0,
     "versatilityFeatures": 13,
     "versatilityModes": 3,
+    "winPathCards": {
+      "burnFace": [
+        "Oni-Cult Anvil"
+      ],
+      "drain": [
+        "Oni-Cult Anvil"
+      ],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": []
+    },
     "wipe": 2,
     "wipeWeighted": 1.5
   },
@@ -122503,6 +124028,9 @@ exports[`embedded sample decks > cmd2022-necrondynasties 1`] = `
       }
     ],
     "commanderAlignment": 0,
+    "commanderNames": [
+      "Szarekh, the Silent King"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [],
@@ -123496,6 +125024,23 @@ exports[`embedded sample decks > cmd2022-necrondynasties 1`] = `
     "untapper": 0,
     "versatilityFeatures": 13,
     "versatilityModes": 4,
+    "winPathCards": {
+      "burnFace": [],
+      "drain": [
+        "Tomb Blade",
+        "Psychomancer"
+      ],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [
+        "Necron Deathmark"
+      ],
+      "voltron": [
+        "Resurrection Orb",
+        "Cranial Plating",
+        "Mask of Memory"
+      ]
+    },
     "wipe": 3,
     "wipeWeighted": 2.76
   },
@@ -124057,6 +125602,9 @@ exports[`embedded sample decks > cmd2022-obscuraoperation 1`] = `
       }
     ],
     "commanderAlignment": 0.12903225806451613,
+    "commanderNames": [
+      "Kamiz, Obscura Oculus"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [
@@ -125344,6 +126892,22 @@ exports[`embedded sample decks > cmd2022-obscuraoperation 1`] = `
     "untapper": 0,
     "versatilityFeatures": 15,
     "versatilityModes": 6,
+    "winPathCards": {
+      "burnFace": [],
+      "drain": [
+        "Life Insurance",
+        "Graveblade Marauder"
+      ],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": [
+        "In Too Deep",
+        "Mask of the Schemer",
+        "Quietus Spike",
+        "Mask of Riddles"
+      ]
+    },
     "wipe": 2,
     "wipeWeighted": 1.26
   },
@@ -125877,6 +127441,9 @@ exports[`embedded sample decks > cmd2022-painbow 1`] = `
       }
     ],
     "commanderAlignment": 0.1935483870967742,
+    "commanderNames": [
+      "Jared Carthalion"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [],
@@ -126925,6 +128492,21 @@ exports[`embedded sample decks > cmd2022-painbow 1`] = `
     "untapper": 1,
     "versatilityFeatures": 13,
     "versatilityModes": 13,
+    "winPathCards": {
+      "burnFace": [
+        "Unite the Coalition"
+      ],
+      "drain": [
+        "Unite the Coalition",
+        "Path to the World Tree"
+      ],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": [
+        "Abundant Growth"
+      ]
+    },
     "wipe": 3,
     "wipeWeighted": 2.64
   },
@@ -127352,6 +128934,10 @@ exports[`embedded sample decks > cmd2022-partytime 1`] = `
       }
     ],
     "commanderAlignment": 0.31746031746031744,
+    "commanderNames": [
+      "Nalia de'Arnise",
+      "Burakos, Party Leader"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [
@@ -128710,6 +130296,20 @@ exports[`embedded sample decks > cmd2022-partytime 1`] = `
     "untapper": 0,
     "versatilityFeatures": 17,
     "versatilityModes": 3,
+    "winPathCards": {
+      "burnFace": [],
+      "drain": [
+        "Pontiff of Blight",
+        "Zulaport Cutthroat",
+        "Starlit Sanctum"
+      ],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": [
+        "Skullclamp"
+      ]
+    },
     "wipe": 2,
     "wipeWeighted": 1.26
   },
@@ -129291,6 +130891,9 @@ exports[`embedded sample decks > cmd2022-riveteersrampage 1`] = `
       }
     ],
     "commanderAlignment": 0.06451612903225806,
+    "commanderNames": [
+      "Henzie \\"Toolbox\\" Torre"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [],
@@ -130256,6 +131859,18 @@ exports[`embedded sample decks > cmd2022-riveteersrampage 1`] = `
     "untapper": 0,
     "versatilityFeatures": 17,
     "versatilityModes": 5,
+    "winPathCards": {
+      "burnFace": [],
+      "drain": [
+        "Bellowing Mauler"
+      ],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": [
+        "Next of Kin"
+      ]
+    },
     "wipe": 3,
     "wipeWeighted": 2.02
   },
@@ -130797,6 +132412,9 @@ exports[`embedded sample decks > cmd2022-ruinouspowers 1`] = `
       }
     ],
     "commanderAlignment": 0,
+    "commanderNames": [
+      "Abaddon the Despoiler"
+    ],
     "costReducer": 1,
     "costReducerWeighted": 0.88,
     "counterCards": [],
@@ -131473,6 +133091,38 @@ exports[`embedded sample decks > cmd2022-ruinouspowers 1`] = `
     "untapper": 0,
     "versatilityFeatures": 14,
     "versatilityModes": 3,
+    "winPathCards": {
+      "burnFace": [
+        "Knight Rampager",
+        "Exalted Flamer of Tzeentch",
+        "Mutalith Vortex Beast",
+        "Pink Horror",
+        "Blood for the Blood God!",
+        "Kill! Maim! Burn!"
+      ],
+      "drain": [
+        "Great Unclean One",
+        "Plague Drone",
+        "Aspiring Champion",
+        "Knight Rampager",
+        "Exalted Flamer of Tzeentch",
+        "Mutalith Vortex Beast",
+        "Pink Horror",
+        "Blood for the Blood God!",
+        "Kill! Maim! Burn!",
+        "The Ruinous Powers"
+      ],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [
+        "Chaos Mutation"
+      ],
+      "voltron": [
+        "Drach'Nyen",
+        "Assault Suit",
+        "Nurgle's Rot"
+      ]
+    },
     "wipe": 5,
     "wipeWeighted": 3.6599999999999997
   },
@@ -131481,7 +133131,7 @@ exports[`embedded sample decks > cmd2022-ruinouspowers 1`] = `
     "disruption": 6.4,
     "powerLevel": 1.8,
     "speed": 4.8,
-    "versatility": 5.8
+    "versatility": 6.3
   },
   "commanders": [
     "Abaddon the Despoiler"
@@ -131836,6 +133486,9 @@ exports[`embedded sample decks > cmd2022-tokentriumph 1`] = `
       }
     ],
     "commanderAlignment": 0.3442622950819672,
+    "commanderNames": [
+      "Emmara, Soul of the Accord"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [],
@@ -132621,6 +134274,18 @@ exports[`embedded sample decks > cmd2022-tokentriumph 1`] = `
     "untapper": 1,
     "versatilityFeatures": 12,
     "versatilityModes": 6,
+    "winPathCards": {
+      "burnFace": [],
+      "drain": [],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": [
+        "Curse of Bounty",
+        "Karametra's Favor",
+        "Presence of Gond"
+      ]
+    },
     "wipe": 2,
     "wipeWeighted": 1.6400000000000001
   },
@@ -133054,6 +134719,9 @@ exports[`embedded sample decks > cmd2022-tyranidswarm 1`] = `
       }
     ],
     "commanderAlignment": 0.5081967213114754,
+    "commanderNames": [
+      "The Swarmlord"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [],
@@ -134621,6 +136289,27 @@ exports[`embedded sample decks > cmd2022-tyranidswarm 1`] = `
     "untapper": 0,
     "versatilityFeatures": 14,
     "versatilityModes": 7,
+    "winPathCards": {
+      "burnFace": [
+        "Screamer-Killer",
+        "Shadow in the Warp"
+      ],
+      "drain": [
+        "Screamer-Killer",
+        "Ghyrson Starn, Kelermorph",
+        "Shadow in the Warp"
+      ],
+      "extraTurn": [],
+      "infect": [
+        "Genestealer Patriarch"
+      ],
+      "millOpponent": [],
+      "voltron": [
+        "Bone Sabres",
+        "New Horizons",
+        "Overgrowth"
+      ]
+    },
     "wipe": 1,
     "wipeWeighted": 1
   },
@@ -135106,6 +136795,9 @@ exports[`embedded sample decks > cmd2022-upgradesunleashed 1`] = `
       }
     ],
     "commanderAlignment": 0.5079365079365079,
+    "commanderNames": [
+      "Chishiro, the Shattered Blade"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [],
@@ -136746,6 +138438,31 @@ exports[`embedded sample decks > cmd2022-upgradesunleashed 1`] = `
     "untapper": 1,
     "versatilityFeatures": 13,
     "versatilityModes": 9,
+    "winPathCards": {
+      "burnFace": [],
+      "drain": [],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [
+        "Collision of Realms"
+      ],
+      "voltron": [
+        "Komainu Battle Armor",
+        "Unquenchable Fury",
+        "One with the Kami",
+        "Tanuki Transplanter",
+        "Elemental Mastery",
+        "Shifting Shadow",
+        "Bear Umbra",
+        "Ordeal of Nylea",
+        "Snake Umbra",
+        "Mage Slayer",
+        "Blackblade Reforged",
+        "Bonehoard",
+        "Fireshrieker",
+        "Sword of Vengeance"
+      ]
+    },
     "wipe": 3,
     "wipeWeighted": 2.76
   },
@@ -137339,6 +139056,9 @@ exports[`embedded sample decks > cmd2022-urzasironalliance 1`] = `
       }
     ],
     "commanderAlignment": 0.09375,
+    "commanderNames": [
+      "Urza, Chief Artificer"
+    ],
     "costReducer": 1,
     "costReducerWeighted": 1,
     "counterCards": [],
@@ -137977,6 +139697,20 @@ exports[`embedded sample decks > cmd2022-urzasironalliance 1`] = `
     "untapper": 0,
     "versatilityFeatures": 13,
     "versatilityModes": 4,
+    "winPathCards": {
+      "burnFace": [],
+      "drain": [
+        "Bronze Guardian",
+        "Marionette Master"
+      ],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": [
+        "Cranial Plating",
+        "Skullclamp"
+      ]
+    },
     "wipe": 2,
     "wipeWeighted": 1.52
   },
@@ -138557,6 +140291,9 @@ exports[`embedded sample decks > cmd2023-ahoymateys 1`] = `
       }
     ],
     "commanderAlignment": 0.12698412698412698,
+    "commanderNames": [
+      "Admiral Brass, Unsinkable"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [
@@ -140005,6 +141742,24 @@ exports[`embedded sample decks > cmd2023-ahoymateys 1`] = `
     "untapper": 2,
     "versatilityFeatures": 14,
     "versatilityModes": 6,
+    "winPathCards": {
+      "burnFace": [
+        "Prismari Command"
+      ],
+      "drain": [
+        "Prismari Command"
+      ],
+      "extraTurn": [
+        "Timestream Navigator"
+      ],
+      "infect": [],
+      "millOpponent": [
+        "Nephalia Drownyard"
+      ],
+      "voltron": [
+        "Arm-Mounted Anchor"
+      ]
+    },
     "wipe": 2,
     "wipeWeighted": 1.1400000000000001
   },
@@ -140590,6 +142345,9 @@ exports[`embedded sample decks > cmd2023-blastfromthepast 1`] = `
       }
     ],
     "commanderAlignment": 0.15625,
+    "commanderNames": [
+      "The Fourth Doctor"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [
@@ -141334,6 +143092,19 @@ exports[`embedded sample decks > cmd2023-blastfromthepast 1`] = `
     "untapper": 1,
     "versatilityFeatures": 15,
     "versatilityModes": 9,
+    "winPathCards": {
+      "burnFace": [],
+      "drain": [],
+      "extraTurn": [
+        "Twice Upon a Time // Unlikely Meeting"
+      ],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": [
+        "Ace's Baseball Bat",
+        "Hero's Blade"
+      ]
+    },
     "wipe": 3,
     "wipeWeighted": 2.4
   },
@@ -141342,7 +143113,7 @@ exports[`embedded sample decks > cmd2023-blastfromthepast 1`] = `
     "disruption": 6.1,
     "powerLevel": 2.9,
     "speed": 4.5,
-    "versatility": 7.2
+    "versatility": 6.4
   },
   "commanders": [
     "The Fourth Doctor"
@@ -141806,6 +143577,9 @@ exports[`embedded sample decks > cmd2023-bloodrites 1`] = `
       }
     ],
     "commanderAlignment": 0.38095238095238093,
+    "commanderNames": [
+      "Clavileño, First of the Blessed"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [],
@@ -144776,6 +146550,24 @@ exports[`embedded sample decks > cmd2023-bloodrites 1`] = `
     "untapper": 0,
     "versatilityFeatures": 16,
     "versatilityModes": 4,
+    "winPathCards": {
+      "burnFace": [],
+      "drain": [
+        "Exquisite Blood",
+        "Glass-Cast Heart",
+        "Sanctum Seeker",
+        "Blood Artist",
+        "Falkenrath Noble",
+        "Cruel Celebrant"
+      ],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": [
+        "Blade of the Bloodchief",
+        "Heirloom Blade"
+      ]
+    },
     "wipe": 2,
     "wipeWeighted": 1.76
   },
@@ -145374,6 +147166,9 @@ exports[`embedded sample decks > cmd2023-callforbackup 1`] = `
       }
     ],
     "commanderAlignment": 0.7096774193548387,
+    "commanderNames": [
+      "Bright-Palm, Soul Awakener"
+    ],
     "costReducer": 1,
     "costReducerWeighted": 0.76,
     "counterCards": [],
@@ -146152,6 +147947,20 @@ exports[`embedded sample decks > cmd2023-callforbackup 1`] = `
     "untapper": 0,
     "versatilityFeatures": 14,
     "versatilityModes": 8,
+    "winPathCards": {
+      "burnFace": [
+        "Ion Storm",
+        "Triskelion"
+      ],
+      "drain": [
+        "Ion Storm",
+        "Triskelion"
+      ],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": []
+    },
     "wipe": 1,
     "wipeWeighted": 1
   },
@@ -146641,6 +148450,9 @@ exports[`embedded sample decks > cmd2023-cavalrycharge 1`] = `
       }
     ],
     "commanderAlignment": 0.04918032786885246,
+    "commanderNames": [
+      "Sidar Jabari of Zhalfir"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [],
@@ -147607,6 +149419,25 @@ exports[`embedded sample decks > cmd2023-cavalrycharge 1`] = `
     "untapper": 0,
     "versatilityFeatures": 14,
     "versatilityModes": 1,
+    "winPathCards": {
+      "burnFace": [
+        "Syr Konrad, the Grim"
+      ],
+      "drain": [
+        "Locthwain Lancer",
+        "Knights' Charge",
+        "Corpse Knight",
+        "Syr Konrad, the Grim"
+      ],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": [
+        "Conjurer's Mantle",
+        "Maul of the Skyclaves",
+        "Sigiled Sword of Valeron"
+      ]
+    },
     "wipe": 2,
     "wipeWeighted": 1.76
   },
@@ -148040,6 +149871,9 @@ exports[`embedded sample decks > cmd2023-corruptinginfluence 1`] = `
       }
     ],
     "commanderAlignment": 0.3548387096774194,
+    "commanderNames": [
+      "Ixhel, Scion of Atraxa"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [],
@@ -148744,6 +150578,48 @@ exports[`embedded sample decks > cmd2023-corruptinginfluence 1`] = `
     "untapper": 0,
     "versatilityFeatures": 14,
     "versatilityModes": 6,
+    "winPathCards": {
+      "burnFace": [],
+      "drain": [],
+      "extraTurn": [],
+      "infect": [
+        "Ixhel, Scion of Atraxa",
+        "Vishgraz, the Doomhive",
+        "Norn's Decree",
+        "Geth's Summons",
+        "Phyresis Outbreak",
+        "Contaminant Grafter",
+        "Glissa's Retriever",
+        "Wurmquake",
+        "Glistening Sphere",
+        "Phyrexian Swarmlord",
+        "Bilious Skulldweller",
+        "Blightbelly Rat",
+        "Caress of Phyrexia",
+        "Ichor Rats",
+        "Feed the Infection",
+        "Plague Stinger",
+        "Infectious Inquiry",
+        "Pestilent Syphoner",
+        "Blight Mamba",
+        "Carrion Call",
+        "Mycosynth Fiend",
+        "Viridian Corrupter",
+        "Vraska's Fall",
+        "Grafted Exoskeleton",
+        "Ichorclaw Myr",
+        "Plague Myr",
+        "Noxious Assault",
+        "Venomous Brutalizer",
+        "Myr Convert",
+        "Phyrexian Atlas"
+      ],
+      "millOpponent": [],
+      "voltron": [
+        "Grafted Exoskeleton",
+        "Trailblazer's Boots"
+      ]
+    },
     "wipe": 3,
     "wipeWeighted": 2.4000000000000004
   },
@@ -149295,6 +151171,9 @@ exports[`embedded sample decks > cmd2023-divineconvocation 1`] = `
       }
     ],
     "commanderAlignment": 0.03278688524590164,
+    "commanderNames": [
+      "Kasla, the Broken Halo"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [
@@ -150051,6 +151930,28 @@ exports[`embedded sample decks > cmd2023-divineconvocation 1`] = `
     "untapper": 1,
     "versatilityFeatures": 17,
     "versatilityModes": 5,
+    "winPathCards": {
+      "burnFace": [
+        "Wildfire Awakener",
+        "Goblin Medics",
+        "Impact Tremors",
+        "Stoke the Flames",
+        "Joyful Stormsculptor"
+      ],
+      "drain": [
+        "Wildfire Awakener",
+        "Goblin Medics",
+        "Impact Tremors",
+        "Stoke the Flames",
+        "Joyful Stormsculptor"
+      ],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": [
+        "Skullclamp"
+      ]
+    },
     "wipe": 3,
     "wipeWeighted": 2.16
   },
@@ -150670,6 +152571,9 @@ exports[`embedded sample decks > cmd2023-eldrazi-unbound 1`] = `
       }
     ],
     "commanderAlignment": 0,
+    "commanderNames": [
+      "Zhulodok, Void Gorger"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [
@@ -151425,6 +153329,23 @@ exports[`embedded sample decks > cmd2023-eldrazi-unbound 1`] = `
     "untapper": 1,
     "versatilityFeatures": 15,
     "versatilityModes": 4,
+    "winPathCards": {
+      "burnFace": [
+        "Endbringer"
+      ],
+      "drain": [
+        "Endbringer"
+      ],
+      "extraTurn": [
+        "Rise of the Eldrazi"
+      ],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": [
+        "Kaldra Compleat",
+        "Fireshrieker"
+      ]
+    },
     "wipe": 0,
     "wipeWeighted": 0
   },
@@ -151904,6 +153825,9 @@ exports[`embedded sample decks > cmd2023-elvencouncil 1`] = `
       }
     ],
     "commanderAlignment": 0.12903225806451613,
+    "commanderNames": [
+      "Galadriel, Elven-Queen"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [
@@ -152406,6 +154330,19 @@ exports[`embedded sample decks > cmd2023-elvencouncil 1`] = `
     "untapper": 0,
     "versatilityFeatures": 12,
     "versatilityModes": 5,
+    "winPathCards": {
+      "burnFace": [],
+      "drain": [],
+      "extraTurn": [
+        "Plea for Power"
+      ],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": [
+        "Lothlórien Blade",
+        "Lignify"
+      ]
+    },
     "wipe": 0,
     "wipeWeighted": 0
   },
@@ -153019,6 +154956,9 @@ exports[`embedded sample decks > cmd2023-enduringenchantments 1`] = `
       }
     ],
     "commanderAlignment": 0.2857142857142857,
+    "commanderNames": [
+      "Anikthea, Hand of Erebos"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [],
@@ -154167,6 +156107,16 @@ exports[`embedded sample decks > cmd2023-enduringenchantments 1`] = `
     "untapper": 0,
     "versatilityFeatures": 14,
     "versatilityModes": 9,
+    "winPathCards": {
+      "burnFace": [],
+      "drain": [],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": [
+        "Ghoulish Impetus"
+      ]
+    },
     "wipe": 2,
     "wipeWeighted": 1.4
   },
@@ -154733,6 +156683,9 @@ exports[`embedded sample decks > cmd2023-explorersofthedeep 1`] = `
       }
     ],
     "commanderAlignment": 0.40625,
+    "commanderNames": [
+      "Hakbal of the Surging Soul"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [
@@ -155450,6 +157403,16 @@ exports[`embedded sample decks > cmd2023-explorersofthedeep 1`] = `
     "untapper": 2,
     "versatilityFeatures": 13,
     "versatilityModes": 4,
+    "winPathCards": {
+      "burnFace": [],
+      "drain": [
+        "Svyelun of Sea and Sky"
+      ],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": []
+    },
     "wipe": 0,
     "wipeWeighted": 0
   },
@@ -155978,6 +157941,9 @@ exports[`embedded sample decks > cmd2023-faedominion 1`] = `
       }
     ],
     "commanderAlignment": 0.03278688524590164,
+    "commanderNames": [
+      "Tegwyll, Duke of Splendor"
+    ],
     "costReducer": 1,
     "costReducerWeighted": 1,
     "counterCards": [
@@ -156694,6 +158660,16 @@ exports[`embedded sample decks > cmd2023-faedominion 1`] = `
     "untapper": 0,
     "versatilityFeatures": 15,
     "versatilityModes": 9,
+    "winPathCards": {
+      "burnFace": [],
+      "drain": [
+        "Obyra, Dreaming Duelist"
+      ],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": []
+    },
     "wipe": 3,
     "wipeWeighted": 2.4
   },
@@ -157197,6 +159173,9 @@ exports[`embedded sample decks > cmd2023-foodandfellowship 1`] = `
       }
     ],
     "commanderAlignment": 0,
+    "commanderNames": [
+      "Frodo, Adventurous Hobbit"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [],
@@ -159778,6 +161757,22 @@ exports[`embedded sample decks > cmd2023-foodandfellowship 1`] = `
     "untapper": 0,
     "versatilityFeatures": 14,
     "versatilityModes": 3,
+    "winPathCards": {
+      "burnFace": [],
+      "drain": [
+        "Gollum, Obsessed Stalker",
+        "Lobelia, Defender of Bag End",
+        "Rapacious Guest",
+        "Sanguine Bond",
+        "Mirkwood Bats"
+      ],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": [
+        "Field-Tested Frying Pan"
+      ]
+    },
     "wipe": 4,
     "wipeWeighted": 3.26
   },
@@ -160287,6 +162282,9 @@ exports[`embedded sample decks > cmd2023-growingthreat 1`] = `
       }
     ],
     "commanderAlignment": 0.1774193548387097,
+    "commanderNames": [
+      "Brimaz, Blight of Oreskos"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [],
@@ -162177,6 +164175,20 @@ exports[`embedded sample decks > cmd2023-growingthreat 1`] = `
     "untapper": 0,
     "versatilityFeatures": 13,
     "versatilityModes": 5,
+    "winPathCards": {
+      "burnFace": [],
+      "drain": [
+        "Psychosis Crawler"
+      ],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": [
+        "Bitterthorn, Nissa's Animus",
+        "Nettlecyst",
+        "Scytheclaw"
+      ]
+    },
     "wipe": 2,
     "wipeWeighted": 1.76
   },
@@ -162722,6 +164734,9 @@ exports[`embedded sample decks > cmd2023-hostsofmordor 1`] = `
       }
     ],
     "commanderAlignment": 0.2903225806451613,
+    "commanderNames": [
+      "Sauron, Lord of the Rings"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [
@@ -164521,6 +166536,26 @@ exports[`embedded sample decks > cmd2023-hostsofmordor 1`] = `
     "untapper": 1,
     "versatilityFeatures": 15,
     "versatilityModes": 6,
+    "winPathCards": {
+      "burnFace": [
+        "Siege-Gang Commander",
+        "Fiery Inscription",
+        "Guttersnipe"
+      ],
+      "drain": [
+        "Siege-Gang Commander",
+        "Fiery Inscription",
+        "Guttersnipe"
+      ],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [
+        "The Mouth of Sauron"
+      ],
+      "voltron": [
+        "Shiny Impetus"
+      ]
+    },
     "wipe": 4,
     "wipeWeighted": 3.02
   },
@@ -165176,6 +167211,9 @@ exports[`embedded sample decks > cmd2023-mastersofevil 1`] = `
       }
     ],
     "commanderAlignment": 0.20634920634920634,
+    "commanderNames": [
+      "Davros, Dalek Creator"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [],
@@ -166263,6 +168301,24 @@ exports[`embedded sample decks > cmd2023-mastersofevil 1`] = `
     "untapper": 0,
     "versatilityFeatures": 15,
     "versatilityModes": 4,
+    "winPathCards": {
+      "burnFace": [],
+      "drain": [
+        "Missy",
+        "Genesis of the Daleks",
+        "Cult of Skaro",
+        "Wound Reflection"
+      ],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [
+        "Death in Heaven",
+        "The Cyber-Controller"
+      ],
+      "voltron": [
+        "The Sound of Drums"
+      ]
+    },
     "wipe": 2,
     "wipeWeighted": 1.26
   },
@@ -166808,6 +168864,9 @@ exports[`embedded sample decks > cmd2023-paradoxpower 1`] = `
       }
     ],
     "commanderAlignment": 0.203125,
+    "commanderNames": [
+      "The Thirteenth Doctor"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [],
@@ -167962,6 +170021,30 @@ exports[`embedded sample decks > cmd2023-paradoxpower 1`] = `
     "untapper": 1,
     "versatilityFeatures": 14,
     "versatilityModes": 4,
+    "winPathCards": {
+      "burnFace": [
+        "Flaming Tyrannosaurus",
+        "Heaven Sent",
+        "Memory Worm",
+        "Truth or Consequences"
+      ],
+      "drain": [
+        "Flaming Tyrannosaurus",
+        "Heaven Sent",
+        "Memory Worm",
+        "Truth or Consequences"
+      ],
+      "extraTurn": [
+        "Twice Upon a Time // Unlikely Meeting"
+      ],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": [
+        "Become the Pilot",
+        "Psychic Paper",
+        "Bigger on the Inside"
+      ]
+    },
     "wipe": 0,
     "wipeWeighted": 0
   },
@@ -168517,6 +170600,9 @@ exports[`embedded sample decks > cmd2023-planeswalkerparty 1`] = `
       }
     ],
     "commanderAlignment": 0.24193548387096775,
+    "commanderNames": [
+      "Commodore Guff"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [],
@@ -169284,6 +171370,22 @@ exports[`embedded sample decks > cmd2023-planeswalkerparty 1`] = `
     "untapper": 0,
     "versatilityFeatures": 17,
     "versatilityModes": 6,
+    "winPathCards": {
+      "burnFace": [
+        "Chandra, Torch of Defiance",
+        "Narset of the Ancient Way"
+      ],
+      "drain": [
+        "Chandra, Torch of Defiance",
+        "Narset of the Ancient Way"
+      ],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [
+        "Jace Beleren"
+      ],
+      "voltron": []
+    },
     "wipe": 3,
     "wipeWeighted": 2.26
   },
@@ -169728,6 +171830,9 @@ exports[`embedded sample decks > cmd2023-rebellionrising 1`] = `
       }
     ],
     "commanderAlignment": 0.4838709677419355,
+    "commanderNames": [
+      "Neyali, Suns' Vanguard"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [],
@@ -171305,6 +173410,28 @@ exports[`embedded sample decks > cmd2023-rebellionrising 1`] = `
     "untapper": 0,
     "versatilityFeatures": 15,
     "versatilityModes": 6,
+    "winPathCards": {
+      "burnFace": [
+        "Siege-Gang Commander",
+        "Boros Charm"
+      ],
+      "drain": [
+        "Siege-Gang Commander",
+        "Boros Charm"
+      ],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": [
+        "Glimmer Lens",
+        "Kemba's Banner",
+        "Hexplate Wallbreaker",
+        "Mace of the Valiant",
+        "Maul of the Skyclaves",
+        "Loxodon Warhammer",
+        "Mask of Memory"
+      ]
+    },
     "wipe": 4,
     "wipeWeighted": 3.52
   },
@@ -171874,6 +174001,9 @@ exports[`embedded sample decks > cmd2023-ridersofrohan 1`] = `
       }
     ],
     "commanderAlignment": 0.1935483870967742,
+    "commanderNames": [
+      "Éowyn, Shieldmaiden"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [
@@ -172757,6 +174887,26 @@ exports[`embedded sample decks > cmd2023-ridersofrohan 1`] = `
     "untapper": 2,
     "versatilityFeatures": 16,
     "versatilityModes": 4,
+    "winPathCards": {
+      "burnFace": [
+        "Denethor, Stone Seer",
+        "Court of Ire",
+        "Harsh Mentor"
+      ],
+      "drain": [
+        "Denethor, Stone Seer",
+        "Court of Ire",
+        "Harsh Mentor"
+      ],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": [
+        "Fealty to the Realm",
+        "Crown of Gondor",
+        "Heirloom Blade"
+      ]
+    },
     "wipe": 2,
     "wipeWeighted": 2
   },
@@ -173377,6 +175527,9 @@ exports[`embedded sample decks > cmd2023-sliverswarm 1`] = `
       }
     ],
     "commanderAlignment": 0.078125,
+    "commanderNames": [
+      "Sliver Gravemother"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [
@@ -173973,6 +176126,18 @@ exports[`embedded sample decks > cmd2023-sliverswarm 1`] = `
     "untapper": 0,
     "versatilityFeatures": 15,
     "versatilityModes": 2,
+    "winPathCards": {
+      "burnFace": [
+        "Lavabelly Sliver"
+      ],
+      "drain": [
+        "Lavabelly Sliver"
+      ],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": []
+    },
     "wipe": 2,
     "wipeWeighted": 1.88
   },
@@ -174566,6 +176731,9 @@ exports[`embedded sample decks > cmd2023-timeywimey 1`] = `
       }
     ],
     "commanderAlignment": 0.031746031746031744,
+    "commanderNames": [
+      "The Tenth Doctor"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [],
@@ -175160,6 +177328,18 @@ exports[`embedded sample decks > cmd2023-timeywimey 1`] = `
     "untapper": 4,
     "versatilityFeatures": 15,
     "versatilityModes": 6,
+    "winPathCards": {
+      "burnFace": [],
+      "drain": [],
+      "extraTurn": [
+        "Regenerations Restored"
+      ],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": [
+        "Psychic Paper"
+      ]
+    },
     "wipe": 3,
     "wipeWeighted": 1.76
   },
@@ -175725,6 +177905,9 @@ exports[`embedded sample decks > cmd2023-tinkertime 1`] = `
       }
     ],
     "commanderAlignment": 0.46774193548387094,
+    "commanderNames": [
+      "Gimbal, Gremlin Prodigy"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [
@@ -178653,6 +180836,31 @@ exports[`embedded sample decks > cmd2023-tinkertime 1`] = `
     "untapper": 0,
     "versatilityFeatures": 16,
     "versatilityModes": 4,
+    "winPathCards": {
+      "burnFace": [
+        "Hedron Detonator",
+        "Pain Distributor",
+        "Pia and Kiran Nalaar",
+        "Fiery Confluence",
+        "Ghirapur Aether Grid"
+      ],
+      "drain": [
+        "Hedron Detonator",
+        "Pain Distributor",
+        "Pia and Kiran Nalaar",
+        "Fiery Confluence",
+        "Ghirapur Aether Grid"
+      ],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": [
+        "Bloodforged Battle-Axe",
+        "Imprisoned in the Moon",
+        "Curse of Opulence",
+        "Weirding Wood"
+      ]
+    },
     "wipe": 1,
     "wipeWeighted": 1
   },
@@ -179222,6 +181430,9 @@ exports[`embedded sample decks > cmd2023-velociramptor 1`] = `
       }
     ],
     "commanderAlignment": 0,
+    "commanderNames": [
+      "Pantlaza, Sun-Favored"
+    ],
     "costReducer": 1,
     "costReducerWeighted": 1,
     "counterCards": [],
@@ -179796,6 +182007,20 @@ exports[`embedded sample decks > cmd2023-velociramptor 1`] = `
     "untapper": 1,
     "versatilityFeatures": 13,
     "versatilityModes": 7,
+    "winPathCards": {
+      "burnFace": [
+        "Fiery Confluence",
+        "Raging Regisaur"
+      ],
+      "drain": [
+        "Fiery Confluence",
+        "Raging Regisaur"
+      ],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": []
+    },
     "wipe": 2,
     "wipeWeighted": 1.52
   },
@@ -180249,6 +182474,9 @@ exports[`embedded sample decks > cmd2023-virtueandvalor 1`] = `
       }
     ],
     "commanderAlignment": 0.32786885245901637,
+    "commanderNames": [
+      "Ellivere of the Wild Court"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [],
@@ -180891,6 +183119,34 @@ exports[`embedded sample decks > cmd2023-virtueandvalor 1`] = `
     "untapper": 1,
     "versatilityFeatures": 13,
     "versatilityModes": 7,
+    "winPathCards": {
+      "burnFace": [],
+      "drain": [],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": [
+        "Songbirds' Blessing",
+        "Giant Inheritance",
+        "Angelic Destiny",
+        "Daybreak Coronet",
+        "Mantle of the Ancients",
+        "Bear Umbra",
+        "Indomitable Might",
+        "Verdant Embrace",
+        "Ethereal Armor",
+        "Sage's Reverie",
+        "Spectral Steel",
+        "Ancestral Mask",
+        "Careful Cultivation",
+        "Fertile Ground",
+        "Kenrith's Transformation",
+        "Snake Umbra",
+        "Utopia Sprawl",
+        "Warbriar Blessing",
+        "Pollenbright Wings"
+      ]
+    },
     "wipe": 2,
     "wipeWeighted": 1.6400000000000001
   },
@@ -181459,6 +183715,9 @@ exports[`embedded sample decks > cmd2024-animatedarmy 1`] = `
       }
     ],
     "commanderAlignment": 0,
+    "commanderNames": [
+      "Bello, Bard of the Brambles"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [],
@@ -182604,6 +184863,20 @@ exports[`embedded sample decks > cmd2024-animatedarmy 1`] = `
     "untapper": 0,
     "versatilityFeatures": 16,
     "versatilityModes": 5,
+    "winPathCards": {
+      "burnFace": [
+        "Outpost Siege",
+        "Teapot Slinger"
+      ],
+      "drain": [
+        "Outpost Siege",
+        "Teapot Slinger"
+      ],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": []
+    },
     "wipe": 2,
     "wipeWeighted": 1.5
   },
@@ -183160,6 +185433,9 @@ exports[`embedded sample decks > cmd2024-blamegame 1`] = `
       }
     ],
     "commanderAlignment": 0,
+    "commanderNames": [
+      "Nelly Borca, Impulsive Accuser"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [],
@@ -183801,6 +186077,27 @@ exports[`embedded sample decks > cmd2024-blamegame 1`] = `
     "untapper": 0,
     "versatilityFeatures": 15,
     "versatilityModes": 5,
+    "winPathCards": {
+      "burnFace": [
+        "Mob Verdict",
+        "Prisoner's Dilemma"
+      ],
+      "drain": [
+        "Mob Verdict",
+        "Prisoner's Dilemma"
+      ],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": [
+        "Martial Impetus",
+        "Vow of Duty",
+        "Curse of Opulence",
+        "Shiny Impetus",
+        "Vow of Lightning",
+        "Bloodthirsty Blade"
+      ]
+    },
     "wipe": 2,
     "wipeWeighted": 1.6400000000000001
   },
@@ -184395,6 +186692,9 @@ exports[`embedded sample decks > cmd2024-creativeenergy 1`] = `
       }
     ],
     "commanderAlignment": 0.6451612903225806,
+    "commanderNames": [
+      "Satya, Aetherflux Genius"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [],
@@ -186623,6 +188923,22 @@ exports[`embedded sample decks > cmd2024-creativeenergy 1`] = `
     "untapper": 1,
     "versatilityFeatures": 16,
     "versatilityModes": 11,
+    "winPathCards": {
+      "burnFace": [
+        "Unstable Amulet"
+      ],
+      "drain": [
+        "Unstable Amulet"
+      ],
+      "extraTurn": [
+        "Gonti's Aether Heart"
+      ],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": [
+        "Razorfield Ripper"
+      ]
+    },
     "wipe": 3,
     "wipeWeighted": 2.4000000000000004
   },
@@ -187260,6 +189576,9 @@ exports[`embedded sample decks > cmd2024-deadlydisguise 1`] = `
       }
     ],
     "commanderAlignment": 0,
+    "commanderNames": [
+      "Kaust, Eyes of the Glade"
+    ],
     "costReducer": 1,
     "costReducerWeighted": 1,
     "counterCards": [],
@@ -187833,6 +190152,18 @@ exports[`embedded sample decks > cmd2024-deadlydisguise 1`] = `
     "untapper": 2,
     "versatilityFeatures": 14,
     "versatilityModes": 5,
+    "winPathCards": {
+      "burnFace": [],
+      "drain": [
+        "Ashcloud Phoenix"
+      ],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": [
+        "Wild Growth"
+      ]
+    },
     "wipe": 3,
     "wipeWeighted": 2.14
   },
@@ -188342,6 +190673,9 @@ exports[`embedded sample decks > cmd2024-deathtoll 1`] = `
       }
     ],
     "commanderAlignment": 0.4032258064516129,
+    "commanderNames": [
+      "Winter, Cynical Opportunist"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [],
@@ -190526,6 +192860,19 @@ exports[`embedded sample decks > cmd2024-deathtoll 1`] = `
     "untapper": 0,
     "versatilityFeatures": 16,
     "versatilityModes": 4,
+    "winPathCards": {
+      "burnFace": [],
+      "drain": [
+        "Polluted Cistern // Dim Oubliette",
+        "Professor Onyx",
+        "Ishkanah, Grafwidow",
+        "Grist, the Hunger Tide"
+      ],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": []
+    },
     "wipe": 1,
     "wipeWeighted": 1
   },
@@ -191117,6 +193464,9 @@ exports[`embedded sample decks > cmd2024-deepcluesea 1`] = `
       }
     ],
     "commanderAlignment": 0.4603174603174603,
+    "commanderNames": [
+      "Morska, Undersea Sleuth"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [
@@ -194158,6 +196508,20 @@ exports[`embedded sample decks > cmd2024-deepcluesea 1`] = `
     "untapper": 2,
     "versatilityFeatures": 16,
     "versatilityModes": 5,
+    "winPathCards": {
+      "burnFace": [],
+      "drain": [
+        "Adrix and Nev, Twincasters",
+        "Psychosis Crawler"
+      ],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": [
+        "Mechanized Production",
+        "Nettlecyst"
+      ]
+    },
     "wipe": 3,
     "wipeWeighted": 2.14
   },
@@ -194601,6 +196965,9 @@ exports[`embedded sample decks > cmd2024-desertbloom 1`] = `
       }
     ],
     "commanderAlignment": 0.55,
+    "commanderNames": [
+      "Yuma, Proud Protector"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [],
@@ -197413,6 +199780,26 @@ exports[`embedded sample decks > cmd2024-desertbloom 1`] = `
     "untapper": 0,
     "versatilityFeatures": 17,
     "versatilityModes": 11,
+    "winPathCards": {
+      "burnFace": [
+        "Omnath, Locus of Rage",
+        "Ramunap Ruins",
+        "Bristling Backwoods",
+        "Creosote Heath",
+        "Abraded Bluffs"
+      ],
+      "drain": [
+        "Omnath, Locus of Rage",
+        "Ramunap Ruins",
+        "Bristling Backwoods",
+        "Creosote Heath",
+        "Abraded Bluffs"
+      ],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": []
+    },
     "wipe": 3,
     "wipeWeighted": 2.76
   },
@@ -198064,6 +200451,9 @@ exports[`embedded sample decks > cmd2024-eldrazi-incursion 1`] = `
       }
     ],
     "commanderAlignment": 0,
+    "commanderNames": [
+      "Ulalek, Fused Atrocity"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [
@@ -199266,6 +201656,23 @@ exports[`embedded sample decks > cmd2024-eldrazi-incursion 1`] = `
     "untapper": 0,
     "versatilityFeatures": 15,
     "versatilityModes": 6,
+    "winPathCards": {
+      "burnFace": [
+        "Endbringer",
+        "Glaring Fleshraker"
+      ],
+      "drain": [
+        "Endbringer",
+        "Glaring Fleshraker"
+      ],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": [
+        "Eldrazi Conscription",
+        "Imprisoned in the Moon"
+      ]
+    },
     "wipe": 1,
     "wipeWeighted": 1
   },
@@ -199864,6 +202271,9 @@ exports[`embedded sample decks > cmd2024-endlesspunishment 1`] = `
       }
     ],
     "commanderAlignment": 0.3709677419354839,
+    "commanderNames": [
+      "Valgavoth, Harrower of Souls"
+    ],
     "costReducer": 1,
     "costReducerWeighted": 1,
     "counterCards": [],
@@ -201155,6 +203565,57 @@ exports[`embedded sample decks > cmd2024-endlesspunishment 1`] = `
     "untapper": 0,
     "versatilityFeatures": 15,
     "versatilityModes": 4,
+    "winPathCards": {
+      "burnFace": [
+        "Barbflare Gremlin",
+        "Spiked Corridor // Torture Pit",
+        "Star Athlete",
+        "Mogis, God of Slaughter",
+        "Fate Unraveler",
+        "Kederekt Parasite",
+        "Harsh Mentor",
+        "Tectonic Giant",
+        "Spiteful Visions",
+        "Theater of Horrors",
+        "Shivan Gorge",
+        "Fear of Burning Alive",
+        "Grab the Prize",
+        "Syr Konrad, the Grim",
+        "Mayhem Devil"
+      ],
+      "drain": [
+        "Valgavoth, Harrower of Souls",
+        "Barbflare Gremlin",
+        "Gleeful Arsonist",
+        "Spiked Corridor // Torture Pit",
+        "Star Athlete",
+        "Mogis, God of Slaughter",
+        "Fate Unraveler",
+        "Kederekt Parasite",
+        "Enchanter's Bane",
+        "Harsh Mentor",
+        "Tectonic Giant",
+        "Spiteful Visions",
+        "Theater of Horrors",
+        "Shivan Gorge",
+        "Fear of Burning Alive",
+        "Grab the Prize",
+        "Bastion of Remembrance",
+        "Blood Artist",
+        "Falkenrath Noble",
+        "Syr Konrad, the Grim",
+        "Kardur, Doomscourge",
+        "Mayhem Devil",
+        "Leechridden Swamp"
+      ],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": [
+        "Mask of Griselbrand",
+        "Basilisk Collar"
+      ]
+    },
     "wipe": 2,
     "wipeWeighted": 1.02
   },
@@ -201163,7 +203624,7 @@ exports[`embedded sample decks > cmd2024-endlesspunishment 1`] = `
     "disruption": 5.9,
     "powerLevel": 3.5,
     "speed": 5.5,
-    "versatility": 6.3
+    "versatility": 7.8
   },
   "commanders": [
     "Valgavoth, Harrower of Souls"
@@ -201754,6 +204215,9 @@ exports[`embedded sample decks > cmd2024-familymatters 1`] = `
       }
     ],
     "commanderAlignment": 0.27419354838709675,
+    "commanderNames": [
+      "Zinnia, Valley's Voice"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [],
@@ -202663,6 +205127,22 @@ exports[`embedded sample decks > cmd2024-familymatters 1`] = `
     "untapper": 0,
     "versatilityFeatures": 16,
     "versatilityModes": 3,
+    "winPathCards": {
+      "burnFace": [
+        "Siege-Gang Commander",
+        "Agate Instigator"
+      ],
+      "drain": [
+        "Siege-Gang Commander",
+        "Agate Instigator"
+      ],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": [
+        "Helm of the Host"
+      ]
+    },
     "wipe": 4,
     "wipeWeighted": 3.1399999999999997
   },
@@ -203092,6 +205572,9 @@ exports[`embedded sample decks > cmd2024-grandlarceny 1`] = `
       }
     ],
     "commanderAlignment": 0,
+    "commanderNames": [
+      "Gonti, Canny Acquisitor"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [
@@ -203634,6 +206117,16 @@ exports[`embedded sample decks > cmd2024-grandlarceny 1`] = `
     "untapper": 0,
     "versatilityFeatures": 11,
     "versatilityModes": 2,
+    "winPathCards": {
+      "burnFace": [],
+      "drain": [],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": [
+        "Dream-Thief's Bandana"
+      ]
+    },
     "wipe": 1,
     "wipeWeighted": 0.52
   },
@@ -204286,6 +206779,9 @@ exports[`embedded sample decks > cmd2024-graveyardoverdrive 1`] = `
       }
     ],
     "commanderAlignment": 0.3387096774193548,
+    "commanderNames": [
+      "Disa the Restless"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [],
@@ -205995,6 +208491,26 @@ exports[`embedded sample decks > cmd2024-graveyardoverdrive 1`] = `
     "untapper": 0,
     "versatilityFeatures": 16,
     "versatilityModes": 8,
+    "winPathCards": {
+      "burnFace": [
+        "Siege-Gang Lieutenant",
+        "Kolaghan's Command",
+        "Syr Konrad, the Grim"
+      ],
+      "drain": [
+        "Siege-Gang Lieutenant",
+        "Kolaghan's Command",
+        "Grist, the Hunger Tide",
+        "Syr Konrad, the Grim"
+      ],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": [
+        "Tarmogoyf Nest",
+        "The Reaver Cleaver"
+      ]
+    },
     "wipe": 2,
     "wipeWeighted": 1.6400000000000001
   },
@@ -206446,6 +208962,9 @@ exports[`embedded sample decks > cmd2024-hailcaesar 1`] = `
       }
     ],
     "commanderAlignment": 0.515625,
+    "commanderNames": [
+      "Caesar, Legion's Emperor"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [],
@@ -210080,6 +212599,18 @@ exports[`embedded sample decks > cmd2024-hailcaesar 1`] = `
     "untapper": 0,
     "versatilityFeatures": 16,
     "versatilityModes": 8,
+    "winPathCards": {
+      "burnFace": [],
+      "drain": [
+        "Bastion of Remembrance"
+      ],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": [
+        "Skullclamp"
+      ]
+    },
     "wipe": 6,
     "wipeWeighted": 5.28
   },
@@ -210669,6 +213200,9 @@ exports[`embedded sample decks > cmd2024-jumpscare 1`] = `
       }
     ],
     "commanderAlignment": 0.1774193548387097,
+    "commanderNames": [
+      "Zimone, Mystery Unraveler"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [
@@ -211496,6 +214030,16 @@ exports[`embedded sample decks > cmd2024-jumpscare 1`] = `
     "untapper": 2,
     "versatilityFeatures": 15,
     "versatilityModes": 7,
+    "winPathCards": {
+      "burnFace": [],
+      "drain": [
+        "Giggling Skitterspike"
+      ],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": []
+    },
     "wipe": 1,
     "wipeWeighted": 0.88
   },
@@ -211504,7 +214048,7 @@ exports[`embedded sample decks > cmd2024-jumpscare 1`] = `
     "disruption": 4.2,
     "powerLevel": 4.8,
     "speed": 3.9,
-    "versatility": 6.6
+    "versatility": 5.8
   },
   "commanders": [
     "Zimone, Mystery Unraveler"
@@ -212121,6 +214665,9 @@ exports[`embedded sample decks > cmd2024-miracleworker 1`] = `
       }
     ],
     "commanderAlignment": 0.1111111111111111,
+    "commanderNames": [
+      "Aminatou, Veil Piercer"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [
@@ -213228,6 +215775,17 @@ exports[`embedded sample decks > cmd2024-miracleworker 1`] = `
     "untapper": 0,
     "versatilityFeatures": 19,
     "versatilityModes": 6,
+    "winPathCards": {
+      "burnFace": [],
+      "drain": [
+        "Ancient Cellarspawn",
+        "Life Insurance"
+      ],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": []
+    },
     "wipe": 1,
     "wipeWeighted": 0.88
   },
@@ -213693,6 +216251,9 @@ exports[`embedded sample decks > cmd2024-mostwanted 1`] = `
       }
     ],
     "commanderAlignment": 0.4603174603174603,
+    "commanderNames": [
+      "Olivia, Opulent Outlaw"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [],
@@ -216635,6 +219196,24 @@ exports[`embedded sample decks > cmd2024-mostwanted 1`] = `
     "untapper": 1,
     "versatilityFeatures": 15,
     "versatilityModes": 6,
+    "winPathCards": {
+      "burnFace": [
+        "Boros Charm"
+      ],
+      "drain": [
+        "Life Insurance",
+        "Tenured Inkcaster",
+        "Boros Charm"
+      ],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": [
+        "Discreet Retreat",
+        "Shiny Impetus",
+        "Trailblazer's Boots"
+      ]
+    },
     "wipe": 1,
     "wipeWeighted": 1
   },
@@ -217145,6 +219724,9 @@ exports[`embedded sample decks > cmd2024-mutantmenace 1`] = `
       }
     ],
     "commanderAlignment": 0.5409836065573771,
+    "commanderNames": [
+      "The Wise Mothman"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [],
@@ -218027,6 +220609,21 @@ exports[`embedded sample decks > cmd2024-mutantmenace 1`] = `
     "untapper": 0,
     "versatilityFeatures": 15,
     "versatilityModes": 4,
+    "winPathCards": {
+      "burnFace": [],
+      "drain": [
+        "Cathedral Acolyte",
+        "Nightkin Ambusher"
+      ],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": [
+        "Power Fist",
+        "Nuka-Nuke Launcher",
+        "Fraying Sanity"
+      ]
+    },
     "wipe": 0,
     "wipeWeighted": 0
   },
@@ -218628,6 +221225,9 @@ exports[`embedded sample decks > cmd2024-peaceoffering 1`] = `
       }
     ],
     "commanderAlignment": 0.20967741935483872,
+    "commanderNames": [
+      "Ms. Bumbleflower"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [
@@ -219998,6 +222598,23 @@ exports[`embedded sample decks > cmd2024-peaceoffering 1`] = `
     "untapper": 1,
     "versatilityFeatures": 13,
     "versatilityModes": 5,
+    "winPathCards": {
+      "burnFace": [],
+      "drain": [
+        "Psychosis Crawler"
+      ],
+      "extraTurn": [
+        "Perch Protection"
+      ],
+      "infect": [
+        "Bloodroot Apothecary"
+      ],
+      "millOpponent": [],
+      "voltron": [
+        "Tenuous Truce",
+        "Martial Impetus"
+      ]
+    },
     "wipe": 0,
     "wipeWeighted": 0
   },
@@ -220520,6 +223137,9 @@ exports[`embedded sample decks > cmd2024-quickdraw 1`] = `
       }
     ],
     "commanderAlignment": 0.24193548387096775,
+    "commanderNames": [
+      "Stella Lee, Wild Card"
+    ],
     "costReducer": 3,
     "costReducerWeighted": 3,
     "counterCards": [
@@ -222324,6 +224944,25 @@ exports[`embedded sample decks > cmd2024-quickdraw 1`] = `
     "untapper": 0,
     "versatilityFeatures": 15,
     "versatilityModes": 5,
+    "winPathCards": {
+      "burnFace": [
+        "Niv-Mizzet, Parun",
+        "Electrostatic Field",
+        "Guttersnipe"
+      ],
+      "drain": [
+        "Winged Boots",
+        "Niv-Mizzet, Parun",
+        "Electrostatic Field",
+        "Guttersnipe"
+      ],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": [
+        "Winged Boots"
+      ]
+    },
     "wipe": 2,
     "wipeWeighted": 1.88
   },
@@ -222817,6 +225456,9 @@ exports[`embedded sample decks > cmd2024-revenantrecon 1`] = `
       }
     ],
     "commanderAlignment": 0.31746031746031744,
+    "commanderNames": [
+      "Mirko, Obsessive Theorist"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [
@@ -224314,6 +226956,22 @@ exports[`embedded sample decks > cmd2024-revenantrecon 1`] = `
     "untapper": 0,
     "versatilityFeatures": 15,
     "versatilityModes": 2,
+    "winPathCards": {
+      "burnFace": [
+        "Syr Konrad, the Grim",
+        "Whispering Snitch"
+      ],
+      "drain": [
+        "Syr Konrad, the Grim",
+        "Whispering Snitch"
+      ],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": [
+        "Animate Dead"
+      ]
+    },
     "wipe": 1,
     "wipeWeighted": 1
   },
@@ -224957,6 +227615,9 @@ exports[`embedded sample decks > cmd2024-science 1`] = `
       }
     ],
     "commanderAlignment": 0.3492063492063492,
+    "commanderNames": [
+      "Dr. Madison Li"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [
@@ -226720,6 +229381,27 @@ exports[`embedded sample decks > cmd2024-science 1`] = `
     "untapper": 0,
     "versatilityFeatures": 15,
     "versatilityModes": 6,
+    "winPathCards": {
+      "burnFace": [
+        "Synth Eradicator",
+        "Bottle-Cap Blast"
+      ],
+      "drain": [
+        "Synth Eradicator",
+        "Bottle-Cap Blast",
+        "Elder Owyn Lyons"
+      ],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": [
+        "Overencumbered",
+        "Plasma Caster",
+        "T-45 Power Armor",
+        "Mechanized Production",
+        "Nerd Rage"
+      ]
+    },
     "wipe": 1,
     "wipeWeighted": 0.76
   },
@@ -226728,7 +229410,7 @@ exports[`embedded sample decks > cmd2024-science 1`] = `
     "disruption": 4.7,
     "powerLevel": 3.6,
     "speed": 5.1,
-    "versatility": 7.9
+    "versatility": 6.4
   },
   "commanders": [
     "Dr. Madison Li"
@@ -227301,6 +229983,9 @@ exports[`embedded sample decks > cmd2024-scrappysurvivors 1`] = `
       }
     ],
     "commanderAlignment": 0.4032258064516129,
+    "commanderNames": [
+      "Dogmeat, Ever Loyal"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [],
@@ -229591,6 +232276,40 @@ exports[`embedded sample decks > cmd2024-scrappysurvivors 1`] = `
     "untapper": 0,
     "versatilityFeatures": 13,
     "versatilityModes": 9,
+    "winPathCards": {
+      "burnFace": [],
+      "drain": [],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": [
+        "Idolized",
+        "Pre-War Formalwear",
+        "Grim Reaper's Sprint",
+        "Junk Jet",
+        "Animal Friend",
+        "Strong Back",
+        "Pip-Boy 3000",
+        "Mantle of the Ancients",
+        "Basilisk Collar",
+        "Bloodforged Battle-Axe",
+        "Champion's Helm",
+        "Masterwork of Ingenuity",
+        "Acquired Mutation",
+        "Well Rested",
+        "All That Glitters",
+        "Sticky Fingers",
+        "Abundant Growth",
+        "Fertile Ground",
+        "Rancor",
+        "Squirrel Nest",
+        "Wild Growth",
+        "Behemoth Sledge",
+        "Brass Knuckles",
+        "Explorer's Scope",
+        "Fireshrieker"
+      ]
+    },
     "wipe": 2,
     "wipeWeighted": 1.26
   },
@@ -230196,6 +232915,9 @@ exports[`embedded sample decks > cmd2024-squirreledaway 1`] = `
       }
     ],
     "commanderAlignment": 0.5,
+    "commanderNames": [
+      "Hazel of the Rootbloom"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [],
@@ -235526,6 +238248,24 @@ exports[`embedded sample decks > cmd2024-squirreledaway 1`] = `
     "untapper": 1,
     "versatilityFeatures": 15,
     "versatilityModes": 2,
+    "winPathCards": {
+      "burnFace": [],
+      "drain": [
+        "Nadier's Nightblade",
+        "Bastion of Remembrance",
+        "Poison-Tip Archer",
+        "Zulaport Cutthroat"
+      ],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": [
+        "Sword of the Squeak",
+        "Squirrel Nest",
+        "Wolfwillow Haven",
+        "Skullclamp"
+      ]
+    },
     "wipe": 2,
     "wipeWeighted": 1.52
   },
@@ -236148,6 +238888,9 @@ exports[`embedded sample decks > cmd2024-trickyterrain 1`] = `
       }
     ],
     "commanderAlignment": 0.07142857142857142,
+    "commanderNames": [
+      "Omo, Queen of Vesuva"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [
@@ -237026,6 +239769,21 @@ exports[`embedded sample decks > cmd2024-trickyterrain 1`] = `
     "untapper": 0,
     "versatilityFeatures": 16,
     "versatilityModes": 8,
+    "winPathCards": {
+      "burnFace": [
+        "Lush Oasis"
+      ],
+      "drain": [
+        "Lush Oasis"
+      ],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [
+        "Trenchpost",
+        "Drown in Dreams"
+      ],
+      "voltron": []
+    },
     "wipe": 0,
     "wipeWeighted": 0
   },
@@ -237627,6 +240385,9 @@ exports[`embedded sample decks > cmd2025-abzanarmor 1`] = `
       }
     ],
     "commanderAlignment": 0.03225806451612903,
+    "commanderNames": [
+      "Felothar the Steadfast"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [],
@@ -238270,6 +241031,17 @@ exports[`embedded sample decks > cmd2025-abzanarmor 1`] = `
     "untapper": 1,
     "versatilityFeatures": 15,
     "versatilityModes": 5,
+    "winPathCards": {
+      "burnFace": [],
+      "drain": [
+        "Jaws of Defeat",
+        "Indulging Patrician"
+      ],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": []
+    },
     "wipe": 2,
     "wipeWeighted": 1.88
   },
@@ -238882,6 +241654,9 @@ exports[`embedded sample decks > cmd2025-counterblitz 1`] = `
       }
     ],
     "commanderAlignment": 0.7301587301587301,
+    "commanderNames": [
+      "Tidus, Yuna's Guardian"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [
@@ -239873,6 +242648,18 @@ exports[`embedded sample decks > cmd2025-counterblitz 1`] = `
     "untapper": 0,
     "versatilityFeatures": 15,
     "versatilityModes": 11,
+    "winPathCards": {
+      "burnFace": [
+        "Walking Ballista"
+      ],
+      "drain": [
+        "Walking Ballista"
+      ],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": []
+    },
     "wipe": 3,
     "wipeWeighted": 2.4000000000000004
   },
@@ -240630,6 +243417,9 @@ exports[`embedded sample decks > cmd2025-counterintelligence 1`] = `
       }
     ],
     "commanderAlignment": 0.5666666666666667,
+    "commanderNames": [
+      "Inspirit, Flagship Vessel"
+    ],
     "costReducer": 2,
     "costReducerWeighted": 2,
     "counterCards": [
@@ -241327,6 +244117,20 @@ exports[`embedded sample decks > cmd2025-counterintelligence 1`] = `
     "untapper": 0,
     "versatilityFeatures": 14,
     "versatilityModes": 4,
+    "winPathCards": {
+      "burnFace": [
+        "Lux Artillery"
+      ],
+      "drain": [
+        "Lux Artillery"
+      ],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": [
+        "Gavel of the Righteous"
+      ]
+    },
     "wipe": 3,
     "wipeWeighted": 2.38
   },
@@ -241877,6 +244681,9 @@ exports[`embedded sample decks > cmd2025-eternalmight 1`] = `
       }
     ],
     "commanderAlignment": 0,
+    "commanderNames": [
+      "Temmet, Naktamun's Will"
+    ],
     "costReducer": 1,
     "costReducerWeighted": 1,
     "counterCards": [],
@@ -243519,6 +246326,19 @@ exports[`embedded sample decks > cmd2025-eternalmight 1`] = `
     "untapper": 0,
     "versatilityFeatures": 15,
     "versatilityModes": 1,
+    "winPathCards": {
+      "burnFace": [],
+      "drain": [
+        "Plague Belcher",
+        "Corpse Knight",
+        "Wayward Servant",
+        "Bontu's Monument"
+      ],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": []
+    },
     "wipe": 4,
     "wipeWeighted": 3.38
   },
@@ -244235,6 +247055,9 @@ exports[`embedded sample decks > cmd2025-everyonesinvited 1`] = `
       }
     ],
     "commanderAlignment": 0,
+    "commanderNames": [
+      "Morophon, the Boundless"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [
@@ -245208,6 +248031,16 @@ exports[`embedded sample decks > cmd2025-everyonesinvited 1`] = `
     "untapper": 1,
     "versatilityFeatures": 15,
     "versatilityModes": 8,
+    "winPathCards": {
+      "burnFace": [],
+      "drain": [],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [
+        "Realmbreaker, the Invasion Tree"
+      ],
+      "voltron": []
+    },
     "wipe": 1,
     "wipeWeighted": 0.64
   },
@@ -245216,7 +248049,7 @@ exports[`embedded sample decks > cmd2025-everyonesinvited 1`] = `
     "disruption": 3.9,
     "powerLevel": 3.8,
     "speed": 4.5,
-    "versatility": 5.8
+    "versatility": 5.6
   },
   "commanders": [
     "Morophon, the Boundless"
@@ -245781,6 +248614,9 @@ exports[`embedded sample decks > cmd2025-jeskaistriker 1`] = `
       }
     ],
     "commanderAlignment": 0.25396825396825395,
+    "commanderNames": [
+      "Shiko and Narset, Unified"
+    ],
     "costReducer": 2,
     "costReducerWeighted": 2,
     "counterCards": [
@@ -247559,6 +250395,26 @@ exports[`embedded sample decks > cmd2025-jeskaistriker 1`] = `
     "untapper": 0,
     "versatilityFeatures": 15,
     "versatilityModes": 9,
+    "winPathCards": {
+      "burnFace": [
+        "Magma Opus",
+        "Prismari Command",
+        "Guttersnipe"
+      ],
+      "drain": [
+        "Magma Opus",
+        "Prismari Command",
+        "Guttersnipe"
+      ],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": [
+        "Tempest Technique",
+        "Curse of Opulence",
+        "Shiny Impetus"
+      ]
+    },
     "wipe": 3,
     "wipeWeighted": 2.4
   },
@@ -248106,6 +250962,9 @@ exports[`embedded sample decks > cmd2025-limitbreak 1`] = `
       }
     ],
     "commanderAlignment": 0.07936507936507936,
+    "commanderNames": [
+      "Cloud, Ex-SOLDIER"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [],
@@ -248750,6 +251609,34 @@ exports[`embedded sample decks > cmd2025-limitbreak 1`] = `
     "untapper": 1,
     "versatilityFeatures": 16,
     "versatilityModes": 7,
+    "winPathCards": {
+      "burnFace": [
+        "Avalanche of Sector 7"
+      ],
+      "drain": [
+        "Avalanche of Sector 7",
+        "Bronze Guardian"
+      ],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": [
+        "Summoning Materia",
+        "Conformer Shuriken",
+        "Wrecking Ball Arm",
+        "Champion's Helm",
+        "Conqueror's Flail",
+        "Sword of the Animist",
+        "Behemoth Sledge",
+        "Colossus Hammer",
+        "Explorer's Scope",
+        "Hero's Blade",
+        "Hero's Heirloom",
+        "Mask of Memory",
+        "Skullclamp",
+        "Trailblazer's Boots"
+      ]
+    },
     "wipe": 5,
     "wipeWeighted": 4.04
   },
@@ -248758,7 +251645,7 @@ exports[`embedded sample decks > cmd2025-limitbreak 1`] = `
     "disruption": 7.2,
     "powerLevel": 2.5,
     "speed": 5.2,
-    "versatility": 8.1
+    "versatility": 7.4
   },
   "commanders": [
     "Cloud, Ex-SOLDIER"
@@ -249347,6 +252234,9 @@ exports[`embedded sample decks > cmd2025-livingenergy 1`] = `
       }
     ],
     "commanderAlignment": 0.46774193548387094,
+    "commanderNames": [
+      "Saheeli, Radiant Creator"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [
@@ -251069,6 +253959,22 @@ exports[`embedded sample decks > cmd2025-livingenergy 1`] = `
     "untapper": 1,
     "versatilityFeatures": 16,
     "versatilityModes": 4,
+    "winPathCards": {
+      "burnFace": [
+        "Pia and Kiran Nalaar",
+        "Reckless Fireweaver"
+      ],
+      "drain": [
+        "Pia and Kiran Nalaar",
+        "Reckless Fireweaver"
+      ],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": [
+        "Adaptive Omnitool"
+      ]
+    },
     "wipe": 2,
     "wipeWeighted": 1.5
   },
@@ -251617,6 +254523,9 @@ exports[`embedded sample decks > cmd2025-mardusurge 1`] = `
       }
     ],
     "commanderAlignment": 0.5396825396825397,
+    "commanderNames": [
+      "Zurgo Stormrender"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [],
@@ -254642,6 +257551,25 @@ exports[`embedded sample decks > cmd2025-mardusurge 1`] = `
     "untapper": 0,
     "versatilityFeatures": 14,
     "versatilityModes": 4,
+    "winPathCards": {
+      "burnFace": [
+        "Siege-Gang Commander"
+      ],
+      "drain": [
+        "Zurgo Stormrender",
+        "Within Range",
+        "Siege-Gang Commander",
+        "Bastion of Remembrance"
+      ],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": [
+        "Infantry Shield",
+        "Blade of Selves",
+        "Skullclamp"
+      ]
+    },
     "wipe": 1,
     "wipeWeighted": 0.64
   },
@@ -255094,6 +258022,9 @@ exports[`embedded sample decks > cmd2025-revivaltrance 1`] = `
     "colorlessNonlandCount": 11,
     "comboNear": [],
     "commanderAlignment": 0.36507936507936506,
+    "commanderNames": [
+      "Terra, Herald of Hope"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [],
@@ -257382,6 +260313,25 @@ exports[`embedded sample decks > cmd2025-revivaltrance 1`] = `
     "untapper": 0,
     "versatilityFeatures": 14,
     "versatilityModes": 8,
+    "winPathCards": {
+      "burnFace": [
+        "Snort",
+        "Umaro, Raging Yeti",
+        "Crackling Doom"
+      ],
+      "drain": [
+        "Shadow, Mysterious Assassin",
+        "Gau, Feral Youth",
+        "Snort",
+        "Umaro, Raging Yeti",
+        "Kefka, Dancing Mad",
+        "Crackling Doom"
+      ],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": []
+    },
     "wipe": 1,
     "wipeWeighted": 0.64
   },
@@ -257851,6 +260801,9 @@ exports[`embedded sample decks > cmd2025-scionsandspellcraft 1`] = `
       }
     ],
     "commanderAlignment": 0.3333333333333333,
+    "commanderNames": [
+      "Y'shtola, Night's Blessed"
+    ],
     "costReducer": 1,
     "costReducerWeighted": 1,
     "counterCards": [
@@ -260608,6 +263561,33 @@ exports[`embedded sample decks > cmd2025-scionsandspellcraft 1`] = `
     "untapper": 0,
     "versatilityFeatures": 17,
     "versatilityModes": 5,
+    "winPathCards": {
+      "burnFace": [
+        "Y'shtola, Night's Blessed",
+        "Transpose",
+        "Papalymo Totolymo",
+        "Circle of Power"
+      ],
+      "drain": [
+        "Y'shtola, Night's Blessed",
+        "Transpose",
+        "Papalymo Totolymo",
+        "Circle of Power",
+        "Bastion of Remembrance"
+      ],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": [
+        "Dancer's Chakrams",
+        "Blue Mage's Cane",
+        "Observed Stasis",
+        "Eye of Nidhogg",
+        "Astrologian's Planisphere",
+        "Reaper's Scythe",
+        "Sage's Nouliths"
+      ]
+    },
     "wipe": 3,
     "wipeWeighted": 2.52
   },
@@ -260616,7 +263596,7 @@ exports[`embedded sample decks > cmd2025-scionsandspellcraft 1`] = `
     "disruption": 6.7,
     "powerLevel": 2.8,
     "speed": 4.8,
-    "versatility": 6.7
+    "versatility": 6.8
   },
   "commanders": [
     "Y'shtola, Night's Blessed"
@@ -261186,6 +264166,9 @@ exports[`embedded sample decks > cmd2025-sultaiarisen 1`] = `
       }
     ],
     "commanderAlignment": 0.5873015873015873,
+    "commanderNames": [
+      "Teval, the Balanced Scale"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [],
@@ -265112,6 +268095,22 @@ exports[`embedded sample decks > cmd2025-sultaiarisen 1`] = `
     "untapper": 0,
     "versatilityFeatures": 16,
     "versatilityModes": 12,
+    "winPathCards": {
+      "burnFace": [],
+      "drain": [
+        "Ob Nixilis, the Fallen",
+        "Jarad, Golgari Lich Lord"
+      ],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [
+        "Will of the Sultai",
+        "Lord of the Forsaken",
+        "Consuming Aberration",
+        "Hedron Crab"
+      ],
+      "voltron": []
+    },
     "wipe": 1,
     "wipeWeighted": 0.64
   },
@@ -265641,6 +268640,9 @@ exports[`embedded sample decks > cmd2025-temurroar 1`] = `
       }
     ],
     "commanderAlignment": 0,
+    "commanderNames": [
+      "Ureni of the Unwritten"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [],
@@ -266336,6 +269338,18 @@ exports[`embedded sample decks > cmd2025-temurroar 1`] = `
     "untapper": 0,
     "versatilityFeatures": 14,
     "versatilityModes": 8,
+    "winPathCards": {
+      "burnFace": [
+        "Thunderbreak Regent"
+      ],
+      "drain": [
+        "Thunderbreak Regent"
+      ],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": []
+    },
     "wipe": 3,
     "wipeWeighted": 2.38
   },
@@ -266934,6 +269948,9 @@ exports[`embedded sample decks > cmd2025-worldshaper 1`] = `
       }
     ],
     "commanderAlignment": 0.22413793103448276,
+    "commanderNames": [
+      "Hearthhull, the Worldseed"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [],
@@ -268926,6 +271943,21 @@ exports[`embedded sample decks > cmd2025-worldshaper 1`] = `
     "untapper": 2,
     "versatilityFeatures": 16,
     "versatilityModes": 10,
+    "winPathCards": {
+      "burnFace": [
+        "Omnath, Locus of Rage",
+        "Mayhem Devil"
+      ],
+      "drain": [
+        "Hearthhull, the Worldseed",
+        "Omnath, Locus of Rage",
+        "Mayhem Devil"
+      ],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": []
+    },
     "wipe": 2,
     "wipeWeighted": 1.38
   },
@@ -269467,6 +272499,9 @@ exports[`embedded sample decks > cmd2026-avengersassemble 1`] = `
       }
     ],
     "commanderAlignment": 0.2903225806451613,
+    "commanderNames": [
+      "Captain America, Team Leader"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [
@@ -270299,6 +273334,22 @@ exports[`embedded sample decks > cmd2026-avengersassemble 1`] = `
     "untapper": 0,
     "versatilityFeatures": 15,
     "versatilityModes": 10,
+    "winPathCards": {
+      "burnFace": [
+        "Hawkeye, Avenging Archer"
+      ],
+      "drain": [
+        "Hawkeye, Avenging Archer"
+      ],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": [
+        "Hulkbuster Armor",
+        "Gift of Immortality",
+        "Hero's Blade"
+      ]
+    },
     "wipe": 3,
     "wipeWeighted": 2.52
   },
@@ -270878,6 +273929,9 @@ exports[`embedded sample decks > cmd2026-blightcurse 1`] = `
       }
     ],
     "commanderAlignment": 0.6129032258064516,
+    "commanderNames": [
+      "Auntie Ool, Cursewretch"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [],
@@ -277377,6 +280431,22 @@ exports[`embedded sample decks > cmd2026-blightcurse 1`] = `
     "untapper": 0,
     "versatilityFeatures": 16,
     "versatilityModes": 5,
+    "winPathCards": {
+      "burnFace": [
+        "Lasting Tarfire"
+      ],
+      "drain": [
+        "Grave Venerations",
+        "Oft-Nabbed Goat",
+        "Lasting Tarfire"
+      ],
+      "extraTurn": [],
+      "infect": [
+        "Vraska, Betrayal's Sting"
+      ],
+      "millOpponent": [],
+      "voltron": []
+    },
     "wipe": 2,
     "wipeWeighted": 1.88
   },
@@ -277709,6 +280779,9 @@ exports[`embedded sample decks > cmd2026-callingallangels 1`] = `
     "colorlessNonlandCount": 11,
     "comboNear": [],
     "commanderAlignment": 0.14516129032258066,
+    "commanderNames": [
+      "Giada, Font of Hope"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [],
@@ -278396,6 +281469,16 @@ exports[`embedded sample decks > cmd2026-callingallangels 1`] = `
     "untapper": 0,
     "versatilityFeatures": 14,
     "versatilityModes": 6,
+    "winPathCards": {
+      "burnFace": [],
+      "drain": [],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": [
+        "Angelic Destiny"
+      ]
+    },
     "wipe": 4,
     "wipeWeighted": 3.4000000000000004
   },
@@ -278982,6 +282065,9 @@ exports[`embedded sample decks > cmd2026-danceoftheelements 1`] = `
       }
     ],
     "commanderAlignment": 0.22950819672131148,
+    "commanderNames": [
+      "Ashling, the Limitless"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [],
@@ -280122,6 +283208,21 @@ exports[`embedded sample decks > cmd2026-danceoftheelements 1`] = `
     "untapper": 0,
     "versatilityFeatures": 11,
     "versatilityModes": 7,
+    "winPathCards": {
+      "burnFace": [
+        "Omnath, Locus of Rage"
+      ],
+      "drain": [
+        "Omnath, Locus of Rage"
+      ],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": [
+        "Fertile Ground",
+        "Abundant Growth"
+      ]
+    },
     "wipe": 3,
     "wipeWeighted": 2.26
   },
@@ -280659,6 +283760,9 @@ exports[`embedded sample decks > cmd2026-doomprevails 1`] = `
       }
     ],
     "commanderAlignment": 0.23809523809523808,
+    "commanderNames": [
+      "Doctor Doom, King of Latveria"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [],
@@ -281641,6 +284745,22 @@ exports[`embedded sample decks > cmd2026-doomprevails 1`] = `
     "untapper": 1,
     "versatilityFeatures": 16,
     "versatilityModes": 6,
+    "winPathCards": {
+      "burnFace": [],
+      "drain": [
+        "Doctor Doom, King of Latveria",
+        "The Frightful Four",
+        "Typhoid Mary, Fractured",
+        "Kang, Temporal Tyrant"
+      ],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": [
+        "Archnemesis",
+        "Skullclamp"
+      ]
+    },
     "wipe": 4,
     "wipeWeighted": 3.14
   },
@@ -282206,6 +285326,9 @@ exports[`embedded sample decks > cmd2026-fantasticfour 1`] = `
       }
     ],
     "commanderAlignment": 0.09523809523809523,
+    "commanderNames": [
+      "Mister Fantastic"
+    ],
     "costReducer": 1,
     "costReducerWeighted": 1,
     "counterCards": [],
@@ -282893,6 +286016,16 @@ exports[`embedded sample decks > cmd2026-fantasticfour 1`] = `
     "untapper": 2,
     "versatilityFeatures": 13,
     "versatilityModes": 8,
+    "winPathCards": {
+      "burnFace": [],
+      "drain": [],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": [
+        "Unstable Molecule Suit"
+      ]
+    },
     "wipe": 2,
     "wipeWeighted": 1.76
   },
@@ -283394,6 +286527,9 @@ exports[`embedded sample decks > cmd2026-federationfleet 1`] = `
       }
     ],
     "commanderAlignment": 0.20967741935483872,
+    "commanderNames": [
+      "Jean-Luc Picard, Luminary"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [
@@ -284595,6 +287731,21 @@ exports[`embedded sample decks > cmd2026-federationfleet 1`] = `
     "untapper": 1,
     "versatilityFeatures": 15,
     "versatilityModes": 11,
+    "winPathCards": {
+      "burnFace": [
+        "Ro Laren, Double Agent",
+        "Fevered Visions"
+      ],
+      "drain": [
+        "Ro Laren, Double Agent",
+        "Fevered Visions",
+        "Malfunctioning Holodeck"
+      ],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": []
+    },
     "wipe": 3,
     "wipeWeighted": 2.88
   },
@@ -285210,6 +288361,9 @@ exports[`embedded sample decks > cmd2026-goblinstorm 1`] = `
       }
     ],
     "commanderAlignment": 0.09375,
+    "commanderNames": [
+      "Zada, Hedron Grinder"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [],
@@ -287572,6 +290726,35 @@ exports[`embedded sample decks > cmd2026-goblinstorm 1`] = `
     "untapper": 2,
     "versatilityFeatures": 14,
     "versatilityModes": 3,
+    "winPathCards": {
+      "burnFace": [
+        "Pashalik Mons",
+        "Grapeshot",
+        "Goblin Bombardment",
+        "Siege-Gang Commander",
+        "Siege-Gang Lieutenant",
+        "Boggart Shenanigans",
+        "General Kreat, the Boltbringer",
+        "Impact Tremors"
+      ],
+      "drain": [
+        "Pashalik Mons",
+        "Grapeshot",
+        "Goblin Bombardment",
+        "Siege-Gang Commander",
+        "Siege-Gang Lieutenant",
+        "Boggart Shenanigans",
+        "General Kreat, the Boltbringer",
+        "Impact Tremors",
+        "Witch's Mark"
+      ],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": [
+        "Skullclamp"
+      ]
+    },
     "wipe": 2,
     "wipeWeighted": 1.5
   },
@@ -287580,7 +290763,7 @@ exports[`embedded sample decks > cmd2026-goblinstorm 1`] = `
     "disruption": 4.6,
     "powerLevel": 3.4,
     "speed": 7.5,
-    "versatility": 7.2
+    "versatility": 7
   },
   "commanders": [
     "Zada, Hedron Grinder"
@@ -288075,6 +291258,9 @@ exports[`embedded sample decks > cmd2026-keenengineering 1`] = `
       }
     ],
     "commanderAlignment": 0.016666666666666666,
+    "commanderNames": [
+      "Sai, Master Thopterist"
+    ],
     "costReducer": 2,
     "costReducerWeighted": 2,
     "counterCards": [
@@ -288580,6 +291766,20 @@ exports[`embedded sample decks > cmd2026-keenengineering 1`] = `
     "untapper": 0,
     "versatilityFeatures": 14,
     "versatilityModes": 0,
+    "winPathCards": {
+      "burnFace": [],
+      "drain": [
+        "Psychosis Crawler"
+      ],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": [
+        "Adaptive Omnitool",
+        "Nettlecyst",
+        "Fall from Favor"
+      ]
+    },
     "wipe": 1,
     "wipeWeighted": 1
   },
@@ -289086,6 +292286,9 @@ exports[`embedded sample decks > cmd2026-klingonfury 1`] = `
       }
     ],
     "commanderAlignment": 0.12903225806451613,
+    "commanderNames": [
+      "Worf, Defiant Commander"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [],
@@ -289847,6 +293050,26 @@ exports[`embedded sample decks > cmd2026-klingonfury 1`] = `
     "untapper": 3,
     "versatilityFeatures": 14,
     "versatilityModes": 6,
+    "winPathCards": {
+      "burnFace": [
+        "Gagh Slinger",
+        "Curzon Dax, Bound by Blood",
+        "Warleader's Call"
+      ],
+      "drain": [
+        "Gagh Slinger",
+        "Curzon Dax, Bound by Blood",
+        "Sins of the Father",
+        "Warleader's Call"
+      ],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": [
+        "The Sword of Kahless",
+        "Sword of Light and Shadow"
+      ]
+    },
     "wipe": 3,
     "wipeWeighted": 2.16
   },
@@ -290356,6 +293579,9 @@ exports[`embedded sample decks > cmd2026-landingparty 1`] = `
       }
     ],
     "commanderAlignment": 0,
+    "commanderNames": [
+      "Commander Spock"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [],
@@ -291433,6 +294659,16 @@ exports[`embedded sample decks > cmd2026-landingparty 1`] = `
     "untapper": 2,
     "versatilityFeatures": 14,
     "versatilityModes": 8,
+    "winPathCards": {
+      "burnFace": [],
+      "drain": [],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": [
+        "Starfleet Communicator"
+      ]
+    },
     "wipe": 2,
     "wipeWeighted": 1.76
   },
@@ -291831,6 +295067,9 @@ exports[`embedded sample decks > cmd2026-loreholdspirit 1`] = `
     "colorlessNonlandCount": 10,
     "comboNear": [],
     "commanderAlignment": 0.5079365079365079,
+    "commanderNames": [
+      "Quintorius, History Chaser"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [],
@@ -294022,6 +297261,22 @@ exports[`embedded sample decks > cmd2026-loreholdspirit 1`] = `
     "untapper": 2,
     "versatilityFeatures": 14,
     "versatilityModes": 8,
+    "winPathCards": {
+      "burnFace": [
+        "Advanced Reconstruction",
+        "Balefire Liege"
+      ],
+      "drain": [
+        "Advanced Reconstruction",
+        "Balefire Liege"
+      ],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": [
+        "Bitterthorn, Nissa's Animus"
+      ]
+    },
     "wipe": 1,
     "wipeWeighted": 0.88
   },
@@ -294601,6 +297856,9 @@ exports[`embedded sample decks > cmd2026-multiversereforged 1`] = `
       }
     ],
     "commanderAlignment": 0,
+    "commanderNames": [
+      "Jace, Multiverse Architect"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [],
@@ -295584,6 +298842,23 @@ exports[`embedded sample decks > cmd2026-multiversereforged 1`] = `
     "untapper": 1,
     "versatilityFeatures": 17,
     "versatilityModes": 3,
+    "winPathCards": {
+      "burnFace": [],
+      "drain": [
+        "Niv-Mizzet, Ghost Counsel",
+        "Archfiend of Despair"
+      ],
+      "extraTurn": [],
+      "infect": [
+        "Skrelv's Hive",
+        "White Sun's Twilight"
+      ],
+      "millOpponent": [
+        "Jhoira, Weatherlight Corsair",
+        "Proteus Staff"
+      ],
+      "voltron": []
+    },
     "wipe": 7,
     "wipeWeighted": 5.799999999999999
   },
@@ -296177,6 +299452,9 @@ exports[`embedded sample decks > cmd2026-oddsandends 1`] = `
       }
     ],
     "commanderAlignment": 0,
+    "commanderNames": [
+      "Yennett, Cryptic Sovereign"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [],
@@ -296863,6 +300141,19 @@ exports[`embedded sample decks > cmd2026-oddsandends 1`] = `
     "untapper": 1,
     "versatilityFeatures": 15,
     "versatilityModes": 6,
+    "winPathCards": {
+      "burnFace": [],
+      "drain": [
+        "Esper Sentinel"
+      ],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": [
+        "Imprisoned in the Moon",
+        "Swift Reconfiguration"
+      ]
+    },
     "wipe": 1,
     "wipeWeighted": 1
   },
@@ -297517,6 +300808,9 @@ exports[`embedded sample decks > cmd2026-prismariartistry 1`] = `
       }
     ],
     "commanderAlignment": 0.41935483870967744,
+    "commanderNames": [
+      "Rootha, Mastering the Moment"
+    ],
     "costReducer": 3,
     "costReducerWeighted": 3,
     "counterCards": [
@@ -299175,6 +302469,20 @@ exports[`embedded sample decks > cmd2026-prismariartistry 1`] = `
     "untapper": 1,
     "versatilityFeatures": 14,
     "versatilityModes": 9,
+    "winPathCards": {
+      "burnFace": [
+        "Magma Opus",
+        "Prismari Command"
+      ],
+      "drain": [
+        "Magma Opus",
+        "Prismari Command"
+      ],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": []
+    },
     "wipe": 3,
     "wipeWeighted": 2.38
   },
@@ -299708,6 +303016,9 @@ exports[`embedded sample decks > cmd2026-quandrixunlimited 1`] = `
       }
     ],
     "commanderAlignment": 0.5714285714285714,
+    "commanderNames": [
+      "Zimone, Infinite Analyst"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [
@@ -300849,6 +304160,16 @@ exports[`embedded sample decks > cmd2026-quandrixunlimited 1`] = `
     "untapper": 1,
     "versatilityFeatures": 13,
     "versatilityModes": 8,
+    "winPathCards": {
+      "burnFace": [],
+      "drain": [],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": [
+        "Fractal Harness"
+      ]
+    },
     "wipe": 1,
     "wipeWeighted": 0.88
   },
@@ -301334,6 +304655,9 @@ exports[`embedded sample decks > cmd2026-reignofdragons 1`] = `
       }
     ],
     "commanderAlignment": 0.1774193548387097,
+    "commanderNames": [
+      "Lathliss, Dragon Queen"
+    ],
     "costReducer": 1,
     "costReducerWeighted": 1,
     "counterCards": [],
@@ -302110,6 +305434,30 @@ exports[`embedded sample decks > cmd2026-reignofdragons 1`] = `
     "untapper": 0,
     "versatilityFeatures": 14,
     "versatilityModes": 5,
+    "winPathCards": {
+      "burnFace": [
+        "Dragonhawk, Fate's Tempest",
+        "Drakuseth, Maw of Flames",
+        "Outpost Siege",
+        "Thunderbreak Regent",
+        "Firespitter Whelp",
+        "Lightning Bolt"
+      ],
+      "drain": [
+        "Dragonhawk, Fate's Tempest",
+        "Drakuseth, Maw of Flames",
+        "Outpost Siege",
+        "Thunderbreak Regent",
+        "Firespitter Whelp",
+        "Lightning Bolt"
+      ],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": [
+        "Basilisk Collar"
+      ]
+    },
     "wipe": 4,
     "wipeWeighted": 3.5
   },
@@ -302524,6 +305872,9 @@ exports[`embedded sample decks > cmd2026-silverquillinfluence 1`] = `
     "colorlessNonlandCount": 4,
     "comboNear": [],
     "commanderAlignment": 0,
+    "commanderNames": [
+      "Killian, Decisive Mentor"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [],
@@ -303220,6 +306571,35 @@ exports[`embedded sample decks > cmd2026-silverquillinfluence 1`] = `
     "untapper": 1,
     "versatilityFeatures": 15,
     "versatilityModes": 6,
+    "winPathCards": {
+      "burnFace": [],
+      "drain": [
+        "Chains of Custody"
+      ],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": [
+        "Changing Loyalty",
+        "Coercive Impetus",
+        "Eldrazi Conscription",
+        "Angelic Destiny",
+        "Gift of Immortality",
+        "Songbirds' Blessing",
+        "Ghoulish Impetus",
+        "Fallen Ideal",
+        "Screams from Within",
+        "Chains of Custody",
+        "Martial Impetus",
+        "Raffine's Guidance",
+        "Sage's Reverie",
+        "Sentinel's Eyes",
+        "Sheltered by Ghosts",
+        "Spirit Mantle",
+        "Animate Dead",
+        "Parasitic Impetus"
+      ]
+    },
     "wipe": 1,
     "wipeWeighted": 0.88
   },
@@ -303589,6 +306969,9 @@ exports[`embedded sample decks > cmd2026-tramplesaurusrex 1`] = `
       }
     ],
     "commanderAlignment": 0,
+    "commanderNames": [
+      "Ghalta, Primal Hunger"
+    ],
     "costReducer": 1,
     "costReducerWeighted": 1,
     "counterCards": [],
@@ -304056,6 +307439,17 @@ exports[`embedded sample decks > cmd2026-tramplesaurusrex 1`] = `
     "untapper": 0,
     "versatilityFeatures": 11,
     "versatilityModes": 3,
+    "winPathCards": {
+      "burnFace": [],
+      "drain": [],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": [
+        "Tangleweave Armor",
+        "Kenrith's Transformation"
+      ]
+    },
     "wipe": 1,
     "wipeWeighted": 0.76
   },
@@ -304699,6 +308093,9 @@ exports[`embedded sample decks > cmd2026-turtlepower 1`] = `
       }
     ],
     "commanderAlignment": 0.639344262295082,
+    "commanderNames": [
+      "Leonardo, the Balance"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [],
@@ -307129,6 +310526,24 @@ exports[`embedded sample decks > cmd2026-turtlepower 1`] = `
     "untapper": 1,
     "versatilityFeatures": 12,
     "versatilityModes": 11,
+    "winPathCards": {
+      "burnFace": [
+        "Electric Seaweed",
+        "Everything Pizza"
+      ],
+      "drain": [
+        "Dimension X Pizzasaur",
+        "Electric Seaweed",
+        "Everything Pizza"
+      ],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": [
+        "Foot Chopper",
+        "Level Up"
+      ]
+    },
     "wipe": 3,
     "wipeWeighted": 1.9
   },
@@ -307526,6 +310941,9 @@ exports[`embedded sample decks > cmd2026-wakandaforever 1`] = `
       }
     ],
     "commanderAlignment": 0.3709677419354839,
+    "commanderNames": [
+      "T'Challa, the Black Panther"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [],
@@ -309126,6 +312544,22 @@ exports[`embedded sample decks > cmd2026-wakandaforever 1`] = `
     "untapper": 0,
     "versatilityFeatures": 16,
     "versatilityModes": 5,
+    "winPathCards": {
+      "burnFace": [],
+      "drain": [],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": [
+        "Midnight Angel Armor",
+        "The Spear of Bashenga",
+        "Panther Habit",
+        "Vibranium Strike Gauntlets",
+        "Helm of the Host",
+        "Hammer of Nazahn",
+        "Sword of the Animist"
+      ]
+    },
     "wipe": 3,
     "wipeWeighted": 2.4
   },
@@ -309699,6 +313133,9 @@ exports[`embedded sample decks > cmd2026-wearetheborg 1`] = `
       }
     ],
     "commanderAlignment": 0.3064516129032258,
+    "commanderNames": [
+      "The Borg Queen"
+    ],
     "costReducer": 1,
     "costReducerWeighted": 1,
     "counterCards": [
@@ -310609,6 +314046,18 @@ exports[`embedded sample decks > cmd2026-wearetheborg 1`] = `
     "untapper": 1,
     "versatilityFeatures": 15,
     "versatilityModes": 6,
+    "winPathCards": {
+      "burnFace": [],
+      "drain": [],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [
+        "Gift of Perfection"
+      ],
+      "voltron": [
+        "Skullclamp"
+      ]
+    },
     "wipe": 2,
     "wipeWeighted": 1.6400000000000001
   },
@@ -311194,6 +314643,9 @@ exports[`embedded sample decks > cmd2026-witherbloompestilence 1`] = `
       }
     ],
     "commanderAlignment": 0.2698412698412698,
+    "commanderNames": [
+      "Dina, Essence Brewer"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [],
@@ -314799,6 +318251,21 @@ exports[`embedded sample decks > cmd2026-witherbloompestilence 1`] = `
     "untapper": 2,
     "versatilityFeatures": 14,
     "versatilityModes": 8,
+    "winPathCards": {
+      "burnFace": [],
+      "drain": [
+        "Witherbloom Command",
+        "Blood Artist",
+        "Zulaport Cutthroat",
+        "Dina, Soul Steeper"
+      ],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [
+        "Witherbloom Command"
+      ],
+      "voltron": []
+    },
     "wipe": 4,
     "wipeWeighted": 3.76
   },
@@ -315200,6 +318667,9 @@ exports[`embedded sample decks > cmd2026-wretchedranks 1`] = `
       }
     ],
     "commanderAlignment": 0.3114754098360656,
+    "commanderNames": [
+      "Ghoulcaller Gisa"
+    ],
     "costReducer": 1,
     "costReducerWeighted": 1,
     "counterCards": [],
@@ -317179,6 +320649,19 @@ exports[`embedded sample decks > cmd2026-wretchedranks 1`] = `
     "untapper": 0,
     "versatilityFeatures": 12,
     "versatilityModes": 0,
+    "winPathCards": {
+      "burnFace": [],
+      "drain": [
+        "Ayara, First of Locthwain",
+        "Zul Ashur, Lich Lord",
+        "Vengeful Dead",
+        "Bontu's Monument"
+      ],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": []
+    },
     "wipe": 2,
     "wipeWeighted": 2
   },
@@ -317749,6 +321232,9 @@ exports[`embedded sample decks > grandarbiter 1`] = `
       }
     ],
     "commanderAlignment": 0.46153846153846156,
+    "commanderNames": [
+      "Grand Arbiter Augustin IV"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [
@@ -318441,6 +321927,21 @@ exports[`embedded sample decks > grandarbiter 1`] = `
     "untapper": 0,
     "versatilityFeatures": 15,
     "versatilityModes": 2,
+    "winPathCards": {
+      "burnFace": [],
+      "drain": [
+        "God-Pharaoh's Statue",
+        "Esper Sentinel",
+        "Spelltithe Enforcer",
+        "Blind Obedience",
+        "Mystic Remora",
+        "Rhystic Study"
+      ],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": []
+    },
     "wipe": 4,
     "wipeWeighted": 3.6399999999999997
   },
@@ -318449,7 +321950,7 @@ exports[`embedded sample decks > grandarbiter 1`] = `
     "disruption": 10,
     "powerLevel": 9.4,
     "speed": 5.6,
-    "versatility": 8.3
+    "versatility": 7.5
   },
   "commanders": [
     "Grand Arbiter Augustin IV"
@@ -319018,6 +322519,9 @@ exports[`embedded sample decks > kess 1`] = `
       }
     ],
     "commanderAlignment": 0.25757575757575757,
+    "commanderNames": [
+      "Kess, Dissident Mage"
+    ],
     "costReducer": 3,
     "costReducerWeighted": 3,
     "counterCards": [
@@ -320346,6 +323850,29 @@ exports[`embedded sample decks > kess 1`] = `
     "untapper": 0,
     "versatilityFeatures": 18,
     "versatilityModes": 4,
+    "winPathCards": {
+      "burnFace": [
+        "Black Waltz No. 3",
+        "Guttersnipe",
+        "Orcish Bowmasters",
+        "Vivi Ornitier",
+        "Lightning Bolt"
+      ],
+      "drain": [
+        "Black Waltz No. 3",
+        "Guttersnipe",
+        "Orcish Bowmasters",
+        "Vivi Ornitier",
+        "Mystic Remora",
+        "Rhystic Study",
+        "Lightning Bolt",
+        "Professor Onyx"
+      ],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": []
+    },
     "wipe": 4,
     "wipeWeighted": 3.5
   },
@@ -320354,7 +323881,7 @@ exports[`embedded sample decks > kess 1`] = `
     "disruption": 10,
     "powerLevel": 8.3,
     "speed": 9.9,
-    "versatility": 8
+    "versatility": 6.8
   },
   "commanders": [
     "Kess, Dissident Mage"
@@ -321009,6 +324536,9 @@ exports[`embedded sample decks > korvold 1`] = `
       }
     ],
     "commanderAlignment": 0.22388059701492538,
+    "commanderNames": [
+      "Korvold, Fae-Cursed King"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [],
@@ -325003,6 +328533,25 @@ exports[`embedded sample decks > korvold 1`] = `
     "untapper": 1,
     "versatilityFeatures": 16,
     "versatilityModes": 4,
+    "winPathCards": {
+      "burnFace": [
+        "Mayhem Devil",
+        "Goblin Bombardment"
+      ],
+      "drain": [
+        "Blood Artist",
+        "Mayhem Devil",
+        "Mirkwood Bats",
+        "Zulaport Cutthroat",
+        "Goblin Bombardment"
+      ],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": [
+        "The Reaver Cleaver"
+      ]
+    },
     "wipe": 1,
     "wipeWeighted": 0.5
   },
@@ -325011,7 +328560,7 @@ exports[`embedded sample decks > korvold 1`] = `
     "disruption": 4.4,
     "powerLevel": 9.2,
     "speed": 8.2,
-    "versatility": 9
+    "versatility": 6.8
   },
   "commanders": [
     "Korvold, Fae-Cursed King"
@@ -325708,6 +329257,9 @@ exports[`embedded sample decks > lumra 1`] = `
       }
     ],
     "commanderAlignment": 0.23255813953488372,
+    "commanderNames": [
+      "Lumra, Bellow of the Woods"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [
@@ -327787,6 +331339,14 @@ exports[`embedded sample decks > lumra 1`] = `
     "untapper": 2,
     "versatilityFeatures": 16,
     "versatilityModes": 13,
+    "winPathCards": {
+      "burnFace": [],
+      "drain": [],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": []
+    },
     "wipe": 0,
     "wipeWeighted": 0
   },
@@ -327795,7 +331355,7 @@ exports[`embedded sample decks > lumra 1`] = `
     "disruption": 4.7,
     "powerLevel": 10,
     "speed": 8.7,
-    "versatility": 7.4
+    "versatility": 7.2
   },
   "commanders": [
     "Lumra, Bellow of the Woods"
@@ -328395,6 +331955,9 @@ exports[`embedded sample decks > purphoros 1`] = `
       }
     ],
     "commanderAlignment": 0.16923076923076924,
+    "commanderNames": [
+      "Purphoros, God of the Forge"
+    ],
     "costReducer": 1,
     "costReducerWeighted": 1,
     "counterCards": [],
@@ -329739,6 +333302,42 @@ exports[`embedded sample decks > purphoros 1`] = `
     "untapper": 0,
     "versatilityFeatures": 16,
     "versatilityModes": 2,
+    "winPathCards": {
+      "burnFace": [
+        "Purphoros, God of the Forge",
+        "Valakut, the Molten Pinnacle",
+        "Agate Instigator",
+        "General Kreat, the Boltbringer",
+        "Molten Gatekeeper",
+        "Pashalik Mons",
+        "Siege-Gang Commander",
+        "Siege-Gang Lieutenant",
+        "Weftstalker Ardent",
+        "Witty Roastmaster",
+        "Goblin Bombardment",
+        "Impact Tremors"
+      ],
+      "drain": [
+        "Purphoros, God of the Forge",
+        "Valakut, the Molten Pinnacle",
+        "Agate Instigator",
+        "General Kreat, the Boltbringer",
+        "Molten Gatekeeper",
+        "Pashalik Mons",
+        "Siege-Gang Commander",
+        "Siege-Gang Lieutenant",
+        "Weftstalker Ardent",
+        "Witty Roastmaster",
+        "Goblin Bombardment",
+        "Impact Tremors"
+      ],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": [
+        "Skullclamp"
+      ]
+    },
     "wipe": 3,
     "wipeWeighted": 2.38
   },
@@ -330324,6 +333923,9 @@ exports[`embedded sample decks > uril 1`] = `
       }
     ],
     "commanderAlignment": 0,
+    "commanderNames": [
+      "Uril, the Miststalker"
+    ],
     "costReducer": 0,
     "costReducerWeighted": 0,
     "counterCards": [],
@@ -331104,6 +334706,45 @@ exports[`embedded sample decks > uril 1`] = `
     "untapper": 1,
     "versatilityFeatures": 12,
     "versatilityModes": 3,
+    "winPathCards": {
+      "burnFace": [
+        "Boros Charm"
+      ],
+      "drain": [
+        "Boros Charm"
+      ],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": [
+        "Holy Avenger",
+        "All That Glitters",
+        "Ancestral Mask",
+        "Armadillo Cloak",
+        "Audacity",
+        "Battle Mastery",
+        "Bear Umbra",
+        "Daybreak Coronet",
+        "Ethereal Armor",
+        "Fertile Ground",
+        "Hyena Umbra",
+        "Lion Umbra",
+        "Mantle of the Ancients",
+        "Messenger's Speed",
+        "Pain for All",
+        "Rancor",
+        "Runes of the Deus",
+        "Sage's Reverie",
+        "Shield of the Oversoul",
+        "Snake Umbra",
+        "Spider Umbra",
+        "Spirit Mantle",
+        "Strong Back",
+        "Unflinching Courage",
+        "Utopia Sprawl",
+        "Wild Growth"
+      ]
+    },
     "wipe": 1,
     "wipeWeighted": 0.88
   },

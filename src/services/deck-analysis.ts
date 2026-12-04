@@ -49,7 +49,7 @@ export function analyzeList(
   const winCons = detectWinCondition(agg);
   const speed = scoreSpeed(agg, winCons.length > 0 && winCons[0].confidence !== "fallback");
   const consistency = scoreConsistency(agg);
-  const versatility = scoreVersatility(agg, winCons.length);
+  const versatility = scoreVersatility(agg);
   const disruption = scoreDisruption(agg);
   const powerLevel = scorePowerLevel(agg);
   const commandSpark = computeSpark(speed, consistency, versatility, disruption, powerLevel);

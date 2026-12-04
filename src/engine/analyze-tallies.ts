@@ -76,6 +76,18 @@ export function createDeckTallies() {
     millSelfCount: 0,
     burnFaceCount: 0,
     infectCount: 0,
+    /** The cards behind each non-combo win path, one entry per copy (Versatility counts a
+     * card toward only one path). `voltron` leaves out protection-only Auras and Equipment. */
+    winPathCards: {
+      millOpponent: [] as string[],
+      infect: [] as string[],
+      burnFace: [] as string[],
+      drain: [] as string[],
+      voltron: [] as string[],
+      extraTurn: [] as string[],
+    },
+    /** Commander card names (resolved), so scoring can tell commander combo pieces apart. */
+    commanderNames: [] as string[],
     gameChangers: [] as string[],
     bannedCards: [] as string[],
     typeFrequency: {} as Record<string, number>,

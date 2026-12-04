@@ -5,6 +5,14 @@ import { REAL_CARD_TYPES, VERSATILITY_FEATURE_KEYS } from "./synergy.ts";
 import type { DeckAnalysis } from "./analyze-tallies.ts";
 import type { DeckEntry } from "./types.ts";
 
+/** A power/toughness boost ("+2/+0", "+X/+X"): the piece adds to a threat, not only protects it. */
+const GRANTS_STATS = /[+-](\d+|X)\/[+-](\d+|X)/i;
+
+/** One entry per copy, so a path's threshold sees the same count the Win Condition panel does. */
+function pushCopies(list: string[], name: string, qty: number): void {
+  for (let i = 0; i < qty; i++) list.push(name);
+}
+
 /** What the per-card pass needs to know about the deck as a whole. */
 export interface DeckFrame {
   /** Commander card names; the commander is not part of the 99-card library. */
@@ -54,6 +62,13 @@ export function tallyCard(
     const typeLine = (card.t || "").toLowerCase();
     if (typeLine.includes("aura")) agg.auraCount += qty;
     if (typeLine.includes("equipment")) agg.equipmentCount += qty;
+    // Versatility's Voltron path skips protection-only pieces (Swiftfoot Boots, Mithril Coat):
+    // they guard a threat but stack no damage onto it.
+    if (
+      (typeLine.includes("aura") || typeLine.includes("equipment")) &&
+      !(c.protection && !GRANTS_STATS.test(card.o || ""))
+    )
+      pushCopies(agg.winPathCards.voltron, card.n, qty);
 
     // Colored pip requirements: only nonland spells have a real casting cost
     if (card.p) {
@@ -185,6 +200,7 @@ export function tallyCard(
   }
   if (c.extraTurn) {
     agg.extraTurn += qty;
+    pushCopies(agg.winPathCards.extraTurn, card.n, qty);
     agg.extraTurnWeighted += qty * castabilityWeight(card.m || 0);
   }
   if (c.tutor) {
@@ -206,10 +222,19 @@ export function tallyCard(
     agg.punisherWeighted += qty * castabilityWeight(card.m || 0);
   }
   if (c.altWin) agg.altWinCards.push(card.n);
-  if (c.millOpponent) agg.millOpponentCount += qty;
+  if (c.millOpponent) {
+    agg.millOpponentCount += qty;
+    pushCopies(agg.winPathCards.millOpponent, card.n, qty);
+  }
   if (c.millSelf) agg.millSelfCount += qty;
-  if (c.burnFace) agg.burnFaceCount += qty;
-  if (c.infect) agg.infectCount += qty;
+  if (c.burnFace) {
+    agg.burnFaceCount += qty;
+    pushCopies(agg.winPathCards.burnFace, card.n, qty);
+  }
+  if (c.infect) {
+    agg.infectCount += qty;
+    pushCopies(agg.winPathCards.infect, card.n, qty);
+  }
   if (c.gameChanger) agg.gameChangers.push(card.n);
 
   if (c.aristocrats) agg.themes.aristocrats += qty;
@@ -222,7 +247,10 @@ export function tallyCard(
     agg.themes.artifacts += qty;
   if (c.spellslinger) agg.themes.spellslinger += qty;
   if (c.graveyard) agg.themes.graveyard += qty;
-  if (c.drain) agg.themes.drain += qty;
+  if (c.drain) {
+    agg.themes.drain += qty;
+    pushCopies(agg.winPathCards.drain, card.n, qty);
+  }
   if (c.lifegain) agg.themes.lifegain += qty;
   if (c.landfall) agg.themes.landfall += qty;
   if (c.landBuffing) {

@@ -85,7 +85,7 @@ function axisScores(agg) {
   return [
     scoreSpeed(agg, specific),
     scoreConsistency(agg),
-    scoreVersatility(agg, winCons.length),
+    scoreVersatility(agg),
     scoreDisruption(agg),
     scorePowerLevel(agg),
   ].map((value) => Math.round(value * 10) / 10);
