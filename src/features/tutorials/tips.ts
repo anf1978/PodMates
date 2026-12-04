@@ -147,6 +147,12 @@ export const TIPS: readonly Tip[] = [
     text: "Boons that last until a player's next turn stay listed here until they wear off.",
   },
   {
+    id: "tip-maelstrom-log",
+    when: ".mm-log-btn",
+    title: "Storm log",
+    text: "Tap any entry to read that Boon again.",
+  },
+  {
     id: "tip-comparison",
     when: "#podRankArea",
     title: "Pod Comparison",

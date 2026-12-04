@@ -15,22 +15,56 @@ const OUTCOME: Record<Turn["outcome"], string> = {
   countered: " (countered)",
 };
 
-export function logView(game: MaelstromGame): TemplateResult {
+/** Escape closes an open Boon popover only, not the whole Maelstrom dialog under it. The popover
+ * fills the screen, so a tap beside the card lands on it (and closes it) rather than on the
+ * dialog's backdrop. */
+function closeOnEscape(event: KeyboardEvent): void {
+  const pop = (event.currentTarget as HTMLElement).querySelector<HTMLElement>(".mm-log-pop");
+  if (event.key !== "Escape" || !pop?.matches(":popover-open")) return;
+  event.stopPropagation();
+  pop.hidePopover();
+}
+
+function closeOnBackdrop(event: Event): void {
+  if (event.target === event.currentTarget) (event.currentTarget as HTMLElement).hidePopover();
+}
+
+/** The Storm log: each entry opens its Boon card in a popover (the browser's own, no script), so
+ * players can read old Boons; those still in effect are marked. */
+export function logView(game: MaelstromGame, card: (turn: Turn) => TemplateResult): TemplateResult {
   const name = (d: DrawnBoon): string =>
     [boonById(d.id)?.name ?? d.id, ...(d.extras ?? []).map(name)].join(" + ");
+  const active = new Set(lastingEffects(game).map((e) => `${e.seat} ${e.id}`));
+  const inEffect = (t: Turn, d: DrawnBoon): boolean =>
+    active.has(`${t.seat} ${d.id}`) || (d.extras ?? []).some((e) => inEffect(t, e));
   return html`<details class="mm-log">
     <summary>${`Storm log (${game.turns.length})`}</summary>
     ${
       game.turns.length
         ? html`<ol class="mm-log-list">
-            ${[...game.turns]
-              .reverse()
-              .map(
-                (t) =>
-                  html`<li class=${`mm-log-${t.outcome}`}>
-                    ${`Turn ${t.round} · ${seatLabel(game, t.seat)} · ${TIER_LABEL[t.tier]} · ${name(t.boon)}${OUTCOME[t.outcome]}`}
-                  </li>`,
-              )}
+            ${game.turns
+              .map((t, i) => {
+                const id = `mmLogBoon${i}`;
+                return html`<li class=${`mm-log-${t.outcome}`} @keydown=${closeOnEscape}>
+                  <button type="button" class="ghost mm-log-btn" popovertarget=${id}>
+                    ${`Turn ${t.round} · ${seatLabel(game, t.seat)} · ${TIER_LABEL[t.tier]} · ${name(t.boon)}${OUTCOME[t.outcome]}${inEffect(t, t.boon) ? " · still in effect" : ""}`}
+                  </button>
+                  <div class="mm-log-pop" id=${id} popover @click=${closeOnBackdrop}>
+                    <div class="mm-log-card">
+                      ${card(t)}
+                      <button
+                        type="button"
+                        class="ghost mm-small"
+                        popovertarget=${id}
+                        popovertargetaction="hide"
+                      >
+                        Close
+                      </button>
+                    </div>
+                  </div>
+                </li>`;
+              })
+              .reverse()}
           </ol>`
         : html`<p class="mm-small">No Boons yet.</p>`
     }

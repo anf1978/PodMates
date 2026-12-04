@@ -280,6 +280,37 @@ button.mm-small {
 .mm-log-list li {
   margin: 3px 0;
 }
+button.mm-log-btn {
+  width: 100%;
+  padding: 4px 6px;
+  font: inherit;
+  letter-spacing: 0;
+  text-transform: none;
+  text-align: left;
+}
+/* An old Boon card, opened from the Storm log: a native popover (top layer) that fills the screen,
+   so a tap beside the card closes it rather than the dialog beneath. */
+.mm-log-pop:popover-open {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  background: rgba(0, 0, 0, 0.6);
+}
+.mm-log-card {
+  width: min(480px, 92vw);
+  max-height: 85vh;
+  padding: 12px;
+  overflow: auto;
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  background: var(--bg-panel);
+  color: var(--text-primary);
+}
 .mm-log-countered {
   color: var(--text-soft);
   text-decoration: line-through;

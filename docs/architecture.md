@@ -408,7 +408,9 @@ table plays the stack and any counter itself, `079`; only Eye of the Storm waits
 player ends it. Ending a turn takes the next player's mana (`nextSeat()`) and summons their Boon in one
 tap (`passTurn()`, `078`); only the first upkeep (or one after a take-back) has its own screen. `lasting.ts` (`080`) finds
 Boons from earlier turns still in effect (`lastingEnd()` reads "until your next turn" / "end of your next turn" from
-the text); `game-log.ts` holds that "Still in effect" strip, the player list and the Storm log.
+the text); `game-log.ts` holds that "Still in effect" strip, the player list and the Storm log, whose entries open the
+old Boon card in a native `popover` that fills the screen (so a tap beside the card or Escape closes only the
+card, not the dialog; `081`).
 
 `chronicles` (prefix `chronicles-`) owns the shared pod journal, newest-first Gathering-title grouping,
 historical entries, participant/leader edit visibility, notes, deletion, leader-only clearing and optional
