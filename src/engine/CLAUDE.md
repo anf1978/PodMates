@@ -60,15 +60,18 @@ with everything else; refitting is still deliberate, never quiet. Reference Spar
 
 - **Spirit bands** (`spark.ts`): re-fitted Oct 12, 2026 against 153 precons, 36 tuned decks and 20 cEDH
   lists; the tool-signal count carries the bands together with Spark. Re-checked Nov 28, 2026 after 057:
-  136/168 precons Core, 35/36 tuned and all cEDH Tuned.
+  136/168 precons Core, 35/36 tuned and all cEDH Tuned. Dec 4, 2026 after 076/077: 145/172 precons Core,
+  35/36 tuned and all cEDH Tuned.
 - **cEDH-capable flag** (`brackets.ts`): not a Bracket 5 band. Fitted Oct 12, 2026 (18/20 cEDH, 10/36 tuned,
-  0/153 precons); Nov 28, 2026 after 057: 19/20 cEDH, 11/36 tuned, 0/168 precons.
+  0/153 precons); Nov 28, 2026 after 057: 19/20 cEDH, 11/36 tuned, 0/168 precons. Dec 4, 2026 after 076/077:
+  18/20 cEDH (Tayam's Spark 7.9), 11/36 tuned, 0/172 precons; the 8.0 Spark threshold was not refit.
 - **Opening hands** (`opening-hand/`, 057): Speed's early-spending term is centred on 8.5 mana spent on
   turns 1-4 (`SPEED_SPENT_BASELINE`, precon median 8.4) and Consistency's reliability term on 0.70
   working-start minus flood (`CONSISTENCY_RELIABILITY_BASELINE`, precon median 0.71). 1,000 games per deck
   with one shared seed; the game count, seed, keep rule and play pattern all move these figures.
 - **Precon benchmarks** (`benchmarks.ts` data): `PRECON_FINGERPRINTS`, `STAPLES_BASELINE` and
-  `MANABASE_BASELINE` were refit Nov 13, 2026 over all 178 samples by
+  `MANABASE_BASELINE` were refit Nov 13, 2026 (fingerprints and staples again Dec 4, 2026 after the 077 tag
+  fixes) over all 178 samples by
   `pipelines/reference-corpus/benchmark-baselines.mjs`; its test fails when engine changes make them stale.
 - **Centrality support medians** (`centrality-rules.ts`): medians of the 174 PodMates precon and curated
   decks, re-fitted Nov 3, 2026; the band thresholds' expected distributions are noted beside them.
@@ -77,7 +80,8 @@ with everything else; refitting is still deliberate, never quiet. Reference Spar
 - **Versatility win paths** (`axes/versatility-paths.ts`, 076): a card counts toward one win path, an alternate
   win is half a path, a plan's credit rises from half its card count to the full count (`PATH_RAMP_START`), and
   combos sharing a non-commander card are one group (each further group × 0.6). Dec 4, 2026: one of 224
-  reference decks at 10 (was 3), five at 9+ (was 15); precon median 6.3 unchanged.
+  reference decks at 10 (was 3), five at 9+ (was 15); precon median 6.3 unchanged. After the 077 tag fixes:
+  none at 10, one at 9+ (cEDH Ob Nixilis 9.9), precon median 6.0.
 - **Expected Spark by win-rate tier** (`commander-tiers.ts`): the band is deliberately wide. Archetype
   offsets (regenerated Oct 12, 2026) only nudge its centre, damped because the corpus is precon-weighted.
 - Pod "Impact card" edits only affect the separate Pod view line, never these scores.

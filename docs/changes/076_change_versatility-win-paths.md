@@ -135,3 +135,5 @@ removing the cliff. Undo with `git revert <sha>` (code, golden and `REFERENCE_SC
 
 `055` (reference set re-scored), `057`, `058` (earlier engine re-scorings); `005` (Deck Chart); `077` (tag
 fixes, shipped with this).
+
+Later changes: 077

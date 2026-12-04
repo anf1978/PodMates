@@ -209,8 +209,10 @@ export const PATTERNS = {
   // Theme / synergy axes
   aristocrats:
     /(whenever .{0,70}dies|whenever a creature you control dies|whenever another creature dies|sacrifice a creature:|sacrifice another creature)/i,
+  // Sacrificing ANOTHER permanent as a cost. "{T}, Sacrifice this artifact" (Treasure's reminder
+  // text, Lotus Petal, Mind Stone) is the card using itself up, not an outlet (077).
   sacOutlet:
-    /(sacrifice a creature:|sacrifice another creature:|sacrifice an artifact:|\{t\}, sacrifice)/i,
+    /(sacrifice a creature:|sacrifice another creature:|sacrifice an artifact:|\{t\}, sacrifice (a|an|another) )/i,
   tokens: /creates? .{0,40}tokens?\b/i,
   artifactsMatter:
     /(artifact you control|artifacts you control|artifact creatures? you control|whenever an artifact enters|affinity for artifacts|artifact spells? you cast)/i,

@@ -26,6 +26,9 @@ export function stripReminderText(text: string | null | undefined): string {
   return (text || "").replace(/\([^)]*\)/g, "");
 }
 
+/** Punisher text that costs life: damage or life loss. */
+const PUNISHER_HURTS = /(damage|loses? .{0,15}life)/i;
+
 /** Reads every role and theme tag off one card's type line, text and curated lists. */
 export function classifyCard(card: CardRecord): CardTraits {
   const text = normalizeText(card.o);
@@ -256,7 +259,12 @@ export function classifyCard(card: CardRecord): CardTraits {
     /(return|put)s?.{0,60}battlefield/i.test(text)
   )
     tags.reanimate = true;
-  if (PATTERNS.punisher.test(text) && !type.includes("instant") && !type.includes("sorcery"))
+  // Reminder text stripped: Ward's and cumulative upkeep's "unless that player pays" are not punishers (077).
+  if (
+    PATTERNS.punisher.test(textNoReminders) &&
+    !type.includes("instant") &&
+    !type.includes("sorcery")
+  )
     tags.punisher = true;
   if (PATTERNS.altWin.test(text)) tags.altWin = true;
   if (PATTERNS.altWinCombatDamage.test(text) || CURATED_ALT_WIN_COMBAT_DAMAGE.has(card.n))
@@ -268,7 +276,7 @@ export function classifyCard(card: CardRecord): CardTraits {
 
   // Theme tags
   if (PATTERNS.aristocrats.test(text)) tags.aristocrats = true;
-  if (PATTERNS.sacOutlet.test(text)) tags.sacOutlet = true;
+  if (PATTERNS.sacOutlet.test(textNoReminders)) tags.sacOutlet = true;
   if (PATTERNS.tokens.test(text)) tags.tokens = true;
   if (
     PATTERNS.artifactsMatter.test(text) ||
@@ -283,7 +291,10 @@ export function classifyCard(card: CardRecord): CardTraits {
   }
   if (PATTERNS.graveyard.test(text) || tags.reanimate) tags.graveyard = true;
   if (PATTERNS.lifegain.test(text)) tags.lifegain = true;
-  if (PATTERNS.drain.test(text) || tags.punisher || tags.burnFace) tags.drain = true;
+  // A punisher drains only when its punishment is damage or life loss: Mystic Remora and Rhystic
+  // Study ("unless that player pays") tax, they don't drain (077).
+  if (PATTERNS.drain.test(text) || tags.burnFace || (tags.punisher && PUNISHER_HURTS.test(text)))
+    tags.drain = true;
   if (PATTERNS.landfall.test(text)) tags.landfall = true;
   if (
     PATTERNS.landBuffingReanimation.test(text) ||

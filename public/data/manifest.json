@@ -29,17 +29,17 @@
       "source": "pipelines/reference-corpus/benchmark-baselines.mjs"
     },
     "PRECON_FINGERPRINTS.json": {
-      "version": "1b24ddafa047",
-      "generatedAt": "2026-11-13T12:47:17.376Z",
-      "sha256": "1b24ddafa047fd75332e5cb9faad3ffdc95aa030faab620d9b0892422a1d4b59",
-      "bytes": 60688,
+      "version": "7ac1fdf510f1",
+      "generatedAt": "2026-12-04T08:46:33.224Z",
+      "sha256": "7ac1fdf510f119a6729d8181a57af0430bbeed7464de806630598a79b80e2bc4",
+      "bytes": 60609,
       "source": "pipelines/reference-corpus/benchmark-baselines.mjs"
     },
     "REFERENCE_SCORES.json": {
-      "version": "66da2bbb05af",
-      "generatedAt": "2026-12-01T13:21:57.425Z",
-      "sha256": "66da2bbb05afbae2878e2ca9888e618d265fa68587cc41f857995c9cf5539e46",
-      "bytes": 4688,
+      "version": "ad6703d4cbc7",
+      "generatedAt": "2026-12-04T08:46:33.218Z",
+      "sha256": "ad6703d4cbc7fae0911f8751dc346c95990351c25093edb72198926e24f8eaee",
+      "bytes": 4653,
       "source": "pipelines/reference-corpus/benchmark-baselines.mjs"
     },
     "REFERENCE_TIERS.json": {
@@ -57,9 +57,9 @@
       "source": "Committed extraction snapshot"
     },
     "STAPLES_BASELINE.json": {
-      "version": "635b89962667",
-      "generatedAt": "2026-11-13T12:47:17.383Z",
-      "sha256": "635b89962667fb1cd84e9da31618b93971144305a2c8c7dc7c46ced9d8cc7928",
+      "version": "d1d1a7fdfdc8",
+      "generatedAt": "2026-12-04T08:46:33.224Z",
+      "sha256": "d1d1a7fdfdc83d2ef783f0d7143140de6095ee3b0959f0c94b0be77abb6fa8fd",
       "bytes": 2798,
       "source": "pipelines/reference-corpus/benchmark-baselines.mjs"
     },
