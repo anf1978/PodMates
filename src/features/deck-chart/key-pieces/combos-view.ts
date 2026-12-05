@@ -21,6 +21,8 @@ import {
 export interface CombosAgg extends ComboAgg {
   commanders?: string[];
   infiniteLoopTwoCard?: TwoCardLoop[];
+  /** Every card in the deck (banned cards left out): which either-or alternatives it holds. */
+  deckCardNames?: string[];
   comboNear?: NearMissGroup[];
   spellbookMatched?: number;
 }
@@ -84,10 +86,44 @@ function comboDetailsBlock(
     <div class="kp-how-label kp-how-cards">The cards</div>${roles}${extra}</div>`;
 }
 
-/** The deck's other payoffs for a loop + payoff line: the engine lists every one in the payoff slot. */
-function otherPayoffs(d: ComboRow, shown: readonly string[]): string[] {
-  if (d.source !== "payoff") return [];
-  return d.cards.flatMap((slot) => slot.split(" / ")).filter((n) => !shown.includes(n));
+interface SlotAlternatives {
+  /** The card pictured for this slot. */
+  piece: string;
+  /** The deck's other cards that fill the same slot. */
+  others: string[];
+  payoff: boolean;
+}
+
+/** Either-or slots the deck fills more than one way: a curated slot's alternatives that are in
+ * the deck, and every payoff of a loop + payoff line (the engine lists only deck cards there). */
+function slotAlternatives(
+  d: ComboRow,
+  shown: readonly string[],
+  deckNames: ReadonlySet<string>,
+): SlotAlternatives[] {
+  const payoff = d.source === "payoff";
+  if (!d.matchedNames || !d.matchedNames.length) return [];
+  return d.cards
+    .map((slot, i) => {
+      const names = slot.split(" / ");
+      const piece = shown[i] ?? names[0] ?? "";
+      const inDeck = payoff ? names : names.filter((n) => deckNames.has(n));
+      return {
+        piece,
+        others: inDeck.filter((n) => !shown.includes(n)),
+        payoff: payoff && i === d.cards.length - 1,
+      };
+    })
+    .filter((s) => s.others.length > 0);
+}
+
+function alternativesRow(s: SlotAlternatives, cmdrs: readonly string[]): TemplateResult {
+  const n = s.others.length;
+  if (s.payoff)
+    // prettier-ignore
+    return html`<div class="kp-alts"><span class="kp-soft">${n === 1 ? "Another payoff in your deck works with this loop:" : `${n} more payoffs in your deck work with this loop:`}</span> ${comboChips(s.others, cmdrs)}</div>`;
+  // prettier-ignore
+  return html`<div class="kp-alts"><span class="kp-soft">Also in your deck in place of </span>${cardNameLink(s.piece)}<span class="kp-soft">:</span> ${comboChips(s.others, cmdrs)}</div>`;
 }
 
 function comboBlock(
@@ -101,7 +137,7 @@ function comboBlock(
   const cmdrs = cards.filter((n) => (agg.commanders || []).includes(n));
   const win = d.comboClass !== "warp";
   const outcome = d.outcome || (String(text).match(/\(([^)]*)\)\s*$/) || [])[1] || null;
-  const others = otherPayoffs(d, cards);
+  const alternatives = slotAlternatives(d, cards, new Set(agg.deckCardNames || []));
   const extra = turn
     ? html`<div class="kp-turn">
         ${`If you drew them all, the pieces could be out by about turn ${turn}.`}
@@ -112,7 +148,7 @@ function comboBlock(
     <div>${comboTag(win ? "Wins" : "Warps", win ? "win" : "warp")}${comboTag(cards.length + " cards", "plain")}${d.infinite ? comboTag("Infinite", "plain") : nothing}</div>
     <div class="kp-thumbs" data-names=${JSON.stringify(cards)}></div>
     <div class="kp-result"><span class="kp-soft">Result:</span> <strong>${comboNiceOutcome(outcome)}</strong></div>
-    ${others.length ? html`<div class="kp-alts"><span class="kp-soft">${others.length === 1 ? "Another payoff in your deck works with this loop:" : `${others.length} more payoffs in your deck work with this loop:`}</span> ${comboChips(others, agg.commanders || [])}</div>` : nothing}
+    ${alternatives.map((s) => alternativesRow(s, agg.commanders || []))}
     ${comboDetailsBlock(ports, cards, outcome, win, cmdrs, extra)}
     <div class="kp-bracket">${comboBracketLine(d, turn)}</div>
   </div>`;

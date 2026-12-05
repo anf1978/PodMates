@@ -158,6 +158,51 @@ describe("Key Pieces & Combos", () => {
   });
 });
 
+describe("either-or alternatives in the deck (087)", () => {
+  const twin = combo(
+    ["Kiki-Jiki, Mirror Breaker / Splinter Twin", "Pestermite / Deceiver Exarch"],
+    {
+      outcome: "infinite tokens",
+      matchedNames: ["Kiki-Jiki, Mirror Breaker", "Pestermite"],
+    },
+  );
+  const keyPieces = (deckCardNames?: string[]) =>
+    mount(
+      keyPiecesTemplate(ports, {
+        ...emptyAgg,
+        detectedComboDetails: [twin],
+        detectedCombos: ["Kiki-Jiki / Splinter Twin + Pestermite / Deceiver Exarch"],
+        ...(deckCardNames ? { deckCardNames } : {}),
+      }),
+    );
+
+  it("names each slot's other cards that are in the deck, and only those", () => {
+    const el = keyPieces(["Kiki-Jiki, Mirror Breaker", "Pestermite", "Deceiver Exarch", "Forest"]);
+    const rows = [...el.querySelectorAll(".kp-alts")].map((r) => r.textContent);
+    expect(rows).toEqual(["Also in your deck in place of Pestermite: Deceiver Exarch"]);
+  });
+
+  it("shows one row per slot when both slots have alternatives", () => {
+    const el = keyPieces([
+      "Kiki-Jiki, Mirror Breaker",
+      "Splinter Twin",
+      "Pestermite",
+      "Deceiver Exarch",
+    ]);
+    expect([...el.querySelectorAll(".kp-alts")].map((r) => r.textContent)).toEqual([
+      "Also in your deck in place of Kiki-Jiki, Mirror Breaker: Splinter Twin",
+      "Also in your deck in place of Pestermite: Deceiver Exarch",
+    ]);
+  });
+
+  it("shows nothing when the deck holds no alternative, or its names are unknown", () => {
+    expect(
+      keyPieces(["Kiki-Jiki, Mirror Breaker", "Pestermite"]).querySelector(".kp-alts"),
+    ).toBeNull();
+    expect(keyPieces().querySelector(".kp-alts")).toBeNull();
+  });
+});
+
 const noCards: ContribAgg = {
   fastManaCards: [],
   rampCards: [],
