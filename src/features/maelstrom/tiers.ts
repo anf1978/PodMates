@@ -1,6 +1,8 @@
 // Pure tier rules: how far a player trails the table in deck power (Command Spark) and in mana on
-// board decides the Boon tier; their weakest axis against the strongest deck steers the family.
+// board sets the odds of each Boon tier, and the tier is rolled; their weakest axis against the
+// strongest deck steers the family.
 import type { BoonFamily, BoonTier } from "../../data/maelstrom-boons";
+import type { Rng } from "./dice";
 
 export type Axis = "speed" | "consistency" | "versatility" | "disruption" | "powerLevel";
 export const AXES: readonly Axis[] = [
@@ -44,12 +46,14 @@ export interface TierOpponent extends TierSeat {
   lastMana: number | null;
 }
 
+export type TierOdds = Record<BoonTier, number>;
+
 export interface TierReading {
-  tier: BoonTier;
   deckGap: number;
   manaGap: number | null;
-  deckPoints: number;
-  manaPoints: number;
+  /** 0 (level with the table) to 1 (far behind): 40% Spark gap, 60% mana gap. */
+  pressure: number;
+  odds: TierOdds;
   /** Opponent with the strongest deck (highest Spark). */
   sparkLeader: number | null;
   /** Opponent with the most mana at the start of their last turn. */
@@ -58,26 +62,43 @@ export interface TierReading {
   favoured: readonly BoonFamily[];
 }
 
-/** Spark gap bands sit around the Pod Comparison's 0.8 (balanced) and 1.6 (high variance). */
-export function deckPoints(gap: number): number {
-  if (gap >= 2) return 3;
-  if (gap >= 1.2) return 2;
-  if (gap >= 0.6) return 1;
-  return 0;
+/** A Spark gap of 2.5 or more counts in full (the Pod Comparison calls 1.6 high variance). */
+const FULL_SPARK_GAP = 2.5;
+/** A mana gap of 6 or more counts in full. */
+const FULL_MANA_GAP = 6;
+
+/** How far behind a player is, 0 to 1. Mana weighs more than Spark: Spark never changes during a
+ * game, while mana on board shows who is actually behind now. Before anyone else has entered
+ * mana only the Spark part counts. */
+export function pressure(deckGap: number, manaGap: number | null): number {
+  const deck = Math.min(1, deckGap / FULL_SPARK_GAP);
+  const mana = Math.min(1, (manaGap ?? 0) / FULL_MANA_GAP);
+  return Math.round((0.4 * deck + 0.6 * mana) * 100) / 100;
 }
 
-export function manaPoints(gap: number | null): number {
-  if (gap === null) return 0;
-  if (gap >= 6) return 3;
-  if (gap >= 4) return 2;
-  if (gap >= 2) return 1;
-  return 0;
+/** Lesser / Generous / Extravagant odds at pressure 0, ½ and 1; in between they slide linearly. */
+const ODDS: readonly (readonly number[])[] = [
+  [0.85, 0.15, 0],
+  [0.45, 0.45, 0.1],
+  [0.1, 0.5, 0.4],
+];
+
+export function tierOdds(p: number): TierOdds {
+  const upper = p > 0.5;
+  const [from, to] = upper ? [ODDS[1], ODDS[2]] : [ODDS[0], ODDS[1]];
+  const t = Math.max(0, Math.min(1, upper ? p * 2 - 1 : p * 2));
+  const odds = TIERS.map((_, i) => from[i] + (to[i] - from[i]) * t);
+  return { lesser: odds[0], generous: odds[1], extravagant: odds[2] };
 }
 
-export function tierFromPoints(points: number): BoonTier {
-  if (points >= 4) return "extravagant";
-  if (points >= 2) return "generous";
-  return "lesser";
+/** Rolls a tier with these odds. */
+export function rollTier(odds: TierOdds, rng: Rng): BoonTier {
+  let roll = rng();
+  for (const tier of TIERS) {
+    roll -= odds[tier];
+    if (roll < 0) return tier;
+  }
+  return odds.extravagant > 0 ? "extravagant" : "generous";
 }
 
 const round1 = (value: number): number => Math.round(value * 10) / 10;
@@ -109,14 +130,12 @@ export function readTier(
       }
     }
   }
-  const dp = deckPoints(deckGap);
-  const mp = manaPoints(manaGap);
+  const p = pressure(deckGap, manaGap);
   return {
-    tier: tierFromPoints(dp + mp),
     deckGap,
     manaGap,
-    deckPoints: dp,
-    manaPoints: mp,
+    pressure: p,
+    odds: tierOdds(p),
     sparkLeader: strongest?.seat ?? null,
     manaLeader: richest?.seat ?? null,
     weakestAxis,

@@ -132,7 +132,7 @@ export const TIPS: readonly Tip[] = [
     id: "tip-maelstrom-launch",
     when: "#maelstromLaunchBtn",
     title: "Unleash the Storm",
-    text: "Hosts only. Mana Maelstrom gives each player a Boon at their upkeep. Decks that trail the table get bigger Boons.",
+    text: "Hosts only. Mana Maelstrom gives each player a Boon at their upkeep. Decks that trail the table have better odds of bigger Boons.",
   },
   {
     id: "tip-maelstrom",

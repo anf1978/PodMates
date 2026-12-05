@@ -59,7 +59,7 @@ what this player just entered.
 | -------- | --- | --- | --- | --- |
 | Points   | 0   | 1   | 2   | 3   |
 
-**Tier** from the total: **0–1 Lesser · 2–3 Generous · 4–6 Extravagant.** Then the player rolls a **d20 Storm
+(Since `082` the gaps set the odds of each tier and the tier is rolled; see that change doc.) **Tier** from the total: **0–1 Lesser · 2–3 Generous · 4–6 Extravagant.** Then the player rolls a **d20 Storm
 Surge**: a natural 20 raises the tier one step (removed in `078`). In the first round, before others have entered mana, only the deck
 gap counts.
 

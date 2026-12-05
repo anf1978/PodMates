@@ -29,7 +29,7 @@ import {
   undo,
   type MaelstromDeck,
 } from "./state";
-import { deckPoints, manaPoints, readTier, tierFromPoints } from "./tiers";
+import { pressure, readTier, rollTier, tierOdds } from "./tiers";
 
 /** A repeatable random source (mulberry32). */
 function seeded(seed: number): Rng {
@@ -92,10 +92,30 @@ describe("catalogue", () => {
 });
 
 describe("tiers", () => {
-  it("bands the Spark and mana gaps into points and points into tiers", () => {
-    expect([0.5, 0.6, 1.2, 2].map(deckPoints)).toEqual([0, 1, 2, 3]);
-    expect([null, 1, 2, 4, 6].map(manaPoints)).toEqual([0, 0, 1, 2, 3]);
-    expect([0, 1, 2, 3, 4, 6].map(tierFromPoints)).toEqual([
+  it("weighs the mana gap more than the Spark gap, each counting in full at 6 mana and 2.5 Spark", () => {
+    expect(pressure(0, null)).toBe(0);
+    expect(pressure(2.5, null)).toBe(0.4);
+    expect(pressure(5, 0)).toBe(0.4);
+    expect(pressure(0, 6)).toBe(0.6);
+    expect(pressure(1.25, 3)).toBe(0.5);
+    expect(pressure(3, 9)).toBe(1);
+  });
+
+  it("slides the tier odds with the pressure, and they always add up", () => {
+    const pct = (p: number) => Object.values(tierOdds(p)).map((v) => Math.round(v * 100));
+    expect(pct(0)).toEqual([85, 15, 0]);
+    expect(pct(0.25)).toEqual([65, 30, 5]);
+    expect(pct(0.5)).toEqual([45, 45, 10]);
+    expect(pct(1)).toEqual([10, 50, 40]);
+    for (let p = 0; p <= 1; p += 0.05) {
+      const sum = Object.values(tierOdds(p)).reduce((a, b) => a + b, 0);
+      expect(sum).toBeCloseTo(1, 9);
+    }
+  });
+
+  it("rolls the tier with those odds", () => {
+    const odds = tierOdds(0.5);
+    expect([0, 0.44, 0.46, 0.89, 0.91, 0.999999].map((r) => rollTier(odds, () => r))).toEqual([
       "lesser",
       "lesser",
       "generous",
@@ -103,9 +123,14 @@ describe("tiers", () => {
       "extravagant",
       "extravagant",
     ]);
+    // The level player can't roll Extravagant, even at the very top of the roll.
+    expect(rollTier(tierOdds(0), () => 0.9999999)).toBe("generous");
+    const rng = seeded(1);
+    const counts = { lesser: 0, generous: 0, extravagant: 0 };
+    for (let i = 0; i < 4000; i++) counts[rollTier(tierOdds(1), rng)]++;
+    expect(counts.extravagant / 4000).toBeCloseTo(0.4, 1);
+    expect(counts.lesser / 4000).toBeCloseTo(0.1, 1);
   });
-
-  it("raises the tier one step on a natural 20, never past Extravagant", () => {});
 
   it("measures the deck gap against the strongest deck and the mana gap against the most mana", () => {
     const reading = readTier({ seat: 0, spark: 4, scores: scores(4) }, 2, [
@@ -114,10 +139,8 @@ describe("tiers", () => {
     ]);
     expect(reading).toMatchObject({
       deckGap: 2.5,
-      deckPoints: 3,
       manaGap: 6,
-      manaPoints: 3,
-      tier: "extravagant",
+      pressure: 1,
       sparkLeader: 1,
       manaLeader: 2,
       weakestAxis: "disruption",
@@ -125,11 +148,12 @@ describe("tiers", () => {
     expect(reading.favoured).toContain("removal");
   });
 
-  it("gives the strongest deck a Lesser Boon when it also leads on mana", () => {
+  it("gives the strongest deck, ahead on mana, mostly Lesser Boons", () => {
     const reading = readTier({ seat: 0, spark: 7, scores: scores(7) }, 6, [
       { seat: 1, spark: 5, scores: scores(5), lastMana: 4 },
     ]);
-    expect(reading).toMatchObject({ tier: "lesser", deckGap: 0, manaGap: 0, weakestAxis: null });
+    expect(reading).toMatchObject({ pressure: 0, deckGap: 0, manaGap: 0, weakestAxis: null });
+    expect(reading.odds.lesser).toBe(0.85);
   });
 });
 
@@ -202,8 +226,9 @@ describe("game", () => {
     game = endTurn(game);
     expect(activeSeat(game)).toBe(1);
     game = summon(game, 1, rng);
-    // Ben trails Ana by 2.5 Spark and 4 mana: an Extravagant Boon.
-    expect(game.turns[1].reading.tier).toBe("extravagant");
+    // Ben trails Ana by 2.5 Spark and 4 mana: Extravagant is a 28% chance.
+    expect(game.turns[1].reading.pressure).toBe(0.8);
+    expect(game.turns[1].reading.odds.extravagant).toBeCloseTo(0.28);
     expect(game.turns[1].reading.sparkLeader).toBe(0);
     game = undo(game);
     expect(game.turns).toHaveLength(1);
@@ -257,10 +282,11 @@ describe("game", () => {
     expect(host.querySelector("#mmTurnTracker")).toBeNull();
   });
 
-  it("the Boon's tier is the tier the table reads", () => {
-    const game = summon(start(newGame("g1", "", decks)), 5, seeded(4));
-    expect(game.turns[0].tier).toBe("lesser");
-    expect(game.turns[0].reading.tier).toBe("lesser");
+  it("rolls the Boon's tier from the table's odds", () => {
+    const game = summon(start(newGame("g1", "", decks)), 5, () => 0.99);
+    // Ana has the strongest deck and no one has entered mana: 15% Generous, no Extravagant.
+    expect(game.turns[0].reading.odds).toEqual({ lesser: 0.85, generous: 0.15, extravagant: 0 });
+    expect(game.turns[0].tier).toBe("generous");
   });
 
   it("passing the turn takes the next player's mana and summons their Boon", () => {

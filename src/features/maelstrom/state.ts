@@ -3,7 +3,7 @@
 import { boonById, type BoonTier } from "../../data/maelstrom-boons";
 import type { Rng } from "./dice";
 import { drawBoon, eyeOfTheStorm, type DrawnBoon } from "./draw";
-import { readTier, type Axis, type TierReading } from "./tiers";
+import { readTier, rollTier, type Axis, type TierReading } from "./tiers";
 
 export interface MaelstromDeck {
   name: string;
@@ -154,7 +154,7 @@ export function summon(game: MaelstromGame, mana: number, rng: Rng): MaelstromGa
     .filter((s) => s !== seat)
     .map((s) => ({ seat: s, ...game.seats[s], lastMana: lastMana(game, s) }));
   const reading = readTier({ seat, ...me }, amount, opponents);
-  const tier = reading.tier;
+  const tier = rollTier(reading.odds, rng);
   const boon = drawBoon(tier, reading.favoured, seen(game, seat), rng);
   const turn: Turn = {
     seat,
@@ -263,7 +263,8 @@ export function loadGame(
         .sort()
         .join("\n");
     if (names(game.seats) !== names(decks)) return null;
-    if (game.turns.some((t) => !boonById(t.boon?.id))) return null;
+    // Games saved before the tier odds (078 and earlier) start afresh.
+    if (game.turns.some((t) => !boonById(t.boon?.id) || !t.reading?.odds)) return null;
     return { ...game, out: Array.isArray(game.out) ? game.out : [] };
   } catch {
     return null;

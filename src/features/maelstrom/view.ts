@@ -15,7 +15,7 @@ import {
   type MaelstromGame,
   type Turn,
 } from "./state";
-import { AXIS_LABEL, TIER_LABEL } from "./tiers";
+import { AXIS_LABEL, TIER_LABEL, TIERS } from "./tiers";
 import { lastingView, logView, tableView } from "./game-log";
 import { turnTrackerView } from "./turn-tracker";
 
@@ -149,11 +149,13 @@ function upkeepView(
   </section>`;
 }
 
+/** "Spark gap 1.2 · mana gap 0 · Lesser 70% · Generous 26% · Extravagant 4% → rolled Generous". */
 function readingText(turn: Turn): string {
   const r = turn.reading;
-  const mana = r.manaGap === null ? "no mana yet" : `mana gap ${r.manaGap} (+${r.manaPoints})`;
+  const mana = r.manaGap === null ? "no mana yet" : `mana gap ${r.manaGap}`;
+  const odds = TIERS.map((t) => `${TIER_LABEL[t]} ${Math.round(r.odds[t] * 100)}%`).join(" · ");
   const axis = r.weakestAxis ? ` · leaning to ${AXIS_LABEL[r.weakestAxis]} help` : "";
-  return `Spark gap ${r.deckGap.toFixed(1)} (+${r.deckPoints}) · ${mana} → ${TIER_LABEL[r.tier]}${axis}`;
+  return `Spark gap ${r.deckGap.toFixed(1)} · ${mana} · ${odds} → rolled ${TIER_LABEL[turn.tier]}${axis}`;
 }
 
 /** One gem on the crest per tier step: the tier reads at a glance, even in greyscale. */
