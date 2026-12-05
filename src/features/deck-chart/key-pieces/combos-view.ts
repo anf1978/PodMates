@@ -84,6 +84,12 @@ function comboDetailsBlock(
     <div class="kp-how-label kp-how-cards">The cards</div>${roles}${extra}</div>`;
 }
 
+/** The deck's other payoffs for a loop + payoff line: the engine lists every one in the payoff slot. */
+function otherPayoffs(d: ComboRow, shown: readonly string[]): string[] {
+  if (d.source !== "payoff") return [];
+  return d.cards.flatMap((slot) => slot.split(" / ")).filter((n) => !shown.includes(n));
+}
+
 function comboBlock(
   ports: ComboPorts,
   d: ComboRow,
@@ -95,6 +101,7 @@ function comboBlock(
   const cmdrs = cards.filter((n) => (agg.commanders || []).includes(n));
   const win = d.comboClass !== "warp";
   const outcome = d.outcome || (String(text).match(/\(([^)]*)\)\s*$/) || [])[1] || null;
+  const others = otherPayoffs(d, cards);
   const extra = turn
     ? html`<div class="kp-turn">
         ${`If you drew them all, the pieces could be out by about turn ${turn}.`}
@@ -105,6 +112,7 @@ function comboBlock(
     <div>${comboTag(win ? "Wins" : "Warps", win ? "win" : "warp")}${comboTag(cards.length + " cards", "plain")}${d.infinite ? comboTag("Infinite", "plain") : nothing}</div>
     <div class="kp-thumbs" data-names=${JSON.stringify(cards)}></div>
     <div class="kp-result"><span class="kp-soft">Result:</span> <strong>${comboNiceOutcome(outcome)}</strong></div>
+    ${others.length ? html`<div class="kp-alts"><span class="kp-soft">${others.length === 1 ? "Another payoff in your deck works with this loop:" : `${others.length} more payoffs in your deck work with this loop:`}</span> ${comboChips(others, agg.commanders || [])}</div>` : nothing}
     ${comboDetailsBlock(ports, cards, outcome, win, cmdrs, extra)}
     <div class="kp-bracket">${comboBracketLine(d, turn)}</div>
   </div>`;

@@ -129,6 +129,32 @@ describe("Key Pieces & Combos", () => {
     );
     expect(el.querySelector(".kp-footer")!.textContent).toContain("(snapshot of 2026-11-02)");
     expect(el.textContent).toContain("Tax 11…");
+    expect(block.querySelector(".kp-alts")).toBeNull();
+  });
+
+  it("names the deck's other payoffs on a loop + payoff line (086)", () => {
+    const loop = ["Kiki-Jiki, Mirror Breaker", "Felidar Guardian"];
+    const el = mount(
+      keyPiecesTemplate(ports, {
+        ...emptyAgg,
+        detectedComboDetails: [
+          combo([...loop, "Impact Tremors / Purphoros, God of the Forge / Warleader's Call"], {
+            outcome: "infinite damage as each creature enters",
+            winsAlone: true,
+            source: "payoff",
+            matchedNames: [...loop, "Impact Tremors"],
+          }),
+        ],
+        detectedCombos: ["Kiki-Jiki + Felidar Guardian + Impact Tremors / … (infinite damage)"],
+      }),
+    );
+    const alts = el.querySelector(".kp-alts")!;
+    expect(alts.textContent).toMatch(/^2 more payoffs in your deck work with this loop:/);
+    expect([...alts.querySelectorAll(".kp-chip")].map((c) => c.textContent)).toEqual([
+      "Purphoros, God of the Forge",
+      "Warleader's Call",
+    ]);
+    expect(JSON.parse(el.querySelector(".kp-thumbs")!.getAttribute("data-names")!)).toHaveLength(3);
   });
 });
 
