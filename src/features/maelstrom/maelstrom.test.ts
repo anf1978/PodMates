@@ -103,8 +103,8 @@ describe("tiers", () => {
 
   it("slides the tier odds with the pressure, and they always add up", () => {
     const pct = (p: number) => Object.values(tierOdds(p)).map((v) => Math.round(v * 100));
-    expect(pct(0)).toEqual([85, 15, 0]);
-    expect(pct(0.25)).toEqual([65, 30, 5]);
+    expect(pct(0)).toEqual([70, 25, 5]);
+    expect(pct(0.3)).toEqual([55, 37, 8]);
     expect(pct(0.5)).toEqual([45, 45, 10]);
     expect(pct(1)).toEqual([10, 50, 40]);
     for (let p = 0; p <= 1; p += 0.05) {
@@ -123,8 +123,10 @@ describe("tiers", () => {
       "extravagant",
       "extravagant",
     ]);
-    // The level player can't roll Extravagant, even at the very top of the roll.
-    expect(rollTier(tierOdds(0), () => 0.9999999)).toBe("generous");
+    // A tier with no chance is never rolled, even at the very top of the roll.
+    expect(rollTier({ lesser: 0.5, generous: 0.5, extravagant: 0 }, () => 0.9999999)).toBe(
+      "generous",
+    );
     const rng = seeded(1);
     const counts = { lesser: 0, generous: 0, extravagant: 0 };
     for (let i = 0; i < 4000; i++) counts[rollTier(tierOdds(1), rng)]++;
@@ -148,12 +150,12 @@ describe("tiers", () => {
     expect(reading.favoured).toContain("removal");
   });
 
-  it("gives the strongest deck, ahead on mana, mostly Lesser Boons", () => {
+  it("gives the strongest deck, ahead on mana, the leader's odds", () => {
     const reading = readTier({ seat: 0, spark: 7, scores: scores(7) }, 6, [
       { seat: 1, spark: 5, scores: scores(5), lastMana: 4 },
     ]);
     expect(reading).toMatchObject({ pressure: 0, deckGap: 0, manaGap: 0, weakestAxis: null });
-    expect(reading.odds.lesser).toBe(0.85);
+    expect(reading.odds.lesser).toBe(0.7);
   });
 });
 
@@ -284,9 +286,9 @@ describe("game", () => {
 
   it("rolls the Boon's tier from the table's odds", () => {
     const game = summon(start(newGame("g1", "", decks)), 5, () => 0.99);
-    // Ana has the strongest deck and no one has entered mana: 15% Generous, no Extravagant.
-    expect(game.turns[0].reading.odds).toEqual({ lesser: 0.85, generous: 0.15, extravagant: 0 });
-    expect(game.turns[0].tier).toBe("generous");
+    // Ana has the strongest deck and no one has entered mana: the leader's odds, 70/25/5.
+    expect(game.turns[0].reading.odds).toEqual({ lesser: 0.7, generous: 0.25, extravagant: 0.05 });
+    expect(game.turns[0].tier).toBe("extravagant");
   });
 
   it("passing the turn takes the next player's mana and summons their Boon", () => {

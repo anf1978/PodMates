@@ -78,7 +78,7 @@ export function pressure(deckGap: number, manaGap: number | null): number {
 
 /** Lesser / Generous / Extravagant odds at pressure 0, ½ and 1; in between they slide linearly. */
 const ODDS: readonly (readonly number[])[] = [
-  [0.85, 0.15, 0],
+  [0.7, 0.25, 0.05],
   [0.45, 0.45, 0.1],
   [0.1, 0.5, 0.4],
 ];

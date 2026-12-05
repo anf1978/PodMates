@@ -44,7 +44,9 @@ describe("lasting Boons", () => {
     return { ...g, turns: [{ ...g.turns[0], boon }] };
   };
   const play = (g: ReturnType<typeof start>) => passTurn(g, 3, seeded(10));
-  const ids = (g: ReturnType<typeof start>) => lastingEffects(g).map((e) => e.id);
+  /** Ana's Boons still in effect (the others draw at random and may hold lasting ones too). */
+  const anas = (g: ReturnType<typeof start>) => lastingEffects(g).filter((e) => e.seat === 0);
+  const ids = (g: ReturnType<typeof start>) => anas(g).map((e) => e.id);
 
   it("reads how long a Boon lasts from its text", () => {
     expect(lastingEnd(boonById("G26")!.text)).toBe("next");
@@ -60,7 +62,7 @@ describe("lasting Boons", () => {
     let game = withBoon({ id: "G26" });
     expect(ids(game)).toEqual([]);
     game = play(game);
-    expect(lastingEffects(game)).toEqual([{ seat: 0, id: "G26", end: "next", ifChosen: false }]);
+    expect(anas(game)).toEqual([{ seat: 0, id: "G26", end: "next", ifChosen: false }]);
     game = play(game);
     expect(ids(game)).toEqual(["G26"]);
     // Ana's next turn begins: it ends.
@@ -74,7 +76,7 @@ describe("lasting Boons", () => {
     const bazaar = play(
       withBoon({ id: "X49", chooseOne: true, extras: [{ id: "G26" }, { id: "L18" }] }),
     );
-    expect(lastingEffects(bazaar)).toEqual([{ seat: 0, id: "G26", end: "next", ifChosen: true }]);
+    expect(anas(bazaar)).toEqual([{ seat: 0, id: "G26", end: "next", ifChosen: true }]);
   });
 
   it("shows them under the turn tracker", () => {
