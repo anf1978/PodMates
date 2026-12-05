@@ -160,7 +160,7 @@ by commit in the pipeline README; the manual Spellbook artifact builder remains.
 ### Engine (`src/engine`)
 
 `analyzeDeck` and everything it calls are strictly typed modules; curated tables (`HARD_COMBOS`,
-`SOFT_SYNERGIES`, `GAME_CHANGER_REASONS`, `DEFAULT_IMPACT_CARDS`) are in `src/data/*.ts`. Inputs come
+`CREATURE_LOOPS`, `SOFT_SYNERGIES`, `GAME_CHANGER_REASONS`, `DEFAULT_IMPACT_CARDS`) are in `src/data/*.ts`. Inputs come
 through an explicit `EngineContext`. The page's context is `pageContext()` in `src/services/card-data.ts`,
 memoised on the loaded card DB, Spellbook index and commander win-rates. `reference.ts` computes percentiles and tier
 placement against the reference set (`REFERENCE_SCORES` / `REFERENCE_TIERS`; each row's Spark is computed
@@ -174,7 +174,9 @@ Consistency's mana-base reliability term read it (057), and the Speed and Consis
 deck's own figures (`deck-chart/explainers/opening-hand.ts`). Versatility's win-path and combo-group inputs are
 `axes/versatility-paths.ts`: each card counts toward one win path (from `agg.winPathCards`), an alternate win
 is half a path, a plan's credit rises on a slope up to its card count, and combos sharing a
-non-commander card are one group (076). ESLint keeps the engine pure: no page globals, no module-level `let`.
+non-commander card are one group (076). `combo-payoffs.ts` adds a scored three-card line when an infinite
+creature loop (Spellbook two-card loops, detected lines and the curated `CREATURE_LOOPS`, e.g. Kiki-Jiki + Felidar
+Guardian) meets a "whenever a creature enters / dies" damage or drain payoff in the same deck (085). ESLint keeps the engine pure: no page globals, no module-level `let`.
 
 ### Cards (`src/cards`)
 

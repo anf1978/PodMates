@@ -101,7 +101,8 @@ export interface ComboDetail {
   pieceCosts: number[];
   pieceCount: number;
   matchedNames: string[];
-  source?: "spellbook";
+  /** "spellbook" for a snapshot line, "payoff" for a loop + payoff line (combo-payoffs.ts). */
+  source?: "spellbook" | "payoff";
   comboClass?: "win" | "warp";
 }
 

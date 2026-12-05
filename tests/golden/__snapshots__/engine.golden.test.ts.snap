@@ -249954,8 +249954,38 @@ exports[`embedded sample decks > cmd2026-blightcurse 1`] = `
       "Mountain",
       "Forest"
     ],
-    "detectedComboDetails": [],
-    "detectedCombos": [],
+    "detectedComboDetails": [
+      {
+        "bracketRelevant": true,
+        "cards": [
+          "Hapatra, Vizier of Poisons",
+          "Blowfly Infestation",
+          "Grave Venerations"
+        ],
+        "commanderPiece": false,
+        "infinite": true,
+        "matchedNames": [
+          "Hapatra, Vizier of Poisons",
+          "Blowfly Infestation",
+          "Grave Venerations"
+        ],
+        "outcome": "infinite life loss as each creature dies",
+        "pieceCosts": [
+          2,
+          3,
+          4
+        ],
+        "pieceCount": 3,
+        "redundancy": 0,
+        "reliability": 1.3,
+        "source": "payoff",
+        "totalCastCost": 9,
+        "winsAlone": true
+      }
+    ],
+    "detectedCombos": [
+      "Hapatra, Vizier of Poisons + Blowfly Infestation + Grave Venerations (infinite life loss as each creature dies)"
+    ],
     "detectedLocks": [],
     "detectedSynergies": [],
     "detectedSynergyDetails": [],
@@ -256331,9 +256361,9 @@ exports[`embedded sample decks > cmd2026-blightcurse 1`] = `
   "axes": {
     "consistency": 4.5,
     "disruption": 6.6,
-    "powerLevel": 2.4,
-    "speed": 5.2,
-    "versatility": 6.4
+    "powerLevel": 3.6,
+    "speed": 5.4,
+    "versatility": 5.8
   },
   "commanders": [
     "Auntie Ool, Cursewretch"
@@ -296606,6 +296636,36 @@ exports[`embedded sample decks > korvold 1`] = `
         "source": "spellbook",
         "totalCastCost": 7,
         "winsAlone": false
+      },
+      {
+        "bracketRelevant": true,
+        "cards": [
+          "Pitiless Plunderer",
+          "Ashnod's Altar",
+          "Reassembling Skeleton",
+          "Blood Artist / Zulaport Cutthroat"
+        ],
+        "commanderPiece": false,
+        "infinite": true,
+        "matchedNames": [
+          "Pitiless Plunderer",
+          "Ashnod's Altar",
+          "Reassembling Skeleton",
+          "Blood Artist"
+        ],
+        "outcome": "infinite life loss as each creature dies",
+        "pieceCosts": [
+          4,
+          3,
+          2,
+          2
+        ],
+        "pieceCount": 4,
+        "redundancy": 1,
+        "reliability": 1.71,
+        "source": "payoff",
+        "totalCastCost": 11,
+        "winsAlone": true
       }
     ],
     "detectedCombos": [
@@ -296614,7 +296674,8 @@ exports[`embedded sample decks > korvold 1`] = `
       "Blood Artist + Chatterfang, Squirrel General + Warren Soultrader (Infinite lifeloss)",
       "Chatterfang, Squirrel General + Warren Soultrader + Academy Manufactor (Destroy all creatures opponents control)",
       "Zulaport Cutthroat + Warren Soultrader + Pitiless Plunderer + Reassembling Skeleton (Infinite lifeloss)",
-      "Chatterfang, Squirrel General + Pitiless Plunderer (Infinite colored mana)"
+      "Chatterfang, Squirrel General + Pitiless Plunderer (Infinite colored mana)",
+      "Pitiless Plunderer + Ashnod's Altar + Reassembling Skeleton + Blood Artist / Zulaport Cutthroat (infinite life loss as each creature dies)"
     ],
     "detectedLocks": [],
     "detectedSynergies": [],
@@ -299565,7 +299626,7 @@ exports[`embedded sample decks > korvold 1`] = `
     "disruption": 4.4,
     "powerLevel": 9.2,
     "speed": 8.2,
-    "versatility": 6.6
+    "versatility": 6.7
   },
   "commanders": [
     "Korvold, Fae-Cursed King"

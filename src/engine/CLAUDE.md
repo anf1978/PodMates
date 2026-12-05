@@ -96,7 +96,8 @@ reasoning and effect counts are there). Changing any of them is an `/engine-chan
   at least Bracket 3, 5+ means Bracket 4 (`EXTRA_TURN_B3_AT`, `EXTRA_TURN_B4_AT`, this app's judgment, not Wizards').
 - **House rule** (Passes 37–38): any two-card infinite combo, curated or Spellbook, puts a deck at Bracket 3 or
   higher. Two-card infinite value loops (`agg.infiniteLoopTwoCard`) set only that Bracket 3 floor: they are never
-  scored, listed or used for Bracket 4. Combos of 3+ pieces set no floor.
+  scored, listed or used for Bracket 4. Combos of 3+ pieces set no floor. When the deck also holds an enter or death
+  damage/drain payoff, `combo-payoffs.ts` adds a scored three-card "loop + payoff" win line (085), at most one per loop.
 - **Bracket 5 is never assigned.** "Could function at a cEDH level" (`cedhCapable`) is a separate note (Rev. 3.5).
 - **Banned cards are left out of scoring** but still listed; the commander is not treated as a drawable library card
   (Rev. 3.2).

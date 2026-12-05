@@ -660,3 +660,31 @@ export const SOFT_SYNERGIES: readonly CuratedCombo[] = [
   },
   { s: [["Myr Matrix"], ["Blinkmoth Urn"]], o: "snowballing precombat mana", t: "synergy" },
 ];
+
+// Infinite creature loops that win nothing alone but turn a "whenever a creature enters / dies"
+// payoff in the same deck into a win (src/engine/combo-payoffs.ts). Not scored on their own: the
+// house rule keeps a bare two-card value loop to the Bracket 3 floor. Kept here as well as in the
+// Spellbook snapshot so these lines are found even when the snapshot is missing or drops one.
+// Each Kiki-Jiki token is a hasty copy whose enter trigger untaps (or blinks) Kiki-Jiki.
+export const CREATURE_LOOPS: readonly CuratedCombo[] = [
+  {
+    s: [
+      ["Kiki-Jiki, Mirror Breaker"],
+      [
+        "Felidar Guardian",
+        "Restoration Angel",
+        "Pestermite",
+        "Deceiver Exarch",
+        "Zealous Conscripts",
+        "Village Bell-Ringer",
+      ],
+    ],
+    o: "infinite creature tokens with haste",
+    t: "infinite_combo",
+  },
+  {
+    s: [["Restoration Angel"], ["Felidar Guardian"]],
+    o: "infinite creature ETB",
+    t: "infinite_combo",
+  },
+];

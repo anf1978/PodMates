@@ -177,7 +177,7 @@ export function combosSection(ports: ComboPorts, agg: CombosAgg): TemplateResult
   const footer =
     "From PodMates’ own combo list plus a built-in copy of Commander Spellbook" +
     (date ? " (snapshot of " + String(date).slice(0, 10) + ")" : "") +
-    ". Lines that win the game or warp it are listed (infinite damage or mana, extra turns, locks), plus two-card infinite loops for the bracket. A line that just adds cards to a smaller combo is not listed again." +
+    ". Lines that win the game or warp it are listed (infinite damage or mana, extra turns, locks), plus two-card infinite loops for the bracket. An infinite creature loop is also listed as a win with the cards in your deck that turn each creature entering or dying into damage or life loss. A line that just adds cards to a smaller combo is not listed again." +
     (sbMore > 0
       ? ` ${sbMore} more line${sbMore === 1 ? "" : "s"} also match${sbMore === 1 ? "es" : ""} this deck but only the ${sbShown} strongest Spellbook line${sbShown === 1 ? " is" : "s are"} scored, so a pile of overlapping combos cannot run away with the numbers.`
       : "");

@@ -31,6 +31,7 @@ These describe current behaviour, not promises about the refactored architecture
 | Versatility             | Profile axis describing the range of situations a deck can handle.                                                              |
 | Win path                | One separate way a deck can win, as Versatility counts it: each card counts toward one path, an alternate win is half (076).    |
 | Combo group             | Combos that share a card other than the commander; Versatility credits each group once, at its best combo (076).                |
+| Loop payoff line        | A win combo PodMates adds itself: an infinite creature loop plus the deck's own enter or death damage/drain payoff (085).       |
 | Disruption              | Profile axis describing the deck's tools for interfering with opponents.                                                        |
 | Power Level             | Profile axis describing the deck's strength signals; not interchangeable with its bracket or Spark.                             |
 | Deck Crafter            | In-app search-and-add deck builder, also labelled Build a Deck.                                                                 |
