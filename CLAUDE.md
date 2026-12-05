@@ -12,7 +12,8 @@ Change docs: [docs/changes/](docs/changes/README.md) · Decisions (Proposed unti
 [D1](docs/adr/0001-development-workflow.md), [D2](docs/adr/0002-ui-approach.md),
 [D3](docs/adr/0003-pricescry-location.md), [D4](docs/adr/0004-hosting.md),
 [D5](docs/adr/0005-generated-data.md), [D6](docs/adr/0006-history-rewrite.md),
-[D7](docs/adr/0007-typescript-strictness.md), [D8](docs/adr/0008-no-pr-previews.md).
+[D7](docs/adr/0007-typescript-strictness.md), [D8](docs/adr/0008-no-pr-previews.md),
+[D9](docs/adr/0009-code-budget-800k.md).
 
 ## Commands
 
@@ -22,8 +23,8 @@ Node.js 22.18+ (pipelines run `src/shared/*.ts` with built-in type stripping). `
 - `npm run check` — typecheck + lint + unit + golden tests (and the change-doc and feature-doc tests). CI runs it on
   every pushed branch, so running it locally is optional (useful when `node_modules` exists; it takes about a minute).
 - `npm run test:rules` — Firestore emulator tests (Java 21+), separate from `check`; no rules deployment.
-- `npm run build && npm run budget` — gzip code + boot-data ratchet (also CI and post-assembly deploy).
-  Interim limits and the unmet plan §10 target are documented in `docs/deploy.md`.
+- `npm run build && npm run budget` — gzip code (<800,000) + boot-data (<3,500,000 total) ratchet (also CI and
+  post-assembly deploy). Interim limits and the unmet plan §10 target are documented in `docs/deploy.md`.
 - `npm run e2e` — Playwright (Chromium). Most specs run on an isolated build preview (port 4183); the
   `*.modules.spec.ts` specs run on a Vite dev server (port + 1) and reach the page's modules with
   `withModules()` (`tests/e2e/modules.ts`) for flows that have no signed-out UI. Set `PM_E2E_PORT` to a free
@@ -208,9 +209,9 @@ p, r, pm, rt, pw, tg, x, ly, ob, bt`), matching `build-card-db.mjs`. Use its acc
   `vite.config.js`'s stylesheet loop.
 - Close overlays with `closeTryADeckModal()` / `closeModal(el)`, not `el.remove()`; set width via
   `modalStyle`, not `style.cssText`.
-- **The code budget is nearly full** (746,768 of 750,000 gzip bytes after `074`; see `docs/deploy.md`). Before
-  adding visible features or effects, tell the human how much headroom is left and that further work will need
-  trimming (for example shared CSS, or lighter effects) or an agreed higher limit. The human asked to be reminded.
+- **The code budget** is 800,000 gzip bytes (749,559 used after `082`; ADR 0009, `docs/deploy.md`). When a change
+  leaves less than about 10 KB, tell the human how much headroom is left and that further work will need trimming
+  (for example shared CSS, or lighter effects) or an agreed higher limit. The human asked to be reminded.
 - **New user-facing features get a first-use tip** in `src/features/tutorials/tips.ts` (short, plain text). Tips key
   on markup (a dialog heading class or an id), and a test fails if that class or id disappears, so renaming a
   heading means updating its tip.

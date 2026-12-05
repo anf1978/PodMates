@@ -55,7 +55,7 @@ dataset URLs, CacheFirst with expiry/size limits for Scryfall card art only. No 
 Offline DB boot uses the existing main-thread codec because its web worker is deliberately uncached.
 Only previously requested lazy datasets are available offline. See [recovery and budget](deploy.md#emergency-kill-switch);
 the current card payload alone exceeds the plan's 1.5 MB target, so the documented interim CI ratchet is
-750 KB code / 3.5 MB including boot data, not a claim that §10 is met.
+800 KB code / 3.5 MB including boot data, not a claim that §10 is met.
 
 ### Accessibility
 

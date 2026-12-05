@@ -226,16 +226,16 @@ JS/CSS file plus the full HTML (including its inline CSS and artwork), and adds 
 and their manifest. Counting all chunks, including lazy chunks and the uncached worker, is conservative.
 Missing inputs fail rather than being counted as zero.
 
-The interim gates are **code <750,000 gzip bytes** and **code + boot data <3,500,000 gzip bytes** (decimal
+The interim gates are **code <800,000 gzip bytes** and **code + boot data <3,500,000 gzip bytes** (decimal
 MB). **These are not the plan §10 target of <1,500,000 bytes.** The pinned `cards.json` alone is 2,213,592
 gzip bytes and the eager Spellbook is another 377,778; caching cannot make that first download smaller.
 The script prints the measured total and exact gap on every run. Meeting §10 requires a separately agreed
 card/Spellbook payload or loading redesign, not an unexplained relaxed definition of "initial".
 
-**Headroom (2026-12-03, after `074`):** code is 746,768 of 750,000 gzip bytes, about 3.3 KB left. The owner
-chose to keep the limit for now and asked to be reminded before further feature or visual work. Raising the
-interim code limit is a decision for them; trimming (shared CSS for the storm effects, fewer layers) is the
-alternative.
+**Headroom (2026-12-05, after `082`):** code is 749,559 of 800,000 gzip bytes, about 50 KB left. The owner
+raised the code limit from 750,000 ([ADR 0009](adr/0009-code-budget-800k.md), `083`) once Mana Maelstrom had
+filled it, and asked to be reminded when headroom runs low (under about 10 KB). Raising it again is their
+decision; trimming (shared CSS for the storm effects, fewer layers) is the alternative.
 
 The PWA e2e reports first-install and update gzip response-body bytes with a gzip/ETag local server.
 First install includes icons, shell precaching and duplicate initial uncontrolled requests; it is larger

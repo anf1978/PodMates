@@ -39,7 +39,7 @@ for (const name of bootData) {
 const total = code + data;
 console.log(`Code including inline HTML: ${code}; boot data: ${data}; total: ${total} gzip bytes`);
 console.log(`Plan §10 target: <1500000; current gap: ${Math.max(0, total - 1_499_999)} bytes`);
-// Interim ratchet: the pinned cards alone exceed the plan target. See docs/deploy.md.
-if (code >= 750_000 || total >= 3_500_000) {
-  throw new Error("Bundle budget exceeded: code <750000 and code + boot data <3500000 gzip bytes");
+// Interim ratchet: the pinned cards alone exceed the plan target. See docs/deploy.md and ADR 0009.
+if (code >= 800_000 || total >= 3_500_000) {
+  throw new Error("Bundle budget exceeded: code <800000 and code + boot data <3500000 gzip bytes");
 }
