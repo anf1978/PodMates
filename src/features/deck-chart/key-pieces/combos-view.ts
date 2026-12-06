@@ -154,18 +154,72 @@ function comboBlock(
   </div>`;
 }
 
-function loopBlock(l: TwoCardLoop, commanders: readonly string[]): TemplateResult {
-  const what = l.name
+/** A loop's result, read from its name ("A + B (result)"). */
+function loopWhat(l: TwoCardLoop): string {
+  return l.name
     .replace(/^.*? \+ .*? \(/, "")
     .replace(/\)$/, "")
     .replace(/^./, (c) => c.toUpperCase());
+}
+
+interface LoopGroup {
+  hub: string;
+  loops: { partner: string; loop: TwoCardLoop }[];
+}
+
+/** Loops sharing a card become one group around it (Felidar Guardian with Kiki-Jiki, Saheeli Rai, …),
+ * the most-shared card first; a loop that shares nothing stays on its own (089). */
+export function groupLoops(loops: readonly TwoCardLoop[]): (LoopGroup | TwoCardLoop)[] {
+  const left = [...loops];
+  const out: (LoopGroup | TwoCardLoop)[] = [];
+  for (;;) {
+    const counts = new Map<string, number>();
+    for (const l of left) for (const n of new Set(l.cards)) counts.set(n, (counts.get(n) || 0) + 1);
+    let hub = "";
+    let best = 1;
+    counts.forEach((c, n) => {
+      if (c > best) [hub, best] = [n, c];
+    });
+    if (!hub) break;
+    const mine = left.filter((l) => l.cards.includes(hub));
+    out.push({
+      hub,
+      loops: mine.map((loop) => ({ partner: loop.cards.find((n) => n !== hub) || hub, loop })),
+    });
+    for (const l of mine) left.splice(left.indexOf(l), 1);
+  }
+  return [...out, ...left];
+}
+
+const LOOP_BRACKET =
+  "Bracket effect: any two-card infinite combo makes a deck Bracket 3 at least. A loop with no win of its own never pushes to Bracket 4. It is not scored.";
+
+function loopGroupBlock(g: LoopGroup, commanders: readonly string[]): TemplateResult {
+  const partners = g.loops.map((x) => x.partner);
+  // prettier-ignore
+  const rows = g.loops.map((x) => html`<div class="kp-loop-partner">${comboChips([x.partner], commanders)} <span class="kp-soft">${"– " + loopWhat(x.loop).toLowerCase()}</span></div>`);
+  // prettier-ignore
+  return html`<div class="kp-combo kp-combo-loop">
+    <div>${comboTag("Loop", "plain")}${comboTag("2 cards", "plain")}${comboTag("Infinite", "plain")}${comboTag(partners.length + " partners", "plain")}</div>
+    <div class="kp-thumbs" data-names=${JSON.stringify([g.hub, ...partners])}></div>
+    <div class="kp-loop-chips">${comboChips([g.hub], commanders)}</div>
+    <div class="kp-loop-what">${`${g.hub} loops with any one of these ${partners.length} cards in your deck, so losing one partner does not stop it:`}</div>
+    ${rows}
+    <div class="kp-loop-what kp-soft">Each is a loop that wins nothing by itself.</div>
+    <div class="kp-bracket">${LOOP_BRACKET}</div>
+  </div>`;
+}
+
+function loopBlock(l: TwoCardLoop | LoopGroup, commanders: readonly string[]): TemplateResult {
+  if ("hub" in l) return loopGroupBlock(l, commanders);
+  const what = loopWhat(l);
   // prettier-ignore
   return html`<div class="kp-combo kp-combo-loop">
     <div>${comboTag("Loop", "plain")}${comboTag("2 cards", "plain")}${comboTag("Infinite", "plain")}</div>
     <div class="kp-thumbs" data-names=${JSON.stringify(l.cards)}></div>
     <div class="kp-loop-chips">${comboChips(l.cards, commanders)}</div>
     <div class="kp-loop-what">${what} <span class="kp-soft">(a loop that wins nothing by itself)</span></div>
-    <div class="kp-bracket">Bracket effect: any two-card infinite combo makes a deck Bracket 3 at least. A loop with no win of its own never pushes to Bracket 4. It is not scored.</div>
+    <div class="kp-bracket">${LOOP_BRACKET}</div>
   </div>`;
 }
 
@@ -236,5 +290,5 @@ export function combosSection(ports: ComboPorts, agg: CombosAgg): TemplateResult
   });
   // prettier-ignore
   return html`<div class="kp-section"><strong class="kp-gold">Combos</strong> <span class="kp-soft kp-count">${counts}</span>
-    <div class="kp-legend">${comboTag("Wins", "win")} finishes the game on its own. ${comboTag("Warps", "warp")} breaks the game open but needs a payoff. ${comboTag("Loop", "plain")} repeats forever but wins nothing alone. Tap any card picture to enlarge it.</div>${blocks}${loops.length ? html`${sub("Two-card infinite loops")}${loops.map((l) => loopBlock(l, agg.commanders || []))}` : nothing}${near.length ? html`${sub("One card away")}<div class="kp-near-intro">Add one card and a combo is complete. Inside your commander’s colours and legal to play.</div>${nearGroups(ports, near, agg)}` : nothing}<div class="kp-footer">${footer}</div></div>`;
+    <div class="kp-legend">${comboTag("Wins", "win")} finishes the game on its own. ${comboTag("Warps", "warp")} breaks the game open but needs a payoff. ${comboTag("Loop", "plain")} repeats forever but wins nothing alone. Tap any card picture to enlarge it.</div>${blocks}${loops.length ? html`${sub("Two-card infinite loops")}${groupLoops(loops).map((l) => loopBlock(l, agg.commanders || []))}` : nothing}${near.length ? html`${sub("One card away")}<div class="kp-near-intro">Add one card and a combo is complete. Inside your commander’s colours and legal to play.</div>${nearGroups(ports, near, agg)}` : nothing}<div class="kp-footer">${footer}</div></div>`;
 }

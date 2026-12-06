@@ -203,6 +203,44 @@ describe("either-or alternatives in the deck (087)", () => {
   });
 });
 
+describe("two-card loops grouped by a shared piece (089)", () => {
+  const loop = (a: string, b: string, what: string) => ({
+    name: `${a} + ${b} (${what})`,
+    cards: [a, b],
+    pieceCosts: [4, 4],
+  });
+  const loops = [
+    loop("Felidar Guardian", "Sakashima the Impostor", "infinite creature ltb"),
+    loop("Felidar Guardian", "Saheeli Rai", "infinite creature tokens with haste"),
+    loop("Felidar Guardian", "Aminatou, the Fateshifter", "infinite creature etb"),
+    loop("Felidar Guardian", "Kiki-Jiki, Mirror Breaker", "infinite creature tokens with haste"),
+    loop("Najeela, the Blade-Blossom", "Grim Hireling", "near-infinite artifact etb"),
+  ];
+
+  it("shows one block per shared piece, listing each partner and its result", () => {
+    const el = mount(keyPiecesTemplate(ports, { ...emptyAgg, infiniteLoopTwoCard: loops }));
+    const blocks = [...el.querySelectorAll(".kp-combo-loop")];
+    expect(blocks).toHaveLength(2);
+    const felidar = blocks[0]!;
+    expect(felidar.querySelector(".kp-loop-what")!.textContent).toBe(
+      "Felidar Guardian loops with any one of these 4 cards in your deck, so losing one partner does not stop it:",
+    );
+    expect([...felidar.querySelectorAll(".kp-loop-partner")].map((r) => r.textContent)).toEqual([
+      "Sakashima the Impostor – infinite creature ltb",
+      "Saheeli Rai – infinite creature tokens with haste",
+      "Aminatou, the Fateshifter – infinite creature etb",
+      "Kiki-Jiki, Mirror Breaker – infinite creature tokens with haste",
+    ]);
+    expect(
+      JSON.parse(felidar.querySelector(".kp-thumbs")!.getAttribute("data-names")!),
+    ).toHaveLength(5);
+    expect(blocks[1]!.querySelector(".kp-loop-what")!.textContent).toMatch(
+      /^Near-infinite artifact etb/,
+    );
+    expect(el.querySelector(".kp-count")!.textContent).toContain("5 two-card loops");
+  });
+});
+
 const noCards: ContribAgg = {
   fastManaCards: [],
   rampCards: [],
