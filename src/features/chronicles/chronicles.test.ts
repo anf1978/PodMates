@@ -3,6 +3,12 @@
 import { beforeEach, afterEach, describe, expect, it, vi } from "vitest";
 import * as cloud from "../../services/cloud/chronicles";
 import { loadPodMembers } from "../../services/cloud/members";
+import { loadPodDoc } from "../../services/cloud/pods";
+import {
+  approveChronicleClear,
+  cancelChronicleClear,
+  requestChronicleClear,
+} from "../../services/cloud/chronicle-clear";
 import { logBattle } from "../../services/cloud/gatherings";
 import { saveSparkCheck } from "../../services/cloud/deck-notes";
 import { reportError } from "../../services/report-error";
@@ -32,10 +38,16 @@ vi.mock("../../services/cloud/chronicles", () => ({
   loadAllChronicles: vi.fn(),
   updateChronicleNotes: vi.fn(),
   deleteChronicleEntry: vi.fn(),
-  clearAllChronicles: vi.fn(),
   addChronicleFeedback: vi.fn(),
 }));
 vi.mock("../../services/cloud/members", () => ({ loadPodMembers: vi.fn() }));
+vi.mock("../../services/cloud/pods", () => ({ loadPodDoc: vi.fn(async () => ({})) }));
+vi.mock("../../services/cloud/chronicle-clear", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("../../services/cloud/chronicle-clear")>()),
+  requestChronicleClear: vi.fn(async () => {}),
+  approveChronicleClear: vi.fn(async () => {}),
+  cancelChronicleClear: vi.fn(async () => {}),
+}));
 vi.mock("../../services/cloud/gatherings", () => ({ logBattle: vi.fn() }));
 vi.mock("../../services/cloud/deck-notes", () => ({ saveSparkCheck: vi.fn(async () => {}) }));
 vi.mock("../../services/report-error", () => ({ reportError: vi.fn() }));
@@ -249,24 +261,66 @@ describe("journal interactions", () => {
     expect(cloud.deleteChronicleEntry).toHaveBeenCalledWith("pod-a", "battle");
   });
 
-  it("guards bulk clearing by role, while leaders must still confirm", async () => {
+  it("asks a second Steward before clearing, and only another Steward can agree", async () => {
+    const member = (role: "leader" | "co-leader" | "member") => ({
+      uid: "me",
+      role,
+      displayName: "Me",
+      joinedAt: 1,
+      nameClash: false,
+      displayLabel: "Me",
+    });
     click("#clearMatchHistoryBtn");
     expect(confirm).not.toHaveBeenCalled();
-    vi.mocked(loadPodMembers).mockResolvedValue([
-      {
-        uid: "me",
-        role: "leader",
-        displayName: "Me",
-        joinedAt: 1,
-        nameClash: false,
-        displayLabel: "Me",
-      },
-    ]);
+    // A lone Steward has nobody to agree.
+    vi.mocked(loadPodMembers).mockResolvedValue([member("leader")]);
+    vi.mocked(loadPodDoc).mockResolvedValue({ leaderId: "me", coLeaderIds: [] });
     await refreshCloudChroniclesCache();
     click("#clearMatchHistoryBtn");
-    expect(cloud.clearAllChronicles).not.toHaveBeenCalled();
+    expect(confirm).not.toHaveBeenCalled();
+    // With a Co-Steward, the button sends a request; nothing is deleted.
+    vi.mocked(loadPodDoc).mockResolvedValue({ leaderId: "me", coLeaderIds: ["u2"] });
+    await refreshCloudChroniclesCache();
+    click("#clearMatchHistoryBtn");
+    expect(confirm.mock.calls[0][0]).toContain("Nothing is deleted until they agree");
     await confirm.mock.calls[0][1]();
-    expect(cloud.clearAllChronicles).toHaveBeenCalledWith("pod-a");
+    expect(requestChronicleClear).toHaveBeenCalledWith("pod-a");
+    expect(approveChronicleClear).not.toHaveBeenCalled();
+    // My own open request: I can only withdraw it.
+    vi.mocked(loadPodDoc).mockResolvedValue({
+      leaderId: "me",
+      coLeaderIds: ["u2"],
+      chronicleClearRequest: { byUid: "me", byName: "Me", at: Date.now() },
+    });
+    await refreshCloudChroniclesCache();
+    expect(document.querySelector("#chroniclesClearRequest")!.textContent).toContain(
+      "Another Steward has to agree",
+    );
+    expect(document.querySelector("#chroniclesClearAgreeBtn")).toBeNull();
+    click("#chroniclesClearCancelBtn");
+    await vi.waitFor(() => expect(cancelChronicleClear).toHaveBeenCalledWith("pod-a"));
+    // Another Steward's request: I can agree (after confirming) or decline.
+    vi.mocked(loadPodMembers).mockResolvedValue([member("co-leader")]);
+    vi.mocked(loadPodDoc).mockResolvedValue({
+      leaderId: "u2",
+      coLeaderIds: ["me"],
+      chronicleClearRequest: { byUid: "u2", byName: "Bo", at: Date.now() },
+    });
+    await refreshCloudChroniclesCache();
+    click("#chroniclesClearAgreeBtn");
+    expect(confirm.mock.calls[1][0]).toContain("cannot be undone");
+    await confirm.mock.calls[1][1]();
+    expect(approveChronicleClear).toHaveBeenCalledWith("pod-a");
+    // A plain member sees the request but no buttons.
+    vi.mocked(loadPodMembers).mockResolvedValue([member("member")]);
+    vi.mocked(loadPodDoc).mockResolvedValue({
+      leaderId: "u2",
+      coLeaderIds: ["u3"],
+      chronicleClearRequest: { byUid: "u2", byName: "Bo", at: Date.now() },
+    });
+    await refreshCloudChroniclesCache();
+    expect(document.querySelector("#chroniclesClearRequest")).not.toBeNull();
+    expect(document.querySelector("#chroniclesClearArea button")).toBeNull();
   });
 
   it("does not display a slow response from an earlier pod after switching pods", async () => {

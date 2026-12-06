@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { notify, watchActivity } from "./activity";
 import { friendlyAuthError, signUpWithEmail } from "./auth";
-import { addChronicleEntry, addChronicleFeedback, clearAllChronicles } from "./chronicles";
+import { addChronicleEntry, addChronicleFeedback } from "./chronicles";
 import { loadAllDecks, loadPodmateDecksRaw, saveDeck } from "./decks";
 import { createGathering, loadOpenGatherings, setSeatDeck, watchGathering } from "./gatherings";
 import { nominateImpact, setImpactChange, setImpactReason } from "./impact";
@@ -417,18 +417,10 @@ describe("chronicles", () => {
     ]);
   });
 
-  it("explains feedback for a deleted entry and keeps clear-all for leaders", async () => {
+  it("explains feedback for a deleted entry", async () => {
     await expect(addChronicleFeedback("p1", "gone", { fun: 1 })).rejects.toThrow(
       "This battle's Chronicle entry was deleted, so it can't be rated.",
     );
-    fake.seed("pods/p1", { leaderId: "u2", coLeaderIds: [] });
-    fake.seed("pods/p1/chronicles/c1", { createdAt: 1 });
-    await expect(clearAllChronicles("p1")).rejects.toThrow(
-      "Only the pod's leaders can clear all Chronicles.",
-    );
-    fake.seed("pods/p1", { leaderId: "u2", coLeaderIds: ["u1"] });
-    await clearAllChronicles("p1");
-    expect(fake.get("pods/p1/chronicles/c1")).toBeUndefined();
   });
 });
 

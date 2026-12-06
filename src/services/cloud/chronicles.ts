@@ -1,7 +1,6 @@
 // pods/{podId}/chronicles: the pod's append-only match-history journal (auto-generated ids).
 import { arrayUnion, collection, db, deleteDoc, doc, getDocs, setDoc, updateDoc } from "./firebase";
 import { PM_LIMITS } from "./limits";
-import { loadPodDoc } from "./pods";
 import { requireUser } from "./session";
 import { actorName, clampText, countDocs, requireText } from "./shared";
 import type { ChronicleDoc, ChronicleInput, FeedbackResponse, WithId } from "./types";
@@ -102,16 +101,4 @@ export async function loadAllChronicles(podId: string): Promise<Array<WithId<Chr
   return out;
 }
 
-// Wiping every entry is a leaders-only action (a player can only delete their own battles).
-export async function clearAllChronicles(podId: string): Promise<void> {
-  const user = requireUser();
-  if (!podId) return;
-  const podInfo = await loadPodDoc(podId);
-  if (podInfo.leaderId !== user.uid && !(podInfo.coLeaderIds || []).includes(user.uid)) {
-    throw new Error("Only the pod's leaders can clear all Chronicles.");
-  }
-  const snap = await getDocs(chroniclesCol(podId));
-  const deletions: Array<Promise<void>> = [];
-  snap.forEach((docSnap) => deletions.push(deleteDoc(docSnap.ref)));
-  await Promise.all(deletions);
-}
+// Clearing every entry needs two Stewards: see chronicle-clear.ts (091).

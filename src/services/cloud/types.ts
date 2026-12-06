@@ -200,6 +200,15 @@ export interface PodDoc {
   memberIds: string[];
   inviteCode: string;
   createdAt?: unknown;
+  /** A Steward's open request to clear every Chronicles entry; another Steward must agree (091). */
+  chronicleClearRequest?: ChronicleClearRequest | null;
+}
+
+export interface ChronicleClearRequest {
+  byUid: string;
+  byName: string;
+  /** Milliseconds since the epoch. */
+  at: number;
 }
 
 export type MemberRole = "leader" | "co-leader" | "member";

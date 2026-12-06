@@ -243,7 +243,7 @@ reproduces derived metadata; byte-identical entries keep their dates. Never use 
 ### Cloud (`src/services/cloud`)
 
 One typed repository per Firestore area (decks, deck log, linked decks, users, profile, pods, members, gatherings,
-table formations, chronicles, trades, impact, spoiler votes, activity) mirroring the existing paths and field names exactly. Only `firebase.ts` imports the SDK
+table formations, chronicles (and `chronicle-clear.ts`, the two-Steward Clear Chronicles request), trades, impact, spoiler votes, activity) mirroring the existing paths and field names exactly. Only `firebase.ts` imports the SDK
 (bundled from npm). Callers import the repositories directly; `operations.ts` wraps user-triggered and
 background calls with the redacted error reporting. `limits.ts` holds `PM_LIMITS` (used by the input limits in
 `src/app/input-limits.ts`, the friendly decklist check and the repositories). Tests mock `./firebase` with `testing/fake-firebase.ts`.
@@ -417,7 +417,7 @@ old Boon card in a native `popover` that fills the screen (so a tap beside the c
 card, not the dialog; `081`).
 
 `chronicles` (prefix `chronicles-`) owns the shared pod journal, newest-first Gathering-title grouping,
-historical entries, participant/leader edit visibility, notes, deletion, leader-only clearing and optional
+historical entries, participant/leader edit visibility, notes, deletion, two-Steward clearing (`clear.ts`, 091) and optional
 post-battle ratings/highlights. It uses cloud repositories directly and preserves document paths/fields.
 Modal confirmation, account guards, comparison analysis and the current battle are runtime ports, not
 cross-feature imports. Chronicle snapshots, Log/Repeat/New Battle and End Gathering result controls

@@ -1,5 +1,6 @@
 // Pure history grouping, participant permissions and optional feedback summaries.
 import type {
+  ChronicleClearRequest,
   ChronicleDoc,
   ChronicleInput,
   FeedbackResponse,
@@ -22,6 +23,10 @@ export interface ChroniclesState {
   entries: Chronicle[];
   role: MemberRole;
   uid: string | null;
+  /** The open request to clear every entry (091), or null. */
+  clearRequest: ChronicleClearRequest | null;
+  /** The pod's Stewards (leader and co-leaders), for the two-Steward clear. */
+  stewards: string[];
 }
 
 export interface ChronicleBattle {
@@ -72,7 +77,7 @@ export function battleEntry(
 }
 
 export function emptyState(uid: string | null = null): ChroniclesState {
-  return { entries: [], role: "member", uid };
+  return { entries: [], role: "member", uid, clearRequest: null, stewards: [] };
 }
 
 export function canEditChronicle(entry: Chronicle, state: ChroniclesState): boolean {

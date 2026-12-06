@@ -6,6 +6,7 @@ import {
   getDoc,
   getDocs,
   query,
+  deleteField,
   setDoc,
   updateDoc,
   where,
@@ -124,6 +125,17 @@ describe("pods and members", () => {
       await assertSucceeds(getDoc(ref));
       await assertSucceeds(deleteDoc(ref));
       await assertSucceeds(setDoc(ref, { displayName: "Carol" }));
+    },
+  );
+
+  test.each(["alice", "bob"])(
+    "%s, a Steward, can open and close a Clear Chronicles request (091)",
+    async (uid) => {
+      const ref = doc(db(uid), "pods/pod");
+      await assertSucceeds(
+        updateDoc(ref, { chronicleClearRequest: { byUid: uid, byName: uid, at: 1 } }),
+      );
+      await assertSucceeds(updateDoc(ref, { chronicleClearRequest: deleteField() }));
     },
   );
 
@@ -322,6 +334,15 @@ describe("SECURITY: unchanged-rule gaps requiring human decisions", () => {
   test.fails("ordinary member cannot take leadership", async () => {
     await assertFails(
       updateDoc(doc(db("carol"), "pods/pod"), { leaderId: "carol", coLeaderIds: [] }),
+    );
+  });
+
+  // SECURITY: the two-Steward Clear Chronicles gate (091) is app-side; any member can write the request.
+  test.fails("ordinary member cannot open a Clear Chronicles request", async () => {
+    await assertFails(
+      updateDoc(doc(db("carol"), "pods/pod"), {
+        chronicleClearRequest: { byUid: "carol", byName: "Carol", at: 1 },
+      }),
     );
   });
 

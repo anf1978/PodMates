@@ -13,6 +13,11 @@
 .chronicles-clear {
   margin-top: 12px;
 }
+.chronicles-clear-request {
+  flex-basis: 100%;
+  margin: 0 0 6px;
+  color: var(--text-soft);
+}
 .chronicles-group {
   margin-bottom: 18px;
 }

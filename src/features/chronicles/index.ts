@@ -1,6 +1,8 @@
 // Pod-scoped history and feedback. Cloud reads/writes go directly through repositories.
 import * as chronicles from "../../services/cloud/chronicles";
 import { loadPodMembers } from "../../services/cloud/members";
+import { liveClearRequest, podStewards } from "../../services/cloud/chronicle-clear";
+import { loadPodDoc } from "../../services/cloud/pods";
 import { getCurrentUser } from "../../services/cloud/session";
 import { PM_LIMITS } from "../../services/cloud/limits";
 import { logBattle } from "../../services/cloud/gatherings";
@@ -39,6 +41,7 @@ import {
   type SurveyListActions,
 } from "./surveys";
 import { configureBattle, type BattleRuntime } from "./battle";
+import { clearActions, clearTemplate, type ClearActions } from "./clear";
 import "./chronicles.css";
 
 export interface ChroniclesRuntime extends BattleRuntime {
@@ -54,10 +57,18 @@ let runtime: ChroniclesRuntime;
 let state: ChroniclesState = emptyState();
 let refreshVersion = 0;
 let offSurveys: (() => void) | undefined;
+let clear: ClearActions;
 
 export function configureChronicles(value: ChroniclesRuntime): void {
   runtime = value;
   configureBattle(value, runLogBattle);
+  clear = clearActions({
+    podId: value.podId,
+    requireAccount: value.requireAccount,
+    confirm: value.confirm,
+    state: () => state,
+    refresh: refreshCloudChroniclesCache,
+  });
 }
 
 /** Rate / Skip for battles on a "Battles to rate" list in `podId`; `after` runs once either is done. */
@@ -86,6 +97,8 @@ export function renderMatchLog(): void {
     render(surveysPanelTemplate(pending, surveyActions(podId || "", renderAfterSurvey)), surveys);
   const area = document.getElementById("matchLogArea");
   if (area) render(historyTemplate(state, openChronicleNotesEditor, confirmDeleteChronicle), area);
+  const clearArea = document.getElementById("chroniclesClearArea");
+  if (clearArea && clear) render(clearTemplate(state, clear), clearArea);
   // The bell keeps a standing "battles to rate" reminder for this pod (also for the host, who
   // never gets a notice about their own End Gathering).
   if (state.uid && podId)
@@ -147,6 +160,13 @@ export async function refreshCloudChroniclesCache(): Promise<void> {
     try {
       const members = await loadPodMembers(podId);
       next.role = members.find((member) => member.uid === uid)?.role || "member";
+    } catch (error) {
+      reportError(error, { operation: "cloud" });
+    }
+    try {
+      const pod = await loadPodDoc(podId);
+      next.stewards = podStewards(pod);
+      next.clearRequest = liveClearRequest(pod);
     } catch (error) {
       reportError(error, { operation: "cloud" });
     }
@@ -215,30 +235,6 @@ function confirmDeleteChronicle(entryId: string): void {
       } catch (error) {
         reportError(error, { operation: "cloud", userTriggered: true });
         showToast("Could not delete: " + errorMessage(error));
-      }
-    },
-  );
-}
-
-function clearHistory(): void {
-  if (!runtime.requireAccount("chronicles")) return;
-  const podId = runtime.podId();
-  if (!podId) return;
-  if (state.role !== "leader" && state.role !== "co-leader") {
-    showToast(
-      "Only the pod's leaders can clear all Chronicles. You can still delete entries from battles you played in.",
-    );
-    return;
-  }
-  runtime.confirm(
-    "Clear all Chronicles entries for this pod? This cannot be undone, and affects everyone in the pod.",
-    async () => {
-      try {
-        await chronicles.clearAllChronicles(podId);
-        await refreshCloudChroniclesCache();
-      } catch (error) {
-        reportError(error, { operation: "cloud", userTriggered: true });
-        showToast("Could not clear: " + errorMessage(error));
       }
     },
   );
@@ -348,7 +344,7 @@ export function showFeedbackSurvey(
 export function mount(): void {
   const panel = document.getElementById("matchHistoryPanel");
   if (!panel) return;
-  render(panelTemplate(clearHistory), panel);
+  render(panelTemplate(), panel);
   renderMatchLog();
   offSurveys?.();
   offSurveys = on(

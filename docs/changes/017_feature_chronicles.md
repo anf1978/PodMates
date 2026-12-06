@@ -15,7 +15,7 @@ Battle** and **End Gathering**.
 - **Chronicles & Stories** panel on the MyPods tab (`#matchHistoryPanel`): "Your active pod's shared nights,
   grouped by Gathering…", the entries (date, decks with commander, player and Spark, notes, average ratings and
   highlights), **Add notes** / **Edit notes** and delete for participants and Stewards, and **Clear Chronicles**
-  (Steward only, confirmed). Guests can read; editing asks them to sign in.
+  (Steward only, confirmed; a second Steward must agree since `091`). Guests can read; editing asks them to sign in.
 - **Under a charted Gathering battle** (`023`): the host sees **Log Battle** (with a confirm); others see "Waiting for
   <host> to log this battle." After logging: "Battle logged. What's next?" with **Repeat Battle**, **Start New
   Battle** and **End Gathering** (host only).
@@ -78,4 +78,4 @@ None.
 `004`, `014` (public profiles read Chronicles), `015` (active pod), `016` (Gatherings), `023` (comparison shows the
 battle).
 
-Later changes: 038, 047, 052
+Later changes: 038, 047, 052, 091

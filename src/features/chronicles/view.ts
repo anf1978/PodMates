@@ -8,7 +8,7 @@ import {
   type ChroniclesState,
 } from "./state";
 
-export function panelTemplate(clear: () => void): TemplateResult {
+export function panelTemplate(): TemplateResult {
   return html`
     <div id="chroniclesSurveysArea"></div>
     <details class="panel-collapsible">
@@ -19,9 +19,7 @@ export function panelTemplate(clear: () => void): TemplateResult {
           lessons and fun — not just who won.
         </p>
         <div id="matchLogArea" class="chronicles-log"></div>
-        <div class="row chronicles-clear">
-          <button id="clearMatchHistoryBtn" class="ghost" @click=${clear}>Clear Chronicles</button>
-        </div>
+        <div id="chroniclesClearArea" class="row chronicles-clear"></div>
       </div>
     </details>
   `;
