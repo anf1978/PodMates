@@ -127,24 +127,38 @@ export function detectDeckCombos(ctx: EngineContext, agg: DeckAnalysis, deck: Co
     cand.sort((a, b) => b.rank - a.rank);
     agg.spellbookMatched = cand.length;
     // Take the best lines, skipping near-duplicates (same outcome, differing by one card): three ways
-    // to reach the same loop are one plan for this deck, not three.
+    // to reach the same loop are one plan for this deck, not three. A near-duplicate that swaps exactly
+    // one card is kept as that slot's backup (088): it is shown, and it makes the plan more reliable.
     const chosen: typeof cand = [];
+    const backups: string[][][] = [];
     for (const x of cand) {
-      if (chosen.length >= SPELLBOOK_MAX_COMBOS) break;
       const label0 = sbLabels[x.r[2]];
-      const dup = chosen.some(
+      const dupOf = chosen.findIndex(
         (c) =>
           sbLabels[c.r[2]] === label0 &&
           x.names.filter((n) => c.names.includes(n)).length >=
             Math.min(x.names.length, c.names.length) - 1,
       );
-      if (!dup) chosen.push(x);
+      if (dupOf >= 0) {
+        const c = chosen[dupOf]!;
+        const out = c.names.filter((n) => !x.names.includes(n));
+        const inn = x.names.filter((n) => !c.names.includes(n));
+        if (x.names.length === c.names.length && out.length === 1 && inn.length === 1) {
+          const slot = backups[dupOf]![c.names.indexOf(out[0]!)]!;
+          if (!slot.includes(inn[0]!)) slot.push(inn[0]!);
+        }
+      } else if (chosen.length < SPELLBOOK_MAX_COMBOS) {
+        chosen.push(x);
+        backups.push(x.names.map(() => []));
+      }
     }
-    for (const x of chosen) {
+    chosen.forEach((x, xi) => {
       const cls = x.r[1] & 3,
         isInf = (x.r[1] & 4) !== 0,
         label = sbLabels[x.r[2]] || null;
-      const combo = { s: x.names.map((n) => [n]), o: label, t: isInf ? "infinite_combo" : "combo" };
+      const slots = x.names.map((n, i) => [n, ...backups[xi]![i]!.sort()]);
+      const redundancy = slots.reduce((sum, slot) => sum + slot.length - 1, 0);
+      const combo = { s: slots, o: label, t: isInf ? "infinite_combo" : "combo" };
       // A game-winning line counts in full; a game-warping one (infinite mana, extra combat phases, a lock)
       // needs a payoff to finish, so it counts for half; long lines (4+ cards) are a little harder to assemble.
       const weight = (cls === 2 ? 1.0 : 0.5) * (x.names.length >= 4 ? 0.85 : 1);
@@ -154,15 +168,19 @@ export function detectDeckCombos(ctx: EngineContext, agg: DeckAnalysis, deck: Co
       });
       agg.detectedCombos.push(describeCombo(combo));
       agg.detectedComboDetails.push({
-        cards: x.names,
+        cards: slots.map((slot) => slot.join(" / ")),
         outcome: label,
         infinite: isInf,
         bracketRelevant: isInf,
         winsAlone: cls === 2, // house rule: any two-card infinite combo makes a deck Bracket 3 at least; only a game-winning one can push to Bracket 4 on speed
         commanderPiece: x.cmdr,
-        redundancy: 0,
+        redundancy,
+        // Backups count as curated alternatives do (+0.15 each, at most 0.3), scaled like the rest.
         reliability:
-          weight + (x.cmdr ? 0.5 : 0) + (tutorSupport + drawSupport + protectionSupport) * weight,
+          weight +
+          (x.cmdr ? 0.5 : 0) +
+          (Math.min(redundancy * 0.15, 0.3) + tutorSupport + drawSupport + protectionSupport) *
+            weight,
         totalCastCost: pieceCosts.reduce((a, b) => a + b, 0),
         pieceCosts,
         pieceCount: x.names.length,
@@ -170,7 +188,7 @@ export function detectDeckCombos(ctx: EngineContext, agg: DeckAnalysis, deck: Co
         comboClass: cls === 2 ? "win" : "warp",
         matchedNames: x.names,
       });
-    }
+    });
   }
 
   // Infinite creature loops (Kiki-Jiki + Felidar Guardian) plus a "whenever a creature enters / dies"

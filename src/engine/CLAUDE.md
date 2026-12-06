@@ -102,7 +102,8 @@ reasoning and effect counts are there). Changing any of them is an `/engine-chan
 - **Banned cards are left out of scoring** but still listed; the commander is not treated as a drawable library card
   (Rev. 3.2).
 - **Spellbook combos count in the standard scores** under the "win or warp" rule, at most the 6 strongest lines per
-  deck (Rev. 3.4).
+  deck (Rev. 3.4). A near-duplicate that swaps one card is a backup in that slot of the line it duplicates, never
+  a line of its own; backups add `min(n × 0.15, 0.3)` reliability, scaled like the line (088).
 - **Default impact cards** add 0.25 Power each, capped at 2.0 (`IMPACT_PTS_PER_CARD`, `IMPACT_PTS_CAP`). The list
   is fitted by `pipelines/reference-corpus/impact-cards.mjs` from the stored reference decks and pinned by its
   test (058). No soft

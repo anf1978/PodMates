@@ -170789,7 +170789,7 @@ exports[`embedded sample decks > cmd2024-creativeenergy 1`] = `
       {
         "bracketRelevant": true,
         "cards": [
-          "Satya, Aetherflux Genius",
+          "Satya, Aetherflux Genius / Stone Idol Generator",
           "Lightning Runner"
         ],
         "comboClass": "warp",
@@ -170805,15 +170805,15 @@ exports[`embedded sample decks > cmd2024-creativeenergy 1`] = `
           5
         ],
         "pieceCount": 2,
-        "redundancy": 0,
-        "reliability": 1.2149999999999999,
+        "redundancy": 1,
+        "reliability": 1.29,
         "source": "spellbook",
         "totalCastCost": 9,
         "winsAlone": false
       }
     ],
     "detectedCombos": [
-      "Satya, Aetherflux Genius + Lightning Runner (Infinite combat phases)"
+      "Satya, Aetherflux Genius / Stone Idol Generator + Lightning Runner (Infinite combat phases)"
     ],
     "detectedLocks": [],
     "detectedSynergies": [],
@@ -195095,7 +195095,7 @@ exports[`embedded sample decks > cmd2024-jumpscare 1`] = `
       {
         "bracketRelevant": true,
         "cards": [
-          "Whisperwood Elemental",
+          "Whisperwood Elemental / Sakura-Tribe Elder",
           "Yedora, Grave Gardener",
           "Zimone, Mystery Unraveler"
         ],
@@ -195114,8 +195114,8 @@ exports[`embedded sample decks > cmd2024-jumpscare 1`] = `
           4
         ],
         "pieceCount": 3,
-        "redundancy": 0,
-        "reliability": 1.23,
+        "redundancy": 1,
+        "reliability": 1.305,
         "source": "spellbook",
         "totalCastCost": 14,
         "winsAlone": false
@@ -195153,7 +195153,7 @@ exports[`embedded sample decks > cmd2024-jumpscare 1`] = `
       }
     ],
     "detectedCombos": [
-      "Whisperwood Elemental + Yedora, Grave Gardener + Zimone, Mystery Unraveler (Infinite green mana)",
+      "Whisperwood Elemental / Sakura-Tribe Elder + Yedora, Grave Gardener + Zimone, Mystery Unraveler (Infinite green mana)",
       "Yedora, Grave Gardener + Zimone, Mystery Unraveler + Retreat to Coralhelm + Yavimaya Elder (Infinite card draw)"
     ],
     "detectedLocks": [],
@@ -195839,9 +195839,9 @@ exports[`embedded sample decks > cmd2024-jumpscare 1`] = `
   "axes": {
     "consistency": 4.6,
     "disruption": 4.2,
-    "powerLevel": 4.8,
+    "powerLevel": 4.9,
     "speed": 3.9,
-    "versatility": 5.4
+    "versatility": 5.5
   },
   "commanders": [
     "Zimone, Mystery Unraveler"
@@ -224880,8 +224880,8 @@ exports[`embedded sample decks > cmd2025-everyonesinvited 1`] = `
       {
         "bracketRelevant": false,
         "cards": [
-          "Maskwood Nexus",
-          "The World Tree"
+          "Maskwood Nexus / Arcane Adaptation / Rukarumel, Biologist",
+          "The World Tree / Realmbreaker, the Invasion Tree"
         ],
         "comboClass": "warp",
         "commanderPiece": false,
@@ -224896,8 +224896,8 @@ exports[`embedded sample decks > cmd2025-everyonesinvited 1`] = `
           0
         ],
         "pieceCount": 2,
-        "redundancy": 0,
-        "reliability": 0.6950000000000001,
+        "redundancy": 3,
+        "reliability": 0.845,
         "source": "spellbook",
         "totalCastCost": 4,
         "winsAlone": false
@@ -224905,7 +224905,7 @@ exports[`embedded sample decks > cmd2025-everyonesinvited 1`] = `
       {
         "bracketRelevant": false,
         "cards": [
-          "Arcane Adaptation",
+          "Arcane Adaptation / Rukarumel, Biologist",
           "Realmbreaker, the Invasion Tree"
         ],
         "comboClass": "warp",
@@ -224921,16 +224921,16 @@ exports[`embedded sample decks > cmd2025-everyonesinvited 1`] = `
           3
         ],
         "pieceCount": 2,
-        "redundancy": 0,
-        "reliability": 0.6950000000000001,
+        "redundancy": 1,
+        "reliability": 0.77,
         "source": "spellbook",
         "totalCastCost": 6,
         "winsAlone": false
       }
     ],
     "detectedCombos": [
-      "Maskwood Nexus + The World Tree (Put all creature cards from your library onto the battlefield)",
-      "Arcane Adaptation + Realmbreaker, the Invasion Tree (Put all creature cards from your library onto the battlefield)"
+      "Maskwood Nexus / Arcane Adaptation / Rukarumel, Biologist + The World Tree / Realmbreaker, the Invasion Tree (Put all creature cards from your library onto the battlefield)",
+      "Arcane Adaptation / Rukarumel, Biologist + Realmbreaker, the Invasion Tree (Put all creature cards from your library onto the battlefield)"
     ],
     "detectedLocks": [],
     "detectedSynergies": [],
@@ -225632,9 +225632,9 @@ exports[`embedded sample decks > cmd2025-everyonesinvited 1`] = `
   "axes": {
     "consistency": 3.4,
     "disruption": 3.9,
-    "powerLevel": 3.8,
+    "powerLevel": 4,
     "speed": 4.5,
-    "versatility": 5.2
+    "versatility": 5.3
   },
   "commanders": [
     "Morophon, the Boundless"
@@ -264065,7 +264065,7 @@ exports[`embedded sample decks > cmd2026-goblinstorm 1`] = `
         "cards": [
           "Skirk Prospector",
           "Krenko, Mob Boss",
-          "Goblin Warchief"
+          "Goblin Warchief / Goblin Chieftain / Howlsquad Heavy"
         ],
         "comboClass": "warp",
         "commanderPiece": false,
@@ -264082,8 +264082,8 @@ exports[`embedded sample decks > cmd2026-goblinstorm 1`] = `
           3
         ],
         "pieceCount": 3,
-        "redundancy": 0,
-        "reliability": 0.7,
+        "redundancy": 2,
+        "reliability": 0.85,
         "source": "spellbook",
         "totalCastCost": 8,
         "winsAlone": false
@@ -264091,7 +264091,7 @@ exports[`embedded sample decks > cmd2026-goblinstorm 1`] = `
     ],
     "detectedCombos": [
       "Storm-Kiln Artist + Haze of Rage (Infinite colored mana)",
-      "Skirk Prospector + Krenko, Mob Boss + Goblin Warchief (Infinite red mana)"
+      "Skirk Prospector + Krenko, Mob Boss + Goblin Warchief / Goblin Chieftain / Howlsquad Heavy (Infinite red mana)"
     ],
     "detectedLocks": [],
     "detectedSynergies": [],
@@ -265704,9 +265704,9 @@ exports[`embedded sample decks > cmd2026-goblinstorm 1`] = `
   "axes": {
     "consistency": 5.8,
     "disruption": 4.6,
-    "powerLevel": 3.4,
+    "powerLevel": 3.6,
     "speed": 7.5,
-    "versatility": 6.7
+    "versatility": 6.8
   },
   "commanders": [
     "Zada, Hedron Grinder"
@@ -293335,7 +293335,7 @@ exports[`embedded sample decks > grandarbiter 1`] = `
         "bracketRelevant": true,
         "cards": [
           "Approach of the Second Sun",
-          "Mystical Tutor"
+          "Mystical Tutor / Windfall"
         ],
         "comboClass": "win",
         "commanderPiece": false,
@@ -293350,15 +293350,15 @@ exports[`embedded sample decks > grandarbiter 1`] = `
           1
         ],
         "pieceCount": 2,
-        "redundancy": 0,
-        "reliability": 1.56,
+        "redundancy": 1,
+        "reliability": 1.71,
         "source": "spellbook",
         "totalCastCost": 8,
         "winsAlone": true
       }
     ],
     "detectedCombos": [
-      "Approach of the Second Sun + Mystical Tutor (Win the game)"
+      "Approach of the Second Sun + Mystical Tutor / Windfall (Win the game)"
     ],
     "detectedLocks": [],
     "detectedSynergies": [],
@@ -293929,9 +293929,9 @@ exports[`embedded sample decks > grandarbiter 1`] = `
   "axes": {
     "consistency": 6,
     "disruption": 10,
-    "powerLevel": 9.4,
+    "powerLevel": 9.5,
     "speed": 5.6,
-    "versatility": 6
+    "versatility": 6.1
   },
   "commanders": [
     "Grand Arbiter Augustin IV"
@@ -296503,7 +296503,7 @@ exports[`embedded sample decks > korvold 1`] = `
       {
         "bracketRelevant": true,
         "cards": [
-          "Bootleggers' Stash",
+          "Bootleggers' Stash / Old Gnawbone",
           "Revel in Riches"
         ],
         "comboClass": "win",
@@ -296519,8 +296519,8 @@ exports[`embedded sample decks > korvold 1`] = `
           5
         ],
         "pieceCount": 2,
-        "redundancy": 0,
-        "reliability": 1.56,
+        "redundancy": 1,
+        "reliability": 1.71,
         "source": "spellbook",
         "totalCastCost": 11,
         "winsAlone": true
@@ -296528,7 +296528,7 @@ exports[`embedded sample decks > korvold 1`] = `
       {
         "bracketRelevant": true,
         "cards": [
-          "Blood Artist",
+          "Blood Artist / Zulaport Cutthroat",
           "Chatterfang, Squirrel General",
           "Warren Soultrader"
         ],
@@ -296547,8 +296547,8 @@ exports[`embedded sample decks > korvold 1`] = `
           3
         ],
         "pieceCount": 3,
-        "redundancy": 0,
-        "reliability": 1.56,
+        "redundancy": 1,
+        "reliability": 1.71,
         "source": "spellbook",
         "totalCastCost": 8,
         "winsAlone": true
@@ -296670,8 +296670,8 @@ exports[`embedded sample decks > korvold 1`] = `
     ],
     "detectedCombos": [
       "Pitiless Plunderer + Ashnod's Altar + Reassembling Skeleton (infinite colorless mana and death triggers)",
-      "Bootleggers' Stash + Revel in Riches (Win the game at the beginning of your next upkeep)",
-      "Blood Artist + Chatterfang, Squirrel General + Warren Soultrader (Infinite lifeloss)",
+      "Bootleggers' Stash / Old Gnawbone + Revel in Riches (Win the game at the beginning of your next upkeep)",
+      "Blood Artist / Zulaport Cutthroat + Chatterfang, Squirrel General + Warren Soultrader (Infinite lifeloss)",
       "Chatterfang, Squirrel General + Warren Soultrader + Academy Manufactor (Destroy all creatures opponents control)",
       "Zulaport Cutthroat + Warren Soultrader + Pitiless Plunderer + Reassembling Skeleton (Infinite lifeloss)",
       "Chatterfang, Squirrel General + Pitiless Plunderer (Infinite colored mana)",
@@ -300471,7 +300471,7 @@ exports[`embedded sample decks > lumra 1`] = `
           "Springheart Nantuko",
           "Zuran Orb",
           "Lumra, Bellow of the Woods",
-          "Tireless Provisioner"
+          "Tireless Provisioner / Lotus Cobra / Nissa, Resurgent Animist"
         ],
         "comboClass": "warp",
         "commanderPiece": true,
@@ -300490,8 +300490,8 @@ exports[`embedded sample decks > lumra 1`] = `
           3
         ],
         "pieceCount": 4,
-        "redundancy": 0,
-        "reliability": 1.2905000000000002,
+        "redundancy": 2,
+        "reliability": 1.4180000000000001,
         "source": "spellbook",
         "totalCastCost": 11,
         "winsAlone": false
@@ -300499,7 +300499,7 @@ exports[`embedded sample decks > lumra 1`] = `
     ],
     "detectedCombos": [
       "Food Chain + Command Beacon + Titania, Protector of Argoth (Infinite colored mana that can only be spent to cast creature spells)",
-      "Springheart Nantuko + Zuran Orb + Lumra, Bellow of the Woods + Tireless Provisioner (Infinite mana lands you control can produce)"
+      "Springheart Nantuko + Zuran Orb + Lumra, Bellow of the Woods + Tireless Provisioner / Lotus Cobra / Nissa, Resurgent Animist (Infinite mana lands you control can produce)"
     ],
     "detectedLocks": [],
     "detectedSynergies": [],
@@ -302006,7 +302006,7 @@ exports[`embedded sample decks > lumra 1`] = `
     "disruption": 4.7,
     "powerLevel": 10,
     "speed": 8.7,
-    "versatility": 6.8
+    "versatility": 6.9
   },
   "commanders": [
     "Lumra, Bellow of the Woods"
@@ -302697,7 +302697,7 @@ exports[`embedded sample decks > purphoros 1`] = `
         "cards": [
           "Skirk Prospector",
           "Krenko, Mob Boss",
-          "Goblin Warchief"
+          "Goblin Warchief / Howlsquad Heavy"
         ],
         "comboClass": "warp",
         "commanderPiece": false,
@@ -302714,15 +302714,15 @@ exports[`embedded sample decks > purphoros 1`] = `
           3
         ],
         "pieceCount": 3,
-        "redundancy": 0,
-        "reliability": 0.655,
+        "redundancy": 1,
+        "reliability": 0.73,
         "source": "spellbook",
         "totalCastCost": 8,
         "winsAlone": false
       }
     ],
     "detectedCombos": [
-      "Skirk Prospector + Krenko, Mob Boss + Goblin Warchief (Infinite red mana)"
+      "Skirk Prospector + Krenko, Mob Boss + Goblin Warchief / Howlsquad Heavy (Infinite red mana)"
     ],
     "detectedLocks": [],
     "detectedSynergies": [],
@@ -303814,7 +303814,7 @@ exports[`embedded sample decks > purphoros 1`] = `
   "axes": {
     "consistency": 6,
     "disruption": 8.5,
-    "powerLevel": 3.9,
+    "powerLevel": 4,
     "speed": 8.4,
     "versatility": 6.4
   },
