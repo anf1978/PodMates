@@ -127,4 +127,4 @@ known cases. Revert with `git revert <sha>` (code, golden and `REFERENCE_SCORES.
 
 `005` (Deck Chart, Key Pieces & Combos), `076` (Versatility win paths and combo groups), `src/engine/CLAUDE.md`.
 
-Later changes: 086
+Later changes: 086, 090

@@ -1,0 +1,108 @@
+// Infinite mana + mana sink lines (090). An infinite-mana line only warps the game; it wins when the
+// deck also holds a repeatable, mana-only ability that deals damage or drains life (Kumano, Vindictive
+// Warden, Niv-Mizzet Dracogenius). Spellbook lists those as template combos, which the snapshot leaves
+// out, so this step reads the deck's own rules text, as combo-payoffs.ts does for creature loops.
+import type { CardRecord } from "../cards/tuple.ts";
+import { comboDisplayWin, comboKind } from "./combo-outcomes.ts";
+import { describeCombo } from "./combos.ts";
+import type { DeckAnalysis } from "./analyze-tallies.ts";
+import type { ComboDetail } from "./types.ts";
+
+/** Most infinite mana + sink lines added to one deck. */
+export const MANA_SINK_MAX_LINES = 2;
+
+// "{cost}: effect" where the cost is mana only: no {T}/{Q}, no sacrifice or other extra cost.
+const ACTIVATED_RE = /^((?:\{[0-9XWUBRGCS/P]+\})+): ([^\n]*)$/gm;
+const HIT_RE =
+  /deals? (?:\d+|x) damage to (?:any target|each opponent|target (?:player|opponent))|(?:each opponent|target (?:player|opponent)) loses (?:\d+|x) life/i;
+const LIMITED_RE =
+  /activate (?:only|no more)|sacrifice this|next time|flip a coin|when its power|exile this/i;
+
+/** The colours an infinite-mana line can pay with: "" = colorless only, null = any colour. */
+function manaColours(outcome: string): string | null {
+  const o = outcome.toLowerCase();
+  if (/colorless/.test(o)) return "";
+  const one = /infinite (white|blue|black|red|green) mana/.exec(o);
+  if (one) return { white: "W", blue: "U", black: "B", red: "R", green: "G" }[one[1]!]!;
+  return null;
+}
+
+/** The mana-only activated ability of `card` that turns mana into damage or life loss and that
+ * `colours` can pay for, or null. */
+export function manaSinkCost(card: Pick<CardRecord, "o">, colours: string | null): string | null {
+  for (const m of String(card.o || "").matchAll(ACTIVATED_RE)) {
+    const cost = m[1]!,
+      effect = m[2]!;
+    if (!HIT_RE.test(effect) || LIMITED_RE.test(effect)) continue;
+    const pips = (cost.match(/\{[WUBRGP/]+\}/g) || []).join("");
+    if (
+      colours !== null &&
+      /[WUBRG]/.test(pips.replace(new RegExp(`[${colours || "-"}]`, "g"), ""))
+    )
+      continue; // needs a colour the loop cannot make
+    return cost;
+  }
+  return null;
+}
+
+/** Adds a winning line for an infinite-mana line whose mana sink is already in the deck. */
+export function detectManaSinks(
+  agg: DeckAnalysis,
+  deck: {
+    namesInDeck: ReadonlySet<string>;
+    nameToCard: ReadonlyMap<string, CardRecord>;
+    commanders: readonly string[];
+  },
+  support: number,
+): void {
+  const { namesInDeck, nameToCard, commanders } = deck;
+  const used: string[][] = [];
+  const lines = agg.detectedComboDetails.filter(
+    (d) =>
+      d.source !== "payoff" &&
+      comboKind(d.outcome) === "mana" &&
+      !/opponent|all players|each player/i.test(d.outcome || "") &&
+      !comboDisplayWin(d.outcome, false),
+  );
+  for (const line of lines) {
+    if (used.length >= MANA_SINK_MAX_LINES) return;
+    // One plan per engine: a mana line sharing a card with one already paid off is the same engine.
+    if (used.some((u) => u.some((n) => line.matchedNames.includes(n)))) continue;
+    const colours = manaColours(line.outcome || "");
+    const pieces = new Set(line.cards.flatMap((slot) => slot.split(" / ")));
+    const sinks = [...namesInDeck]
+      .filter((n) => !pieces.has(n))
+      .filter((n) => {
+        const card = nameToCard.get(n);
+        return !!card && manaSinkCost(card, colours) !== null;
+      })
+      .sort();
+    if (!sinks.length) continue;
+    const outcome = "infinite damage from a mana sink";
+    const slots = [...line.cards.map((slot) => slot.split(" / ")), sinks];
+    const matchedNames = [...line.matchedNames, sinks[0] as string];
+    const pieceCosts = matchedNames.map((n) => (nameToCard.get(n) || { m: 0 }).m || 0);
+    const commanderPiece = slots.some((slot) => slot.some((n) => commanders.includes(n)));
+    const redundancy = slots.reduce((sum, slot) => sum + slot.length - 1, 0);
+    const weight = matchedNames.length >= 4 ? 0.85 : 1;
+    const detail: ComboDetail = {
+      cards: slots.map((slot) => slot.join(" / ")),
+      outcome,
+      infinite: true,
+      bracketRelevant: true,
+      winsAlone: comboDisplayWin(outcome, false),
+      commanderPiece,
+      redundancy,
+      reliability:
+        weight + (commanderPiece ? 0.5 : 0) + (Math.min(redundancy * 0.15, 0.3) + support) * weight,
+      totalCastCost: pieceCosts.reduce((a, b) => a + b, 0),
+      pieceCosts,
+      pieceCount: matchedNames.length,
+      matchedNames,
+      source: "payoff",
+    };
+    agg.detectedCombos.push(describeCombo({ s: slots, o: outcome, t: "infinite_combo" }));
+    agg.detectedComboDetails.push(detail);
+    used.push(line.matchedNames);
+  }
+}
