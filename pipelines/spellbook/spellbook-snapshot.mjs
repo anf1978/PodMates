@@ -3,6 +3,7 @@
 // Writes into <out-folder>:
 //   spellbook-snapshot.json.gz   the compact snapshot (see the shape below)
 //   spellbook-stats.txt          counts and distributions, used to choose which combos count
+//   spellbook-templates.txt      combos with fill-in pieces and setup notes (template-report.mjs)
 // The export is ~700 MB, too big for one string, so it is read in pieces and one combo is parsed at a time.
 //
 // Snapshot shape (all indexes refer to the two tables):
@@ -13,6 +14,7 @@
 import fs from 'fs';
 import zlib from 'zlib';
 import { StringDecoder } from 'string_decoder';
+import { addVariant, emptyReport, formatReport } from './template-report.mjs';
 
 const [, , inFile, outDir] = process.argv;
 if (!inFile || !outDir) { console.error('usage: node spellbook-snapshot.mjs variants.json outdir'); process.exit(1); }
@@ -22,6 +24,7 @@ const names = new Map(), feats = new Map(), rows = [];
 const stat = { total: 0, status: {}, bySize: {}, byTag: {}, withRequires: 0, notLegal: 0, kept: 0, noNamedCards: 0, versionInfo: '' };
 const featCount = new Map(), pops = [], manaVals = {}, tagPop = {};
 let firstFull = null, timestamp = '';
+const templateReport = emptyReport();
 
 const idx = (map, key) => { let i = map.get(key); if (i === undefined) { i = map.size; map.set(key, i); } return i; };
 const featName = p => (p && p.feature && p.feature.name) || (p && p.name) || (typeof p === 'string' ? p : null);
@@ -33,6 +36,7 @@ function handle(txt) {
   if (!firstFull) firstFull = { keys: Object.keys(v), requires: JSON.stringify(v.requires || []).slice(0, 400), produces: JSON.stringify(v.produces || []).slice(0, 500), of: JSON.stringify(v.of || []).slice(0, 300), includes: JSON.stringify(v.includes || []).slice(0, 200), use0: JSON.stringify((v.uses || [])[0] || {}).replace(/https?:[^"]+/g, 'URL').slice(0, 700) };
   if (v.status && v.status !== 'OK') return;
   if (v.legalities && v.legalities.commander === false) { stat.notLegal++; return; }
+  addVariant(templateReport, v);
   if (v.requires && v.requires.length) { stat.withRequires++; return; }
   const cs = (v.uses || []).map(u => u.card && u.card.name).filter(Boolean);
   if (cs.length < 2 || cs.length > 6 || cs.length !== (v.uses || []).length) { stat.noNamedCards++; return; }
@@ -99,4 +103,7 @@ Array.from(featCount.entries()).sort((a, b) => b[1] - a[1]).slice(0, 70).forEach
 lines.push('--- first combo, field shapes ---');
 if (firstFull) Object.keys(firstFull).forEach(k => lines.push(`${k}: ${Array.isArray(firstFull[k]) ? firstFull[k].join(', ') : firstFull[k]}`));
 fs.writeFileSync(`${outDir}/spellbook-stats.txt`, lines.join('\n') + '\n');
+const templateText = formatReport(templateReport);
+fs.writeFileSync(`${outDir}/spellbook-templates.txt`, templateText);
 console.log(lines.join('\n'));
+console.log(templateText);
