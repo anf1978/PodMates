@@ -306,7 +306,7 @@ for a new chart, not a redraw. On phones `src/ui/radar-chart.ts` uses short axis
 score list and grows the shape into the freed room. The
 deck being charted lives in `src/services/current-chart.ts` for Impact, export, the type galleries and the
 explainers; the commander portraits and Impact caption follow the typed `chart:commanders` / `chart:radar`
-events. The shared read-only dialog is `src/ui/info-modal.ts`; `try-a-deck` (`tad-`) — all library browsing/navigation; `export` (`export-`) —
+events. The shared read-only dialog is `src/ui/info-modal.ts`; `try-a-deck` (`tad-`) — all library browsing/navigation (a **Showcase Decks** card lists samples marked `showcase`, 093); `export` (`export-`) —
 Commander/Deck text and clipboard dialog; `scan-cards` (`scan-`) — local Tesseract loading, bounded
 preprocessing with name-colour filter passes (`enhance.ts`), longest-name-first matching, selection and rescan lifecycle; and `deck-crafter` (`db-`
 inside `.deck-crafter`) — drafts, commander/partner selection, identity filtering, card search, quantities,

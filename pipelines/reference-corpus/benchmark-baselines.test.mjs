@@ -7,6 +7,7 @@ import {
   deckFeatures,
   median,
   NOT_IN_REFERENCE,
+  benchmarkSamples,
   roundHalfEven3,
 } from "./benchmark-baselines.mjs";
 import { readReferenceDecks } from "./reference-decks.mjs";
@@ -35,7 +36,7 @@ describe("Python-compatible arithmetic", () => {
 describe("committed precon benchmarks", () => {
   // Pinned golden fixtures: the card subset is proven to analyse every sample exactly as the
   // full card DB does (tests/golden/generate-fixture.mjs), and weekly data cannot move it.
-  const samples = json("../../public/data/TRY_A_DECK_OPTIONS.json");
+  const samples = benchmarkSamples(json("../../public/data/TRY_A_DECK_OPTIONS.json"));
   const data = {
     cards: json("../../tests/golden/fixtures/cards.json"),
     spellbook: json("../../tests/golden/fixtures/spellbook.json"),

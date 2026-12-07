@@ -23,6 +23,7 @@ These describe current behaviour, not promises about the refactored architecture
 | precon                  | A publisher's ready-to-play preconstructed Commander deck; also a reference tier and Try a Deck sample category.                      |
 | cEDH                    | Competitive Commander: decks built for highly optimised play, also used as a reference-corpus tier.                                   |
 | Try-a-Deck / Try a Deck | The sample-deck picker, including curated decks and official precons, usable without a real account.                                  |
+| Showcase deck           | A Try a Deck list worth studying rather than a typical deck (a tournament winner, a combo reference); kept out of the benchmarks.     |
 | PriceScry               | Card price history and speculation tool with yen prices and separate data pipelines; its password is only a soft gate.                |
 | Deck Chart              | The single-deck analysis workflow, from pasted/imported decklist to result panels.                                                    |
 | Deck Profile            | The radar profile showing the five axes and their reference-corpus percentile/tier placements.                                        |

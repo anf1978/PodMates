@@ -37,6 +37,12 @@ export const TIPS: readonly Tip[] = [
     text: "Paste a public Moxfield or Archidekt deck link and tap Load. Tick Keep synced to follow later changes.",
   },
   {
+    id: "tip-showcase",
+    when: ".tad-category-card-showcase",
+    title: "Showcase decks",
+    text: "Lists worth studying, like tournament winners and combo references. Pick one and Chart Deck to see how PodMates reads it.",
+  },
+  {
     id: "tip-crafter",
     when: ".db-heading",
     title: "Deck Crafter",

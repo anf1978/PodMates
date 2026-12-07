@@ -57,3 +57,27 @@ it("does not render a completed library into a newer dialog after the first clos
   expect(document.getElementById("tadOverlay")).toBe(replacement);
   expect(replacement?.textContent).toContain("Browse by Archetype");
 });
+
+it("lists showcase decks under their own home card, and shows the card only when there are some", async () => {
+  const base: SampleDeck = {
+    key: "curated",
+    source: "curated",
+    style: "Simic Combo",
+    archetype: "Combo",
+    flavorName: "Plain example",
+    tagline: "",
+    commander: "Kinnan, Bonder Prodigy",
+    decklist: "1 Sol Ring",
+  };
+  const showcase = { ...base, key: "show", flavorName: "Siege Winner", showcase: true };
+  expect(decksAt([base, showcase], { view: "showcase-decks" })).toEqual([showcase]);
+  await showTryADeck({ load: async () => [base], select: () => {} });
+  expect(document.querySelector(".tad-category-card-showcase")).toBeNull();
+  closeAllModals();
+  await showTryADeck({ load: async () => [base, showcase], select: () => {} });
+  document.querySelector<HTMLButtonElement>(".tad-category-card-showcase")!.click();
+  await Promise.resolve();
+  const names = [...document.querySelectorAll(".tad-name")].map((el) => el.textContent);
+  expect(names).toEqual(["Siege Winner"]);
+  expect(document.querySelector(".tad-style")!.textContent).toContain("showcase");
+});

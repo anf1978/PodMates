@@ -166,6 +166,19 @@ artifact builder for the Commander Spellbook snapshot, never a baseline publishe
 - Traffic: identified User-Agent (`PodMatesPreconImport/1.0`), two list files plus one deck file per new deck,
   1 s apart, bounded retries via `lib/http.mjs`; deck files are fetched only for new candidates.
 
+## Showcase decks (`showcase-decks/`)
+
+- `showcase-decks.json` (labels, `addedAt`, the list file and a `provenance` note that is not published) and
+  `decks/<file>.txt` (100 cards, commander first) are the source of the Try a Deck **Showcase** decks (093):
+  intrinsically interesting lists such as a tournament winner or a combo reference.
+- `node pipelines/showcase-decks/add-showcase-decks.mjs` writes them into `TRY_A_DECK_OPTIONS` (`source: "curated"`,
+  `showcase: true`; a deck with the same key is replaced in place) and refreshes the deck metadata and manifest.
+  Then pin their cards with `node tests/golden/generate-fixture.mjs --add public/data/cards.json` and add their golden
+  snapshots (`npm run golden:update`, checked with `precons/snapshot-guard.mjs`). The test fails until the published
+  file matches the source. No network.
+- Showcase decks stay out of the precon benchmarks and the reference set (`benchmarkSamples()` in
+  `reference-corpus/benchmark-baselines.mjs`), so adding one moves no Closest Match, staples, mana-base or percentile.
+
 ## Knowledge lists (not recovered)
 
 `know-build` (`KNOW_JSON`) and `impact-cands` (`IMPACT_CANDS`) are not in this repository; its full history

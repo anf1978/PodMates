@@ -303800,6 +303800,3449 @@ exports[`embedded sample decks > purphoros 1`] = `
 }"
 `;
 
+exports[`embedded sample decks > showcase-kenrith-combo-reference 1`] = `
+"{
+  "analysis": {
+    "altWinCards": [
+      "Thassa's Oracle"
+    ],
+    "auraCount": 3,
+    "avgCmc": 2.3378378378378377,
+    "avgCmcLibrary": 2.3013698630136985,
+    "bannedCards": [],
+    "bannedCount": 0,
+    "burnFaceCount": 4,
+    "cardsByType": {
+      "Artifact": [
+        {
+          "name": "Walking Ballista",
+          "qty": 1
+        },
+        {
+          "name": "Triskelion",
+          "qty": 1
+        },
+        {
+          "name": "Mindcrank",
+          "qty": 1
+        },
+        {
+          "name": "Isochron Scepter",
+          "qty": 1
+        },
+        {
+          "name": "Esper Sentinel",
+          "qty": 1
+        },
+        {
+          "name": "Sol Ring",
+          "qty": 1
+        },
+        {
+          "name": "Mana Vault",
+          "qty": 1
+        },
+        {
+          "name": "Chrome Mox",
+          "qty": 1
+        },
+        {
+          "name": "Mox Diamond",
+          "qty": 1
+        },
+        {
+          "name": "Lotus Petal",
+          "qty": 1
+        },
+        {
+          "name": "Arcane Signet",
+          "qty": 1
+        },
+        {
+          "name": "Fellwar Stone",
+          "qty": 1
+        },
+        {
+          "name": "Talisman of Dominance",
+          "qty": 1
+        },
+        {
+          "name": "Grim Monolith",
+          "qty": 1
+        }
+      ],
+      "Creature": [
+        {
+          "name": "Kenrith, the Returned King",
+          "qty": 1
+        },
+        {
+          "name": "Thassa's Oracle",
+          "qty": 1
+        },
+        {
+          "name": "Kiki-Jiki, Mirror Breaker",
+          "qty": 1
+        },
+        {
+          "name": "Zealous Conscripts",
+          "qty": 1
+        },
+        {
+          "name": "Pestermite",
+          "qty": 1
+        },
+        {
+          "name": "Deceiver Exarch",
+          "qty": 1
+        },
+        {
+          "name": "Felidar Guardian",
+          "qty": 1
+        },
+        {
+          "name": "Heliod, Sun-Crowned",
+          "qty": 1
+        },
+        {
+          "name": "Walking Ballista",
+          "qty": 1
+        },
+        {
+          "name": "Mikaeus, the Unhallowed",
+          "qty": 1
+        },
+        {
+          "name": "Triskelion",
+          "qty": 1
+        },
+        {
+          "name": "Niv-Mizzet, Parun",
+          "qty": 1
+        },
+        {
+          "name": "Dualcaster Mage",
+          "qty": 1
+        },
+        {
+          "name": "Duskmantle Guildmage",
+          "qty": 1
+        },
+        {
+          "name": "Witherbloom Apprentice",
+          "qty": 1
+        },
+        {
+          "name": "Peregrine Drake",
+          "qty": 1
+        },
+        {
+          "name": "Deadeye Navigator",
+          "qty": 1
+        },
+        {
+          "name": "Bloom Tender",
+          "qty": 1
+        },
+        {
+          "name": "Esper Sentinel",
+          "qty": 1
+        },
+        {
+          "name": "Birds of Paradise",
+          "qty": 1
+        },
+        {
+          "name": "Noble Hierarch",
+          "qty": 1
+        },
+        {
+          "name": "Elvish Mystic",
+          "qty": 1
+        },
+        {
+          "name": "Delighted Halfling",
+          "qty": 1
+        }
+      ],
+      "Enchantment": [
+        {
+          "name": "Splinter Twin",
+          "qty": 1
+        },
+        {
+          "name": "Heliod, Sun-Crowned",
+          "qty": 1
+        },
+        {
+          "name": "Exquisite Blood",
+          "qty": 1
+        },
+        {
+          "name": "Sanguine Bond",
+          "qty": 1
+        },
+        {
+          "name": "Curiosity",
+          "qty": 1
+        },
+        {
+          "name": "Freed from the Real",
+          "qty": 1
+        },
+        {
+          "name": "Rhystic Study",
+          "qty": 1
+        },
+        {
+          "name": "Mystic Remora",
+          "qty": 1
+        },
+        {
+          "name": "Sylvan Library",
+          "qty": 1
+        },
+        {
+          "name": "Necropotence",
+          "qty": 1
+        }
+      ],
+      "Instant": [
+        {
+          "name": "Demonic Consultation",
+          "qty": 1
+        },
+        {
+          "name": "Tainted Pact",
+          "qty": 1
+        },
+        {
+          "name": "Dramatic Reversal",
+          "qty": 1
+        },
+        {
+          "name": "Vampiric Tutor",
+          "qty": 1
+        },
+        {
+          "name": "Mystical Tutor",
+          "qty": 1
+        },
+        {
+          "name": "Enlightened Tutor",
+          "qty": 1
+        },
+        {
+          "name": "Worldly Tutor",
+          "qty": 1
+        },
+        {
+          "name": "Eladamri's Call",
+          "qty": 1
+        },
+        {
+          "name": "Chord of Calling",
+          "qty": 1
+        },
+        {
+          "name": "Force of Will",
+          "qty": 1
+        },
+        {
+          "name": "Force of Negation",
+          "qty": 1
+        },
+        {
+          "name": "Fierce Guardianship",
+          "qty": 1
+        },
+        {
+          "name": "Pact of Negation",
+          "qty": 1
+        },
+        {
+          "name": "Mana Drain",
+          "qty": 1
+        },
+        {
+          "name": "Counterspell",
+          "qty": 1
+        },
+        {
+          "name": "Swan Song",
+          "qty": 1
+        },
+        {
+          "name": "Flusterstorm",
+          "qty": 1
+        },
+        {
+          "name": "Deflecting Swat",
+          "qty": 1
+        },
+        {
+          "name": "An Offer You Can't Refuse",
+          "qty": 1
+        },
+        {
+          "name": "Mindbreak Trap",
+          "qty": 1
+        },
+        {
+          "name": "Silence",
+          "qty": 1
+        }
+      ],
+      "Land": [
+        {
+          "name": "Command Tower",
+          "qty": 1
+        },
+        {
+          "name": "City of Brass",
+          "qty": 1
+        },
+        {
+          "name": "Mana Confluence",
+          "qty": 1
+        },
+        {
+          "name": "Exotic Orchard",
+          "qty": 1
+        },
+        {
+          "name": "Gemstone Caverns",
+          "qty": 1
+        },
+        {
+          "name": "Island",
+          "qty": 1
+        },
+        {
+          "name": "Tropical Island",
+          "qty": 1
+        },
+        {
+          "name": "Underground Sea",
+          "qty": 1
+        },
+        {
+          "name": "Volcanic Island",
+          "qty": 1
+        },
+        {
+          "name": "Tundra",
+          "qty": 1
+        },
+        {
+          "name": "Bayou",
+          "qty": 1
+        },
+        {
+          "name": "Badlands",
+          "qty": 1
+        },
+        {
+          "name": "Taiga",
+          "qty": 1
+        },
+        {
+          "name": "Savannah",
+          "qty": 1
+        },
+        {
+          "name": "Scrubland",
+          "qty": 1
+        },
+        {
+          "name": "Plateau",
+          "qty": 1
+        },
+        {
+          "name": "Polluted Delta",
+          "qty": 1
+        },
+        {
+          "name": "Flooded Strand",
+          "qty": 1
+        },
+        {
+          "name": "Misty Rainforest",
+          "qty": 1
+        },
+        {
+          "name": "Scalding Tarn",
+          "qty": 1
+        },
+        {
+          "name": "Verdant Catacombs",
+          "qty": 1
+        },
+        {
+          "name": "Windswept Heath",
+          "qty": 1
+        },
+        {
+          "name": "Wooded Foothills",
+          "qty": 1
+        },
+        {
+          "name": "Bloodstained Mire",
+          "qty": 1
+        },
+        {
+          "name": "Marsh Flats",
+          "qty": 1
+        },
+        {
+          "name": "Arid Mesa",
+          "qty": 1
+        }
+      ],
+      "Planeswalker": [
+        {
+          "name": "Saheeli Rai",
+          "qty": 1
+        }
+      ],
+      "Sorcery": [
+        {
+          "name": "Twinflame",
+          "qty": 1
+        },
+        {
+          "name": "Heat Shimmer",
+          "qty": 1
+        },
+        {
+          "name": "Chain of Smog",
+          "qty": 1
+        },
+        {
+          "name": "Demonic Tutor",
+          "qty": 1
+        },
+        {
+          "name": "Imperial Seal",
+          "qty": 1
+        },
+        {
+          "name": "Gamble",
+          "qty": 1
+        },
+        {
+          "name": "Diabolic Intent",
+          "qty": 1
+        },
+        {
+          "name": "Merchant Scroll",
+          "qty": 1
+        },
+        {
+          "name": "Green Sun's Zenith",
+          "qty": 1
+        }
+      ]
+    },
+    "castTriggerPayoff": 0,
+    "cheapInteraction": 10,
+    "cmcSum": 173,
+    "colorlessNonlandCount": 12,
+    "comboNear": [
+      {
+        "best": 228,
+        "count": 3,
+        "lines": [
+          {
+            "cmdr": false,
+            "held": [
+              "Deadeye Navigator",
+              "Felidar Guardian"
+            ],
+            "inf": true,
+            "len": 3,
+            "outcome": "infinite mana",
+            "rank": 228,
+            "source": "curated",
+            "win": true
+          },
+          {
+            "cmdr": false,
+            "held": [
+              "Deadeye Navigator",
+              "Pestermite"
+            ],
+            "inf": true,
+            "len": 3,
+            "outcome": "Infinite mana permanents you control can produce",
+            "rank": 91.5,
+            "source": "spellbook",
+            "win": false
+          }
+        ],
+        "missing": "Gilded Lotus",
+        "mv": 5
+      },
+      {
+        "best": 228,
+        "count": 2,
+        "lines": [
+          {
+            "cmdr": false,
+            "held": [
+              "Isochron Scepter",
+              "Mystical Tutor"
+            ],
+            "inf": true,
+            "len": 3,
+            "outcome": "infinite turns",
+            "rank": 228,
+            "source": "curated",
+            "win": true
+          }
+        ],
+        "missing": "Beacon of Tomorrows",
+        "mv": 8
+      },
+      {
+        "best": 220,
+        "count": 3,
+        "lines": [
+          {
+            "cmdr": false,
+            "held": [
+              "Triskelion"
+            ],
+            "inf": true,
+            "len": 2,
+            "outcome": "infinite damage to target creatures",
+            "rank": 220,
+            "source": "curated",
+            "win": true
+          },
+          {
+            "cmdr": false,
+            "held": [
+              "Walking Ballista"
+            ],
+            "inf": true,
+            "len": 2,
+            "outcome": "Infinite damage to creatures",
+            "rank": 183.5,
+            "source": "spellbook",
+            "win": true
+          }
+        ],
+        "missing": "Mephidross Vampire",
+        "mv": 6
+      },
+      {
+        "best": 220,
+        "count": 2,
+        "lines": [
+          {
+            "cmdr": false,
+            "held": [
+              "Exquisite Blood"
+            ],
+            "inf": true,
+            "len": 2,
+            "outcome": "infinite damage",
+            "rank": 220,
+            "source": "curated",
+            "win": true
+          }
+        ],
+        "missing": "Aetherflux Reservoir",
+        "mv": 4
+      },
+      {
+        "best": 220,
+        "count": 2,
+        "lines": [
+          {
+            "cmdr": false,
+            "held": [
+              "Mindcrank"
+            ],
+            "inf": true,
+            "len": 2,
+            "outcome": "infinite mill/life loss/life gain",
+            "rank": 220,
+            "source": "curated",
+            "win": true
+          }
+        ],
+        "missing": "Bloodchief Ascension",
+        "mv": 1
+      },
+      {
+        "best": 220,
+        "count": 2,
+        "lines": [
+          {
+            "cmdr": false,
+            "held": [
+              "Grim Monolith"
+            ],
+            "inf": true,
+            "len": 2,
+            "outcome": "infinite colorless mana",
+            "rank": 220,
+            "source": "curated",
+            "win": true
+          }
+        ],
+        "missing": "Power Artifact",
+        "mv": 2
+      },
+      {
+        "best": 220,
+        "count": 1,
+        "lines": [
+          {
+            "cmdr": false,
+            "held": [
+              "Sanguine Bond"
+            ],
+            "inf": true,
+            "len": 2,
+            "outcome": "kill an opponent",
+            "rank": 220,
+            "source": "curated",
+            "win": true
+          }
+        ],
+        "missing": "Blood Tribute",
+        "mv": 6
+      },
+      {
+        "best": 220,
+        "count": 1,
+        "lines": [
+          {
+            "cmdr": false,
+            "held": [
+              "Kiki-Jiki, Mirror Breaker"
+            ],
+            "inf": true,
+            "len": 2,
+            "outcome": "infinite tapped creatures",
+            "rank": 220,
+            "source": "curated",
+            "win": true
+          }
+        ],
+        "missing": "Seeker of Skybreak",
+        "mv": 2
+      }
+    ],
+    "commanderAlignment": 0.0945945945945946,
+    "commanderNames": [
+      "Kenrith, the Returned King"
+    ],
+    "costReducer": 0,
+    "costReducerWeighted": 0,
+    "counterCards": [
+      "Force of Will",
+      "Force of Negation",
+      "Fierce Guardianship",
+      "Pact of Negation",
+      "Mana Drain",
+      "Counterspell",
+      "Swan Song",
+      "Flusterstorm",
+      "An Offer You Can't Refuse"
+    ],
+    "counterMagic": 9,
+    "counterMagicWeighted": 8.879999999999999,
+    "creatureEventPayoff": 0,
+    "deckCardNames": [
+      "Kenrith, the Returned King",
+      "Thassa's Oracle",
+      "Demonic Consultation",
+      "Tainted Pact",
+      "Kiki-Jiki, Mirror Breaker",
+      "Zealous Conscripts",
+      "Pestermite",
+      "Deceiver Exarch",
+      "Felidar Guardian",
+      "Splinter Twin",
+      "Saheeli Rai",
+      "Heliod, Sun-Crowned",
+      "Walking Ballista",
+      "Mikaeus, the Unhallowed",
+      "Triskelion",
+      "Exquisite Blood",
+      "Sanguine Bond",
+      "Niv-Mizzet, Parun",
+      "Curiosity",
+      "Dualcaster Mage",
+      "Twinflame",
+      "Heat Shimmer",
+      "Mindcrank",
+      "Duskmantle Guildmage",
+      "Witherbloom Apprentice",
+      "Chain of Smog",
+      "Isochron Scepter",
+      "Dramatic Reversal",
+      "Peregrine Drake",
+      "Deadeye Navigator",
+      "Bloom Tender",
+      "Freed from the Real",
+      "Demonic Tutor",
+      "Vampiric Tutor",
+      "Imperial Seal",
+      "Mystical Tutor",
+      "Enlightened Tutor",
+      "Worldly Tutor",
+      "Gamble",
+      "Diabolic Intent",
+      "Merchant Scroll",
+      "Eladamri's Call",
+      "Chord of Calling",
+      "Green Sun's Zenith",
+      "Rhystic Study",
+      "Mystic Remora",
+      "Sylvan Library",
+      "Esper Sentinel",
+      "Necropotence",
+      "Sol Ring",
+      "Mana Vault",
+      "Chrome Mox",
+      "Mox Diamond",
+      "Lotus Petal",
+      "Arcane Signet",
+      "Fellwar Stone",
+      "Talisman of Dominance",
+      "Grim Monolith",
+      "Birds of Paradise",
+      "Noble Hierarch",
+      "Elvish Mystic",
+      "Delighted Halfling",
+      "Force of Will",
+      "Force of Negation",
+      "Fierce Guardianship",
+      "Pact of Negation",
+      "Mana Drain",
+      "Counterspell",
+      "Swan Song",
+      "Flusterstorm",
+      "Deflecting Swat",
+      "An Offer You Can't Refuse",
+      "Mindbreak Trap",
+      "Silence",
+      "Command Tower",
+      "City of Brass",
+      "Mana Confluence",
+      "Exotic Orchard",
+      "Gemstone Caverns",
+      "Island",
+      "Tropical Island",
+      "Underground Sea",
+      "Volcanic Island",
+      "Tundra",
+      "Bayou",
+      "Badlands",
+      "Taiga",
+      "Savannah",
+      "Scrubland",
+      "Plateau",
+      "Polluted Delta",
+      "Flooded Strand",
+      "Misty Rainforest",
+      "Scalding Tarn",
+      "Verdant Catacombs",
+      "Windswept Heath",
+      "Wooded Foothills",
+      "Bloodstained Mire",
+      "Marsh Flats",
+      "Arid Mesa"
+    ],
+    "detectedComboDetails": [
+      {
+        "bracketRelevant": true,
+        "cards": [
+          "Thassa's Oracle",
+          "Demonic Consultation"
+        ],
+        "commanderPiece": false,
+        "infinite": true,
+        "matchedNames": [
+          "Thassa's Oracle",
+          "Demonic Consultation"
+        ],
+        "outcome": "deck-out win",
+        "pieceCosts": [
+          2,
+          1
+        ],
+        "pieceCount": 2,
+        "redundancy": 0,
+        "reliability": 1.98,
+        "totalCastCost": 3,
+        "winsAlone": true
+      },
+      {
+        "bracketRelevant": true,
+        "cards": [
+          "Thassa's Oracle",
+          "Tainted Pact"
+        ],
+        "commanderPiece": false,
+        "infinite": true,
+        "matchedNames": [
+          "Thassa's Oracle",
+          "Tainted Pact"
+        ],
+        "outcome": "deck-out win",
+        "pieceCosts": [
+          2,
+          2
+        ],
+        "pieceCount": 2,
+        "redundancy": 0,
+        "reliability": 1.98,
+        "totalCastCost": 4,
+        "winsAlone": true
+      },
+      {
+        "bracketRelevant": true,
+        "cards": [
+          "Isochron Scepter",
+          "Dramatic Reversal"
+        ],
+        "commanderPiece": false,
+        "infinite": true,
+        "matchedNames": [
+          "Isochron Scepter",
+          "Dramatic Reversal"
+        ],
+        "outcome": "infinite mana",
+        "pieceCosts": [
+          2,
+          2
+        ],
+        "pieceCount": 2,
+        "redundancy": 0,
+        "reliability": 1.98,
+        "totalCastCost": 4,
+        "winsAlone": false
+      },
+      {
+        "bracketRelevant": true,
+        "cards": [
+          "Kiki-Jiki, Mirror Breaker",
+          "Zealous Conscripts"
+        ],
+        "commanderPiece": false,
+        "infinite": true,
+        "matchedNames": [
+          "Kiki-Jiki, Mirror Breaker",
+          "Zealous Conscripts"
+        ],
+        "outcome": "infinite combat",
+        "pieceCosts": [
+          5,
+          5
+        ],
+        "pieceCount": 2,
+        "redundancy": 0,
+        "reliability": 1.98,
+        "totalCastCost": 10,
+        "winsAlone": false
+      },
+      {
+        "bracketRelevant": true,
+        "cards": [
+          "Kiki-Jiki, Mirror Breaker",
+          "Pestermite"
+        ],
+        "commanderPiece": false,
+        "infinite": true,
+        "matchedNames": [
+          "Kiki-Jiki, Mirror Breaker",
+          "Pestermite"
+        ],
+        "outcome": "infinite combat",
+        "pieceCosts": [
+          5,
+          3
+        ],
+        "pieceCount": 2,
+        "redundancy": 0,
+        "reliability": 1.98,
+        "totalCastCost": 8,
+        "winsAlone": false
+      },
+      {
+        "bracketRelevant": true,
+        "cards": [
+          "Kiki-Jiki, Mirror Breaker",
+          "Deceiver Exarch"
+        ],
+        "commanderPiece": false,
+        "infinite": true,
+        "matchedNames": [
+          "Kiki-Jiki, Mirror Breaker",
+          "Deceiver Exarch"
+        ],
+        "outcome": "infinite combat",
+        "pieceCosts": [
+          5,
+          3
+        ],
+        "pieceCount": 2,
+        "redundancy": 0,
+        "reliability": 1.98,
+        "totalCastCost": 8,
+        "winsAlone": false
+      },
+      {
+        "bracketRelevant": true,
+        "cards": [
+          "Splinter Twin",
+          "Deceiver Exarch"
+        ],
+        "commanderPiece": false,
+        "infinite": true,
+        "matchedNames": [
+          "Splinter Twin",
+          "Deceiver Exarch"
+        ],
+        "outcome": "infinite combat via untap-creature combo",
+        "pieceCosts": [
+          4,
+          3
+        ],
+        "pieceCount": 2,
+        "redundancy": 0,
+        "reliability": 1.98,
+        "totalCastCost": 7,
+        "winsAlone": false
+      },
+      {
+        "bracketRelevant": true,
+        "cards": [
+          "Splinter Twin",
+          "Pestermite"
+        ],
+        "commanderPiece": false,
+        "infinite": true,
+        "matchedNames": [
+          "Splinter Twin",
+          "Pestermite"
+        ],
+        "outcome": "infinite combat",
+        "pieceCosts": [
+          4,
+          3
+        ],
+        "pieceCount": 2,
+        "redundancy": 0,
+        "reliability": 1.98,
+        "totalCastCost": 7,
+        "winsAlone": false
+      },
+      {
+        "bracketRelevant": true,
+        "cards": [
+          "Heliod, Sun-Crowned",
+          "Walking Ballista"
+        ],
+        "commanderPiece": false,
+        "infinite": true,
+        "matchedNames": [
+          "Heliod, Sun-Crowned",
+          "Walking Ballista"
+        ],
+        "outcome": "infinite damage",
+        "pieceCosts": [
+          3,
+          0
+        ],
+        "pieceCount": 2,
+        "redundancy": 0,
+        "reliability": 1.98,
+        "totalCastCost": 3,
+        "winsAlone": true
+      },
+      {
+        "bracketRelevant": true,
+        "cards": [
+          "Deadeye Navigator",
+          "Peregrine Drake / Great Whale / Palinchron"
+        ],
+        "commanderPiece": false,
+        "infinite": true,
+        "matchedNames": [
+          "Deadeye Navigator",
+          "Peregrine Drake"
+        ],
+        "outcome": "infinite mana",
+        "pieceCosts": [
+          6,
+          5
+        ],
+        "pieceCount": 2,
+        "redundancy": 2,
+        "reliability": 2.28,
+        "totalCastCost": 11,
+        "winsAlone": false
+      },
+      {
+        "bracketRelevant": true,
+        "cards": [
+          "Sanguine Bond",
+          "Exquisite Blood"
+        ],
+        "commanderPiece": false,
+        "infinite": true,
+        "matchedNames": [
+          "Sanguine Bond",
+          "Exquisite Blood"
+        ],
+        "outcome": "infinite life drain",
+        "pieceCosts": [
+          5,
+          5
+        ],
+        "pieceCount": 2,
+        "redundancy": 0,
+        "reliability": 1.98,
+        "totalCastCost": 10,
+        "winsAlone": true
+      },
+      {
+        "bracketRelevant": true,
+        "cards": [
+          "Mikaeus, the Unhallowed",
+          "Triskelion"
+        ],
+        "commanderPiece": false,
+        "infinite": true,
+        "matchedNames": [
+          "Mikaeus, the Unhallowed",
+          "Triskelion"
+        ],
+        "outcome": "infinite damage",
+        "pieceCosts": [
+          6,
+          6
+        ],
+        "pieceCount": 2,
+        "redundancy": 0,
+        "reliability": 1.98,
+        "totalCastCost": 12,
+        "winsAlone": true
+      },
+      {
+        "bracketRelevant": true,
+        "cards": [
+          "Duskmantle Guildmage",
+          "Mindcrank"
+        ],
+        "commanderPiece": false,
+        "infinite": true,
+        "matchedNames": [
+          "Duskmantle Guildmage",
+          "Mindcrank"
+        ],
+        "outcome": "infinite mill",
+        "pieceCosts": [
+          2,
+          2
+        ],
+        "pieceCount": 2,
+        "redundancy": 0,
+        "reliability": 1.98,
+        "totalCastCost": 4,
+        "winsAlone": false
+      },
+      {
+        "bracketRelevant": true,
+        "cards": [
+          "Kiki-Jiki, Mirror Breaker / Splinter Twin",
+          "Pestermite / Deceiver Exarch"
+        ],
+        "commanderPiece": false,
+        "infinite": true,
+        "matchedNames": [
+          "Kiki-Jiki, Mirror Breaker",
+          "Pestermite"
+        ],
+        "outcome": "infinite tokens",
+        "pieceCosts": [
+          5,
+          3
+        ],
+        "pieceCount": 2,
+        "redundancy": 2,
+        "reliability": 2.2800000000000002,
+        "totalCastCost": 8,
+        "winsAlone": false
+      },
+      {
+        "bracketRelevant": true,
+        "cards": [
+          "Niv-Mizzet, Parun",
+          "Curiosity"
+        ],
+        "comboClass": "win",
+        "commanderPiece": false,
+        "infinite": true,
+        "matchedNames": [
+          "Niv-Mizzet, Parun",
+          "Curiosity"
+        ],
+        "outcome": "Near-infinite damage",
+        "pieceCosts": [
+          6,
+          1
+        ],
+        "pieceCount": 2,
+        "redundancy": 0,
+        "reliability": 1.98,
+        "source": "spellbook",
+        "totalCastCost": 7,
+        "winsAlone": true
+      },
+      {
+        "bracketRelevant": true,
+        "cards": [
+          "Chain of Smog",
+          "Witherbloom Apprentice"
+        ],
+        "comboClass": "win",
+        "commanderPiece": false,
+        "infinite": true,
+        "matchedNames": [
+          "Chain of Smog",
+          "Witherbloom Apprentice"
+        ],
+        "outcome": "Infinite lifeloss",
+        "pieceCosts": [
+          2,
+          2
+        ],
+        "pieceCount": 2,
+        "redundancy": 0,
+        "reliability": 1.98,
+        "source": "spellbook",
+        "totalCastCost": 4,
+        "winsAlone": true
+      },
+      {
+        "bracketRelevant": true,
+        "cards": [
+          "Triskelion",
+          "Heliod, Sun-Crowned"
+        ],
+        "comboClass": "win",
+        "commanderPiece": false,
+        "infinite": true,
+        "matchedNames": [
+          "Triskelion",
+          "Heliod, Sun-Crowned"
+        ],
+        "outcome": "Infinite damage",
+        "pieceCosts": [
+          6,
+          3
+        ],
+        "pieceCount": 2,
+        "redundancy": 0,
+        "reliability": 1.98,
+        "source": "spellbook",
+        "totalCastCost": 9,
+        "winsAlone": true
+      },
+      {
+        "bracketRelevant": true,
+        "cards": [
+          "Freed from the Real",
+          "Bloom Tender"
+        ],
+        "comboClass": "warp",
+        "commanderPiece": false,
+        "infinite": true,
+        "matchedNames": [
+          "Freed from the Real",
+          "Bloom Tender"
+        ],
+        "outcome": "Infinite mana of colors among permanents you control",
+        "pieceCosts": [
+          3,
+          2
+        ],
+        "pieceCount": 2,
+        "redundancy": 0,
+        "reliability": 0.99,
+        "source": "spellbook",
+        "totalCastCost": 5,
+        "winsAlone": false
+      }
+    ],
+    "detectedCombos": [
+      "Thassa's Oracle + Demonic Consultation (deck-out win)",
+      "Thassa's Oracle + Tainted Pact (deck-out win)",
+      "Isochron Scepter + Dramatic Reversal (infinite mana)",
+      "Kiki-Jiki, Mirror Breaker + Zealous Conscripts (infinite combat)",
+      "Kiki-Jiki, Mirror Breaker + Pestermite (infinite combat)",
+      "Kiki-Jiki, Mirror Breaker + Deceiver Exarch (infinite combat)",
+      "Splinter Twin + Deceiver Exarch (infinite combat via untap-creature combo)",
+      "Splinter Twin + Pestermite (infinite combat)",
+      "Heliod, Sun-Crowned + Walking Ballista (infinite damage)",
+      "Deadeye Navigator + Peregrine Drake / Great Whale / Palinchron (infinite mana)",
+      "Sanguine Bond + Exquisite Blood (infinite life drain)",
+      "Mikaeus, the Unhallowed + Triskelion (infinite damage)",
+      "Duskmantle Guildmage + Mindcrank (infinite mill)",
+      "Kiki-Jiki, Mirror Breaker / Splinter Twin + Pestermite / Deceiver Exarch (infinite tokens)",
+      "Niv-Mizzet, Parun + Curiosity (Near-infinite damage)",
+      "Chain of Smog + Witherbloom Apprentice (Infinite lifeloss)",
+      "Triskelion + Heliod, Sun-Crowned (Infinite damage)",
+      "Freed from the Real + Bloom Tender (Infinite mana of colors among permanents you control)"
+    ],
+    "detectedLocks": [],
+    "detectedSynergies": [],
+    "detectedSynergyDetails": [],
+    "discard": 2,
+    "discardCards": [
+      "Chain of Smog",
+      "Gamble"
+    ],
+    "discardWeighted": 2,
+    "draw": 14,
+    "drawCards": [
+      "Kenrith, the Returned King",
+      "Demonic Consultation",
+      "Tainted Pact",
+      "Niv-Mizzet, Parun",
+      "Curiosity",
+      "Demonic Tutor",
+      "Gamble",
+      "Diabolic Intent",
+      "Merchant Scroll",
+      "Eladamri's Call",
+      "Rhystic Study",
+      "Mystic Remora",
+      "Esper Sentinel",
+      "Necropotence"
+    ],
+    "drawWeighted": 13.64,
+    "earlyDensity": 0.6438356164383562,
+    "earlySpells": 47,
+    "engineRatio": 0.3561643835616438,
+    "engines": 26,
+    "equipmentCount": 0,
+    "expensiveInteraction": 0,
+    "extraLand": 0,
+    "extraTurn": 0,
+    "extraTurnWeighted": 0,
+    "fastMana": 7,
+    "fastManaCards": [
+      "Sol Ring",
+      "Mana Vault",
+      "Chrome Mox",
+      "Mox Diamond",
+      "Lotus Petal",
+      "Grim Monolith",
+      "Gemstone Caverns"
+    ],
+    "fastManaExtended": 2,
+    "freeInteraction": 9,
+    "freeInteractionCards": [
+      "Force of Will",
+      "Force of Negation",
+      "Fierce Guardianship",
+      "Pact of Negation",
+      "Swan Song",
+      "Flusterstorm",
+      "Deflecting Swat",
+      "An Offer You Can't Refuse",
+      "Mindbreak Trap"
+    ],
+    "gameChangers": [
+      "Thassa's Oracle",
+      "Demonic Tutor",
+      "Vampiric Tutor",
+      "Imperial Seal",
+      "Mystical Tutor",
+      "Enlightened Tutor",
+      "Worldly Tutor",
+      "Gamble",
+      "Rhystic Study",
+      "Necropotence",
+      "Mana Vault",
+      "Chrome Mox",
+      "Mox Diamond",
+      "Grim Monolith",
+      "Force of Will",
+      "Fierce Guardianship"
+    ],
+    "infectCount": 0,
+    "infiniteLoopTwoCard": [
+      {
+        "cards": [
+          "Felidar Guardian",
+          "Kiki-Jiki, Mirror Breaker"
+        ],
+        "name": "Felidar Guardian + Kiki-Jiki, Mirror Breaker (infinite creature tokens with haste)",
+        "pieceCosts": [
+          4,
+          5
+        ]
+      },
+      {
+        "cards": [
+          "Splinter Twin",
+          "Zealous Conscripts"
+        ],
+        "name": "Splinter Twin + Zealous Conscripts (infinite creature tokens with haste)",
+        "pieceCosts": [
+          4,
+          5
+        ]
+      },
+      {
+        "cards": [
+          "Felidar Guardian",
+          "Saheeli Rai"
+        ],
+        "name": "Felidar Guardian + Saheeli Rai (infinite creature tokens with haste)",
+        "pieceCosts": [
+          4,
+          3
+        ]
+      },
+      {
+        "cards": [
+          "Walking Ballista",
+          "Mikaeus, the Unhallowed"
+        ],
+        "name": "Walking Ballista + Mikaeus, the Unhallowed (infinite death triggers)",
+        "pieceCosts": [
+          0,
+          6
+        ]
+      },
+      {
+        "cards": [
+          "Dualcaster Mage",
+          "Twinflame"
+        ],
+        "name": "Dualcaster Mage + Twinflame (infinite creature ltb)",
+        "pieceCosts": [
+          3,
+          2
+        ]
+      },
+      {
+        "cards": [
+          "Dualcaster Mage",
+          "Heat Shimmer"
+        ],
+        "name": "Dualcaster Mage + Heat Shimmer (infinite creature ltb)",
+        "pieceCosts": [
+          3,
+          3
+        ]
+      }
+    ],
+    "landBuffingWeighted": 0,
+    "landCount": 26,
+    "landEngine": 1,
+    "landEngineWeighted": 1,
+    "manaCurve": {
+      "0": 5,
+      "1": 21,
+      "2": 21,
+      "3": 13,
+      "4": 3,
+      "5": 7,
+      "6": 4,
+      "7+": 0
+    },
+    "manaCurveContributors": [
+      {
+        "cmc": 2,
+        "isCommander": false,
+        "isMultiplier": false,
+        "output": 1
+      },
+      {
+        "cmc": 2,
+        "isCommander": false,
+        "isMultiplier": false,
+        "output": 2
+      },
+      {
+        "cmc": 3,
+        "isCommander": false,
+        "isMultiplier": false,
+        "output": 1
+      },
+      {
+        "cmc": 1,
+        "isCommander": false,
+        "isMultiplier": false,
+        "output": 2
+      },
+      {
+        "cmc": 1,
+        "isCommander": false,
+        "isMultiplier": false,
+        "output": 2
+      },
+      {
+        "cmc": 0,
+        "isCommander": false,
+        "isMultiplier": false,
+        "output": 2
+      },
+      {
+        "cmc": 0,
+        "isCommander": false,
+        "isMultiplier": false,
+        "output": 2
+      },
+      {
+        "cmc": 0,
+        "isCommander": false,
+        "isMultiplier": false,
+        "output": 2
+      },
+      {
+        "cmc": 2,
+        "isCommander": false,
+        "isMultiplier": false,
+        "output": 1
+      },
+      {
+        "cmc": 2,
+        "isCommander": false,
+        "isMultiplier": false,
+        "output": 1
+      },
+      {
+        "cmc": 2,
+        "isCommander": false,
+        "isMultiplier": false,
+        "output": 1
+      },
+      {
+        "cmc": 2,
+        "isCommander": false,
+        "isMultiplier": false,
+        "output": 2
+      },
+      {
+        "cmc": 1,
+        "isCommander": false,
+        "isMultiplier": false,
+        "output": 1
+      },
+      {
+        "cmc": 1,
+        "isCommander": false,
+        "isMultiplier": false,
+        "output": 1
+      },
+      {
+        "cmc": 1,
+        "isCommander": false,
+        "isMultiplier": false,
+        "output": 1
+      },
+      {
+        "cmc": 1,
+        "isCommander": false,
+        "isMultiplier": false,
+        "output": 1
+      }
+    ],
+    "manaDork": 5,
+    "manaEnchantment": 0,
+    "manaMultiplier": 0,
+    "manaMultiplierWeighted": 0,
+    "manaPipsRequired": {
+      "B": 18,
+      "C": 0,
+      "G": 13,
+      "R": 16,
+      "U": 33,
+      "W": 7
+    },
+    "manaRock": 9,
+    "manaSourceCards": {
+      "B": [
+        "Bloom Tender",
+        "Chrome Mox",
+        "Mox Diamond",
+        "Arcane Signet",
+        "Fellwar Stone",
+        "Talisman of Dominance",
+        "Birds of Paradise",
+        "Delighted Halfling",
+        "Command Tower",
+        "City of Brass",
+        "Mana Confluence",
+        "Exotic Orchard",
+        "Gemstone Caverns",
+        "Underground Sea",
+        "Bayou",
+        "Badlands",
+        "Scrubland"
+      ],
+      "C": [
+        "Sol Ring",
+        "Mana Vault",
+        "Talisman of Dominance",
+        "Grim Monolith",
+        "Delighted Halfling",
+        "Gemstone Caverns"
+      ],
+      "G": [
+        "Bloom Tender",
+        "Chrome Mox",
+        "Mox Diamond",
+        "Arcane Signet",
+        "Fellwar Stone",
+        "Birds of Paradise",
+        "Noble Hierarch",
+        "Elvish Mystic",
+        "Delighted Halfling",
+        "Command Tower",
+        "City of Brass",
+        "Mana Confluence",
+        "Exotic Orchard",
+        "Gemstone Caverns",
+        "Tropical Island",
+        "Bayou",
+        "Taiga",
+        "Savannah"
+      ],
+      "R": [
+        "Bloom Tender",
+        "Chrome Mox",
+        "Mox Diamond",
+        "Arcane Signet",
+        "Fellwar Stone",
+        "Birds of Paradise",
+        "Delighted Halfling",
+        "Command Tower",
+        "City of Brass",
+        "Mana Confluence",
+        "Exotic Orchard",
+        "Gemstone Caverns",
+        "Volcanic Island",
+        "Badlands",
+        "Taiga",
+        "Plateau"
+      ],
+      "U": [
+        "Bloom Tender",
+        "Chrome Mox",
+        "Mox Diamond",
+        "Arcane Signet",
+        "Fellwar Stone",
+        "Talisman of Dominance",
+        "Birds of Paradise",
+        "Noble Hierarch",
+        "Delighted Halfling",
+        "Command Tower",
+        "City of Brass",
+        "Mana Confluence",
+        "Exotic Orchard",
+        "Gemstone Caverns",
+        "Island",
+        "Tropical Island",
+        "Underground Sea",
+        "Volcanic Island",
+        "Tundra"
+      ],
+      "W": [
+        "Bloom Tender",
+        "Chrome Mox",
+        "Mox Diamond",
+        "Arcane Signet",
+        "Fellwar Stone",
+        "Birds of Paradise",
+        "Noble Hierarch",
+        "Delighted Halfling",
+        "Command Tower",
+        "City of Brass",
+        "Mana Confluence",
+        "Exotic Orchard",
+        "Gemstone Caverns",
+        "Tundra",
+        "Savannah",
+        "Scrubland",
+        "Plateau"
+      ]
+    },
+    "manaSourcesAvailable": {
+      "B": 17,
+      "C": 6,
+      "G": 18,
+      "R": 16,
+      "U": 19,
+      "W": 17
+    },
+    "millOpponentCount": 1,
+    "millSelfCount": 0,
+    "mld": 0,
+    "mldCards": [],
+    "mldWeighted": 0,
+    "nonlandCount": 74,
+    "openingHand": {
+      "colorsByTurn3": 0.881,
+      "commanderByTurn4": 0.662,
+      "commanderTurn": {
+        "mean": 4.01,
+        "median": 4,
+        "p25": 3,
+        "p75": 5
+      },
+      "flood": 0.003,
+      "functionalStart": 0.781,
+      "games": 1000,
+      "keepFirstSeven": 0.68,
+      "landDropsByTurn3": 0.83,
+      "manaStallTurn3": 0.036,
+      "manaStallTurn4": 0.076,
+      "manaTurn4": {
+        "mean": 5.58,
+        "median": 5,
+        "p25": 4,
+        "p75": 7
+      },
+      "mulliganBelowSeven": 0.104,
+      "screwTurn4": 0.114,
+      "spentTurns1to4": {
+        "mean": 12.3,
+        "median": 12,
+        "p25": 9,
+        "p75": 16
+      },
+      "tutoredLand": 0.346
+    },
+    "protection": 1,
+    "protectionCards": [
+      "Heliod, Sun-Crowned"
+    ],
+    "protectionWeighted": 1,
+    "punisher": 7,
+    "punisherWeighted": 6.52,
+    "ramp": 17,
+    "rampCards": [
+      "Dramatic Reversal",
+      "Bloom Tender",
+      "Freed from the Real",
+      "Sol Ring",
+      "Mana Vault",
+      "Chrome Mox",
+      "Mox Diamond",
+      "Lotus Petal",
+      "Arcane Signet",
+      "Fellwar Stone",
+      "Talisman of Dominance",
+      "Grim Monolith",
+      "Birds of Paradise",
+      "Noble Hierarch",
+      "Elvish Mystic",
+      "Delighted Halfling",
+      "Gemstone Caverns"
+    ],
+    "rampWeighted": 17,
+    "reanimate": 1,
+    "reanimateCards": [
+      "Kenrith, the Returned King"
+    ],
+    "reanimateWeighted": 0.88,
+    "redundancy": 14,
+    "removal": 0,
+    "removalWeighted": 0,
+    "ritual": 0,
+    "ritualCards": [
+      "Lotus Petal",
+      "Mana Drain"
+    ],
+    "sac": 0,
+    "sacCards": [],
+    "sacOutlets": 0,
+    "sacOutletsWeighted": 0,
+    "sacrificeMana": 0,
+    "spellbookMatched": 4,
+    "stax": 5,
+    "staxCards": [
+      "Rhystic Study",
+      "Mystic Remora",
+      "Esper Sentinel",
+      "Necropotence",
+      "Silence"
+    ],
+    "staxWeighted": 5,
+    "synergyEdges": [
+      {
+        "a": "Kenrith, the Returned King",
+        "b": "Heliod, Sun-Crowned",
+        "reasons": [
+          "shared counters theme",
+          "aligned with commander signals"
+        ],
+        "score": 4
+      },
+      {
+        "a": "Kenrith, the Returned King",
+        "b": "Walking Ballista",
+        "reasons": [
+          "shared counters theme",
+          "aligned with commander signals"
+        ],
+        "score": 4
+      },
+      {
+        "a": "Kenrith, the Returned King",
+        "b": "Mikaeus, the Unhallowed",
+        "reasons": [
+          "shared counters theme",
+          "aligned with commander signals"
+        ],
+        "score": 4
+      },
+      {
+        "a": "Kenrith, the Returned King",
+        "b": "Triskelion",
+        "reasons": [
+          "shared counters theme",
+          "aligned with commander signals"
+        ],
+        "score": 4
+      },
+      {
+        "a": "Kenrith, the Returned King",
+        "b": "Mystic Remora",
+        "reasons": [
+          "shared counters theme",
+          "aligned with commander signals"
+        ],
+        "score": 4
+      },
+      {
+        "a": "Kenrith, the Returned King",
+        "b": "Necropotence",
+        "reasons": [
+          "shared graveyard theme",
+          "graveyard recursion loop",
+          "aligned with commander signals"
+        ],
+        "score": 7
+      },
+      {
+        "a": "Walking Ballista",
+        "b": "Triskelion",
+        "reasons": [
+          "shared drain theme",
+          "shared counters theme",
+          "aligned with commander signals"
+        ],
+        "score": 4.5
+      },
+      {
+        "a": "Niv-Mizzet, Parun",
+        "b": "Witherbloom Apprentice",
+        "reasons": [
+          "both interact with casts",
+          "shared drain theme"
+        ],
+        "score": 4.5
+      },
+      {
+        "a": "Niv-Mizzet, Parun",
+        "b": "Rhystic Study",
+        "reasons": [
+          "both interact with casts",
+          "both interact with draws"
+        ],
+        "score": 6
+      },
+      {
+        "a": "Niv-Mizzet, Parun",
+        "b": "Mystic Remora",
+        "reasons": [
+          "both interact with casts",
+          "both interact with draws",
+          "aligned with commander signals"
+        ],
+        "score": 7.5
+      },
+      {
+        "a": "Niv-Mizzet, Parun",
+        "b": "Esper Sentinel",
+        "reasons": [
+          "both interact with casts",
+          "both interact with draws"
+        ],
+        "score": 6
+      },
+      {
+        "a": "Curiosity",
+        "b": "Mystic Remora",
+        "reasons": [
+          "both interact with draws",
+          "aligned with commander signals"
+        ],
+        "score": 4.5
+      },
+      {
+        "a": "Witherbloom Apprentice",
+        "b": "Mystic Remora",
+        "reasons": [
+          "both interact with casts",
+          "aligned with commander signals"
+        ],
+        "score": 4.5
+      },
+      {
+        "a": "Rhystic Study",
+        "b": "Mystic Remora",
+        "reasons": [
+          "both interact with casts",
+          "both interact with draws",
+          "shared stax theme",
+          "aligned with commander signals"
+        ],
+        "score": 9
+      },
+      {
+        "a": "Rhystic Study",
+        "b": "Esper Sentinel",
+        "reasons": [
+          "both interact with casts",
+          "both interact with draws",
+          "shared stax theme"
+        ],
+        "score": 7.5
+      },
+      {
+        "a": "Mystic Remora",
+        "b": "Esper Sentinel",
+        "reasons": [
+          "both interact with casts",
+          "both interact with draws",
+          "shared stax theme",
+          "aligned with commander signals"
+        ],
+        "score": 9
+      },
+      {
+        "a": "Mystic Remora",
+        "b": "Necropotence",
+        "reasons": [
+          "shared stax theme",
+          "aligned with commander signals"
+        ],
+        "score": 4
+      }
+    ],
+    "synergyEngineCards": [
+      "Kenrith, the Returned King",
+      "Kiki-Jiki, Mirror Breaker",
+      "Splinter Twin",
+      "Saheeli Rai",
+      "Walking Ballista",
+      "Triskelion",
+      "Exquisite Blood",
+      "Sanguine Bond",
+      "Niv-Mizzet, Parun",
+      "Curiosity",
+      "Mindcrank",
+      "Witherbloom Apprentice",
+      "Bloom Tender",
+      "Rhystic Study",
+      "Mystic Remora",
+      "Esper Sentinel",
+      "Necropotence",
+      "Sol Ring",
+      "Mana Vault",
+      "Chrome Mox",
+      "Mox Diamond",
+      "Arcane Signet",
+      "Fellwar Stone",
+      "Talisman of Dominance",
+      "Grim Monolith",
+      "Birds of Paradise",
+      "Noble Hierarch",
+      "Elvish Mystic",
+      "Delighted Halfling"
+    ],
+    "synergyEngineCount": 29,
+    "synergyTopClusterSize": 12,
+    "themeScores": [
+      {
+        "count": 14,
+        "density": 0.1891891891891892,
+        "theme": "artifacts"
+      },
+      {
+        "count": 8,
+        "density": 0.10810810810810811,
+        "theme": "drain"
+      },
+      {
+        "count": 7,
+        "density": 0.0945945945945946,
+        "theme": "tokens"
+      },
+      {
+        "count": 6,
+        "density": 0.08108108108108109,
+        "theme": "counters"
+      },
+      {
+        "count": 5,
+        "density": 0.06756756756756757,
+        "theme": "stax"
+      },
+      {
+        "count": 3,
+        "density": 0.04054054054054054,
+        "theme": "spellslinger"
+      },
+      {
+        "count": 3,
+        "density": 0.04054054054054054,
+        "theme": "lifegain"
+      },
+      {
+        "count": 2,
+        "density": 0.02702702702702703,
+        "theme": "graveyard"
+      },
+      {
+        "count": 2,
+        "density": 0.02702702702702703,
+        "theme": "blink"
+      }
+    ],
+    "themes": {
+      "aristocrats": 0,
+      "artifacts": 14,
+      "blink": 2,
+      "counters": 6,
+      "drain": 8,
+      "exileMatters": 0,
+      "graveyard": 2,
+      "impulseDraw": 0,
+      "landBuffing": 0,
+      "landfall": 0,
+      "lifegain": 3,
+      "minusCounters": 0,
+      "spellslinger": 3,
+      "stax": 5,
+      "tokens": 7
+    },
+    "topThemes": [
+      {
+        "count": 14,
+        "density": 0.1891891891891892,
+        "theme": "artifacts"
+      },
+      {
+        "count": 8,
+        "density": 0.10810810810810811,
+        "theme": "drain"
+      },
+      {
+        "count": 7,
+        "density": 0.0945945945945946,
+        "theme": "tokens"
+      }
+    ],
+    "totalCards": 100,
+    "treasureRamp": 0,
+    "tutor": 13,
+    "tutorCards": [
+      "Saheeli Rai",
+      "Demonic Tutor",
+      "Vampiric Tutor",
+      "Imperial Seal",
+      "Mystical Tutor",
+      "Enlightened Tutor",
+      "Worldly Tutor",
+      "Gamble",
+      "Diabolic Intent",
+      "Merchant Scroll",
+      "Eladamri's Call",
+      "Chord of Calling",
+      "Green Sun's Zenith"
+    ],
+    "tutorWeighted": 13,
+    "typeFrequency": {
+      "Artifact": 14,
+      "Creature": 23,
+      "Enchantment": 10,
+      "Instant": 21,
+      "Land": 26,
+      "Planeswalker": 1,
+      "Sorcery": 9
+    },
+    "untapper": 4,
+    "versatilityFeatures": 16,
+    "versatilityModes": 7,
+    "winPathCards": {
+      "burnFace": [
+        "Saheeli Rai",
+        "Walking Ballista",
+        "Triskelion",
+        "Niv-Mizzet, Parun"
+      ],
+      "drain": [
+        "Saheeli Rai",
+        "Walking Ballista",
+        "Triskelion",
+        "Exquisite Blood",
+        "Sanguine Bond",
+        "Niv-Mizzet, Parun",
+        "Mindcrank",
+        "Witherbloom Apprentice"
+      ],
+      "extraTurn": [],
+      "infect": [],
+      "millOpponent": [
+        "Duskmantle Guildmage"
+      ],
+      "voltron": [
+        "Splinter Twin",
+        "Curiosity",
+        "Freed from the Real"
+      ]
+    },
+    "wipe": 0,
+    "wipeWeighted": 0
+  },
+  "axes": {
+    "consistency": 7.6,
+    "disruption": 10,
+    "powerLevel": 10,
+    "speed": 9.5,
+    "versatility": 7.5
+  },
+  "commanders": [
+    "Kenrith, the Returned King"
+  ],
+  "fuzzyMatches": [],
+  "notFound": []
+}"
+`;
+
+exports[`embedded sample decks > showcase-kinnan-siege-2026 1`] = `
+"{
+  "analysis": {
+    "altWinCards": [],
+    "auraCount": 0,
+    "avgCmc": 2.44,
+    "avgCmcLibrary": 2.445945945945946,
+    "bannedCards": [],
+    "bannedCount": 0,
+    "burnFaceCount": 0,
+    "cardsByType": {
+      "Artifact": [
+        {
+          "name": "Gene Pollinator",
+          "qty": 1
+        },
+        {
+          "name": "Arcane Signet",
+          "qty": 1
+        },
+        {
+          "name": "Basalt Monolith",
+          "qty": 1
+        },
+        {
+          "name": "Chrome Mox",
+          "qty": 1
+        },
+        {
+          "name": "Fellwar Stone",
+          "qty": 1
+        },
+        {
+          "name": "Grim Monolith",
+          "qty": 1
+        },
+        {
+          "name": "Imposter Mech",
+          "qty": 1
+        },
+        {
+          "name": "Lotus Petal",
+          "qty": 1
+        },
+        {
+          "name": "Mana Vault",
+          "qty": 1
+        },
+        {
+          "name": "Mirage Mirror",
+          "qty": 1
+        },
+        {
+          "name": "Mox Amber",
+          "qty": 1
+        },
+        {
+          "name": "Mox Diamond",
+          "qty": 1
+        },
+        {
+          "name": "Mox Opal",
+          "qty": 1
+        },
+        {
+          "name": "Sol Ring",
+          "qty": 1
+        },
+        {
+          "name": "Springleaf Drum",
+          "qty": 1
+        },
+        {
+          "name": "Talisman of Curiosity",
+          "qty": 1
+        },
+        {
+          "name": "The One Ring",
+          "qty": 1
+        }
+      ],
+      "Battle": [
+        {
+          "name": "Invasion of Ikoria // Zilortha, Apex of Ikoria",
+          "qty": 1
+        }
+      ],
+      "Creature": [
+        {
+          "name": "Kinnan, Bonder Prodigy",
+          "qty": 1
+        },
+        {
+          "name": "Birds of Paradise",
+          "qty": 1
+        },
+        {
+          "name": "Clever Impersonator",
+          "qty": 1
+        },
+        {
+          "name": "Colossal Skyturtle",
+          "qty": 1
+        },
+        {
+          "name": "Consecrated Sphinx",
+          "qty": 1
+        },
+        {
+          "name": "Delighted Halfling",
+          "qty": 1
+        },
+        {
+          "name": "Drift of Phantasms",
+          "qty": 1
+        },
+        {
+          "name": "Elvish Mystic",
+          "qty": 1
+        },
+        {
+          "name": "Elvish Spirit Guide",
+          "qty": 1
+        },
+        {
+          "name": "Emrakul, the Promised End",
+          "qty": 1
+        },
+        {
+          "name": "Endurance",
+          "qty": 1
+        },
+        {
+          "name": "Enduring Vitality",
+          "qty": 1
+        },
+        {
+          "name": "Faerie Mastermind",
+          "qty": 1
+        },
+        {
+          "name": "Flesh Duplicate",
+          "qty": 1
+        },
+        {
+          "name": "Fyndhorn Elves",
+          "qty": 1
+        },
+        {
+          "name": "Gene Pollinator",
+          "qty": 1
+        },
+        {
+          "name": "High Fae Trickster",
+          "qty": 1
+        },
+        {
+          "name": "Hullbreaker Horror",
+          "qty": 1
+        },
+        {
+          "name": "Llanowar Elves",
+          "qty": 1
+        },
+        {
+          "name": "Mockingbird",
+          "qty": 1
+        },
+        {
+          "name": "The Cabbage Merchant",
+          "qty": 1
+        },
+        {
+          "name": "Thrasios, Triton Hero",
+          "qty": 1
+        },
+        {
+          "name": "Trophy Mage",
+          "qty": 1
+        },
+        {
+          "name": "Valley Floodcaller",
+          "qty": 1
+        },
+        {
+          "name": "Volatile Stormdrake",
+          "qty": 1
+        },
+        {
+          "name": "Wan Shi Tong, Librarian",
+          "qty": 1
+        }
+      ],
+      "Enchantment": [
+        {
+          "name": "Colossal Skyturtle",
+          "qty": 1
+        },
+        {
+          "name": "Enduring Vitality",
+          "qty": 1
+        },
+        {
+          "name": "Copy Artifact",
+          "qty": 1
+        },
+        {
+          "name": "Copy Enchantment",
+          "qty": 1
+        },
+        {
+          "name": "Mirrormade",
+          "qty": 1
+        },
+        {
+          "name": "Mystic Remora",
+          "qty": 1
+        },
+        {
+          "name": "Rhystic Study",
+          "qty": 1
+        },
+        {
+          "name": "Sylvan Library",
+          "qty": 1
+        }
+      ],
+      "Instant": [
+        {
+          "name": "An Offer You Can't Refuse",
+          "qty": 1
+        },
+        {
+          "name": "Borne Upon a Wind",
+          "qty": 1
+        },
+        {
+          "name": "Chain of Vapor",
+          "qty": 1
+        },
+        {
+          "name": "Chord of Calling",
+          "qty": 1
+        },
+        {
+          "name": "Commandeer",
+          "qty": 1
+        },
+        {
+          "name": "Dispel",
+          "qty": 1
+        },
+        {
+          "name": "Disrupting Shoal",
+          "qty": 1
+        },
+        {
+          "name": "Dizzy Spell",
+          "qty": 1
+        },
+        {
+          "name": "Dramatic Reversal",
+          "qty": 1
+        },
+        {
+          "name": "Fierce Guardianship",
+          "qty": 1
+        },
+        {
+          "name": "Flusterstorm",
+          "qty": 1
+        },
+        {
+          "name": "Force of Negation",
+          "qty": 1
+        },
+        {
+          "name": "Force of Will",
+          "qty": 1
+        },
+        {
+          "name": "Mental Misstep",
+          "qty": 1
+        },
+        {
+          "name": "Mindbreak Trap",
+          "qty": 1
+        },
+        {
+          "name": "Misdirection",
+          "qty": 1
+        },
+        {
+          "name": "Pact of Negation",
+          "qty": 1
+        },
+        {
+          "name": "Sink into Stupor // Soporific Springs",
+          "qty": 1
+        },
+        {
+          "name": "Snapback",
+          "qty": 1
+        },
+        {
+          "name": "Sudden Substitution",
+          "qty": 1
+        },
+        {
+          "name": "Swan Song",
+          "qty": 1
+        },
+        {
+          "name": "Twincast",
+          "qty": 1
+        }
+      ],
+      "Land": [
+        {
+          "name": "Sink into Stupor // Soporific Springs",
+          "qty": 1
+        },
+        {
+          "name": "Ancient Tomb",
+          "qty": 1
+        },
+        {
+          "name": "Boseiju, Who Endures",
+          "qty": 1
+        },
+        {
+          "name": "Botanical Sanctum",
+          "qty": 1
+        },
+        {
+          "name": "Breeding Pool",
+          "qty": 1
+        },
+        {
+          "name": "City of Brass",
+          "qty": 1
+        },
+        {
+          "name": "Command Tower",
+          "qty": 1
+        },
+        {
+          "name": "Exotic Orchard",
+          "qty": 1
+        },
+        {
+          "name": "Flooded Strand",
+          "qty": 1
+        },
+        {
+          "name": "Forest",
+          "qty": 1
+        },
+        {
+          "name": "Gemstone Caverns",
+          "qty": 1
+        },
+        {
+          "name": "Island",
+          "qty": 1
+        },
+        {
+          "name": "Mana Confluence",
+          "qty": 1
+        },
+        {
+          "name": "Misty Rainforest",
+          "qty": 1
+        },
+        {
+          "name": "Otawara, Soaring City",
+          "qty": 1
+        },
+        {
+          "name": "Polluted Delta",
+          "qty": 1
+        },
+        {
+          "name": "Rejuvenating Springs",
+          "qty": 1
+        },
+        {
+          "name": "Scalding Tarn",
+          "qty": 1
+        },
+        {
+          "name": "Tarnished Citadel",
+          "qty": 1
+        },
+        {
+          "name": "Tropical Island",
+          "qty": 1
+        },
+        {
+          "name": "Verdant Catacombs",
+          "qty": 1
+        },
+        {
+          "name": "Waterlogged Grove",
+          "qty": 1
+        },
+        {
+          "name": "Windswept Heath",
+          "qty": 1
+        },
+        {
+          "name": "Wooded Foothills",
+          "qty": 1
+        },
+        {
+          "name": "Yavimaya Coast",
+          "qty": 1
+        }
+      ],
+      "Sorcery": [
+        {
+          "name": "Finale of Devastation",
+          "qty": 1
+        },
+        {
+          "name": "Flash Photography",
+          "qty": 1
+        },
+        {
+          "name": "Hidden Strings",
+          "qty": 1
+        },
+        {
+          "name": "Nature's Rhythm",
+          "qty": 1
+        },
+        {
+          "name": "Transmute Artifact",
+          "qty": 1
+        }
+      ]
+    },
+    "castTriggerPayoff": 2,
+    "cheapInteraction": 6,
+    "cmcSum": 183,
+    "colorlessNonlandCount": 15,
+    "comboNear": [
+      {
+        "best": 220,
+        "count": 2,
+        "lines": [
+          {
+            "cmdr": false,
+            "held": [
+              "Dramatic Reversal"
+            ],
+            "inf": true,
+            "len": 2,
+            "outcome": "infinite mana",
+            "rank": 220,
+            "source": "curated",
+            "win": true
+          }
+        ],
+        "missing": "Isochron Scepter",
+        "mv": 2
+      },
+      {
+        "best": 220,
+        "count": 3,
+        "lines": [
+          {
+            "cmdr": false,
+            "held": [
+              "Basalt Monolith"
+            ],
+            "inf": true,
+            "len": 2,
+            "outcome": "infinite colorless mana",
+            "rank": 220,
+            "source": "curated",
+            "win": true
+          },
+          {
+            "cmdr": false,
+            "held": [
+              "Grim Monolith"
+            ],
+            "inf": true,
+            "len": 2,
+            "outcome": "Infinite colorless mana",
+            "rank": 86.5,
+            "source": "spellbook",
+            "win": false
+          }
+        ],
+        "missing": "Power Artifact",
+        "mv": 2
+      },
+      {
+        "best": 220,
+        "count": 2,
+        "lines": [
+          {
+            "cmdr": false,
+            "held": [
+              "Basalt Monolith"
+            ],
+            "inf": true,
+            "len": 2,
+            "outcome": "infinite mana",
+            "rank": 220,
+            "source": "curated",
+            "win": true
+          }
+        ],
+        "missing": "Rings of Brighthearth",
+        "mv": 3
+      },
+      {
+        "best": 109.5,
+        "count": 1,
+        "lines": [
+          {
+            "cmdr": true,
+            "held": [
+              "Kinnan, Bonder Prodigy",
+              "Delighted Halfling"
+            ],
+            "inf": true,
+            "len": 3,
+            "outcome": "Infinite colored mana that can only be spent to cast legendary spells",
+            "rank": 109.5,
+            "source": "spellbook",
+            "win": false
+          }
+        ],
+        "missing": "Pemmin's Aura",
+        "mv": 3
+      },
+      {
+        "best": 109.5,
+        "count": 1,
+        "lines": [
+          {
+            "cmdr": true,
+            "held": [
+              "Kinnan, Bonder Prodigy",
+              "Delighted Halfling"
+            ],
+            "inf": true,
+            "len": 3,
+            "outcome": "Infinite colored mana that can only be spent to cast legendary spells",
+            "rank": 109.5,
+            "source": "spellbook",
+            "win": false
+          }
+        ],
+        "missing": "Freed from the Real",
+        "mv": 3
+      },
+      {
+        "best": 108.5,
+        "count": 1,
+        "lines": [
+          {
+            "cmdr": true,
+            "held": [
+              "Enduring Vitality",
+              "Kinnan, Bonder Prodigy"
+            ],
+            "inf": true,
+            "len": 3,
+            "outcome": "Infinite colored mana",
+            "rank": 108.5,
+            "source": "spellbook",
+            "win": false
+          }
+        ],
+        "missing": "Pili-Pala",
+        "mv": 2
+      },
+      {
+        "best": 108,
+        "count": 1,
+        "lines": [
+          {
+            "cmdr": true,
+            "held": [
+              "Enduring Vitality",
+              "Kinnan, Bonder Prodigy"
+            ],
+            "inf": true,
+            "len": 3,
+            "outcome": "Infinite colored mana",
+            "rank": 108,
+            "source": "spellbook",
+            "win": false
+          }
+        ],
+        "missing": "Horseshoe Crab",
+        "mv": 3
+      },
+      {
+        "best": 107.5,
+        "count": 1,
+        "lines": [
+          {
+            "cmdr": true,
+            "held": [
+              "Grim Monolith",
+              "Kinnan, Bonder Prodigy"
+            ],
+            "inf": true,
+            "len": 3,
+            "outcome": "Infinite colorless mana",
+            "rank": 107.5,
+            "source": "spellbook",
+            "win": false
+          }
+        ],
+        "missing": "Spark Double",
+        "mv": 4
+      }
+    ],
+    "commanderAlignment": 0,
+    "commanderNames": [
+      "Kinnan, Bonder Prodigy"
+    ],
+    "costReducer": 0,
+    "costReducerWeighted": 0,
+    "counterCards": [
+      "An Offer You Can't Refuse",
+      "Dispel",
+      "Disrupting Shoal",
+      "Fierce Guardianship",
+      "Flusterstorm",
+      "Force of Negation",
+      "Force of Will",
+      "Mental Misstep",
+      "Pact of Negation",
+      "Swan Song"
+    ],
+    "counterMagic": 10,
+    "counterMagicWeighted": 9.879999999999999,
+    "creatureEventPayoff": 0,
+    "deckCardNames": [
+      "Kinnan, Bonder Prodigy",
+      "Birds of Paradise",
+      "Clever Impersonator",
+      "Colossal Skyturtle",
+      "Consecrated Sphinx",
+      "Delighted Halfling",
+      "Drift of Phantasms",
+      "Elvish Mystic",
+      "Elvish Spirit Guide",
+      "Emrakul, the Promised End",
+      "Endurance",
+      "Enduring Vitality",
+      "Faerie Mastermind",
+      "Flesh Duplicate",
+      "Fyndhorn Elves",
+      "Gene Pollinator",
+      "High Fae Trickster",
+      "Hullbreaker Horror",
+      "Invasion of Ikoria // Zilortha, Apex of Ikoria",
+      "Llanowar Elves",
+      "Mockingbird",
+      "The Cabbage Merchant",
+      "Thrasios, Triton Hero",
+      "Trophy Mage",
+      "Valley Floodcaller",
+      "Volatile Stormdrake",
+      "Wan Shi Tong, Librarian",
+      "An Offer You Can't Refuse",
+      "Borne Upon a Wind",
+      "Chain of Vapor",
+      "Chord of Calling",
+      "Commandeer",
+      "Dispel",
+      "Disrupting Shoal",
+      "Dizzy Spell",
+      "Dramatic Reversal",
+      "Fierce Guardianship",
+      "Flusterstorm",
+      "Force of Negation",
+      "Force of Will",
+      "Mental Misstep",
+      "Mindbreak Trap",
+      "Misdirection",
+      "Pact of Negation",
+      "Sink into Stupor // Soporific Springs",
+      "Snapback",
+      "Sudden Substitution",
+      "Swan Song",
+      "Twincast",
+      "Finale of Devastation",
+      "Flash Photography",
+      "Hidden Strings",
+      "Nature's Rhythm",
+      "Transmute Artifact",
+      "Arcane Signet",
+      "Basalt Monolith",
+      "Chrome Mox",
+      "Fellwar Stone",
+      "Grim Monolith",
+      "Imposter Mech",
+      "Lotus Petal",
+      "Mana Vault",
+      "Mirage Mirror",
+      "Mox Amber",
+      "Mox Diamond",
+      "Mox Opal",
+      "Sol Ring",
+      "Springleaf Drum",
+      "Talisman of Curiosity",
+      "The One Ring",
+      "Copy Artifact",
+      "Copy Enchantment",
+      "Mirrormade",
+      "Mystic Remora",
+      "Rhystic Study",
+      "Sylvan Library",
+      "Ancient Tomb",
+      "Boseiju, Who Endures",
+      "Botanical Sanctum",
+      "Breeding Pool",
+      "City of Brass",
+      "Command Tower",
+      "Exotic Orchard",
+      "Flooded Strand",
+      "Forest",
+      "Gemstone Caverns",
+      "Island",
+      "Mana Confluence",
+      "Misty Rainforest",
+      "Otawara, Soaring City",
+      "Polluted Delta",
+      "Rejuvenating Springs",
+      "Scalding Tarn",
+      "Tarnished Citadel",
+      "Tropical Island",
+      "Verdant Catacombs",
+      "Waterlogged Grove",
+      "Windswept Heath",
+      "Wooded Foothills",
+      "Yavimaya Coast"
+    ],
+    "detectedComboDetails": [
+      {
+        "bracketRelevant": true,
+        "cards": [
+          "Kinnan, Bonder Prodigy",
+          "Basalt Monolith"
+        ],
+        "commanderPiece": true,
+        "infinite": true,
+        "matchedNames": [
+          "Kinnan, Bonder Prodigy",
+          "Basalt Monolith"
+        ],
+        "outcome": "infinite colorless mana",
+        "pieceCosts": [
+          2,
+          3
+        ],
+        "pieceCount": 2,
+        "redundancy": 0,
+        "reliability": 2.34,
+        "totalCastCost": 5,
+        "winsAlone": false
+      },
+      {
+        "bracketRelevant": true,
+        "cards": [
+          "Mox Amber",
+          "Hullbreaker Horror"
+        ],
+        "comboClass": "warp",
+        "commanderPiece": false,
+        "infinite": true,
+        "matchedNames": [
+          "Mox Amber",
+          "Hullbreaker Horror"
+        ],
+        "outcome": "Infinite colored mana",
+        "pieceCosts": [
+          0,
+          7
+        ],
+        "pieceCount": 2,
+        "redundancy": 0,
+        "reliability": 0.92,
+        "source": "spellbook",
+        "totalCastCost": 7,
+        "winsAlone": false
+      }
+    ],
+    "detectedCombos": [
+      "Kinnan, Bonder Prodigy + Basalt Monolith (infinite colorless mana)",
+      "Mox Amber + Hullbreaker Horror (Infinite colored mana)"
+    ],
+    "detectedLocks": [],
+    "detectedSynergies": [],
+    "detectedSynergyDetails": [],
+    "discard": 0,
+    "discardCards": [],
+    "discardWeighted": 0,
+    "draw": 12,
+    "drawCards": [
+      "Consecrated Sphinx",
+      "Drift of Phantasms",
+      "Faerie Mastermind",
+      "Thrasios, Triton Hero",
+      "Trophy Mage",
+      "Wan Shi Tong, Librarian",
+      "Borne Upon a Wind",
+      "Dizzy Spell",
+      "The One Ring",
+      "Mystic Remora",
+      "Rhystic Study",
+      "Waterlogged Grove"
+    ],
+    "drawWeighted": 11.76,
+    "earlyDensity": 0.6216216216216216,
+    "earlySpells": 47,
+    "engineRatio": 0.32432432432432434,
+    "engines": 25,
+    "equipmentCount": 0,
+    "expensiveInteraction": 2,
+    "extraLand": 0,
+    "extraTurn": 1,
+    "extraTurnWeighted": 0.5,
+    "fastMana": 12,
+    "fastManaCards": [
+      "Elvish Spirit Guide",
+      "Basalt Monolith",
+      "Chrome Mox",
+      "Grim Monolith",
+      "Lotus Petal",
+      "Mana Vault",
+      "Mox Amber",
+      "Mox Diamond",
+      "Mox Opal",
+      "Sol Ring",
+      "Ancient Tomb",
+      "Gemstone Caverns"
+    ],
+    "fastManaExtended": 0,
+    "freeInteraction": 10,
+    "freeInteractionCards": [
+      "An Offer You Can't Refuse",
+      "Fierce Guardianship",
+      "Flusterstorm",
+      "Force of Negation",
+      "Force of Will",
+      "Mental Misstep",
+      "Mindbreak Trap",
+      "Misdirection",
+      "Pact of Negation",
+      "Swan Song"
+    ],
+    "gameChangers": [
+      "Consecrated Sphinx",
+      "Fierce Guardianship",
+      "Force of Will",
+      "Chrome Mox",
+      "Grim Monolith",
+      "Mana Vault",
+      "Mox Diamond",
+      "The One Ring",
+      "Rhystic Study",
+      "Ancient Tomb"
+    ],
+    "infectCount": 0,
+    "landBuffingWeighted": 0,
+    "landCount": 25,
+    "landEngine": 2,
+    "landEngineWeighted": 2,
+    "manaCurve": {
+      "0": 6,
+      "1": 18,
+      "2": 23,
+      "3": 15,
+      "4": 6,
+      "5": 2,
+      "6": 1,
+      "7+": 4
+    },
+    "manaCurveContributors": [
+      {
+        "cmc": 2,
+        "isCommander": true,
+        "isMultiplier": false,
+        "output": 1
+      },
+      {
+        "cmc": 1,
+        "isCommander": false,
+        "isMultiplier": false,
+        "output": 1
+      },
+      {
+        "cmc": 1,
+        "isCommander": false,
+        "isMultiplier": false,
+        "output": 1
+      },
+      {
+        "cmc": 1,
+        "isCommander": false,
+        "isMultiplier": false,
+        "output": 1
+      },
+      {
+        "cmc": 3,
+        "isCommander": false,
+        "isMultiplier": false,
+        "output": 2
+      },
+      {
+        "cmc": 3,
+        "isCommander": false,
+        "isMultiplier": false,
+        "output": 1
+      },
+      {
+        "cmc": 1,
+        "isCommander": false,
+        "isMultiplier": false,
+        "output": 1
+      },
+      {
+        "cmc": 1,
+        "isCommander": false,
+        "isMultiplier": false,
+        "output": 1
+      },
+      {
+        "cmc": 1,
+        "isCommander": false,
+        "isMultiplier": false,
+        "output": 1
+      },
+      {
+        "cmc": 3,
+        "isCommander": false,
+        "isMultiplier": false,
+        "output": 1
+      },
+      {
+        "cmc": 2,
+        "isCommander": false,
+        "isMultiplier": false,
+        "output": 1
+      },
+      {
+        "cmc": 2,
+        "isCommander": false,
+        "isMultiplier": false,
+        "output": 1
+      },
+      {
+        "cmc": 3,
+        "isCommander": false,
+        "isMultiplier": false,
+        "output": 2
+      },
+      {
+        "cmc": 0,
+        "isCommander": false,
+        "isMultiplier": false,
+        "output": 2
+      },
+      {
+        "cmc": 2,
+        "isCommander": false,
+        "isMultiplier": false,
+        "output": 1
+      },
+      {
+        "cmc": 2,
+        "isCommander": false,
+        "isMultiplier": false,
+        "output": 2
+      },
+      {
+        "cmc": 0,
+        "isCommander": false,
+        "isMultiplier": false,
+        "output": 2
+      },
+      {
+        "cmc": 1,
+        "isCommander": false,
+        "isMultiplier": false,
+        "output": 2
+      },
+      {
+        "cmc": 0,
+        "isCommander": false,
+        "isMultiplier": false,
+        "output": 2
+      },
+      {
+        "cmc": 0,
+        "isCommander": false,
+        "isMultiplier": false,
+        "output": 2
+      },
+      {
+        "cmc": 0,
+        "isCommander": false,
+        "isMultiplier": false,
+        "output": 2
+      },
+      {
+        "cmc": 1,
+        "isCommander": false,
+        "isMultiplier": false,
+        "output": 2
+      },
+      {
+        "cmc": 1,
+        "isCommander": false,
+        "isMultiplier": false,
+        "output": 1
+      },
+      {
+        "cmc": 2,
+        "isCommander": false,
+        "isMultiplier": false,
+        "output": 1
+      }
+    ],
+    "manaDork": 10,
+    "manaEnchantment": 0,
+    "manaMultiplier": 0,
+    "manaMultiplierWeighted": 0,
+    "manaPipsRequired": {
+      "B": 0,
+      "C": 0,
+      "G": 26,
+      "R": 0,
+      "U": 59,
+      "W": 0
+    },
+    "manaRock": 13,
+    "manaSourceCards": {
+      "B": [],
+      "C": [
+        "Delighted Halfling",
+        "Basalt Monolith",
+        "Grim Monolith",
+        "Mana Vault",
+        "Sol Ring",
+        "Talisman of Curiosity",
+        "Ancient Tomb",
+        "Gemstone Caverns",
+        "Tarnished Citadel",
+        "Yavimaya Coast"
+      ],
+      "G": [
+        "Birds of Paradise",
+        "Delighted Halfling",
+        "Elvish Mystic",
+        "Fyndhorn Elves",
+        "Gene Pollinator",
+        "Llanowar Elves",
+        "The Cabbage Merchant",
+        "Arcane Signet",
+        "Chrome Mox",
+        "Fellwar Stone",
+        "Mox Amber",
+        "Mox Diamond",
+        "Mox Opal",
+        "Springleaf Drum",
+        "Talisman of Curiosity",
+        "Boseiju, Who Endures",
+        "Botanical Sanctum",
+        "Breeding Pool",
+        "City of Brass",
+        "Command Tower",
+        "Exotic Orchard",
+        "Forest",
+        "Gemstone Caverns",
+        "Mana Confluence",
+        "Rejuvenating Springs",
+        "Tarnished Citadel",
+        "Tropical Island",
+        "Waterlogged Grove",
+        "Yavimaya Coast"
+      ],
+      "R": [],
+      "U": [
+        "Birds of Paradise",
+        "Delighted Halfling",
+        "Gene Pollinator",
+        "The Cabbage Merchant",
+        "Sink into Stupor // Soporific Springs",
+        "Arcane Signet",
+        "Chrome Mox",
+        "Fellwar Stone",
+        "Mox Amber",
+        "Mox Diamond",
+        "Mox Opal",
+        "Springleaf Drum",
+        "Talisman of Curiosity",
+        "Botanical Sanctum",
+        "Breeding Pool",
+        "City of Brass",
+        "Command Tower",
+        "Exotic Orchard",
+        "Gemstone Caverns",
+        "Island",
+        "Mana Confluence",
+        "Otawara, Soaring City",
+        "Rejuvenating Springs",
+        "Tarnished Citadel",
+        "Tropical Island",
+        "Waterlogged Grove",
+        "Yavimaya Coast"
+      ],
+      "W": []
+    },
+    "manaSourcesAvailable": {
+      "B": 0,
+      "C": 10,
+      "G": 29,
+      "R": 0,
+      "U": 27,
+      "W": 0
+    },
+    "millOpponentCount": 0,
+    "millSelfCount": 0,
+    "mld": 0,
+    "mldCards": [],
+    "mldWeighted": 0,
+    "nonlandCount": 75,
+    "openingHand": {
+      "colorsByTurn3": 0.987,
+      "commanderByTurn4": 0.981,
+      "commanderTurn": {
+        "mean": 2.11,
+        "median": 2,
+        "p25": 1,
+        "p75": 3
+      },
+      "flood": 0.003,
+      "functionalStart": 0.905,
+      "games": 1000,
+      "keepFirstSeven": 0.712,
+      "landDropsByTurn3": 0.725,
+      "manaStallTurn3": 0.02,
+      "manaStallTurn4": 0.037,
+      "manaTurn4": {
+        "mean": 6.21,
+        "median": 6,
+        "p25": 5,
+        "p75": 7
+      },
+      "mulliganBelowSeven": 0.074,
+      "screwTurn4": 0.216,
+      "spentTurns1to4": {
+        "mean": 13.21,
+        "median": 13,
+        "p25": 11,
+        "p75": 16
+      },
+      "tutoredLand": 0.27
+    },
+    "protection": 3,
+    "protectionCards": [
+      "Emrakul, the Promised End",
+      "Volatile Stormdrake",
+      "The One Ring"
+    ],
+    "protectionWeighted": 2.5,
+    "punisher": 2,
+    "punisherWeighted": 2,
+    "ramp": 26,
+    "rampCards": [
+      "Kinnan, Bonder Prodigy",
+      "Birds of Paradise",
+      "Delighted Halfling",
+      "Elvish Mystic",
+      "Elvish Spirit Guide",
+      "Enduring Vitality",
+      "Fyndhorn Elves",
+      "Gene Pollinator",
+      "Llanowar Elves",
+      "The Cabbage Merchant",
+      "Dramatic Reversal",
+      "Arcane Signet",
+      "Basalt Monolith",
+      "Chrome Mox",
+      "Fellwar Stone",
+      "Grim Monolith",
+      "Lotus Petal",
+      "Mana Vault",
+      "Mox Amber",
+      "Mox Diamond",
+      "Mox Opal",
+      "Sol Ring",
+      "Springleaf Drum",
+      "Talisman of Curiosity",
+      "Ancient Tomb",
+      "Gemstone Caverns"
+    ],
+    "rampWeighted": 26,
+    "reanimate": 0,
+    "reanimateCards": [],
+    "reanimateWeighted": 0,
+    "redundancy": 17,
+    "removal": 1,
+    "removalWeighted": 1,
+    "ritual": 0,
+    "ritualCards": [
+      "Elvish Spirit Guide",
+      "Lotus Petal"
+    ],
+    "sac": 0,
+    "sacCards": [],
+    "sacOutlets": 0,
+    "sacOutletsWeighted": 0,
+    "sacrificeMana": 0,
+    "spellbookMatched": 1,
+    "stax": 2,
+    "staxCards": [
+      "Mystic Remora",
+      "Rhystic Study"
+    ],
+    "staxWeighted": 2,
+    "synergyEdges": [
+      {
+        "a": "Wan Shi Tong, Librarian",
+        "b": "Mystic Remora",
+        "reasons": [
+          "both interact with draws",
+          "shared counters theme"
+        ],
+        "score": 4.5
+      },
+      {
+        "a": "Mystic Remora",
+        "b": "Rhystic Study",
+        "reasons": [
+          "both interact with casts",
+          "both interact with draws",
+          "shared stax theme"
+        ],
+        "score": 7.5
+      }
+    ],
+    "synergyEngineCards": [
+      "Kinnan, Bonder Prodigy",
+      "Birds of Paradise",
+      "Consecrated Sphinx",
+      "Delighted Halfling",
+      "Elvish Mystic",
+      "Enduring Vitality",
+      "Faerie Mastermind",
+      "Fyndhorn Elves",
+      "Llanowar Elves",
+      "The Cabbage Merchant",
+      "Wan Shi Tong, Librarian",
+      "Arcane Signet",
+      "Basalt Monolith",
+      "Chrome Mox",
+      "Fellwar Stone",
+      "Grim Monolith",
+      "Mana Vault",
+      "Mox Amber",
+      "Mox Diamond",
+      "Mox Opal",
+      "Sol Ring",
+      "Talisman of Curiosity",
+      "The One Ring",
+      "Mystic Remora",
+      "Rhystic Study"
+    ],
+    "synergyEngineCount": 25,
+    "synergyTopClusterSize": 3,
+    "themeScores": [
+      {
+        "count": 17,
+        "density": 0.22666666666666666,
+        "theme": "artifacts"
+      },
+      {
+        "count": 4,
+        "density": 0.05333333333333334,
+        "theme": "tokens"
+      },
+      {
+        "count": 3,
+        "density": 0.04,
+        "theme": "spellslinger"
+      },
+      {
+        "count": 3,
+        "density": 0.04,
+        "theme": "graveyard"
+      },
+      {
+        "count": 2,
+        "density": 0.02666666666666667,
+        "theme": "counters"
+      },
+      {
+        "count": 2,
+        "density": 0.02666666666666667,
+        "theme": "stax"
+      },
+      {
+        "count": 1,
+        "density": 0.013333333333333334,
+        "theme": "lifegain"
+      }
+    ],
+    "themes": {
+      "aristocrats": 0,
+      "artifacts": 17,
+      "blink": 0,
+      "counters": 2,
+      "drain": 0,
+      "exileMatters": 0,
+      "graveyard": 3,
+      "impulseDraw": 0,
+      "landBuffing": 0,
+      "landfall": 0,
+      "lifegain": 1,
+      "minusCounters": 0,
+      "spellslinger": 3,
+      "stax": 2,
+      "tokens": 4
+    },
+    "topThemes": [
+      {
+        "count": 17,
+        "density": 0.22666666666666666,
+        "theme": "artifacts"
+      },
+      {
+        "count": 4,
+        "density": 0.05333333333333334,
+        "theme": "tokens"
+      },
+      {
+        "count": 3,
+        "density": 0.04,
+        "theme": "spellslinger"
+      }
+    ],
+    "totalCards": 100,
+    "treasureRamp": 0,
+    "tutor": 6,
+    "tutorCards": [
+      "Drift of Phantasms",
+      "Trophy Mage",
+      "Chord of Calling",
+      "Dizzy Spell",
+      "Nature's Rhythm",
+      "Transmute Artifact"
+    ],
+    "tutorWeighted": 6,
+    "typeFrequency": {
+      "Artifact": 17,
+      "Battle": 1,
+      "Creature": 26,
+      "Enchantment": 8,
+      "Instant": 22,
+      "Land": 25,
+      "Sorcery": 5
+    },
+    "untapper": 2,
+    "versatilityFeatures": 13,
+    "versatilityModes": 5,
+    "winPathCards": {
+      "burnFace": [],
+      "drain": [],
+      "extraTurn": [
+        "Emrakul, the Promised End"
+      ],
+      "infect": [],
+      "millOpponent": [],
+      "voltron": []
+    },
+    "wipe": 0,
+    "wipeWeighted": 0
+  },
+  "axes": {
+    "consistency": 8.2,
+    "disruption": 9,
+    "powerLevel": 10,
+    "speed": 9.3,
+    "versatility": 6.2
+  },
+  "commanders": [
+    "Kinnan, Bonder Prodigy"
+  ],
+  "fuzzyMatches": [],
+  "notFound": []
+}"
+`;
+
 exports[`embedded sample decks > uril 1`] = `
 "{
   "analysis": {

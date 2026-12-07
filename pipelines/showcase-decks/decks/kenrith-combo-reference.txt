@@ -1,0 +1,100 @@
+1 Kenrith, the Returned King
+1 Thassa's Oracle
+1 Demonic Consultation
+1 Tainted Pact
+1 Kiki-Jiki, Mirror Breaker
+1 Zealous Conscripts
+1 Pestermite
+1 Deceiver Exarch
+1 Felidar Guardian
+1 Splinter Twin
+1 Saheeli Rai
+1 Heliod, Sun-Crowned
+1 Walking Ballista
+1 Mikaeus, the Unhallowed
+1 Triskelion
+1 Exquisite Blood
+1 Sanguine Bond
+1 Niv-Mizzet, Parun
+1 Curiosity
+1 Dualcaster Mage
+1 Twinflame
+1 Heat Shimmer
+1 Mindcrank
+1 Duskmantle Guildmage
+1 Witherbloom Apprentice
+1 Chain of Smog
+1 Isochron Scepter
+1 Dramatic Reversal
+1 Peregrine Drake
+1 Deadeye Navigator
+1 Bloom Tender
+1 Freed from the Real
+1 Demonic Tutor
+1 Vampiric Tutor
+1 Imperial Seal
+1 Mystical Tutor
+1 Enlightened Tutor
+1 Worldly Tutor
+1 Gamble
+1 Diabolic Intent
+1 Merchant Scroll
+1 Eladamri's Call
+1 Chord of Calling
+1 Green Sun's Zenith
+1 Rhystic Study
+1 Mystic Remora
+1 Sylvan Library
+1 Esper Sentinel
+1 Necropotence
+1 Sol Ring
+1 Mana Vault
+1 Chrome Mox
+1 Mox Diamond
+1 Lotus Petal
+1 Arcane Signet
+1 Fellwar Stone
+1 Talisman of Dominance
+1 Grim Monolith
+1 Birds of Paradise
+1 Noble Hierarch
+1 Elvish Mystic
+1 Delighted Halfling
+1 Force of Will
+1 Force of Negation
+1 Fierce Guardianship
+1 Pact of Negation
+1 Mana Drain
+1 Counterspell
+1 Swan Song
+1 Flusterstorm
+1 Deflecting Swat
+1 An Offer You Can't Refuse
+1 Mindbreak Trap
+1 Silence
+1 Command Tower
+1 City of Brass
+1 Mana Confluence
+1 Exotic Orchard
+1 Gemstone Caverns
+1 Island
+1 Tropical Island
+1 Underground Sea
+1 Volcanic Island
+1 Tundra
+1 Bayou
+1 Badlands
+1 Taiga
+1 Savannah
+1 Scrubland
+1 Plateau
+1 Polluted Delta
+1 Flooded Strand
+1 Misty Rainforest
+1 Scalding Tarn
+1 Verdant Catacombs
+1 Windswept Heath
+1 Wooded Foothills
+1 Bloodstained Mire
+1 Marsh Flats
+1 Arid Mesa

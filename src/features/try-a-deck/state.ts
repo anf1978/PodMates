@@ -11,10 +11,12 @@ export interface SampleDeck {
   tagline: string;
   commander: string;
   decklist: string;
+  /** A showcase deck (093): an intrinsically interesting list, such as a tournament winner. */
+  showcase?: boolean;
 }
 
 export type Location =
-  | { view: "home" | "archetype-list" | "style-list" | "year-list" }
+  | { view: "home" | "archetype-list" | "style-list" | "year-list" | "showcase-decks" }
   | { view: "archetype-decks"; archetype: string }
   | { view: "style-decks"; style: string }
   | { view: "set-list"; year: number }
@@ -62,6 +64,8 @@ export const ARCHETYPE_BLURBS: Record<string, string> = {
     "Flicker creatures in and out of play to double up on enter-the-battlefield triggers.",
   "Mill & Self-Mill":
     "Put cards from library to graveyard, yours or theirs, to fuel the rest of the plan.",
+  Combo:
+    "Assemble two cards that win on the spot, then find and protect them with tutors and counters.",
 };
 
 export function archetypes(decks: readonly SampleDeck[]): string[] {
@@ -91,6 +95,8 @@ export function decksAt(decks: readonly SampleDeck[], location: Location): Sampl
         return deck.archetype === location.archetype;
       case "style-decks":
         return deck.style === location.style;
+      case "showcase-decks":
+        return deck.showcase === true;
       case "set-decks":
         return (
           deck.source === "precon" &&

@@ -95,7 +95,8 @@ branch without a terminal. Details: `docs/deploy.md`.
   reference set's sample rows by hand; a test pins the committed files to its output; `reference-decks.json` +
   `decks/` are the committed tuned/cEDH reference lists (`fetch-reference-decks.mjs`); `impact-cards.mjs` fits the
   default impact cards from them; `precons/` is the weekly
-  precon importer (MTGJSON → a reviewed Try-a-Deck pull request; `precon-import.yml`);
+  precon importer (MTGJSON → a reviewed Try-a-Deck pull request; `precon-import.yml`); `showcase-decks/` holds the
+  Try a Deck Showcase lists (a tournament winner, a combo reference) and writes them into the library;
   its `recovered/` folder holds old chat-session scripts verbatim, never run.
 - `.github/actions/scryfall-bulk/` — shared current-export download/cache; all Scryfall bulk workflows use it.
   Actions are SHA-pinned and Dependabot maintains Actions/npm updates.

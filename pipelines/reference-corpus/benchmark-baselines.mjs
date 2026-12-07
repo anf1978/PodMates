@@ -68,9 +68,17 @@ export const NOT_IN_REFERENCE = [
   "cmd2026-landingparty",
 ];
 
+/** The samples the benchmarks describe: every Try-a-Deck sample but the showcase decks (093), which
+ * are study pieces (a cEDH winner, a combo reference), not the precon/curated population the Closest
+ * Match, staples, mana-base checks and percentiles compare against.
+ * @param {SampleDeck[]} samples @returns {SampleDeck[]} */
+export function benchmarkSamples(samples) {
+  return samples.filter((sample) => !sample.showcase);
+}
+
 /**
  * @typedef {{ key: string, archetype: string, commander: string, decklist: string,
- *   source?: string }} SampleDeck
+ *   source?: string, showcase?: boolean }} SampleDeck
  * @typedef {{ identity: string, nc: number, nb: number, fix: number }} ManaBaseFeature
  * @typedef {{ k: string, arch: string, st: Record<string, number>, lands: number,
  *   bm: ManaBaseFeature | null, fp: number[], src: string, axes: number[] }} DeckFeatures
@@ -260,7 +268,7 @@ function readPublishedData() {
   const read = (name) =>
     JSON.parse(readFileSync(new URL(`../../public/data/${name}.json`, import.meta.url), "utf8"));
   return {
-    samples: read("TRY_A_DECK_OPTIONS"),
+    samples: benchmarkSamples(read("TRY_A_DECK_OPTIONS")),
     cardsPayload: read("cards"),
     spellbook: JSON.parse(
       gunzipSync(Buffer.from(read("SPELLBOOK_SNAPSHOT_B64"), "base64")).toString("utf8"),

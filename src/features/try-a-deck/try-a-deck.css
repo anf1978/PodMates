@@ -164,6 +164,10 @@
   font-size: 11px;
   color: var(--text-soft);
 }
+.tad-category-card-showcase {
+  grid-column: 1 / -1;
+  border-color: var(--gold);
+}
 .tad-category-card-minor {
   opacity: 0.78;
   grid-column: 1 / -1;

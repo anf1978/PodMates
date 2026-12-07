@@ -1,0 +1,24 @@
+[
+  {
+    "key": "showcase-kinnan-siege-2026",
+    "flavorName": "Siege Winner: Kinnan",
+    "style": "Simic Combo",
+    "archetype": "Combo",
+    "commander": "Kinnan, Bonder Prodigy",
+    "tagline": "Janos Nado's list that won the SIEGE cEDH 10K (308 players, June 2026): infinite mana from Kinnan and Basalt Monolith, ten free or cheap counterspells and a dozen fast mana pieces.",
+    "addedAt": "2026-12-07",
+    "list": "kinnan-siege-2026.txt",
+    "provenance": "1st of 308, SIEGE cEDH 10K (Level 7s, Siege at the Castle 10k), 2026-06-13, player Janos Nado // CriticalEDH. https://edhtop16.com/tournament/level-7s-siege-at-the-castle-10k/decklist/10XZGpOw5vVlD7VeYRO1XvBv3Ft2 (original: https://topdeck.gg/deck/level-7s-siege-at-the-castle-10k/10XZGpOw5vVlD7VeYRO1XvBv3Ft2)"
+  },
+  {
+    "key": "showcase-kenrith-combo-reference",
+    "flavorName": "Combo Reference: Two-Card Wins",
+    "style": "Five-Color Combo",
+    "archetype": "Combo",
+    "commander": "Kenrith, the Returned King",
+    "tagline": "Built by PodMates to pack in as many two-card wins as possible (Thassa's Oracle, Kiki-Jiki, Heliod and Ballista, Sanguine Bond and more), with tutors, card draw, fast mana and counterspells to find and protect them.",
+    "addedAt": "2026-12-07",
+    "list": "kenrith-combo-reference.txt",
+    "provenance": "Written for PodMates on 2026-12-07 as a combo reference deck (change 093)."
+  }
+]

@@ -25,7 +25,24 @@ function home(decks: readonly SampleDeck[], actions: Actions): TemplateResult {
   const precons = decks.filter((deck) => deck.source === "precon").length;
   const total = precons + decks.filter((deck) => deck.source === "curated").length;
   const archetypeCount = archetypes(decks).length;
+  const showcase = decks.filter((deck) => deck.showcase).length;
   return html`<div class="tad-category-grid">
+    ${
+      showcase
+        ? html`<button
+            class="tad-category-card tad-category-card-showcase"
+            data-tad-action="goto-showcase"
+            @click=${() => actions.navigate({ view: "showcase-decks" })}
+          >
+            <div class="tad-cat-title">Showcase Decks</div>
+            <div class="tad-cat-desc">
+              Lists worth studying: tournament winners and combo references, charted like any other
+              deck.
+            </div>
+            <div class="tad-cat-count">${countText(showcase)}</div>
+          </button>`
+        : ""
+    }
     <button
       class="tad-category-card"
       data-tad-action="goto-archetype-list"
@@ -65,7 +82,7 @@ function home(decks: readonly SampleDeck[], actions: Actions): TemplateResult {
 function deckButton(deck: SampleDeck, actions: Actions, hideArchetype = false, blend = false) {
   const label = blend
     ? `Primary: ${deck.archetype} · ${deck.style}`
-    : `${hideArchetype ? "" : deck.archetype + " · "}${deck.style}${deck.source === "precon" ? " · " + deck.setName : " · curated example"}`;
+    : `${hideArchetype ? "" : deck.archetype + " · "}${deck.style}${deck.source === "precon" ? " · " + deck.setName : deck.showcase ? " · showcase" : " · curated example"}`;
   return html`<button
     class=${blend ? "tad-option tad-option-blend" : "tad-option"}
     data-tad-action="load"
@@ -203,6 +220,11 @@ function screen(
         }`,
       };
     }
+    case "showcase-decks":
+      return {
+        crumb: "Showcase",
+        body: decksAt(decks, location).map((deck) => deckButton(deck, actions)),
+      };
     case "style-decks":
     case "set-decks":
       return {
