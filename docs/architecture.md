@@ -406,7 +406,8 @@ battle. `tiers.ts`, `draw.ts`, `dice.ts` and `state.ts` are pure (an injectable 
 per tab in `sessionStorage`). `index.ts` renders only the launch button; `maelstrom-screen.ts`/`view.ts` and the Boon
 catalogue (`src/data/maelstrom-boons.ts`) are a lazy chunk. `src/app/maelstrom.ts` supplies the battle and the
 charted decks from `src/app/battle.ts`, whose `onBattleChange()` re-renders the button into the Comparison
-shell's `#maelstromLaunchArea`. No Firestore, no engine changes. `boon-frames.css` draws a distinct frame and entrance per tier
+shell's `#maelstromLaunchArea`. A Sample a Gathering table (`showPodResults(decks, { sample: true })`,
+`isSampleBattle()`) offers it too, with the battle key `sample` (`100`). No Firestore, no engine changes. `boon-frames.css` draws a distinct frame and entrance per tier
 (verdant, gilded, storm; `068`), still under `prefers-reduced-motion`.
 `turn-tracker.ts`/`.css` (`070`) show the game turn (`gameTurn()`, up by one once every player still in has
 ended their turn) and a pip per player (`turnProgress()`). A Boon is dealt straight into the `turn` phase (the

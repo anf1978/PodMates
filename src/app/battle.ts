@@ -8,6 +8,8 @@ import { renderMatchLog } from "../features/chronicles";
 let context: ChronicleBattle | null = null;
 let decks: ComparisonDeck[] | null = null;
 let view: ComparisonView | null = null;
+/** The compared decks are a Sample a Gathering table (no Gathering behind them). */
+let sample = false;
 const listeners: (() => void)[] = [];
 
 /** Runs after the battle context or the compared decks change (Mana Maelstrom's launch button). */
@@ -27,6 +29,7 @@ export function setBattleContext(value: ChronicleBattle | null): void {
 export const podDecks = (): ComparisonDeck[] | null => decks;
 export function clearPodDecks(): void {
   decks = null;
+  sample = false;
   changed();
 }
 
@@ -35,11 +38,19 @@ export function provideComparisonView(value: ComparisonView): void {
   view = value;
 }
 
-/** Shows decks in the Pod Comparison, strongest first, and refreshes the journal under it. */
-export function showPodResults(results: ComparisonDeck[]): { avgSpark: number; spread: number } {
+/** True while the Pod Comparison shows a Sample a Gathering table. */
+export const isSampleBattle = (): boolean => sample;
+
+/** Shows decks in the Pod Comparison, strongest first, and refreshes the journal under it.
+ * `options.sample` marks a Sample a Gathering table (Mana Maelstrom offers itself for it). */
+export function showPodResults(
+  results: ComparisonDeck[],
+  options: { sample?: boolean } = {},
+): { avgSpark: number; spread: number } {
   if (!view) throw new Error("Pod Comparison is not mounted.");
   results.sort((a, b) => b.commandSpark - a.commandSpark);
   decks = results;
+  sample = !!options.sample;
   const summary = view.show(decks);
   renderMatchLog();
   changed();

@@ -35,6 +35,9 @@ test("the sample entry point cancels a closed loading dialog and hands off six d
   await expect(page.locator("body")).toHaveAttribute("data-sample-decks", "6");
   expect(await withModules(page, { battle: BATTLE }, "return battle.battleContext();")).toBeNull();
   await expect(page.locator("#battleControlsArea")).toBeEmpty();
+  // A sample table offers Mana Maelstrom (100).
+  expect(await withModules(page, { battle: BATTLE }, "return battle.isSampleBattle();")).toBe(true);
+  await expect(page.locator("#maelstromLaunchBtn")).toBeAttached();
   await expect(page.getByRole("button", { name: "Log Battle", exact: true })).toHaveCount(0);
 });
 

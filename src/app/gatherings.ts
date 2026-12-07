@@ -24,7 +24,8 @@ configureGatherings({
   results: (decks, context) => {
     setBattleContext(context);
     if (!context) setMode("pod");
-    showPodResults(decks as ComparisonDeck[]);
+    // No context: the decks are a Sample a Gathering table.
+    showPodResults(decks as ComparisonDeck[], { sample: !context });
     renderBattleControls();
     if (context) startResultsPolling();
   },
