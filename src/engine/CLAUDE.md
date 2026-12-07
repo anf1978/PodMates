@@ -98,7 +98,8 @@ reasoning and effect counts are there). Changing any of them is an `/engine-chan
   higher. Two-card infinite value loops (`agg.infiniteLoopTwoCard`) set only that Bracket 3 floor: they are never
   scored, listed or used for Bracket 4. Combos of 3+ pieces set no floor. When the deck also holds an enter or death
   damage/drain payoff, `combo-payoffs.ts` adds a scored three-card "loop + payoff" win line (085), at most one per loop;
-  an infinite-mana line plus a repeatable mana-only damage/drain ability gets a win line from `combo-mana-sinks.ts` (090).
+  an infinite-mana line plus a repeatable mana-only damage/drain ability gets a win line from `combo-mana-sinks.ts` (090);
+  a mana-only "target player draws" (Kenrith: opponents deck out) or Walking Ballista-style counters count as sinks (094).
 - **Bracket 5 is never assigned.** "Could function at a cEDH level" (`cedhCapable`) is a separate note (Rev. 3.5).
 - **Banned cards are left out of scoring** but still listed; the commander is not treated as a drawable library card
   (Rev. 3.2).

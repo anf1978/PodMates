@@ -59,11 +59,10 @@ decks leave Try a Deck and the fixtures and snapshots return to their earlier st
 
 ## Follow-ups
 
-- Both decks show where combo detection falls short:
-  - Infinite mana is only paired with damage or drain abilities (`090`), so Kinnan's and Kenrith's own
-    mana-to-cards or mana-to-creatures abilities are not counted as wins.
-  - Curated pairs that swap one card (Kiki-Jiki with Pestermite or with Deceiver Exarch) are still listed as
-    separate lines.
+- Both decks showed where combo detection fell short. `094` makes Kenrith's "{3}{U}: Target player draws a
+  card" and Walking Ballista mana sinks; `095` folds pairs that swap one card (Kiki-Jiki with Pestermite or
+  with Deceiver Exarch) into one line. Kinnan's own ability costs {5}{G}{U}, which the colorless mana from Kinnan
+  and Basalt Monolith cannot pay, so that line rightly stays a warp.
 
 ## Related
 

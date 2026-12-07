@@ -304981,6 +304981,60 @@ exports[`embedded sample decks > showcase-kenrith-combo-reference 1`] = `
         "source": "spellbook",
         "totalCastCost": 5,
         "winsAlone": false
+      },
+      {
+        "bracketRelevant": true,
+        "cards": [
+          "Isochron Scepter",
+          "Dramatic Reversal",
+          "Kenrith, the Returned King / Walking Ballista"
+        ],
+        "commanderPiece": true,
+        "infinite": true,
+        "matchedNames": [
+          "Isochron Scepter",
+          "Dramatic Reversal",
+          "Kenrith, the Returned King"
+        ],
+        "outcome": "infinite damage or a deck-out win from a mana sink",
+        "pieceCosts": [
+          2,
+          2,
+          5
+        ],
+        "pieceCount": 3,
+        "redundancy": 1,
+        "reliability": 2.63,
+        "source": "payoff",
+        "totalCastCost": 9,
+        "winsAlone": true
+      },
+      {
+        "bracketRelevant": true,
+        "cards": [
+          "Deadeye Navigator",
+          "Peregrine Drake / Great Whale / Palinchron",
+          "Kenrith, the Returned King / Walking Ballista"
+        ],
+        "commanderPiece": true,
+        "infinite": true,
+        "matchedNames": [
+          "Deadeye Navigator",
+          "Peregrine Drake",
+          "Kenrith, the Returned King"
+        ],
+        "outcome": "infinite damage or a deck-out win from a mana sink",
+        "pieceCosts": [
+          6,
+          5,
+          5
+        ],
+        "pieceCount": 3,
+        "redundancy": 3,
+        "reliability": 2.7800000000000002,
+        "source": "payoff",
+        "totalCastCost": 16,
+        "winsAlone": true
       }
     ],
     "detectedCombos": [
@@ -305001,7 +305055,9 @@ exports[`embedded sample decks > showcase-kenrith-combo-reference 1`] = `
       "Niv-Mizzet, Parun + Curiosity (Near-infinite damage)",
       "Chain of Smog + Witherbloom Apprentice (Infinite lifeloss)",
       "Triskelion + Heliod, Sun-Crowned (Infinite damage)",
-      "Freed from the Real + Bloom Tender (Infinite mana of colors among permanents you control)"
+      "Freed from the Real + Bloom Tender (Infinite mana of colors among permanents you control)",
+      "Isochron Scepter + Dramatic Reversal + Kenrith, the Returned King / Walking Ballista (infinite damage or a deck-out win from a mana sink)",
+      "Deadeye Navigator + Peregrine Drake / Great Whale / Palinchron + Kenrith, the Returned King / Walking Ballista (infinite damage or a deck-out win from a mana sink)"
     ],
     "detectedLocks": [],
     "detectedSynergies": [],

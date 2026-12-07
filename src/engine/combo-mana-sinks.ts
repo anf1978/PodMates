@@ -2,6 +2,9 @@
 // deck also holds a repeatable, mana-only ability that deals damage or drains life (Kumano, Vindictive
 // Warden, Niv-Mizzet Dracogenius). Spellbook lists those as template combos, which the snapshot leaves
 // out, so this step reads the deck's own rules text, as combo-payoffs.ts does for creature loops.
+// 094 adds two more sinks: a mana-only "target player draws a card" (Kenrith), which decks out every
+// opponent, and a mana-only +1/+1 counter on a creature that removes its counters to deal damage
+// (Walking Ballista).
 import type { CardRecord } from "../cards/tuple.ts";
 import { comboDisplayWin, comboKind } from "./combo-outcomes.ts";
 import { describeCombo } from "./combos.ts";
@@ -17,6 +20,16 @@ const HIT_RE =
   /deals? (?:\d+|x) damage to (?:any target|each opponent|target (?:player|opponent))|(?:each opponent|target (?:player|opponent)) loses (?:\d+|x) life/i;
 const LIMITED_RE =
   /activate (?:only|no more)|sacrifice this|next time|flip a coin|when its power|exile this/i;
+// An opponent draws: repeated without end, they draw from an empty library and lose (094).
+const OPPONENT_DRAWS_RE =
+  /^(?:target (?:player|opponent)|each opponent) draws? (?:a card|\d+ cards|x cards)\.?$/i;
+// Walking Ballista: mana buys +1/+1 counters, which another ability turns into damage (094).
+const COUNTER_ON_SELF_RE = /^put a \+1\/\+1 counter on (?:this creature|it|~)\.?$/i;
+const COUNTER_TO_DAMAGE_RE =
+  /^remove a \+1\/\+1 counter from (?:this creature|it): (?:it|this creature) deals \d+ damage to (?:any target|each opponent|target (?:player|opponent))/im;
+
+/** What an infinite amount of mana does through a sink. */
+export type ManaSinkKind = "damage" | "deckout";
 
 /** The colours an infinite-mana line can pay with: "" = colorless only, null = any colour. */
 function manaColours(outcome: string): string | null {
@@ -27,23 +40,46 @@ function manaColours(outcome: string): string | null {
   return null;
 }
 
-/** The mana-only activated ability of `card` that turns mana into damage or life loss and that
- * `colours` can pay for, or null. */
-export function manaSinkCost(card: Pick<CardRecord, "o">, colours: string | null): string | null {
-  for (const m of String(card.o || "").matchAll(ACTIVATED_RE)) {
+/** The mana-only activated ability of `card` that turns mana into a win (damage, drain, an opponent
+ * drawing from an empty library, or counters that deal damage) and that `colours` can pay for. */
+export function manaSink(
+  card: Pick<CardRecord, "o">,
+  colours: string | null,
+): { cost: string; kind: ManaSinkKind } | null {
+  const text = String(card.o || "");
+  const counterDamage = COUNTER_TO_DAMAGE_RE.test(text);
+  for (const m of text.matchAll(ACTIVATED_RE)) {
     const cost = m[1]!,
       effect = m[2]!;
-    if (!HIT_RE.test(effect) || LIMITED_RE.test(effect)) continue;
+    if (LIMITED_RE.test(effect)) continue;
+    const kind: ManaSinkKind | null =
+      HIT_RE.test(effect) || (counterDamage && COUNTER_ON_SELF_RE.test(effect.trim()))
+        ? "damage"
+        : OPPONENT_DRAWS_RE.test(effect.trim())
+          ? "deckout"
+          : null;
+    if (!kind) continue;
     const pips = (cost.match(/\{[WUBRGP/]+\}/g) || []).join("");
     if (
       colours !== null &&
       /[WUBRG]/.test(pips.replace(new RegExp(`[${colours || "-"}]`, "g"), ""))
     )
       continue; // needs a colour the loop cannot make
-    return cost;
+    return { cost, kind };
   }
   return null;
 }
+
+/** The cost of `card`'s mana sink (see `manaSink`), or null. */
+export function manaSinkCost(card: Pick<CardRecord, "o">, colours: string | null): string | null {
+  return manaSink(card, colours)?.cost ?? null;
+}
+
+const SINK_OUTCOME: Record<ManaSinkKind | "both", string> = {
+  damage: "infinite damage from a mana sink",
+  deckout: "deck-out win: each opponent draws from an empty library",
+  both: "infinite damage or a deck-out win from a mana sink",
+};
 
 /** Adds a winning line for an infinite-mana line whose mana sink is already in the deck. */
 export function detectManaSinks(
@@ -70,15 +106,20 @@ export function detectManaSinks(
     if (used.some((u) => u.some((n) => line.matchedNames.includes(n)))) continue;
     const colours = manaColours(line.outcome || "");
     const pieces = new Set(line.cards.flatMap((slot) => slot.split(" / ")));
-    const sinks = [...namesInDeck]
-      .filter((n) => !pieces.has(n))
-      .filter((n) => {
-        const card = nameToCard.get(n);
-        return !!card && manaSinkCost(card, colours) !== null;
-      })
-      .sort();
-    if (!sinks.length) continue;
-    const outcome = "infinite damage from a mana sink";
+    const kinds = new Map<string, ManaSinkKind>();
+    for (const n of namesInDeck) {
+      const card = nameToCard.get(n);
+      const sink = !pieces.has(n) && card ? manaSink(card, colours) : null;
+      if (sink) kinds.set(n, sink.kind);
+    }
+    if (!kinds.size) continue;
+    // Every sink in one slot, the commander first (it is always there), then by name.
+    const sinks = [...kinds.keys()].sort(
+      (a, b) => Number(commanders.includes(b)) - Number(commanders.includes(a)) || (a < b ? -1 : 1),
+    );
+    const found = new Set(kinds.values());
+    const outcome =
+      found.size > 1 ? SINK_OUTCOME.both : SINK_OUTCOME[[...found][0] as ManaSinkKind];
     const slots = [...line.cards.map((slot) => slot.split(" / ")), sinks];
     const matchedNames = [...line.matchedNames, sinks[0] as string];
     const pieceCosts = matchedNames.map((n) => (nameToCard.get(n) || { m: 0 }).m || 0);
