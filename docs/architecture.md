@@ -177,7 +177,8 @@ is half a path, a plan's credit rises on a slope up to its card count, and combo
 non-commander card are one group (076). `combo-payoffs.ts` adds a scored three-card line when an infinite
 creature loop (Spellbook two-card loops, detected lines and the curated `CREATURE_LOOPS`, e.g. Kiki-Jiki + Felidar
 Guardian) meets a "whenever a creature enters / dies" damage or drain payoff in the same deck (085). A Spellbook line that
-swaps one card of a chosen line is kept as that slot's backup and credited in reliability (088). `combo-mana-sinks.ts`
+swaps one card of a chosen line is kept as that slot's backup and credited in reliability (088), and `combo-fold.ts` folds
+any line whose slots all pair with a stronger line's (curated or Spellbook, same result) into it: one plan, one line (092). `combo-mana-sinks.ts`
 adds a win line when an infinite-mana line meets a repeatable mana-only damage or drain ability in the deck (090). ESLint keeps the engine pure: no page globals, no module-level `let`.
 
 ### Cards (`src/cards`)

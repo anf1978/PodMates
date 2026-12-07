@@ -57,7 +57,7 @@ branch without a terminal. Details: `docs/deploy.md`.
   the card data and its loading bar and mounts the deck form and mode tabs; one module per feature supplies that
   feature's ports. `battle.ts` (current battle + compared decks), `mode.ts` (Deck Chart / MyPods tabs),
   `active-pod.ts` and `analysis.ts` are the shared cross-feature pieces. Import order is behaviour (listener order).
-- `src/engine/` — pure scoring/analysis (`combo-payoffs.ts` and `combo-mana-sinks.ts` turn an infinite creature loop or infinite mana plus a payoff in the deck into a win line). No DOM, network or globals. Read [src/engine/CLAUDE.md](src/engine/CLAUDE.md).
+- `src/engine/` — pure scoring/analysis (`combo-payoffs.ts` and `combo-mana-sinks.ts` turn an infinite creature loop or infinite mana plus a payoff in the deck into a win line; `combo-fold.ts` folds variants of one combo into one line). No DOM, network or globals. Read [src/engine/CLAUDE.md](src/engine/CLAUDE.md).
   `opening-hand/` simulates 1,000 seeded opening hands and first turns per deck (Speed and Consistency use it);
   `matchup/` plays two decks against each other for Matchup Lab.
 - `src/shared/` — code run by **both** the app and the pipelines: PriceScry name key/shard hash/day numbers/

@@ -224901,36 +224901,10 @@ exports[`embedded sample decks > cmd2025-everyonesinvited 1`] = `
         "source": "spellbook",
         "totalCastCost": 4,
         "winsAlone": false
-      },
-      {
-        "bracketRelevant": false,
-        "cards": [
-          "Arcane Adaptation / Rukarumel, Biologist",
-          "Realmbreaker, the Invasion Tree"
-        ],
-        "comboClass": "warp",
-        "commanderPiece": false,
-        "infinite": false,
-        "matchedNames": [
-          "Arcane Adaptation",
-          "Realmbreaker, the Invasion Tree"
-        ],
-        "outcome": "Put all creature cards from your library onto the battlefield",
-        "pieceCosts": [
-          3,
-          3
-        ],
-        "pieceCount": 2,
-        "redundancy": 1,
-        "reliability": 0.77,
-        "source": "spellbook",
-        "totalCastCost": 6,
-        "winsAlone": false
       }
     ],
     "detectedCombos": [
-      "Maskwood Nexus / Arcane Adaptation / Rukarumel, Biologist + The World Tree / Realmbreaker, the Invasion Tree (Put all creature cards from your library onto the battlefield)",
-      "Arcane Adaptation / Rukarumel, Biologist + Realmbreaker, the Invasion Tree (Put all creature cards from your library onto the battlefield)"
+      "Maskwood Nexus / Arcane Adaptation / Rukarumel, Biologist + The World Tree / Realmbreaker, the Invasion Tree (Put all creature cards from your library onto the battlefield)"
     ],
     "detectedLocks": [],
     "detectedSynergies": [],
@@ -225632,9 +225606,9 @@ exports[`embedded sample decks > cmd2025-everyonesinvited 1`] = `
   "axes": {
     "consistency": 3.4,
     "disruption": 3.9,
-    "powerLevel": 4,
+    "powerLevel": 3.3,
     "speed": 4.5,
-    "versatility": 5.3
+    "versatility": 5
   },
   "commanders": [
     "Morophon, the Boundless"

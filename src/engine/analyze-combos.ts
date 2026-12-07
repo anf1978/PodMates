@@ -3,6 +3,7 @@ import type { CardRecord } from "../cards/tuple.ts";
 import { comboDisplayWin } from "./combo-outcomes.ts";
 import { detectLoopPayoffs } from "./combo-payoffs.ts";
 import { detectManaSinks } from "./combo-mana-sinks.ts";
+import { foldSamePlanLines } from "./combo-fold.ts";
 import {
   SPELLBOOK_MAX_COMBOS,
   comboNearMisses,
@@ -191,6 +192,9 @@ export function detectDeckCombos(ctx: EngineContext, agg: DeckAnalysis, deck: Co
       });
     });
   }
+
+  // The same combo reached with different pieces is one line listing every option (092).
+  foldSamePlanLines(agg, commanders);
 
   // Infinite creature loops (Kiki-Jiki + Felidar Guardian) plus a "whenever a creature enters / dies"
   // payoff already in the deck: the three-card line that actually wins.
