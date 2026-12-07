@@ -1,7 +1,7 @@
 // One plan, one line (change 092): the same combo reached with different pieces is folded into
-// the strongest line, which lists every option slot by slot.
+// the strongest line, which lists every option slot by slot. Change 095 folds pairs that swap one card.
 import { describe, expect, it } from "vitest";
-import { alignSlots } from "../../src/engine/combo-fold.ts";
+import { alignSlots, foldMap } from "../../src/engine/combo-fold.ts";
 import { createHarness } from "./harness.ts";
 
 const harness = createHarness();
@@ -57,5 +57,49 @@ describe("Sensei's Divining Top lines", () => {
     expect(lines.map((d) => d.cards)).toEqual([
       ["Sensei's Divining Top", "Foundry Inspector", "Mystic Forge"],
     ]);
+  });
+});
+
+describe("lines that swap one card (095)", () => {
+  const line = (names: string[], cards = names) =>
+    ({ cards, matchedNames: names }) as Parameters<typeof foldMap>[0];
+  it("adds the swapped card to the slot of the piece it replaces", () => {
+    expect(foldMap(line(["Kiki", "Exarch"]), line(["Kiki", "Pestermite"]))).toEqual([0, 1]);
+    expect(foldMap(line(["Exarch", "Kiki"]), line(["Kiki", "Pestermite"]))).toEqual([1, 0]);
+  });
+  it("needs every other piece kept", () => {
+    expect(foldMap(line(["A", "B", "C"]), line(["A", "X", "Y"]))).toBeNull();
+    expect(foldMap(line(["A", "B"]), line(["A", "B", "C"]))).toBeNull();
+  });
+  const kenrith = (cards: string[]) =>
+    harness.analyzeSample({
+      key: "test",
+      commander: "Kenrith, the Returned King",
+      decklist: ["1 Kenrith, the Returned King", ...cards.map((n) => "1 " + n), "30 Island"].join(
+        "\n",
+      ),
+    }).analysis.detectedComboDetails;
+  it("lists Kiki-Jiki with each untapper as one line, and keeps unrelated finishers apart", () => {
+    const lines = kenrith([
+      "Kiki-Jiki, Mirror Breaker",
+      "Deceiver Exarch",
+      "Pestermite",
+      "Heliod, Sun-Crowned",
+      "Walking Ballista",
+      "Triskelion",
+      "Mikaeus, the Unhallowed",
+    ]);
+    const kiki = lines.filter((d) => d.matchedNames.includes("Kiki-Jiki, Mirror Breaker"));
+    const combat = kiki.filter((d) => d.outcome === "infinite combat");
+    expect(combat).toHaveLength(1);
+    expect(combat[0]!.cards.join(" + ")).toMatch(
+      /Deceiver Exarch \/ Pestermite|Pestermite \/ Deceiver Exarch/,
+    );
+    const heliod = lines.filter((d) => d.matchedNames.includes("Heliod, Sun-Crowned"));
+    expect(heliod).toHaveLength(1);
+    expect(heliod[0]!.cards.join(" + ")).toMatch(/Walking Ballista \/ Triskelion/);
+    expect(lines.some((d) => d.matchedNames.join() === "Mikaeus, the Unhallowed,Triskelion")).toBe(
+      true,
+    );
   });
 });

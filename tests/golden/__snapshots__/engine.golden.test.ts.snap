@@ -7592,7 +7592,7 @@ exports[`embedded sample decks > cmd2013-eternalbargain 1`] = `
       {
         "bracketRelevant": true,
         "cards": [
-          "Sanguine Bond",
+          "Sanguine Bond / Vizkopa Guildmage",
           "Serra Avatar",
           "Disciple of Griselbrand"
         ],
@@ -7611,44 +7611,15 @@ exports[`embedded sample decks > cmd2013-eternalbargain 1`] = `
           2
         ],
         "pieceCount": 3,
-        "redundancy": 0,
-        "reliability": 1.46,
+        "redundancy": 1,
+        "reliability": 1.6099999999999999,
         "source": "spellbook",
         "totalCastCost": 14,
-        "winsAlone": true
-      },
-      {
-        "bracketRelevant": true,
-        "cards": [
-          "Vizkopa Guildmage",
-          "Serra Avatar",
-          "Disciple of Griselbrand"
-        ],
-        "comboClass": "win",
-        "commanderPiece": false,
-        "infinite": true,
-        "matchedNames": [
-          "Vizkopa Guildmage",
-          "Serra Avatar",
-          "Disciple of Griselbrand"
-        ],
-        "outcome": "Near-infinite lifeloss",
-        "pieceCosts": [
-          2,
-          7,
-          2
-        ],
-        "pieceCount": 3,
-        "redundancy": 0,
-        "reliability": 1.46,
-        "source": "spellbook",
-        "totalCastCost": 11,
         "winsAlone": true
       }
     ],
     "detectedCombos": [
-      "Sanguine Bond + Serra Avatar + Disciple of Griselbrand (Near-infinite lifeloss for target opponent)",
-      "Vizkopa Guildmage + Serra Avatar + Disciple of Griselbrand (Near-infinite lifeloss)"
+      "Sanguine Bond / Vizkopa Guildmage + Serra Avatar + Disciple of Griselbrand (Near-infinite lifeloss for target opponent)"
     ],
     "detectedLocks": [],
     "detectedSynergies": [
@@ -8727,9 +8698,9 @@ exports[`embedded sample decks > cmd2013-eternalbargain 1`] = `
   "axes": {
     "consistency": 3.5,
     "disruption": 6.3,
-    "powerLevel": 4.8,
+    "powerLevel": 3.6,
     "speed": 3.4,
-    "versatility": 5.3
+    "versatility": 5.4
   },
   "commanders": [
     "Oloro, Ageless Ascetic"
@@ -304564,7 +304535,7 @@ exports[`embedded sample decks > showcase-kenrith-combo-reference 1`] = `
         "bracketRelevant": true,
         "cards": [
           "Thassa's Oracle",
-          "Demonic Consultation"
+          "Demonic Consultation / Tainted Pact"
         ],
         "commanderPiece": false,
         "infinite": true,
@@ -304578,32 +304549,9 @@ exports[`embedded sample decks > showcase-kenrith-combo-reference 1`] = `
           1
         ],
         "pieceCount": 2,
-        "redundancy": 0,
-        "reliability": 1.98,
+        "redundancy": 1,
+        "reliability": 2.13,
         "totalCastCost": 3,
-        "winsAlone": true
-      },
-      {
-        "bracketRelevant": true,
-        "cards": [
-          "Thassa's Oracle",
-          "Tainted Pact"
-        ],
-        "commanderPiece": false,
-        "infinite": true,
-        "matchedNames": [
-          "Thassa's Oracle",
-          "Tainted Pact"
-        ],
-        "outcome": "deck-out win",
-        "pieceCosts": [
-          2,
-          2
-        ],
-        "pieceCount": 2,
-        "redundancy": 0,
-        "reliability": 1.98,
-        "totalCastCost": 4,
         "winsAlone": true
       },
       {
@@ -304633,7 +304581,7 @@ exports[`embedded sample decks > showcase-kenrith-combo-reference 1`] = `
         "bracketRelevant": true,
         "cards": [
           "Kiki-Jiki, Mirror Breaker",
-          "Zealous Conscripts"
+          "Zealous Conscripts / Deceiver Exarch / Pestermite"
         ],
         "commanderPiece": false,
         "infinite": true,
@@ -304647,62 +304595,16 @@ exports[`embedded sample decks > showcase-kenrith-combo-reference 1`] = `
           5
         ],
         "pieceCount": 2,
-        "redundancy": 0,
-        "reliability": 1.98,
+        "redundancy": 2,
+        "reliability": 2.28,
         "totalCastCost": 10,
         "winsAlone": false
       },
       {
         "bracketRelevant": true,
         "cards": [
-          "Kiki-Jiki, Mirror Breaker",
-          "Pestermite"
-        ],
-        "commanderPiece": false,
-        "infinite": true,
-        "matchedNames": [
-          "Kiki-Jiki, Mirror Breaker",
-          "Pestermite"
-        ],
-        "outcome": "infinite combat",
-        "pieceCosts": [
-          5,
-          3
-        ],
-        "pieceCount": 2,
-        "redundancy": 0,
-        "reliability": 1.98,
-        "totalCastCost": 8,
-        "winsAlone": false
-      },
-      {
-        "bracketRelevant": true,
-        "cards": [
-          "Kiki-Jiki, Mirror Breaker",
-          "Deceiver Exarch"
-        ],
-        "commanderPiece": false,
-        "infinite": true,
-        "matchedNames": [
-          "Kiki-Jiki, Mirror Breaker",
-          "Deceiver Exarch"
-        ],
-        "outcome": "infinite combat",
-        "pieceCosts": [
-          5,
-          3
-        ],
-        "pieceCount": 2,
-        "redundancy": 0,
-        "reliability": 1.98,
-        "totalCastCost": 8,
-        "winsAlone": false
-      },
-      {
-        "bracketRelevant": true,
-        "cards": [
           "Splinter Twin",
-          "Deceiver Exarch"
+          "Deceiver Exarch / Pestermite"
         ],
         "commanderPiece": false,
         "infinite": true,
@@ -304716,31 +304618,8 @@ exports[`embedded sample decks > showcase-kenrith-combo-reference 1`] = `
           3
         ],
         "pieceCount": 2,
-        "redundancy": 0,
-        "reliability": 1.98,
-        "totalCastCost": 7,
-        "winsAlone": false
-      },
-      {
-        "bracketRelevant": true,
-        "cards": [
-          "Splinter Twin",
-          "Pestermite"
-        ],
-        "commanderPiece": false,
-        "infinite": true,
-        "matchedNames": [
-          "Splinter Twin",
-          "Pestermite"
-        ],
-        "outcome": "infinite combat",
-        "pieceCosts": [
-          4,
-          3
-        ],
-        "pieceCount": 2,
-        "redundancy": 0,
-        "reliability": 1.98,
+        "redundancy": 1,
+        "reliability": 2.13,
         "totalCastCost": 7,
         "winsAlone": false
       },
@@ -304748,7 +304627,7 @@ exports[`embedded sample decks > showcase-kenrith-combo-reference 1`] = `
         "bracketRelevant": true,
         "cards": [
           "Heliod, Sun-Crowned",
-          "Walking Ballista"
+          "Walking Ballista / Triskelion"
         ],
         "commanderPiece": false,
         "infinite": true,
@@ -304762,8 +304641,8 @@ exports[`embedded sample decks > showcase-kenrith-combo-reference 1`] = `
           0
         ],
         "pieceCount": 2,
-        "redundancy": 0,
-        "reliability": 1.98,
+        "redundancy": 1,
+        "reliability": 2.13,
         "totalCastCost": 3,
         "winsAlone": true
       },
@@ -304935,31 +304814,6 @@ exports[`embedded sample decks > showcase-kenrith-combo-reference 1`] = `
       {
         "bracketRelevant": true,
         "cards": [
-          "Triskelion",
-          "Heliod, Sun-Crowned"
-        ],
-        "comboClass": "win",
-        "commanderPiece": false,
-        "infinite": true,
-        "matchedNames": [
-          "Triskelion",
-          "Heliod, Sun-Crowned"
-        ],
-        "outcome": "Infinite damage",
-        "pieceCosts": [
-          6,
-          3
-        ],
-        "pieceCount": 2,
-        "redundancy": 0,
-        "reliability": 1.98,
-        "source": "spellbook",
-        "totalCastCost": 9,
-        "winsAlone": true
-      },
-      {
-        "bracketRelevant": true,
-        "cards": [
           "Freed from the Real",
           "Bloom Tender"
         ],
@@ -305038,15 +304892,11 @@ exports[`embedded sample decks > showcase-kenrith-combo-reference 1`] = `
       }
     ],
     "detectedCombos": [
-      "Thassa's Oracle + Demonic Consultation (deck-out win)",
-      "Thassa's Oracle + Tainted Pact (deck-out win)",
+      "Thassa's Oracle + Demonic Consultation / Tainted Pact (deck-out win)",
       "Isochron Scepter + Dramatic Reversal (infinite mana)",
-      "Kiki-Jiki, Mirror Breaker + Zealous Conscripts (infinite combat)",
-      "Kiki-Jiki, Mirror Breaker + Pestermite (infinite combat)",
-      "Kiki-Jiki, Mirror Breaker + Deceiver Exarch (infinite combat)",
-      "Splinter Twin + Deceiver Exarch (infinite combat via untap-creature combo)",
-      "Splinter Twin + Pestermite (infinite combat)",
-      "Heliod, Sun-Crowned + Walking Ballista (infinite damage)",
+      "Kiki-Jiki, Mirror Breaker + Zealous Conscripts / Deceiver Exarch / Pestermite (infinite combat)",
+      "Splinter Twin + Deceiver Exarch / Pestermite (infinite combat via untap-creature combo)",
+      "Heliod, Sun-Crowned + Walking Ballista / Triskelion (infinite damage)",
       "Deadeye Navigator + Peregrine Drake / Great Whale / Palinchron (infinite mana)",
       "Sanguine Bond + Exquisite Blood (infinite life drain)",
       "Mikaeus, the Unhallowed + Triskelion (infinite damage)",
@@ -305054,7 +304904,6 @@ exports[`embedded sample decks > showcase-kenrith-combo-reference 1`] = `
       "Kiki-Jiki, Mirror Breaker / Splinter Twin + Pestermite / Deceiver Exarch (infinite tokens)",
       "Niv-Mizzet, Parun + Curiosity (Near-infinite damage)",
       "Chain of Smog + Witherbloom Apprentice (Infinite lifeloss)",
-      "Triskelion + Heliod, Sun-Crowned (Infinite damage)",
       "Freed from the Real + Bloom Tender (Infinite mana of colors among permanents you control)",
       "Isochron Scepter + Dramatic Reversal + Kenrith, the Returned King / Walking Ballista (infinite damage or a deck-out win from a mana sink)",
       "Deadeye Navigator + Peregrine Drake / Great Whale / Palinchron + Kenrith, the Returned King / Walking Ballista (infinite damage or a deck-out win from a mana sink)"
