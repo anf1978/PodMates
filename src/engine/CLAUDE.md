@@ -114,7 +114,9 @@ reasoning and effect counts are there). Changing any of them is an `/engine-chan
   a fill-in piece counts only when distinct deck cards fill every piece (never a named card of the same combo);
   pieces the pipeline could not resolve are left out with their combos, never guessed (097). An infinite-mana line
   that no mana sink in the deck turns into a win is `stranded` and counts for half its reliability
-  (`STRANDED_MANA_FACTOR`, 098; owner: "with no way to really use a combo, it shouldn't add so much").
+  (`STRANDED_MANA_FACTOR`, 098; owner: "with no way to really use a combo, it shouldn't add so much"). A
+  Spellbook line's setup needs ("You have a way to gain life") are met by the deck's other cards
+  (`SETUP_NEEDS`, `src/data/setup-needs.ts`); a checked need nothing meets halves the line (099).
 - **Default impact cards** add 0.25 Power each, capped at 2.0 (`IMPACT_PTS_PER_CARD`, `IMPACT_PTS_CAP`). The list
   is fitted by `pipelines/reference-corpus/impact-cards.mjs` from the stored reference decks and pinned by its
   test (058). No soft

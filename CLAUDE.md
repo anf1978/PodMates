@@ -58,7 +58,7 @@ branch without a terminal. **Spellbook Snapshot Build** (manual) rebuilds the Co
   the card data and its loading bar and mounts the deck form and mode tabs; one module per feature supplies that
   feature's ports. `battle.ts` (current battle + compared decks), `mode.ts` (Deck Chart / MyPods tabs),
   `active-pod.ts` and `analysis.ts` are the shared cross-feature pieces. Import order is behaviour (listener order).
-- `src/engine/` — pure scoring/analysis (`combo-payoffs.ts` and `combo-mana-sinks.ts` turn an infinite creature loop or infinite mana plus a payoff in the deck into a win line; `combo-fold.ts` folds variants of one combo into one line; `combos.ts` fills Spellbook "fill-in" pieces such as "any Persist creature" with the deck's cards, 097). No DOM, network or globals. Read [src/engine/CLAUDE.md](src/engine/CLAUDE.md).
+- `src/engine/` — pure scoring/analysis (`combo-payoffs.ts` and `combo-mana-sinks.ts` turn an infinite creature loop or infinite mana plus a payoff in the deck into a win line; `combo-fold.ts` folds variants of one combo into one line; `combos.ts` fills Spellbook "fill-in" pieces such as "any Persist creature" with the deck's cards, 097; `combo-setup-needs.ts` checks "You have a way to gain life" needs, 099). No DOM, network or globals. Read [src/engine/CLAUDE.md](src/engine/CLAUDE.md).
   `opening-hand/` simulates 1,000 seeded opening hands and first turns per deck (Speed and Consistency use it);
   `matchup/` plays two decks against each other for Matchup Lab.
 - `src/shared/` — code run by **both** the app and the pipelines: PriceScry name key/shard hash/day numbers/
@@ -211,7 +211,7 @@ p, r, pm, rt, pw, tg, x, ly, ob, bt`), matching `build-card-db.mjs`. Use its acc
   `vite.config.js`'s stylesheet loop.
 - Close overlays with `closeTryADeckModal()` / `closeModal(el)`, not `el.remove()`; set width via
   `modalStyle`, not `style.cssText`.
-- **The code budget** is 800,000 gzip bytes (756,728 used after `097`; ADR 0009, `docs/deploy.md`). When a change
+- **The code budget** is 800,000 gzip bytes (758,373 used after `099`; ADR 0009, `docs/deploy.md`). When a change
   leaves less than about 10 KB, tell the human how much headroom is left and that further work will need trimming
   (for example shared CSS, or lighter effects) or an agreed higher limit. The human asked to be reminded.
 - **New user-facing features get a first-use tip** in `src/features/tutorials/tips.ts` (short, plain text). Tips key

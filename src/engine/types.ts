@@ -109,6 +109,15 @@ export interface ComboDetail {
   fillIns?: (string | null)[];
   /** Infinite mana that nothing in the deck spends (098): it counts for half. */
   stranded?: boolean;
+  /** Spellbook setup needs ("a way to gain life", 099) and the deck's cards that meet each. */
+  setupNeeds?: SetupNeed[];
+}
+
+/** One setup need of a combo line (099). `cards` is null when PodMates does not check this need. */
+export interface SetupNeed {
+  /** The need, as Spellbook words it after "You have a way to": "gain life". */
+  need: string;
+  cards: string[] | null;
 }
 
 export interface TwoCardLoop {

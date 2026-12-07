@@ -9,13 +9,16 @@
 // Snapshot shape (all indexes refer to the two tables):
 //   { v:1, date:"2026-10-12T..", n:[card names], f:[feature names],
 //     t:[ { name, query } ],   // fill-in pieces ("templates"), each with its Scryfall search
-//     c:[ [ [cardIdx,...], tag, popularity, manaValueNeeded, [featureIdx,...], prerequisitesFlag, [templateIdx,...]? ], ... ] }
+//     s:[ "gain life", ... ],   // setup needs ("You have a way to gain life."), setup-needs.mjs
+//     c:[ [ [cardIdx,...], tag, popularity, manaValueNeeded, [featureIdx,...], prerequisitesFlag,
+//           [templateIdx,...] | null, [needIdx,...]? ], ... ] }
 // Only combos that are status OK, legal in Commander, and made of 2-6 pieces. A combo may need
 // fill-in pieces ("a persist creature") only when each one has a Scryfall search and is needed once:
 // build-app-snapshot.mjs looks those searches up, so the app can check them against a deck.
 import fs from "fs";
 import zlib from "zlib";
 import { StringDecoder } from "string_decoder";
+import { setupNeeds } from "./setup-needs.mjs";
 import { addVariant, emptyReport, formatReport } from "./template-report.mjs";
 
 const [, , inFile, outDir] = process.argv;
@@ -28,6 +31,7 @@ fs.mkdirSync(outDir, { recursive: true });
 const names = new Map(),
   feats = new Map(),
   templates = new Map(),
+  needIdx = new Map(),
   rows = [];
 const stat = {
   total: 0,
@@ -118,7 +122,10 @@ function handle(txt) {
   fs_.forEach((f) => featCount.set(f, (featCount.get(f) || 0) + 1));
   const prereq = v.easyPrerequisites || v.notablePrerequisites ? 1 : 0;
   const row = [cs.map((n) => idx(names, n)), tag, pop, mv, fs_.map((f) => idx(feats, f)), prereq];
-  if (tpl.length) row.push(tpl.map((t) => idx(templates, JSON.stringify(t))));
+  const needs = setupNeeds(v);
+  if (tpl.length || needs.length)
+    row.push(tpl.length ? tpl.map((t) => idx(templates, JSON.stringify(t))) : null);
+  if (needs.length) row.push(needs.map((need) => idx(needIdx, need)));
   rows.push(row);
   stat.kept++;
 }
@@ -180,6 +187,7 @@ const snap = {
   n: Array.from(names.keys()),
   f: Array.from(feats.keys()),
   t: Array.from(templates.keys()).map((k) => JSON.parse(k)),
+  s: Array.from(needIdx.keys()),
   c: rows,
 };
 const json = JSON.stringify(snap);

@@ -8,9 +8,11 @@
 //
 // v2 shape: { v:2, date, src, n:[card names], o:[outcome labels],
 //             t:[ [templateName, [cardIdx,...]], ... ],      (fill-in pieces and the cards that fill them)
-//             c:[ [ [cardIdx,...], code, outcomeIdx, popLog, [templateIdx,...]? ], ... ] }
+//             q:[ "gain life", ... ],                        (setup needs, setup-needs.mjs)
+//             c:[ [ [cardIdx,...], code, outcomeIdx, popLog, [templateIdx,...] | null, [needIdx,...]? ], ... ] }
 // A row with a fifth element also needs, for each template listed, a card from that template's list
-// (not one of its named cards). `t` and the fifth element are optional: older snapshots have neither.
+// (not one of its named cards). A sixth element lists setup needs ("You have a way to gain life.")
+// the deck must also meet. `t`, `q` and those elements are optional: older snapshots have none.
 //   code = class (1 or 2) + 4 if the combo is "infinite" (counts for the Bracket two-card-combo rule)
 //   popLog = round(log2(popularity + 1)), 0-17, used only to rank combos when a deck matches many
 import zlib from "zlib";
@@ -73,7 +75,7 @@ export function compactSnapshot(v1, resolutions = []) {
   };
   const rows = [];
   for (const r of v1.c) {
-    const [cards, , pop, , fi, , tpl] = r;
+    const [cards, , pop, , fi, , tpl, needs] = r;
     const c = Math.max(0, ...fi.map((i) => cls[i]));
     if (!c) continue;
     if (tpl && !tpl.every((i) => fillable[i])) continue;
@@ -81,6 +83,7 @@ export function compactSnapshot(v1, resolutions = []) {
     rows.push({
       cards: cards.slice().sort((a, b) => a - b),
       tpl: tpl ? tpl.slice().sort((a, b) => a - b) : null,
+      needs: needs && needs.length ? needs.slice().sort((a, b) => a - b) : null,
       code: c + (isInf ? 4 : 0),
       out: labelFor(fi.filter((i) => cls[i] === c)),
       pop: Math.round(Math.log2((Number(pop) || 0) + 1)),
@@ -92,7 +95,13 @@ export function compactSnapshot(v1, resolutions = []) {
   for (const r of rows) {
     const k = keyOf(r);
     const o = byKey.get(k);
-    if (!o || (r.code & 3) > (o.code & 3) || ((r.code & 3) === (o.code & 3) && r.pop > o.pop))
+    const needsOf = (/** @type {any} */ x) => (x.needs ? x.needs.length : 0);
+    if (
+      !o ||
+      (r.code & 3) > (o.code & 3) ||
+      ((r.code & 3) === (o.code & 3) &&
+        (needsOf(r) < needsOf(o) || (needsOf(r) === needsOf(o) && r.pop > o.pop)))
+    )
       byKey.set(k, r);
   }
   // drop supersets of another kept all-named combo (a fill-in row whose named cards are already a
@@ -175,14 +184,28 @@ export function compactSnapshot(v1, resolutions = []) {
     }
     return j;
   };
-  const c2 = kept.map((r) =>
-    r.tpl
-      ? [r.cards.map(mapc), r.code, r.out, r.pop, r.tpl.map(mapt)]
-      : [r.cards.map(mapc), r.code, r.out, r.pop],
-  );
-  return t2.length
-    ? { v: 2, date: v1.date, src: v1.src, n: n2, o: labels, t: t2, c: c2 }
-    : { v: 2, date: v1.date, src: v1.src, n: n2, o: labels, c: c2 };
+  const usedQ = new Map(),
+    q2 = [];
+  const mapq = (i) => {
+    let j = usedQ.get(i);
+    if (j === undefined) {
+      j = q2.length;
+      usedQ.set(i, j);
+      q2.push(v1.s[i]);
+    }
+    return j;
+  };
+  const c2 = kept.map((r) => {
+    const row = [r.cards.map(mapc), r.code, r.out, r.pop];
+    if (r.tpl || r.needs) row.push(r.tpl ? r.tpl.map(mapt) : null);
+    if (r.needs) row.push(r.needs.map(mapq));
+    return row;
+  });
+  /** @type {any} */
+  const app = { v: 2, date: v1.date, src: v1.src, n: n2, o: labels };
+  if (t2.length) app.t = t2;
+  if (q2.length) app.q = q2;
+  return { ...app, c: c2 };
 }
 
 export function gzipJson(obj) {

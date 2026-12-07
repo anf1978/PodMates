@@ -293744,6 +293744,19 @@ exports[`embedded sample decks > grandarbiter 1`] = `
         "pieceCount": 2,
         "redundancy": 1,
         "reliability": 1.71,
+        "setupNeeds": [
+          {
+            "cards": [
+              "Brainstorm",
+              "Consecrated Sphinx",
+              "Esper Sentinel",
+              "Mystic Remora",
+              "Ponder",
+              "Rhystic Study"
+            ],
+            "need": "draw a card"
+          }
+        ],
         "source": "spellbook",
         "totalCastCost": 8,
         "winsAlone": true
@@ -305233,6 +305246,17 @@ exports[`embedded sample decks > showcase-kenrith-combo-reference 1`] = `
         "pieceCount": 2,
         "redundancy": 0,
         "reliability": 1.98,
+        "setupNeeds": [
+          {
+            "cards": [
+              "Esper Sentinel",
+              "Kenrith, the Returned King",
+              "Mystic Remora",
+              "Rhystic Study"
+            ],
+            "need": "draw a card"
+          }
+        ],
         "source": "spellbook",
         "totalCastCost": 7,
         "winsAlone": true

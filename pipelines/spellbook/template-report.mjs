@@ -2,6 +2,7 @@
 // piece (a template such as "a zero-cost spell" instead of a named card), and on the free-text setup
 // notes (prerequisites) of the combos it keeps. Used by spellbook-snapshot.mjs; changes no output
 // of the snapshot itself. The report decides which templates PodMates can learn to check.
+import { setupNeeds } from "./setup-needs.mjs";
 import { WARP_RE, WIN_RE } from "./spellbook-compact.mjs";
 
 /**
@@ -9,7 +10,7 @@ import { WARP_RE, WIN_RE } from "./spellbook-compact.mjs";
  *   examples: string[] }} TemplateStat
  * @typedef {{ templates: Map<string, TemplateStat>, withTemplates: number, templatesWinOrWarp: number,
  *   allNamedOk: number, withNotes: number, notes: { pop: number, cards: string[], text: string }[],
- *   shape: string }} TemplateReport
+ *   shape: string, needs: Map<string, { combos: number, popularity: number, examples: string[] }> }} TemplateReport
  */
 
 /** @returns {TemplateReport} */
@@ -22,6 +23,7 @@ export function emptyReport() {
     withNotes: 0,
     notes: [],
     shape: "",
+    needs: new Map(),
   };
 }
 
@@ -40,6 +42,14 @@ export function addVariant(report, v) {
   const cards = (v.uses || []).map((/** @type {any} */ u) => u.card && u.card.name).filter(Boolean);
   const pop = Number(v.popularity) || 0;
   const requires = v.requires || [];
+  if (winOrWarp)
+    for (const need of setupNeeds(v)) {
+      let stat = report.needs.get(need);
+      if (!stat) report.needs.set(need, (stat = { combos: 0, popularity: 0, examples: [] }));
+      stat.combos++;
+      stat.popularity += pop;
+      if (stat.examples.length < 3) stat.examples.push(cards.join(" + "));
+    }
   if (requires.length) {
     report.withTemplates++;
     if (winOrWarp) report.templatesWinOrWarp++;
@@ -100,6 +110,15 @@ export function formatReport(report, top = 150) {
       lines.push(
         `${t.winOrWarp}\t${t.combos}\t${t.popularity}\t${t.name}\t${t.query || "(no query)"}\t${t.examples.join(" | ")}`,
       ),
+    );
+  lines.push(
+    `--- setup needs ("You have a way to ...") of win-or-warp combos (top ${top}): combos, popularity, need, examples ---`,
+  );
+  [...report.needs.entries()]
+    .sort((a, b) => b[1].combos - a[1].combos || b[1].popularity - a[1].popularity)
+    .slice(0, top)
+    .forEach(([need, n]) =>
+      lines.push(`${n.combos}\t${n.popularity}\t${need}\t${n.examples.join(" | ")}`),
     );
   lines.push(`--- most popular win-or-warp named combos with a setup note (top ${top}) ---`);
   report.notes

@@ -54,6 +54,8 @@ export function validateAppSnapshot(app) {
       !row[4].every((/** @type {number} */ i) => templates[i] && templates[i][1].length)
     )
       throw new Error("Spellbook app snapshot: fill-in piece without cards");
+    if (row[5] && !row[5].every((/** @type {number} */ i) => typeof (app.q || [])[i] === "string"))
+      throw new Error("Spellbook app snapshot: setup need index out of range");
   }
 }
 
@@ -96,9 +98,10 @@ async function main() {
     "Commander Spellbook export (spellbook-snapshot-probe.yml)",
   );
   const withTemplates = app.c.filter((/** @type {any[]} */ row) => row[4]).length;
+  const withNeeds = app.c.filter((/** @type {any[]} */ row) => row[5]).length;
   lines.unshift(
-    `export ${app.date} (${app.src}); combos ${app.c.length}, of which ${withTemplates} need a fill-in piece; ` +
-      `fill-in pieces ${(app.t || []).length}; card names ${app.n.length}; published ${text.length} bytes`,
+    `export ${app.date} (${app.src}); combos ${app.c.length}, of which ${withTemplates} need a fill-in piece, ${withNeeds} a setup need; ` +
+      `fill-in pieces ${(app.t || []).length}; setup needs ${(app.q || []).length}; card names ${app.n.length}; published ${text.length} bytes`,
   );
   const report = lines.join("\n") + "\n";
   console.log(report);

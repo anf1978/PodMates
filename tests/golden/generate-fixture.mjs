@@ -75,7 +75,9 @@ const usedTemplates = [...new Set(rows.flatMap((row) => row[4] || []))].sort((a,
 const templateMap = new Map(usedTemplates.map((old, i) => [old, i]));
 const suggested = new Set(
   rows
-    .filter((row) => row[4] && deckNames.some((deck) => row[0].every((i) => deck.has(spellbook.n[i]))))
+    .filter(
+      (row) => row[4] && deckNames.some((deck) => row[0].every((i) => deck.has(spellbook.n[i]))),
+    )
     .flatMap((row) => row[4]),
 );
 for (const t of suggested) for (const i of spellbook.t[t][1]) needed.add(spellbook.n[i]);
@@ -100,17 +102,13 @@ const pinnedSpellbook = {
         ]),
       }
     : { t: undefined }),
-  c: rows.map(([names, code, outcome, popularity, templates]) =>
-    templates
-      ? [
-          names.map((i) => nameMap.get(i)),
-          code,
-          outcomeMap.get(outcome),
-          popularity,
-          templates.map((t) => templateMap.get(t)),
-        ]
-      : [names.map((i) => nameMap.get(i)), code, outcomeMap.get(outcome), popularity],
-  ),
+  // Setup needs (`q`, row[5]) keep their indexes: the whole list is pinned.
+  c: rows.map(([names, code, outcome, popularity, templates, needs]) => {
+    const row = [names.map((i) => nameMap.get(i)), code, outcomeMap.get(outcome), popularity];
+    if (templates || needs) row.push(templates ? templates.map((t) => templateMap.get(t)) : null);
+    if (needs) row.push(needs);
+    return row;
+  }),
 };
 // With --add, the pinned cards stay first and in their order (tests digest the original 7621), and
 // cards new to the pin are appended.

@@ -49,6 +49,12 @@ export const TIPS: readonly Tip[] = [
     text: "Some combos need a kind of card, not a named one, like any persist creature. PodMates lists the cards in your deck that fit, or suggests some.",
   },
   {
+    id: "tip-setup-need",
+    when: ".kp-need",
+    title: "What else a combo needs",
+    text: "Some combos also need your deck to do something, like gain life. PodMates lists your cards that do it; with none, the combo counts for half.",
+  },
+  {
     id: "tip-crafter",
     when: ".db-heading",
     title: "Deck Crafter",

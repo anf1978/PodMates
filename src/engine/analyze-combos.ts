@@ -4,6 +4,7 @@ import { comboDisplayWin } from "./combo-outcomes.ts";
 import { detectLoopPayoffs } from "./combo-payoffs.ts";
 import { detectManaSinks, markStrandedMana } from "./combo-mana-sinks.ts";
 import { foldSamePlanLines } from "./combo-fold.ts";
+import { UNMET_NEED_FACTOR, hasUnmetNeed, lineSetupNeeds } from "./combo-setup-needs.ts";
 import {
   SPELLBOOK_MAX_COMBOS,
   comboNearMisses,
@@ -176,6 +177,9 @@ export function detectDeckCombos(ctx: EngineContext, agg: DeckAnalysis, deck: Co
         ? [...x.r[0].map(() => null), ...templates.map((t) => ctx.spellbook!.snap.t![t]![0])]
         : null;
       const redundancy = slots.reduce((sum, slot) => sum + slot.length - 1, 0);
+      // "You have a way to gain life" (099): met by another card of the deck, or the line counts for half.
+      const setupNeeds = lineSetupNeeds(ctx.spellbook!, x.r, slots.flat(), namesInDeck, nameToCard);
+      const needFactor = hasUnmetNeed(setupNeeds) ? UNMET_NEED_FACTOR : 1;
       const combo = { s: slots, o: label, t: isInf ? "infinite_combo" : "combo" };
       // A game-winning line counts in full; a game-warping one (infinite mana, extra combat phases, a lock)
       // needs a payoff to finish, so it counts for half; long lines (4+ cards) are a little harder to assemble.
@@ -195,10 +199,11 @@ export function detectDeckCombos(ctx: EngineContext, agg: DeckAnalysis, deck: Co
         redundancy,
         // Backups count as curated alternatives do (+0.15 each, at most 0.3), scaled like the rest.
         reliability:
-          weight +
-          (x.cmdr ? 0.5 : 0) +
-          (Math.min(redundancy * 0.15, 0.3) + tutorSupport + drawSupport + protectionSupport) *
-            weight,
+          (weight +
+            (x.cmdr ? 0.5 : 0) +
+            (Math.min(redundancy * 0.15, 0.3) + tutorSupport + drawSupport + protectionSupport) *
+              weight) *
+          needFactor,
         totalCastCost: pieceCosts.reduce((a, b) => a + b, 0),
         pieceCosts,
         pieceCount: x.names.length,
@@ -206,6 +211,7 @@ export function detectDeckCombos(ctx: EngineContext, agg: DeckAnalysis, deck: Co
         comboClass: cls === 2 ? "win" : "warp",
         matchedNames: x.names,
         ...(fillIns ? { fillIns } : {}),
+        ...(setupNeeds ? { setupNeeds } : {}),
       });
     });
   }

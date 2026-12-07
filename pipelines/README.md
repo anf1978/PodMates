@@ -43,7 +43,9 @@ Workflow definitions stay in `.github/workflows/`; paths below are relative to t
   then finds the cards that fill each fill-in piece ("Persist Creature") by running the piece's Scryfall
   search over the bulk data (`scryfall-query.mjs`, `resolve-templates.mjs`; a search it cannot read, or
   one more than 400 cards match, leaves the piece out), compacts the snapshot (`spellbook-compact.mjs`)
-  and writes `public/data/SPELLBOOK_SNAPSHOT_B64.json` with its manifest entry (097).
+  and writes `public/data/SPELLBOOK_SNAPSHOT_B64.json` with its manifest entry (097). Each combo's
+  "You have a way to gain life." prerequisites are kept as setup needs (`setup-needs.mjs`; the snapshot's
+  `q` list and a sixth row element, 099); the report lists them by how many win-or-warp combos use them.
 - Schedule: manual `spellbook-snapshot-probe.yml` only. It pushes the result to the
   `wip/spellbook-refresh` branch (never merged as it is). A session fetches that branch, takes the data
   file, re-pins the golden fixtures (`node tests/golden/generate-fixture.mjs --add public/data/cards.json`),

@@ -54,6 +54,7 @@ These describe current behaviour, not promises about the refactored architecture
 | Matchup Lab             | MyPods panel that plays a saved deck against a precon or podmate's deck 400 times in the matchup simulator.                           |
 | Commander Spellbook     | The external combo source whose offline snapshot supplements hand-curated combos.                                                     |
 | Fill-in piece           | A combo piece Spellbook describes by kind ("Persist Creature") instead of naming a card; any card that fits fills it (097).           |
+| Setup need              | Something a combo also needs the deck to do, from Spellbook's "You have a way to gain life."; met by another card of the deck (099).  |
 | Commander Track Record  | The panel showing external commander win-rate data from Playgroup.gg, not this pod's Chronicles.                                      |
 | Colour identity         | The commander's allowed deck colours, used in structure and legality checks.                                                          |
 | Table formation         | A saved seating/table arrangement used when organising Gatherings.                                                                    |

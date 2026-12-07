@@ -80,3 +80,5 @@ so a real outlet can be called stranded; the line then counts for half, never ze
 ## Related
 
 `076` (Versatility win paths), `090` and `094` (mana sinks), `097`.
+
+Later changes: 099
