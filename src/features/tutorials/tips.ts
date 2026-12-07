@@ -171,6 +171,12 @@ export const TIPS: readonly Tip[] = [
     text: "Tap any entry to read that Boon again.",
   },
   {
+    id: "tip-maelstrom-clocks",
+    when: ".mm-turn-time",
+    title: "Turn clocks",
+    text: "Each player's clock adds up the time spent on their turns. Game time is everyone's turns together.",
+  },
+  {
     id: "tip-comparison",
     when: "#podRankArea",
     title: "Pod Comparison",

@@ -21,6 +21,7 @@ import {
   type MaelstromDeck,
   type MaelstromGame,
 } from "./state";
+import { tickClocks } from "./turn-tracker";
 import { maelstromView, type ViewState } from "./view";
 import type { MaelstromBattle } from "./index";
 
@@ -44,6 +45,11 @@ export function openMaelstrom(
   const ui: ViewState = { mana: 0, confirmingEnd: false };
   let endTimer: ReturnType<typeof setTimeout> | undefined;
   const { modal } = openTadOverlay({ modalClass: "tad-modal mm-modal" });
+  // The turn clocks count every second while the game is open.
+  const clockTimer = setInterval(() => {
+    if (modal.isConnected) tickClocks(modal);
+    else clearInterval(clockTimer);
+  }, 1000);
 
   // The mana stepper starts at what the next player entered at their last upkeep.
   const defaultMana = (): number => {
@@ -60,6 +66,7 @@ export function openMaelstrom(
   };
   const close = (): void => {
     clearTimeout(endTimer);
+    clearInterval(clockTimer);
     closeTryADeckModal();
   };
   const paint = (): void => {
@@ -101,6 +108,7 @@ export function openMaelstrom(
       }),
       modal,
     );
+    tickClocks(modal);
   };
   ui.mana = defaultMana();
   paint();

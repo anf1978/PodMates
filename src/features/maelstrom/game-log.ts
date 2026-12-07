@@ -3,7 +3,8 @@ import { boonById } from "../../data/maelstrom-boons";
 import { html, nothing, type TemplateResult } from "../../ui/html";
 import { textParts } from "./dice";
 import type { DrawnBoon } from "./draw";
-import { phase, seatLabel, type MaelstromGame, type Turn } from "./state";
+import { phase, seatLabel, turnTime, type MaelstromGame, type Turn } from "./state";
+import { clockView } from "./turn-tracker";
 import { lastingEffects, type LastingEnd } from "./lasting";
 import { TIER_LABEL } from "./tiers";
 import type { ViewActions } from "./view";
@@ -84,7 +85,7 @@ export function tableView(game: MaelstromGame, a: ViewActions): TemplateResult {
             ?disabled=${locked}
             @change=${() => a.toggleOut(i)}
           />
-          ${`${seatLabel(game, i)} · ${deck.commander}`}
+          ${`${seatLabel(game, i)} · ${deck.commander} · turns `}${clockView(turnTime(game, i))}
         </label>`,
     )}
   </details>`;

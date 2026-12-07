@@ -410,7 +410,8 @@ shell's `#maelstromLaunchArea`. A Sample a Gathering table (`showPodResults(deck
 `isSampleBattle()`) offers it too, with the battle key `sample` (`100`). No Firestore, no engine changes. `boon-frames.css` draws a distinct frame and entrance per tier
 (verdant, gilded, storm; `068`), still under `prefers-reduced-motion`.
 `turn-tracker.ts`/`.css` (`070`) show the game turn (`gameTurn()`, up by one once every player still in has
-ended their turn) and a pip per player (`turnProgress()`). A Boon is dealt straight into the `turn` phase (the
+ended their turn) and a pip per player (`turnProgress()`), each with its turn clock (`turnTime()`: turns' `startedAt`
+to `endedAt`, `101`); `tickClocks()` writes the clock text every second without a re-render. A Boon is dealt straight into the `turn` phase (the
 table plays the stack and any counter itself, `079`; only Eye of the Storm waits in `stack` for its d100) until the
 player ends it. Ending a turn takes the next player's mana (`nextSeat()`) and summons their Boon in one
 tap (`passTurn()`, `078`); only the first upkeep (or one after a take-back) has its own screen. `lasting.ts` (`080`) finds

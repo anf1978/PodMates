@@ -29,6 +29,10 @@ export interface Turn {
   /** False while the player is still taking their turn, after their Boon is dealt. Games
    * saved before the End turn button have no value here, which counts as ended. */
   ended?: boolean;
+  /** When the turn began (its Boon was summoned) and ended, in ms since 1970: the turn clocks.
+   * Turns saved before the clocks have neither and count no time. */
+  startedAt?: number;
+  endedAt?: number;
 }
 
 export interface MaelstromGame {
@@ -125,6 +129,25 @@ export function nextSeat(game: MaelstromGame): number | null {
   return seats.find((s) => s > last.seat) ?? seats[0] ?? null;
 }
 
+export interface TurnTime {
+  /** Time spent on the seat's finished turns, in ms. */
+  spent: number;
+  /** When the seat's turn under way began, or null when it isn't their turn. */
+  since: number | null;
+}
+
+/** A player's cumulative turn clock: every turn from its Boon being summoned to End turn. */
+export function turnTime(game: MaelstromGame, seat: number): TurnTime {
+  let spent = 0;
+  let since: number | null = null;
+  for (const t of game.turns) {
+    if (t.seat !== seat || t.startedAt === undefined) continue;
+    if (t.endedAt !== undefined) spent += Math.max(0, t.endedAt - t.startedAt);
+    else if (inProgress(t)) since = t.startedAt;
+  }
+  return { spent, since };
+}
+
 /** Mana the seat entered at the start of its most recent turn. */
 export function lastMana(game: MaelstromGame, seat: number): number | null {
   for (let i = game.turns.length - 1; i >= 0; i--)
@@ -145,7 +168,12 @@ export const start = (game: MaelstromGame): MaelstromGame => ({ ...game, started
 const boonIds = (boon: DrawnBoon): string[] => [boon.id, ...(boon.extras ?? []).flatMap(boonIds)];
 
 /** Enters the active player's mana and draws their Boon onto the stack. */
-export function summon(game: MaelstromGame, mana: number, rng: Rng): MaelstromGame {
+export function summon(
+  game: MaelstromGame,
+  mana: number,
+  rng: Rng,
+  now = Date.now(),
+): MaelstromGame {
   const seat = activeSeat(game);
   if (phase(game) !== "upkeep" || seat === null) return game;
   const amount = Math.max(0, Math.min(MANA_MAX, Math.round(mana) || 0));
@@ -165,6 +193,7 @@ export function summon(game: MaelstromGame, mana: number, rng: Rng): MaelstromGa
     boon,
     outcome: boon.awaitingRoll ? "stack" : "resolved",
     ended: false,
+    startedAt: now,
   };
   return { ...game, turns: [...game.turns, turn] };
 }
@@ -184,16 +213,21 @@ export function enterEyeRoll(game: MaelstromGame, d100: number, rng: Rng): Maels
 }
 
 /** The player has finished their turn: the next player's upkeep comes up. */
-export function endTurn(game: MaelstromGame): MaelstromGame {
+export function endTurn(game: MaelstromGame, now = Date.now()): MaelstromGame {
   const last = lastTurn(game);
   if (phase(game) !== "turn" || !last) return game;
-  return { ...game, turns: [...game.turns.slice(0, -1), { ...last, ended: true }] };
+  return { ...game, turns: [...game.turns.slice(0, -1), { ...last, ended: true, endedAt: now }] };
 }
 
 /** Ends the player's turn and, with the next player's mana, puts their Boon on the stack. */
-export function passTurn(game: MaelstromGame, mana: number, rng: Rng): MaelstromGame {
+export function passTurn(
+  game: MaelstromGame,
+  mana: number,
+  rng: Rng,
+  now = Date.now(),
+): MaelstromGame {
   if (phase(game) !== "turn") return game;
-  return summon(endTurn(game), mana, rng);
+  return summon(endTurn(game, now), mana, rng, now);
 }
 
 /** Takes the player's Boon back while their turn is still going, for a mistyped mana count. */
@@ -201,7 +235,7 @@ export function undo(game: MaelstromGame): MaelstromGame {
   return inProgress(lastTurn(game)) ? { ...game, turns: game.turns.slice(0, -1) } : game;
 }
 
-export function toggleOut(game: MaelstromGame, seat: number): MaelstromGame {
+export function toggleOut(game: MaelstromGame, seat: number, now = Date.now()): MaelstromGame {
   if (phase(game) === "stack") return game;
   const leaving = !game.out.includes(seat);
   const out = leaving ? [...game.out, seat] : game.out.filter((s) => s !== seat);
@@ -209,7 +243,7 @@ export function toggleOut(game: MaelstromGame, seat: number): MaelstromGame {
   const last = lastTurn(game);
   const turns =
     leaving && last?.seat === seat && last.ended === false
-      ? [...game.turns.slice(0, -1), { ...last, ended: true }]
+      ? [...game.turns.slice(0, -1), { ...last, ended: true, endedAt: now }]
       : game.turns;
   return { ...game, out, turns };
 }
