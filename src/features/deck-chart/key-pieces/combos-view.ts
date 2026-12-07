@@ -4,7 +4,12 @@
 
 import { earliestComboTurn } from "../../../engine/brackets.ts";
 import { comboDisplayWin } from "../../../engine/combo-outcomes.ts";
-import type { ManaCurvePoint, NearMissGroup, TwoCardLoop } from "../../../engine/types.ts";
+import type {
+  ManaCurvePoint,
+  NearMissGroup,
+  SetupNeed,
+  TwoCardLoop,
+} from "../../../engine/types.ts";
 import { cardNameLink } from "../../../ui/card-name.ts";
 import { html, nothing } from "../../../ui/html.ts";
 import type { TemplateResult } from "../../../ui/html.ts";
@@ -142,6 +147,23 @@ function alternativesRow(s: SlotAlternatives, cmdrs: readonly string[]): Templat
 export const STRANDED_NOTE =
   "Nothing in your deck spends this mana yet, so it counts for half. A card with a mana-only ability that deals damage, drains life or makes an opponent draw would turn it into a win.";
 
+/** Shown cards per setup need before "and N more". */
+const NEED_CARDS_SHOWN = 4;
+
+/** One setup need of a line (099): what in the deck meets it, or that nothing does. */
+export function setupNeedText(n: SetupNeed): string {
+  const what = "Needs a way to " + n.need;
+  if (n.cards === null) return what + ". PodMates does not check this one yet.";
+  if (!n.cards.length)
+    return what + ": nothing in your deck does this yet, so the line counts for half.";
+  const shown = n.cards.slice(0, NEED_CARDS_SHOWN).join(", ");
+  const more = n.cards.length - NEED_CARDS_SHOWN;
+  return what + ": " + shown + (more > 0 ? ` and ${more} more` : "") + " in your deck.";
+}
+
+const setupNeedClass = (n: SetupNeed) =>
+  n.cards !== null && !n.cards.length ? "kp-need kp-need-unmet" : "kp-need";
+
 function comboBlock(
   ports: ComboPorts,
   d: ComboRow,
@@ -166,6 +188,7 @@ function comboBlock(
     <div class="kp-result"><span class="kp-soft">Result:</span> <strong>${comboNiceOutcome(outcome)}</strong></div>
     ${alternatives.map((s) => alternativesRow(s, agg.commanders || []))}
     ${d.stranded ? html`<div class="kp-stranded">${STRANDED_NOTE}</div>` : nothing}
+    ${(d.setupNeeds || []).map((n) => html`<div class=${setupNeedClass(n)}>${setupNeedText(n)}</div>`)}
     ${comboDetailsBlock(ports, cards, outcome, win, cmdrs, extra)}
     <div class="kp-bracket">${comboBracketLine(d, turn)}</div>
   </div>`;

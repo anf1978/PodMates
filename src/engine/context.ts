@@ -8,14 +8,25 @@ export interface SpellbookSnapshot {
   o: string[];
   /** Fill-in pieces ("Persist Creature") and the cards that fill each; rows refer to them by index (097). */
   t?: [name: string, cards: number[]][];
-  /** [cardIdx[], code, outcomeIdx, popLog, templateIdx[]?]; code = class (2 win, 1 warp, 0 value) + 4 if
-   * infinite. A row with templates also needs, for each, a card that fills it (not one of its named cards). */
+  /** Setup needs ("gain life", from "You have a way to gain life."); rows refer to them by index. */
+  q?: string[];
+  /** [cardIdx[], code, outcomeIdx, popLog, templateIdx[] | null, needIdx[]?]; code = class (2 win, 1 warp,
+   * 0 value) + 4 if infinite. A row with templates also needs, for each, a card that fills it (not one of
+   * its named cards); a row with needs also needs the deck to do each of them. */
   c: SpellbookRow[];
 }
 
 export type SpellbookRow =
   | [cards: number[], code: number, outcome: number, popularity: number]
-  | [cards: number[], code: number, outcome: number, popularity: number, templates: number[]];
+  | [cards: number[], code: number, outcome: number, popularity: number, templates: number[] | null]
+  | [
+      cards: number[],
+      code: number,
+      outcome: number,
+      popularity: number,
+      templates: number[] | null,
+      needs: number[],
+    ];
 
 export interface SpellbookIndex {
   snap: SpellbookSnapshot;

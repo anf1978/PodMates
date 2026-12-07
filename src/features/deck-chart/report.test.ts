@@ -434,3 +434,41 @@ describe("stranded infinite mana (098)", () => {
     expect(render(false).querySelector(".kp-stranded")).toBeNull();
   });
 });
+
+describe("setup needs (099)", () => {
+  const bond = (setupNeeds: ComboDetail["setupNeeds"]) =>
+    mount(
+      keyPiecesTemplate(ports, {
+        ...emptyAgg,
+        detectedComboDetails: [
+          combo(["Sanguine Bond", "Exquisite Blood"], {
+            outcome: "Infinite lifeloss",
+            source: "spellbook",
+            comboClass: "win",
+            winsAlone: true,
+            setupNeeds,
+          }),
+        ],
+        detectedCombos: ["Sanguine Bond + Exquisite Blood"],
+      }),
+    );
+  const text = (el: HTMLElement) =>
+    [...el.querySelectorAll(".kp-need")].map((n) => n.textContent?.trim());
+  it("names the deck's cards that meet a need", () => {
+    const cards = ["Ajani's Pridemate", "Soul Warden", "Lightning Helix", "Vito", "Zulaport"];
+    expect(text(bond([{ need: "gain life", cards }]))).toEqual([
+      "Needs a way to gain life: Ajani's Pridemate, Soul Warden, Lightning Helix, Vito and 1 more in your deck.",
+    ]);
+  });
+  it("says when nothing meets it, and when PodMates does not check it", () => {
+    const el = bond([
+      { need: "gain life", cards: [] },
+      { need: "untap a land", cards: null },
+    ]);
+    expect(text(el)).toEqual([
+      "Needs a way to gain life: nothing in your deck does this yet, so the line counts for half.",
+      "Needs a way to untap a land. PodMates does not check this one yet.",
+    ]);
+    expect(el.querySelectorAll(".kp-need-unmet")).toHaveLength(1);
+  });
+});
