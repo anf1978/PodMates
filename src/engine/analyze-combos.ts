@@ -2,7 +2,7 @@ import { HARD_COMBOS, SOFT_SYNERGIES } from "../data/combos.ts";
 import type { CardRecord } from "../cards/tuple.ts";
 import { comboDisplayWin } from "./combo-outcomes.ts";
 import { detectLoopPayoffs } from "./combo-payoffs.ts";
-import { detectManaSinks } from "./combo-mana-sinks.ts";
+import { detectManaSinks, markStrandedMana } from "./combo-mana-sinks.ts";
 import { foldSamePlanLines } from "./combo-fold.ts";
 import {
   SPELLBOOK_MAX_COMBOS,
@@ -226,6 +226,8 @@ export function detectDeckCombos(ctx: EngineContext, agg: DeckAnalysis, deck: Co
     { namesInDeck, nameToCard, commanders },
     tutorSupport + drawSupport + protectionSupport,
   );
+  // Infinite mana with nothing in the deck to spend it on counts for half (098).
+  markStrandedMana(agg);
 
   // One-card-away combos (display only; never feeds a score).
   agg.comboNear = [];

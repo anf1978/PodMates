@@ -147,6 +147,11 @@
 .kp-fill-in {
   font-style: italic;
 }
+.kp-stranded {
+  margin-top: 8px;
+  font-size: 12.5px;
+  color: var(--text-soft);
+}
 .kp-turn {
   margin-top: 8px;
   font-size: 12.5px;

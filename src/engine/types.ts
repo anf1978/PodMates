@@ -107,6 +107,8 @@ export interface ComboDetail {
   /** Spellbook fill-in pieces (097): for each slot of `cards`, the piece's description when the slot is
    * a fill-in piece (any card that fits works), otherwise null. Absent when the line has none. */
   fillIns?: (string | null)[];
+  /** Infinite mana that nothing in the deck spends (098): it counts for half. */
+  stranded?: boolean;
 }
 
 export interface TwoCardLoop {

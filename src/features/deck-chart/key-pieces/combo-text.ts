@@ -87,6 +87,7 @@ export type ComboRow = Pick<
   | "pieceCosts"
   | "source"
   | "fillIns"
+  | "stranded"
 >;
 
 export interface ComboItem {

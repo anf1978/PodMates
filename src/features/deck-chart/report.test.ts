@@ -7,6 +7,7 @@ import type { ComboDetail } from "../../engine/types.ts";
 import { render } from "../../ui/html.ts";
 import { comboStepsFor } from "./key-pieces/combo-steps.ts";
 import { comboBracketLine, comboHow, comboMergedItems } from "./key-pieces/combo-text.ts";
+import { STRANDED_NOTE } from "./key-pieces/combos-view.ts";
 import { keyPiecesTemplate, type KeyPiecesAgg } from "./key-pieces/key-pieces.ts";
 import { gameChangerChipsHtml, linkifyKnownCardNames } from "./explainers/card-text.ts";
 import { contributorsFor, type ContribAgg } from "./explainers/contributors.ts";
@@ -406,5 +407,30 @@ describe("Centrality and track record", () => {
     );
     expect(el.querySelector(".syn-edge-why")!.textContent).toBe("<script>");
     expect(el.querySelectorAll("script")).toHaveLength(0);
+  });
+});
+
+describe("stranded infinite mana (098)", () => {
+  const line = (stranded: boolean) =>
+    combo(["Basalt Monolith", "Rings of Brighthearth"], {
+      outcome: "Infinite colorless mana",
+      source: "spellbook",
+      comboClass: "warp",
+      winsAlone: false,
+      ...(stranded ? { stranded } : {}),
+    });
+  const render = (stranded: boolean) =>
+    mount(
+      keyPiecesTemplate(ports, {
+        ...emptyAgg,
+        detectedComboDetails: [line(stranded)],
+        detectedCombos: ["Basalt Monolith + Rings of Brighthearth"],
+      }),
+    );
+  it("says nothing in the deck spends the mana", () => {
+    expect(render(true).querySelector(".kp-stranded")?.textContent).toBe(STRANDED_NOTE);
+  });
+  it("says nothing more when the mana has a use", () => {
+    expect(render(false).querySelector(".kp-stranded")).toBeNull();
   });
 });

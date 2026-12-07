@@ -138,6 +138,10 @@ function alternativesRow(s: SlotAlternatives, cmdrs: readonly string[]): Templat
   return html`<div class="kp-alts"><span class="kp-soft">Also in your deck in place of </span>${cardNameLink(s.piece)}<span class="kp-soft">:</span> ${comboChips(s.others, cmdrs)}</div>`;
 }
 
+/** Under a line whose infinite mana nothing in the deck spends (098). */
+export const STRANDED_NOTE =
+  "Nothing in your deck spends this mana yet, so it counts for half. A card with a mana-only ability that deals damage, drains life or makes an opponent draw would turn it into a win.";
+
 function comboBlock(
   ports: ComboPorts,
   d: ComboRow,
@@ -161,6 +165,7 @@ function comboBlock(
     <div class="kp-thumbs" data-names=${JSON.stringify(cards)}></div>
     <div class="kp-result"><span class="kp-soft">Result:</span> <strong>${comboNiceOutcome(outcome)}</strong></div>
     ${alternatives.map((s) => alternativesRow(s, agg.commanders || []))}
+    ${d.stranded ? html`<div class="kp-stranded">${STRANDED_NOTE}</div>` : nothing}
     ${comboDetailsBlock(ports, cards, outcome, win, cmdrs, extra)}
     <div class="kp-bracket">${comboBracketLine(d, turn)}</div>
   </div>`;
