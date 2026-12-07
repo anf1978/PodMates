@@ -50,10 +50,10 @@
       "source": "Committed extraction snapshot"
     },
     "SPELLBOOK_SNAPSHOT_B64.json": {
-      "version": "2bb2db3f6421",
-      "generatedAt": "2026-12-07T11:26:40.489Z",
-      "sha256": "2bb2db3f64211cc18252a4122c24c3950734b1c2ae94db3d635b7ae90a9fd824",
-      "bytes": 610031,
+      "version": "66f9ca2c5995",
+      "generatedAt": "2026-12-07T12:15:58.476Z",
+      "sha256": "66f9ca2c5995c00b2b65c7615fe1b3a0af4be524b7342e907fcfd7ab6f24b725",
+      "bytes": 620347,
       "source": "Commander Spellbook export (spellbook-snapshot-probe.yml)"
     },
     "STAPLES_BASELINE.json": {

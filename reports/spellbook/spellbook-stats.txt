@@ -1,0 +1,93 @@
+export timestamp 2026-12-07T10:47:28.155629+00:00, version 7.4.4
+combos in export 128185; statuses {"OK":127842,"E":343}
+dropped: not commander-legal 1542; fill-in pieces PodMates cannot check 1557; not 2-6 named cards 13
+KEPT 124730 (5360 with fill-in pieces, 150 distinct); unique cards 7473; unique features 1099
+json bytes 6062462; gzipped 920334; base64 1227112
+by size {"1":2,"2":5101,"3":53990,"4":55875,"5":9737,"6":25}
+by bracketTag {"E":98243,"S":12494,"P":2764,"O":4068,"R":6893,"C":268}
+popularity percentiles: p50 1 p75 15 p90 181 p99 5208 max 377071; combos with popularity > 0: 71193
+  tag E: n 98243, median popularity 1, p90 107
+  tag S: n 12494, median popularity 16, p90 1214
+  tag P: n 2764, median popularity 1, p90 356
+  tag O: n 4068, median popularity 1, p90 189
+  tag R: n 6893, median popularity 3, p90 368
+  tag C: n 268, median popularity 6, p90 4392
+manaValueNeeded distribution {"0":71540,"1":13723,"2":12759,"3":7025,"4":4602,"5":3562,"6":4400,"7":2232,"8":2111,"9":1043,"10":702,"11":316,"12":246,"13":117,"14":59,"15":45,"16":26,"17":41,"18":10,"19":1,"20":170}
+--- produced features (name: combos), top 70 ---
+81696	Infinite creature ETB
+71546	Infinite creature LTB
+57531	Infinite death triggers
+55223	Infinite creature sacrifice triggers
+28530	Infinite storm count
+17092	Infinite artifact ETB
+15786	Infinite +1/+1 counters on a creature
+15356	Infinite artifact LTB
+14716	Infinite colored mana
+14207	Infinite lifegain triggers
+14142	Infinite creature tokens
+13031	Infinite draw triggers
+12652	Infinite landfall triggers
+11934	Infinite artifact sacrifice triggers
+10510	Infinite colorless mana
+10484	Infinite card draw
+10036	Infinite lifegain
+9782	Infinite magecraft triggers
+9302	Near-infinite creature ETB
+8505	Infinite damage
+7542	Near-infinite creature LTB
+6887	Lock
+6668	Infinite artifact tokens
+6645	Near-infinite death triggers
+6270	Near-infinite creature sacrifice triggers
+5876	Infinite mana creatures you control can produce
+5484	Infinite self-mill
+5481	Near-infinite storm count
+5327	Infinite turns
+4965	Infinite untap of creatures you control
+4506	Infinite lifeloss
+4267	Infinite +1/+1 counters on creatures you control
+4263	Infinite mana lands you control can produce
+4262	Infinite creature tokens with haste
+3993	Infinite tapped creature tokens
+3848	Infinite self-discard triggers
+3846	Infinite combat phases
+3608	Infinite scry 1
+3490	Infinitely large creature until end of turn
+3200	Infinite red mana
+2983	Near-infinite lifegain triggers
+2962	Infinite green mana
+2894	Near-infinite artifact ETB
+2658	Near-infinite artifact LTB
+2653	Infinite Treasure tokens
+2533	Infinite mill
+2505	Infinite combat damage
+2366	Infinite blinking
+1946	Infinite untap of lands you control
+1916	Near-infinite lifegain
+1854	Infinite surveil
+1824	Near-infinite lifeloss
+1642	Near-infinite creature tokens
+1623	Infinite Blood tokens
+1552	Infinite looting
+1427	Near-infinite +1/+1 counters on a creature
+1397	Near-infinite damage
+1378	Near-infinite landfall triggers
+1195	Infinite black mana
+1183	Infinite charge counters on a permanent
+1092	Near-infinite magecraft triggers
+1091	Target opponent loses the game
+1016	Infinite untap of creatures
+1002	Infinite rummaging
+995	Infinite tapped Forest tokens
+994	Infinite blinking of nonland permanents
+975	Put all lands from your library and graveyard onto the battlefield
+958	Infinite proliferate
+925	Infinite mana permanents you control can produce
+918	Infinite untap of artifact creatures you control
+--- first combo, field shapes ---
+keys: id, status, uses, requires, produces, of, includes, identity, manaNeeded, manaValueNeeded, easyPrerequisites, notablePrerequisites, description, notes, popularity, salt, saltVoteCount, spoiler, bracketTag, legalities, prices, variantCount
+requires: []
+produces: [{"feature":{"id":2408,"name":"Infinite artifact ETB","uncountable":true,"status":"H"},"quantity":1},{"feature":{"id":2409,"name":"Infinite artifact LTB","uncountable":true,"status":"H"},"quantity":1},{"feature":{"id":2419,"name":"Infinite artifact sacrifice triggers","uncountable":true,"status":"H"},"quantity":1},{"feature":{"id":4,"name":"Infinite creature ETB","uncountable":true,"status":"H"},"quantity":1},{"feature":{"id":3,"name":"Infinite creature LTB","uncountable":true,"status":"H"},"qua
+of: [{"id":34852}]
+includes: [{"id":32272},{"id":32273},{"id":34852}]
+use0: {"card":{"id":8171,"name":"Vraska, Soul of Stone","oracleId":"cad63b31-667b-4518-bc49-be4ffb82bc63","spoiler":false,"faces":1,"typeLine":"Legendary Creature — Gorgon Wizard","imageUriFrontPng":"URL","imageUriFrontLarge":"URL","imageUriFrontNormal":"URL","imageUriFrontSmall":"URL","imageUriFrontArtCrop":"URL","layoutRotationFront":null,"imageUriBackPng":null,"imageUriBackLarge":null,"imageUriBackNormal":null,"imageUriBackSmall":null,"imageUriBackArtCrop":null},"zoneLocations":["B"],"battlefieldCardState":"","exileCardState":"","libraryCardState":"","graveyardCardState":"","mustBeCommander":false,"quantity":1,"usedFace":null}

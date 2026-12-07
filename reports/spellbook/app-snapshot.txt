@@ -1,0 +1,111 @@
+export 2026-12-07T10:47:28.155629+00:00 (7.4.4); combos 74540, of which 1611 need a fill-in piece, 3703 a setup need; fill-in pieces 70; setup needs 263; card names 10385; published 620347 bytes
+fill-in pieces needed by win-or-warp combos: 108 of 150
+checkable: 71; Commander-legal cards searched: 32652
+-	Commander with Power 2 or Greater (has Partner, Choose a Background, or U+ identity)	unsupported search: otag:	type:legendary power>=2 (identity>=u or otag:pair-commander) -!"Bebop, Skull & Crossbones" -!"Rocksteady, Mutant Marauder" -!"Gorm the Great" -!"Sam, Loyal Attendant" -!"Silvar, Devourer of the Free" -!"Trynn, Champion of Freedom" -!"Pippin, Warden of Isengard" -!"Sylvia Brightspear" -!"Khorvath Brightflame" -!"Regna, the Redeemer" -!"Krav, the Unredeemed" -!"Yannik, Scavenging Sentinel" -!"Nikara, Lair Scavenger" -!"Kamber, the Plunderer" -!"Laurine, the Diversion"
+3	Commander that Sacrifices Itself		o:/sacrifice.*((a |an ).*creature|~).*:/ -o:", sacrifice"  -!"hope of ghirapur" type:legendary type:creature
+-	Artifact Castable for {0} that survives	unsupported search: otag:	t:artifact (mv=0 or otag:potentially-free) (-t:creature or toughness>0) -m<{0}
+40	Instant or Sorcery that Creates One or More Copies of a Creature You Control		((type:instant or type:sorcery) o:/create.*(copy|copies).*target.*(creature|permanent)/ -o:"creature spell" -o:"can’t be copied" -o:"each opponent" or o:/each creature target player.*copy/ or !"Doppelgang")
+-	Instant or Sorcery that Creates One or More Nonlegendary Copies of a Creature You Control	unsupported search: otag:	((type:instant or type:sorcery) o:/create.*(copy|copies).*target.*(creature|permanent)/ -o:"creature spell" -o:"can’t be copied" -o:"each opponent" or o:/each creature target player.*copy/ or !"Doppelgang") otag:copy-legendary
+-	Soul Sister (Gain life when a creature enters)	unsupported search: otag:	otag:soul-sister
+-	Card That Gives Lifelink	unsupported search: otag:	otag:gives-lifelink -!"Abigale, Eloquent First-Year"
+63	Zombie Cat Creature		t:creature (kw:changeling or t:zombie t:cat)
+294	Knight Creature with MV<=3		mv<=3 t:creature (t:knight or keyword:changeling)
+-	Mana Dork or Mana Dork Creator	unsupported search: otag:	otag:mana-dork (o:{T} or otag:animate-land or otag:copy-land)
+355	Hero Creature		(kw:changeling or t:hero or o:"This creature is the chosen type") t:creature
+24	Persist Creature		keyword:persist t:creature
+46	Creature with Persist or Undying		t:creature (keyword:persist or keyword:undying)
+-	Noncreature Artifact with MV<=1	too broad (402 cards)	t:artifact mv<=1 -t:creature -t:attraction
+22	Undying Creature		keyword:undying t:creature
+22	Creature with Undying		kw:undying t:creature
+1	Creature with ETB: Earthbend		(!"Bumi, King of Three Trials" or o:"when ~ enters, earthbend") -!"Toph, Greatest Earthbender" t:creature
+14	Creature with Mobilize		o:"Mobilize "
+-	Artifact Castable for Exactly {1}	unsupported search: mana 1	t:artifact -t:land (mana=1 or otag:potentially-free)
+-	Card That Gives Indestructible	unsupported search: otag:	otag:gives-indestructible
+-	Creature Castable for One Colored Mana	too broad (1212 cards)	(t:creature mv=1 -mana:{X} -mana:{C}) or (t:creature mv=0 mana={X}) or (t:creature mv=0 toughness>=1 -t:land)
+-	Creature Castable with Two or Less Mana	unsupported search: mana 0	t:creature mv<=2 m>=0
+-	Zombie Creature	too broad (664 cards)	(keyword:changeling or t:zombie) t:creature
+-	Card That Copies a Creature	unsupported search: otag:	otag:copy-creature
+11	Creature Castable for {0} that dies on enter		t:creature mv=0 -m<{0} toughness<=0
+8	Creature castable for {0} that survives		t:creature toughness!=0 mv=0 -m<{0}
+44	Artifact Creature that is a Gnome and/or Artificer		t:creature (kw:changeling or t:gnome or t:artificer) t:artifact
+-	Creature with MV<=1	too broad (1249 cards)	t:creature mv<=1
+19	Creature castable for {0}		t:creature mv=0 -m<{0}
+263	Villain Creature		(t:villain or kw:changeling)
+271	Dinosaur		t:creature (keyword:changeling or t:dinosaur)
+-	Creature with MV>=4 that has a generic mana cost	too broad (489 cards)	t:creature mv>=4 color=colorless -is:dfc -kw:devoid
+37	Noncreature Artifact Castable for {0}		-t:creature t:artifact mv=0 -m<{0}
+141	Vehicle with MV >= 3 and a Crew Ability		t:vehicle mv>=3 kw:crew -is:dfc
+-	Legendary Creature with Flying and MV >= 4	too broad (467 cards)	t:legendary t:creature mv>=4 keyword:flying
+-	Artifact with MV<=2 that has a generic mana cost	too broad (962 cards)	t:artifact mv<=2 (mana={0} or mana={X} or mana={X}{X} or mana={2} or mana={1})
+128	Green Nontoken Insect		t:insect color:green t:creature
+54	Changeling Creature		kw:changeling t:creature
+237	Any Saga		t:saga
+23	Creature with MV<=2 that is colorless and enters the battlefield with a +1/+1 counter on it		(o:"enters with" o:"+1/+1 counter" or keyword:modular) t:creature mv<=2 color=c
+249	Spell with Kicker or Multikicker		(kw:kicker or kw:multikicker) is:spell
+-	Legendary Creature	too broad (3680 cards)	t:legendary t:creature
+-	Artifact Castable for {C} that survives	unsupported search: otag:	t:artifact (m={1} or m={0} or m={X} or m={C} or otag:potentially-free) -!"Chamber Sentry" -!"Leyline Axe"
+-	Legendary Artifact Castable for {0} or {1}	unsupported search: otag:	t:legendary t:artifact (m={1} or m={0} or m={X} or otag:potentially-free)
+78	Creature that enters with at least five +1/+1 counters		t:creature o:"enters with" (o:"five +1/+1 counters" or o:"six +1/+1 counters" or o:"seven +1/+1 counters" or o:"eight +1/+1 counters" or o:"nine +1/+1 counters" or o:"ten +1/+1 counters" or o:"enters with X +1/+1 counters" or o:"+1/+1 counter on it for each" or o:"+1/+1 counters on it for each") -o:kicker -m:{X} -!"Cogwork Grinder" -!"Lurking Automaton" -!"Naya Soulbeast" -!"Pyretic Hunter" -!"Printlifter Ooze" -!"Scarlet Spider, Ben Reilly" -!"Ancient Imperiosaur" -!"Murktide Regent" -!"Thief of Blood" -!"Tajuru Stalwart" -!"Woodland Wanderer" -!"Wildgrowth Archaic" -!"Zombie Mob"
+-	Card that Animates an Artifact	unsupported search: otag:	otag:animate-artifact
+12	Licids		t:licid
+-	Instant or Sorcery that Targets a Creature and Creates Treasure	unsupported search: otag:	otag:refund (t:inst or t:sorc) (o:"target creature" or o:"target nonland permanent" or o:"target permanent") o:Treasure -!"Fake Your Own Death" -otag:removal -otag:counterspell
+-	Creature that Returns an Instant or Sorcery from Graveyard to Hand on Entering	unsupported search: otag:	(t:creature o:"When this creature enters" (otag:regrowth-any or otag:regrowth-instant or otag:regrowth-sorcery or otag:regrowth-noncreature or otag:regrowth-nonland)) -!"Ghitu Chronicler" -!"Spellpyre Phoenix" -!"Ulamog's Reclaimer" -!"Aberrant Mind Sorcerer" -!"Tenacious Tomeseeker" -!"Tazeem Roilmage"
+8	Creature with Mana Cost Equal to {0}		mana={0} t:creature
+36	Card that Earthbends		kw:earthbend
+41	Artifact with MV=0		(t:artifact mv=0 -t:land -t:attraction (mana={0} or -t:creature) -keyword:suspend)
+37	Noncreature permanent castable for {0}		is:permanent -t:land -t:creature mv=0 -m<{0}
+-	Aura with MV<=5	too broad (1211 cards)	t:aura mv<=5
+29	Legendary Spacecraft		t:legendary t:spacecraft
+281	Mutant Creature		t:creature (kw:changeling or t:mutant)
+218	Nonlegendary Saga		t:saga -t:legendary
+-	Creature with Haste	too broad (634 cards)	t:creature kw:haste
+19	Artifact Land		t:land t:artifact -is:dfc
+-	Equipment That Gives Haste to a Creature	unsupported search: otag:	otag:gives-haste t:equipment
+-	Spell with {X} in Mana Cost	too broad (536 cards)	is:spell mana:{X}
+278	Card with Crew, Saddle and/or Station		keyword:crew or keyword:station or keyword:saddle
+54	Card with "The Ring tempts you"		o:"the Ring tempts you"
+0	Land with Cycling Cost that can be paid using one colored mana		o:/^cycling (\{1\}|\sc)$/ t:land
+34	Artifact Creature with Haste		t:artifact t:creature kw:haste
+175	Vehicle with Crew 4 or less		t:vehicle (o:"Crew X" or o:"Crew 1" or o:"Crew 2" or o:"Crew 3" or o:"Crew 4")
+30	Creature with Saddle 4 or less		(o:"saddle X" or o:"saddle 1" or o:"saddle 3" or o:"saddle 2" or o:"saddle 4")
+61	Spacecraft		t:spacecraft
+7	Artifact Creature with Mana Cost X and Toughness 0		t:artifact t:creature toughness=0 (mana={X} or mana={X}{X})
+265	Ally Creature		(kw:changeling or t:ally) t:creature
+118	Equipment with Equip Cost = {1}		t:equipment o:"Equip {1}"
+252	Artifact / Creature with "{T}: Add Mana" that can tap upon ETB (Mana Rock)		o:/^{T}: Add / -o:"~ enters tapped" -o:"spend this mana only to" -t:land (t:artifact -t:creature or t:creature keyword:haste)
+77	Spacecraft or Planet		t:spacecraft or t:planet
+31	Vampire with MV <= 1		(t:vampire or kw:changeling) mv<=1 t:creature
+-	Land that can Animate Itself (Man-Land)	unsupported search: otag:	otag:manland -o:"hostile hostel" -o:"westvale abbey"
+204	Creature Castable for {C}{C}		!"Thraben Gargoyle" or (t:creature mv=0 tou>=1 -t:land -o:"asmora") or (t:creature mv=0 mana:{X}) or (t:creature mv<=2 color=c -keyword:devoid -o:"asmora" -t:land -is:tdfc)
+194	Insect with MV<=3		(keyword:changeling or t:insect) mv<=3
+9	Green Persist Creature		keyword:persist t:creature c:g
+0	Creature with MV<=3 that has "When ~ enters, you get at least {E}"		t:creature mv<=3 o:"when ~ enters, you get {E}"
+-	Artifact Castable for {C}	unsupported search: otag:	t:artifact (m={1} or m={0} or m={X} or m={C} or otag:potentially-free) -!"Leyline Axe"
+23	Creature with Bloodthirst		keyword:bloodthirst
+-	Noncreature Artifact with MV <= 2 and a Generic Mana Cost	unsupported search: colour 0	t:artifact -t:creature mv<=2 -mana<{0} color=0
+10	Creature with "Pay Mana: Transform this creature"		o:": Transform ~" t:creature -o:"only once each turn" -o:Aclazotz
+10	Saga with Read Ahead		o:"Read ahead" t:saga
+339	Equipment with Equip Cost = {1}, {2}		t:equipment (o:"Equip {2}" -o:/^Equip \{2\}\sc/ or o:"Equip {1}" -o:/^Equip \{1\}\sc/)
+17	Instant That Deals Damage or Causes Lifeloss to Each Opponent		(o:deal o:damage or o:lose o:life) (o:"to each opponent" or o:"each opponent loses") t:instant -o:"if you control a"
+58	Instant or Sorcery that deals damage or causes lifeloss to each opponent		(o:deal o:damage or o:lose o:life) (o:"to each opponent" or o:"each opponent loses") (t:instant or t:sorcery) -o:"if you control a"
+10	Self-Suspending Instant or Sorcery		o:"Exile ~ with" o:"time counters on it"
+30	Spell with Buyback (Mana Payments Only)		keyword:buyback -o:"cast this spell, sacrifice" -o:"Buyback—Sacrifice" -o:"Buyback—Discard" -o:"Buyback—Pay"
+30	Merfolk Creature With Free Tap Ability		t:creature (t:merfolk or keyword:changeling) o:/^{T}:/ -o:"destroy target" -o:"Umara"
+388	Merfolk Creature		t:creature (t:merfolk or keyword:changeling)
+-	Instant or Sorcery that costs {B}{B} or less	too broad (521 cards)	(mana={B} or mana={B}{B} or mana={1}{B} or mana={X}{B}) (t:instant or t:sorcery)
+83	Eldrazi Creature Card with MV=4, 5 or 6		(t:eldrazi or keyword:changeling) t:creature mv>3 mv<7
+49	Artifact that is Indestructible		t:artifact keyword:indestructible
+28	Room Enchantment		t:room
+162	Vehicle with Crew 3 or less		t:vehicle (o:"crew 1" or o:"crew 2" or o:"crew 3" or o:"crew X")
+-	Noncreature Artifact Castable for {2}	too broad (795 cards)	t:artifact -t:creature -t:land mv<=2 color=c
+284	Creature Castable for {R}		t:creature mv<=1 (mana={0} or mana={1} or mana={R} or mana={X}) -!"Kumano Faces Kakkazan" -!"Skin Invasion"
+189	Artifact Creature Castable for {C}{C}		!"Thraben Gargoyle" or (t:creature t:artifact mv=0 tou>=1 -t:land) or (t:creature t:artifact mv=0 mana:{X}) or (t:creature t:artifact mv<=2 color=c -keyword:devoid -t:land -is:tdfc)
+-	Legendary Artifact Creature with no colored cost	unsupported search: is:commander	t:artifact t:creature t:legendary -m:{W} -m:{U} -m:{B} -m:{R} -m:{G} m>={0} is:commander
+190	Legendary Creature with Haste		keyword:haste t:legendary t:creature
+350	Permanent Castable for {C}		mv<=1 (mana={0} or mana={1} or mana={C}) is:permanent
+-	Permanent Castable for {C}{C}	unsupported search: mana 0	(mana=0 or mana={1} or mana={2} or mana={C} or mana={C}{C} or mana={1}{C} or mana={X} or mana={X}{X}) is:permanent
+19	Extra Turn Spell		o:take o:"extra turn" -o:"lose the game" (t:instant or t:sorcery) -o:"temporal extortion" -o:"flip a coin" -o:"time or knowledge" -o:"if an opponent"
+-	Equipment with Equip Cost = {1}, {2} or {3}	too broad (476 cards)	t:equipment (o:"Equip {2}" -o:/^Equip \{2\}\sc/ or o:"Equip {1}" -o:/^Equip \{1\}\sc/ or o:"Equip {3}" -o:/^Equip \{3\}\sc/)
+384	Instant or Sorcery that creates one or more Creature Tokens		o:create o:"creature token" (t:instant or t:sorcery) -o:target
+10	Creature with "Sacrifice a Saproling:"		o:"Sacrifice a Saproling:" -o:", sacrifice"
+4	Artifact Creature with Mana Cost Equal to {0}		t:artifact t:creature mana={0}
