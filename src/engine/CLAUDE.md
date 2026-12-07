@@ -108,7 +108,8 @@ reasoning and effect counts are there). Changing any of them is an `/engine-chan
   a line of its own; backups add `min(n × 0.15, 0.3)` reliability, scaled like the line (088). Lines with the same
   result whose pieces all pair, slot by slot, with a stronger line's slots (curated or Spellbook) are folded into
   it as alternatives: one plan, one line (092). So is a line that keeps all but one of a stronger line's own
-  pieces; its other card joins the swapped slot (095).
+  pieces; its other card joins the swapped slot (095). Spellbook rows whose named cards are not the whole
+  combo are listed in `SPELLBOOK_INCOMPLETE` (`src/data/combos.ts`) and left out of the index (096).
 - **Default impact cards** add 0.25 Power each, capped at 2.0 (`IMPACT_PTS_PER_CARD`, `IMPACT_PTS_CAP`). The list
   is fitted by `pipelines/reference-corpus/impact-cards.mjs` from the stored reference decks and pinned by its
   test (058). No soft

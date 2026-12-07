@@ -1,4 +1,4 @@
-import { HARD_COMBOS } from "../data/combos.ts";
+import { HARD_COMBOS, SPELLBOOK_INCOMPLETE } from "../data/combos.ts";
 import { ixUsable } from "./legality.ts";
 import type { CardRecord } from "../cards/tuple.ts";
 import type { EngineContext, SpellbookIndex, SpellbookRow, SpellbookSnapshot } from "./context.ts";
@@ -19,9 +19,21 @@ export function comboSlotsMatch(namesInDeck: ReadonlySet<string>, combo: Curated
 // code = class (2 win, 1 warp) + 4 if infinite.
 export const SPELLBOOK_MAX_COMBOS = 6; // best lines fed into the scores; the rest are only counted
 
+/** Builds the per-card index of snapshot combos, leaving out rows that are not the whole combo
+ * (`SPELLBOOK_INCOMPLETE`, 096), so they are neither matched nor shown as one card away. */
 export function buildSpellbookIndex(snap: SpellbookSnapshot): SpellbookIndex {
   const byCard: (number[] | undefined)[] = new Array(snap.n.length);
+  const incomplete = new Set(SPELLBOOK_INCOMPLETE.map((names) => [...names].sort().join("|")));
   snap.c.forEach((r, i) => {
+    if (
+      incomplete.has(
+        r[0]
+          .map((ci) => snap.n[ci])
+          .sort()
+          .join("|"),
+      )
+    )
+      return;
     r[0].forEach((ci) => {
       (byCard[ci] || (byCard[ci] = [])).push(i);
     });

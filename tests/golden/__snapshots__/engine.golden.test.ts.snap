@@ -111723,26 +111723,6 @@ exports[`embedded sample decks > cmd2022-mindflayarrrs 1`] = `
         "mv": 12
       },
       {
-        "best": 88,
-        "count": 1,
-        "lines": [
-          {
-            "cmdr": false,
-            "held": [
-              "Hullbreaker Horror"
-            ],
-            "inf": true,
-            "len": 2,
-            "outcome": "Infinite colored mana",
-            "rank": 88,
-            "source": "spellbook",
-            "win": false
-          }
-        ],
-        "missing": "Mox Amber",
-        "mv": 0
-      },
-      {
         "best": 87.5,
         "count": 1,
         "lines": [
@@ -111761,6 +111741,26 @@ exports[`embedded sample decks > cmd2022-mindflayarrrs 1`] = `
         ],
         "missing": "Tidespout Tyrant",
         "mv": 8
+      },
+      {
+        "best": 87,
+        "count": 1,
+        "lines": [
+          {
+            "cmdr": false,
+            "held": [
+              "Hullbreaker Horror"
+            ],
+            "inf": true,
+            "len": 2,
+            "outcome": "Infinite mana creatures you control can produce",
+            "rank": 87,
+            "source": "spellbook",
+            "win": false
+          }
+        ],
+        "missing": "Intruder Alarm",
+        "mv": 3
       }
     ],
     "commanderAlignment": 0.1774193548387097,
@@ -147258,26 +147258,6 @@ exports[`embedded sample decks > cmd2023-faedominion 1`] = `
         ],
         "missing": "Palinchron",
         "mv": 7
-      },
-      {
-        "best": 88,
-        "count": 1,
-        "lines": [
-          {
-            "cmdr": false,
-            "held": [
-              "Hullbreaker Horror"
-            ],
-            "inf": true,
-            "len": 2,
-            "outcome": "Infinite colored mana",
-            "rank": 88,
-            "source": "spellbook",
-            "win": false
-          }
-        ],
-        "missing": "Mox Amber",
-        "mv": 0
       },
       {
         "best": 87.5,
@@ -306513,36 +306493,10 @@ exports[`embedded sample decks > showcase-kinnan-siege-2026 1`] = `
         "reliability": 2.34,
         "totalCastCost": 5,
         "winsAlone": false
-      },
-      {
-        "bracketRelevant": true,
-        "cards": [
-          "Mox Amber",
-          "Hullbreaker Horror"
-        ],
-        "comboClass": "warp",
-        "commanderPiece": false,
-        "infinite": true,
-        "matchedNames": [
-          "Mox Amber",
-          "Hullbreaker Horror"
-        ],
-        "outcome": "Infinite colored mana",
-        "pieceCosts": [
-          0,
-          7
-        ],
-        "pieceCount": 2,
-        "redundancy": 0,
-        "reliability": 0.92,
-        "source": "spellbook",
-        "totalCastCost": 7,
-        "winsAlone": false
       }
     ],
     "detectedCombos": [
-      "Kinnan, Bonder Prodigy + Basalt Monolith (infinite colorless mana)",
-      "Mox Amber + Hullbreaker Horror (Infinite colored mana)"
+      "Kinnan, Bonder Prodigy + Basalt Monolith (infinite colorless mana)"
     ],
     "detectedLocks": [],
     "detectedSynergies": [],
@@ -306968,7 +306922,7 @@ exports[`embedded sample decks > showcase-kinnan-siege-2026 1`] = `
     "sacOutlets": 0,
     "sacOutletsWeighted": 0,
     "sacrificeMana": 0,
-    "spellbookMatched": 1,
+    "spellbookMatched": 0,
     "stax": 2,
     "staxCards": [
       "Mystic Remora",
@@ -307138,7 +307092,7 @@ exports[`embedded sample decks > showcase-kinnan-siege-2026 1`] = `
     "disruption": 9,
     "powerLevel": 10,
     "speed": 9.3,
-    "versatility": 6.2
+    "versatility": 5.8
   },
   "commanders": [
     "Kinnan, Bonder Prodigy"

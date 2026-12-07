@@ -62,9 +62,12 @@ decks leave Try a Deck and the fixtures and snapshots return to their earlier st
 - Both decks showed where combo detection fell short. `094` makes Kenrith's "{3}{U}: Target player draws a
   card" and Walking Ballista mana sinks; `095` folds pairs that swap one card (Kiki-Jiki with Pestermite or
   with Deceiver Exarch) into one line. Kinnan's own ability costs {5}{G}{U}, which the colorless mana from Kinnan
-  and Basalt Monolith cannot pay, so that line rightly stays a warp.
+  and Basalt Monolith cannot pay, so that line rightly stays a warp. `096` drops the Spellbook line Mox Amber +
+  Hullbreaker Horror, which needs a second zero-cost spell.
 
 ## Related
 
 `007` (Try a Deck), `036` (new-deck notices), `037` (precon importer), `035` (reference set builder), `085`–`092`
 (combo detection).
+
+Later changes: 094, 095, 096

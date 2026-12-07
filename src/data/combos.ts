@@ -688,3 +688,11 @@ export const CREATURE_LOOPS: readonly CuratedCombo[] = [
     t: "infinite_combo",
   },
 ];
+
+// Commander Spellbook rows whose named cards are not the whole combo (096). The snapshot keeps the
+// cards and drops Spellbook's prerequisites, so a row that needs an unnamed extra piece would read as
+// complete. Mox Amber + Hullbreaker Horror needs a second zero-cost spell: Hullbreaker's cast trigger
+// resolves while Mox Amber is still on the stack, so something else has to be cast to return it.
+export const SPELLBOOK_INCOMPLETE: readonly (readonly string[])[] = [
+  ["Mox Amber", "Hullbreaker Horror"],
+];
