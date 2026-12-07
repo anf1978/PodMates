@@ -69,11 +69,12 @@ export function versatilityWinPaths(agg: WinPathInput): VersatilityWinPath[] {
   return paths;
 }
 
-/** How many non-combo paths Versatility credits. A deck with no combo always has one: it can
- * attack (the panel's "combat damage" fallback). */
+/** How many non-combo paths Versatility credits. A deck with no combo that wins by itself always
+ * has one: it can attack (the panel's "combat damage" fallback). A line that only warps the game
+ * (infinite mana with nothing to spend it on) does not take that path away (098). */
 export function versatilityPathCount(agg: WinPathInput): number {
   const total = versatilityWinPaths(agg).reduce((sum, path) => sum + path.weight, 0);
-  return agg.detectedComboDetails.length ? total : Math.max(total, 1);
+  return agg.detectedComboDetails.some((combo) => combo.winsAlone) ? total : Math.max(total, 1);
 }
 
 /** The best reliability of each combo group, highest first. Combos join a group when they share

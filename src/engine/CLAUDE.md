@@ -81,7 +81,8 @@ with everything else; refitting is still deliberate, never quiet. Reference Spar
   win is half a path, a plan's credit rises from half its card count to the full count (`PATH_RAMP_START`), and
   combos sharing a non-commander card are one group (each further group × 0.6). Dec 4, 2026: one of 224
   reference decks at 10 (was 3), five at 9+ (was 15); precon median 6.3 unchanged. After the 077 tag fixes:
-  none at 10, one at 9+ (cEDH Ob Nixilis 9.9), precon median 6.0.
+  none at 10, one at 9+ (cEDH Ob Nixilis 9.9), precon median 6.0. Dec 7, 2026 (098): only a combo that wins by itself replaces the
+  one-path attack floor; medians precon 6.1, tuned 7.2, cEDH 7.5; none at 10.
 - **Expected Spark by win-rate tier** (`commander-tiers.ts`): the band is deliberately wide. Archetype
   offsets (regenerated Oct 12, 2026) only nudge its centre, damped because the corpus is precon-weighted.
 - Pod "Impact card" edits only affect the separate Pod view line, never these scores.
@@ -111,7 +112,9 @@ reasoning and effect counts are there). Changing any of them is an `/engine-chan
   pieces; its other card joins the swapped slot (095). Spellbook rows whose named cards are not the whole
   combo are listed in `SPELLBOOK_INCOMPLETE` (`src/data/combos.ts`) and left out of the index (096). A row with
   a fill-in piece counts only when distinct deck cards fill every piece (never a named card of the same combo);
-  pieces the pipeline could not resolve are left out with their combos, never guessed (097).
+  pieces the pipeline could not resolve are left out with their combos, never guessed (097). An infinite-mana line
+  that no mana sink in the deck turns into a win is `stranded` and counts for half its reliability
+  (`STRANDED_MANA_FACTOR`, 098; owner: "with no way to really use a combo, it shouldn't add so much").
 - **Default impact cards** add 0.25 Power each, capped at 2.0 (`IMPACT_PTS_PER_CARD`, `IMPACT_PTS_CAP`). The list
   is fitted by `pipelines/reference-corpus/impact-cards.mjs` from the stored reference decks and pinned by its
   test (058). No soft

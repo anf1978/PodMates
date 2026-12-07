@@ -36,10 +36,10 @@
       "source": "pipelines/reference-corpus/benchmark-baselines.mjs"
     },
     "REFERENCE_SCORES.json": {
-      "version": "895cf6ddcc9b",
-      "generatedAt": "2026-12-07T11:25:07.830Z",
-      "sha256": "895cf6ddcc9bbc5d577246f44337e5bfbb9d159faa967046e34270d9a83c217c",
-      "bytes": 4656,
+      "version": "65ee1d4f0f12",
+      "generatedAt": "2026-12-07T12:06:48.661Z",
+      "sha256": "65ee1d4f0f128770f2cb87d1090804badb02ebac95b640ab80ab8f473e11f379",
+      "bytes": 4667,
       "source": "pipelines/reference-corpus/benchmark-baselines.mjs"
     },
     "REFERENCE_TIERS.json": {

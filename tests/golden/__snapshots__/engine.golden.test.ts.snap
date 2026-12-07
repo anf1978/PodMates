@@ -112115,8 +112115,9 @@ exports[`embedded sample decks > cmd2022-mindflayarrrs 1`] = `
         ],
         "pieceCount": 3,
         "redundancy": 0,
-        "reliability": 0.755,
+        "reliability": 0.3775,
         "source": "spellbook",
+        "stranded": true,
         "totalCastCost": 8,
         "winsAlone": false
       }
@@ -112985,9 +112986,9 @@ exports[`embedded sample decks > cmd2022-mindflayarrrs 1`] = `
   "axes": {
     "consistency": 5.2,
     "disruption": 5.6,
-    "powerLevel": 2.8,
+    "powerLevel": 2.5,
     "speed": 5.3,
-    "versatility": 6.8
+    "versatility": 6.5
   },
   "commanders": [
     "Captain N'ghathrod",
@@ -132819,8 +132820,9 @@ exports[`embedded sample decks > cmd2023-blastfromthepast 1`] = `
         ],
         "pieceCount": 2,
         "redundancy": 0,
-        "reliability": 0.75,
+        "reliability": 0.375,
         "source": "spellbook",
+        "stranded": true,
         "totalCastCost": 6,
         "winsAlone": false
       }
@@ -133365,9 +133367,9 @@ exports[`embedded sample decks > cmd2023-blastfromthepast 1`] = `
   "axes": {
     "consistency": 5.6,
     "disruption": 6.1,
-    "powerLevel": 2.9,
+    "powerLevel": 2.5,
     "speed": 4.4,
-    "versatility": 6.1
+    "versatility": 6.6
   },
   "commanders": [
     "The Fourth Doctor"
@@ -147763,8 +147765,9 @@ exports[`embedded sample decks > cmd2023-faedominion 1`] = `
         ],
         "pieceCount": 3,
         "redundancy": 0,
-        "reliability": 0.75,
+        "reliability": 0.375,
         "source": "spellbook",
+        "stranded": true,
         "totalCastCost": 9,
         "winsAlone": false
       }
@@ -148313,9 +148316,9 @@ exports[`embedded sample decks > cmd2023-faedominion 1`] = `
   "axes": {
     "consistency": 4.7,
     "disruption": 5.8,
-    "powerLevel": 2.8,
+    "powerLevel": 2.5,
     "speed": 5.3,
-    "versatility": 5.4
+    "versatility": 6.6
   },
   "commanders": [
     "Tegwyll, Duke of Splendor"
@@ -160228,8 +160231,9 @@ exports[`embedded sample decks > cmd2023-ridersofrohan 1`] = `
         ],
         "pieceCount": 2,
         "redundancy": 0,
-        "reliability": 0.75,
+        "reliability": 0.375,
         "source": "spellbook",
+        "stranded": true,
         "totalCastCost": 6,
         "winsAlone": false
       }
@@ -160801,9 +160805,9 @@ exports[`embedded sample decks > cmd2023-ridersofrohan 1`] = `
   "axes": {
     "consistency": 4.7,
     "disruption": 6,
-    "powerLevel": 1.9,
+    "powerLevel": 1.6,
     "speed": 4.4,
-    "versatility": 4.9
+    "versatility": 6.2
   },
   "commanders": [
     "Éowyn, Shieldmaiden"
@@ -173137,7 +173141,7 @@ exports[`embedded sample decks > cmd2024-creativeenergy 1`] = `
     "disruption": 4.2,
     "powerLevel": 4.1,
     "speed": 5.1,
-    "versatility": 6
+    "versatility": 7.5
   },
   "commanders": [
     "Satya, Aetherflux Genius"
@@ -188156,7 +188160,7 @@ exports[`embedded sample decks > cmd2024-familymatters 1`] = `
     "disruption": 6.4,
     "powerLevel": 3.1,
     "speed": 5.4,
-    "versatility": 5
+    "versatility": 6.5
   },
   "commanders": [
     "Zinnia, Valley's Voice"
@@ -195414,8 +195418,9 @@ exports[`embedded sample decks > cmd2024-jumpscare 1`] = `
         ],
         "pieceCount": 3,
         "redundancy": 1,
-        "reliability": 1.305,
+        "reliability": 0.6525,
         "source": "spellbook",
+        "stranded": true,
         "totalCastCost": 14,
         "winsAlone": false
       },
@@ -196138,9 +196143,9 @@ exports[`embedded sample decks > cmd2024-jumpscare 1`] = `
   "axes": {
     "consistency": 4.6,
     "disruption": 4.2,
-    "powerLevel": 4.9,
+    "powerLevel": 4.3,
     "speed": 3.9,
-    "versatility": 5.5
+    "versatility": 6.9
   },
   "commanders": [
     "Zimone, Mystery Unraveler"
@@ -225913,7 +225918,7 @@ exports[`embedded sample decks > cmd2025-everyonesinvited 1`] = `
     "disruption": 3.9,
     "powerLevel": 3.3,
     "speed": 4.5,
-    "versatility": 5
+    "versatility": 6.5
   },
   "commanders": [
     "Morophon, the Boundless"
@@ -231432,7 +231437,7 @@ exports[`embedded sample decks > cmd2025-livingenergy 1`] = `
     "disruption": 5.3,
     "powerLevel": 2.4,
     "speed": 4.8,
-    "versatility": 5.4
+    "versatility": 6.9
   },
   "commanders": [
     "Saheeli, Radiant Creator"
@@ -248174,7 +248179,7 @@ exports[`embedded sample decks > cmd2025-worldshaper 1`] = `
     "disruption": 4.8,
     "powerLevel": 3.5,
     "speed": 4.3,
-    "versatility": 6.4
+    "versatility": 7.9
   },
   "commanders": [
     "Hearthhull, the Worldseed"
@@ -264355,8 +264360,9 @@ exports[`embedded sample decks > cmd2026-goblinstorm 1`] = `
         ],
         "pieceCount": 2,
         "redundancy": 0,
-        "reliability": 0.7,
+        "reliability": 0.35,
         "source": "spellbook",
+        "stranded": true,
         "totalCastCost": 6,
         "winsAlone": false
       },
@@ -264383,8 +264389,9 @@ exports[`embedded sample decks > cmd2026-goblinstorm 1`] = `
         ],
         "pieceCount": 3,
         "redundancy": 2,
-        "reliability": 0.85,
+        "reliability": 0.425,
         "source": "spellbook",
+        "stranded": true,
         "totalCastCost": 8,
         "winsAlone": false
       }
@@ -266004,9 +266011,9 @@ exports[`embedded sample decks > cmd2026-goblinstorm 1`] = `
   "axes": {
     "consistency": 5.8,
     "disruption": 4.6,
-    "powerLevel": 3.6,
+    "powerLevel": 2.9,
     "speed": 7.5,
-    "versatility": 6.8
+    "versatility": 6.4
   },
   "commanders": [
     "Zada, Hedron Grinder"
@@ -297017,8 +297024,9 @@ exports[`embedded sample decks > korvold 1`] = `
         ],
         "pieceCount": 2,
         "redundancy": 0,
-        "reliability": 0.78,
+        "reliability": 0.39,
         "source": "spellbook",
+        "stranded": true,
         "totalCastCost": 7,
         "winsAlone": false
       },
@@ -300845,8 +300853,9 @@ exports[`embedded sample decks > lumra 1`] = `
         ],
         "pieceCount": 3,
         "redundancy": 0,
-        "reliability": 0.93,
+        "reliability": 0.465,
         "source": "spellbook",
+        "stranded": true,
         "totalCastCost": 8,
         "winsAlone": false
       },
@@ -300876,8 +300885,9 @@ exports[`embedded sample decks > lumra 1`] = `
         ],
         "pieceCount": 4,
         "redundancy": 2,
-        "reliability": 1.4180000000000001,
+        "reliability": 0.7090000000000001,
         "source": "spellbook",
+        "stranded": true,
         "totalCastCost": 11,
         "winsAlone": false
       }
@@ -302391,7 +302401,7 @@ exports[`embedded sample decks > lumra 1`] = `
     "disruption": 4.7,
     "powerLevel": 10,
     "speed": 8.7,
-    "versatility": 6.9
+    "versatility": 7.7
   },
   "commanders": [
     "Lumra, Bellow of the Woods"
@@ -303100,8 +303110,9 @@ exports[`embedded sample decks > purphoros 1`] = `
         ],
         "pieceCount": 3,
         "redundancy": 1,
-        "reliability": 0.73,
+        "reliability": 0.365,
         "source": "spellbook",
+        "stranded": true,
         "totalCastCost": 8,
         "winsAlone": false
       }
@@ -304199,9 +304210,9 @@ exports[`embedded sample decks > purphoros 1`] = `
   "axes": {
     "consistency": 6,
     "disruption": 8.5,
-    "powerLevel": 4,
+    "powerLevel": 3.7,
     "speed": 8.4,
-    "versatility": 6.4
+    "versatility": 6.2
   },
   "commanders": [
     "Purphoros, God of the Forge"
@@ -305271,8 +305282,9 @@ exports[`embedded sample decks > showcase-kenrith-combo-reference 1`] = `
         ],
         "pieceCount": 2,
         "redundancy": 0,
-        "reliability": 0.99,
+        "reliability": 0.495,
         "source": "spellbook",
+        "stranded": true,
         "totalCastCost": 5,
         "winsAlone": false
       },
@@ -306950,7 +306962,8 @@ exports[`embedded sample decks > showcase-kinnan-siege-2026 1`] = `
         ],
         "pieceCount": 2,
         "redundancy": 0,
-        "reliability": 2.34,
+        "reliability": 1.17,
+        "stranded": true,
         "totalCastCost": 5,
         "winsAlone": false
       },
@@ -306982,8 +306995,9 @@ exports[`embedded sample decks > showcase-kinnan-siege-2026 1`] = `
         ],
         "pieceCount": 3,
         "redundancy": 6,
-        "reliability": 1.07,
+        "reliability": 0.535,
         "source": "spellbook",
+        "stranded": true,
         "totalCastCost": 8,
         "winsAlone": false
       }
@@ -307586,7 +307600,7 @@ exports[`embedded sample decks > showcase-kinnan-siege-2026 1`] = `
     "disruption": 9,
     "powerLevel": 10,
     "speed": 9.3,
-    "versatility": 6.3
+    "versatility": 6.8
   },
   "commanders": [
     "Kinnan, Bonder Prodigy"

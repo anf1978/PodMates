@@ -147,3 +147,19 @@ export function detectManaSinks(
     used.push(line.matchedNames);
   }
 }
+
+/** A line that makes infinite mana nothing in the deck can spend counts for this share of its
+ * reliability (098): the mana casts the rest of the hand, but does not win. */
+export const STRANDED_MANA_FACTOR = 0.5;
+
+/** Marks infinite-mana lines that no mana sink in the deck turns into a win (098), and cuts their
+ * reliability to `STRANDED_MANA_FACTOR`. Runs after detectManaSinks. */
+export function markStrandedMana(agg: Pick<DeckAnalysis, "detectedComboDetails">): void {
+  const paid = agg.detectedComboDetails.filter((d) => d.source === "payoff");
+  for (const d of agg.detectedComboDetails) {
+    if (d.source === "payoff" || d.winsAlone || comboKind(d.outcome) !== "mana") continue;
+    if (paid.some((p) => d.matchedNames.every((n) => p.matchedNames.includes(n)))) continue;
+    d.stranded = true;
+    d.reliability *= STRANDED_MANA_FACTOR;
+  }
+}
