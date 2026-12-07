@@ -68,7 +68,21 @@ for (const combo of HARD_COMBOS) {
   }
 }
 
-const usedNames = new Set(rows.flatMap((row) => row[0]));
+// Fill-in pieces (097) the kept rows need, with every card that fills them. Where a deck holds all of a
+// row's named cards, the one-card-away list suggests the cheapest cards that fill its piece, so those
+// pieces' cards are pinned too.
+const usedTemplates = [...new Set(rows.flatMap((row) => row[4] || []))].sort((a, b) => a - b);
+const templateMap = new Map(usedTemplates.map((old, i) => [old, i]));
+const suggested = new Set(
+  rows
+    .filter((row) => row[4] && deckNames.some((deck) => row[0].every((i) => deck.has(spellbook.n[i]))))
+    .flatMap((row) => row[4]),
+);
+for (const t of suggested) for (const i of spellbook.t[t][1]) needed.add(spellbook.n[i]);
+const usedNames = new Set([
+  ...rows.flatMap((row) => row[0]),
+  ...usedTemplates.flatMap((t) => spellbook.t[t][1]),
+]);
 const usedOutcomes = new Set(rows.map((row) => row[2]));
 const nameIndices = [...usedNames].sort((a, b) => a - b);
 const outcomeIndices = [...usedOutcomes].sort((a, b) => a - b);
@@ -78,12 +92,25 @@ const pinnedSpellbook = {
   ...spellbook,
   n: nameIndices.map((i) => spellbook.n[i]),
   o: outcomeIndices.map((i) => spellbook.o[i]),
-  c: rows.map(([names, code, outcome, popularity]) => [
-    names.map((i) => nameMap.get(i)),
-    code,
-    outcomeMap.get(outcome),
-    popularity,
-  ]),
+  ...(usedTemplates.length
+    ? {
+        t: usedTemplates.map((t) => [
+          spellbook.t[t][0],
+          spellbook.t[t][1].map((i) => nameMap.get(i)),
+        ]),
+      }
+    : { t: undefined }),
+  c: rows.map(([names, code, outcome, popularity, templates]) =>
+    templates
+      ? [
+          names.map((i) => nameMap.get(i)),
+          code,
+          outcomeMap.get(outcome),
+          popularity,
+          templates.map((t) => templateMap.get(t)),
+        ]
+      : [names.map((i) => nameMap.get(i)), code, outcomeMap.get(outcome), popularity],
+  ),
 };
 // With --add, the pinned cards stay first and in their order (tests digest the original 7621), and
 // cards new to the pin are appended.

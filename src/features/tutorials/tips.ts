@@ -43,6 +43,12 @@ export const TIPS: readonly Tip[] = [
     text: "Lists worth studying, like tournament winners and combo references. Pick one and Chart Deck to see how PodMates reads it.",
   },
   {
+    id: "tip-fill-in",
+    when: ".kp-fill-in",
+    title: "Any card of a kind",
+    text: "Some combos need a kind of card, not a named one, like any persist creature. PodMates lists the cards in your deck that fit, or suggests some.",
+  },
+  {
     id: "tip-crafter",
     when: ".db-heading",
     title: "Deck Crafter",

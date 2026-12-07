@@ -36,10 +36,10 @@
       "source": "pipelines/reference-corpus/benchmark-baselines.mjs"
     },
     "REFERENCE_SCORES.json": {
-      "version": "bfe8740cca5d",
-      "generatedAt": "2026-12-07T09:26:28.493Z",
-      "sha256": "bfe8740cca5d5720c7fc8b51b1910a5a92ab3b5d90243131d964bc79f4fe5439",
-      "bytes": 4661,
+      "version": "895cf6ddcc9b",
+      "generatedAt": "2026-12-07T11:25:07.830Z",
+      "sha256": "895cf6ddcc9bbc5d577246f44337e5bfbb9d159faa967046e34270d9a83c217c",
+      "bytes": 4656,
       "source": "pipelines/reference-corpus/benchmark-baselines.mjs"
     },
     "REFERENCE_TIERS.json": {
@@ -50,11 +50,11 @@
       "source": "Committed extraction snapshot"
     },
     "SPELLBOOK_SNAPSHOT_B64.json": {
-      "version": "70f989f16b39",
-      "generatedAt": "2026-11-10T14:22:23.367Z",
-      "sha256": "70f989f16b3965edabe6adf6188c45b40fbd44e7c44842a7495805378a936b64",
-      "bytes": 502283,
-      "source": "Committed extraction snapshot"
+      "version": "2bb2db3f6421",
+      "generatedAt": "2026-12-07T11:26:40.489Z",
+      "sha256": "2bb2db3f64211cc18252a4122c24c3950734b1c2ae94db3d635b7ae90a9fd824",
+      "bytes": 610031,
+      "source": "Commander Spellbook export (spellbook-snapshot-probe.yml)"
     },
     "STAPLES_BASELINE.json": {
       "version": "d1d1a7fdfdc8",

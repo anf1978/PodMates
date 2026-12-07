@@ -39,10 +39,55 @@ export function buildSpellbookIndex(snap: SpellbookSnapshot): SpellbookIndex {
     });
   });
   const nameIdx = new Map(snap.n.map((n, i) => [n, i]));
-  return { snap, nameIdx, byCard };
+  const fillers = (snap.t || []).map(([, cards]) => new Set(cards.map((i) => snap.n[i] as string)));
+  return { snap, nameIdx, byCard, fillers };
 }
 
-/** Every snapshot combo whose cards are ALL in the deck (names already exclude banned cards). */
+/** For a row that needs fill-in pieces (097), the deck's cards that fill each, the card used for it
+ * first; [] for a row with none; null when the deck cannot fill them all with different cards. */
+export function fillInCards(
+  index: SpellbookIndex,
+  row: SpellbookRow,
+  namesInDeck: ReadonlySet<string>,
+): string[][] | null {
+  const templates = row[4];
+  if (!templates) return [];
+  const named = new Set(row[0].map((i) => index.snap.n[i]));
+  const options = templates.map((t) => {
+    const fill = index.fillers[t];
+    return fill ? [...namesInDeck].filter((n) => fill.has(n) && !named.has(n)).sort() : [];
+  });
+  // Each fill-in piece needs its own card (rows rarely need more than two).
+  const used: string[] = [];
+  const assign = (k: number): boolean => {
+    if (k === options.length) return true;
+    for (const n of options[k]!) {
+      if (used.includes(n)) continue;
+      used.push(n);
+      if (assign(k + 1)) return true;
+      used.pop();
+    }
+    return false;
+  };
+  if (!assign(0)) return null;
+  return options.map((opts, k) => [used[k]!, ...opts.filter((n) => n !== used[k])]);
+}
+
+/** The fill-in pieces of a row that no card in the deck fills. */
+function unfilledTemplates(
+  index: SpellbookIndex,
+  row: SpellbookRow,
+  namesInDeck: ReadonlySet<string>,
+): number[] {
+  const named = new Set(row[0].map((i) => index.snap.n[i]));
+  return (row[4] || []).filter((t) => {
+    const fill = index.fillers[t];
+    return !fill || ![...namesInDeck].some((n) => fill.has(n) && !named.has(n));
+  });
+}
+
+/** Every snapshot combo whose cards are ALL in the deck (names already exclude banned cards) and whose
+ * fill-in pieces the deck fills (097). */
 export function matchSpellbookCombos(
   ctx: EngineContext,
   namesInDeck: ReadonlySet<string>,
@@ -58,7 +103,7 @@ export function matchSpellbookCombos(
   const out: SpellbookRow[] = [];
   hits.forEach((cnt, k) => {
     const r = snap.c[k] as SpellbookRow;
-    if (cnt === r[0].length) out.push(r);
+    if (cnt === r[0].length && fillInCards(ctx.spellbook!, r, namesInDeck)) out.push(r);
   });
   return out;
 }
@@ -77,7 +122,14 @@ export function comboNearMisses(
   commanders: readonly string[] | null | undefined,
   identity: ReadonlySet<string> | null,
 ): NearMissGroup[] {
-  type Group = { missing: string; mv: number; lines: NearMissLine[]; best: number };
+  type FillIn = NonNullable<NearMissGroup["fillIn"]>;
+  type Group = {
+    missing: string;
+    mv: number;
+    lines: NearMissLine[];
+    best: number;
+    fillIn?: FillIn;
+  };
   const groups = new Map<string, Group>();
   const okMissing = (name: string) => {
     if (namesInDeck.has(name)) return false;
@@ -91,12 +143,13 @@ export function comboNearMisses(
         .every((x) => identity.has(x))
     );
   };
-  const add = (missing: string, line: NearMissLine) => {
-    let g = groups.get(missing);
+  const add = (missing: string, line: NearMissLine, fillIn?: FillIn) => {
+    const key = (fillIn ? "fill-in:" : "card:") + missing;
+    let g = groups.get(key);
     if (!g) {
-      const c = comboCardByName(ctx, missing);
-      g = { missing, mv: c ? c.m || 0 : 0, lines: [], best: -1e9 };
-      groups.set(missing, g);
+      const c = fillIn ? undefined : comboCardByName(ctx, missing);
+      g = { missing, mv: c ? c.m || 0 : 0, lines: [], best: -1e9, ...(fillIn ? { fillIn } : {}) };
+      groups.set(key, g);
     }
     g.lines.push(line);
     if (line.rank > g.best) g.best = line.rank;
@@ -111,19 +164,67 @@ export function comboNearMisses(
     });
     const completeKeys = new Set<string>(),
       near: SpellbookRow[] = [];
+    const needs: { r: SpellbookRow; template: number }[] = [];
     hits.forEach((cnt, k) => {
       const r = snap.c[k] as SpellbookRow,
         len = r[0].length;
       if ((r[1] & 3) === 0) return; // two-card value loops are for the Bracket rule only
-      if (cnt === len)
+      const fills = fillInCards(ctx.spellbook!, r, namesInDeck);
+      if (cnt === len && fills)
         completeKeys.add(
           r[0]
             .slice()
             .sort((a, b) => a - b)
             .join(","),
         );
-      else if (cnt === len - 1) near.push(r);
+      else if (cnt === len - 1 && fills) near.push(r);
+      else if (cnt === len && r[4]) {
+        // Every named card is in and one fill-in piece has no card in the deck (097).
+        const empty = unfilledTemplates(ctx.spellbook!, r, namesInDeck);
+        if (empty.length === 1) needs.push({ r, template: empty[0]! });
+      }
     });
+    const lineFor = (r: SpellbookRow, heldNames: string[]): NearMissLine => {
+      const cls = r[1] & 3,
+        inf = (r[1] & 4) !== 0,
+        pieces = r[0].length + (r[4] ? r[4].length : 0);
+      const cmdr = heldNames.some((n) => (commanders || []).includes(n));
+      return {
+        held: heldNames,
+        outcome: snap.o[r[2]] || null,
+        win: cls === 2,
+        inf,
+        len: pieces,
+        cmdr,
+        source: "spellbook",
+        rank:
+          cls * 100 -
+          pieces * 12 +
+          (heldNames.length >= 2 ? 20 : 0) +
+          (cmdr ? 15 : 0) +
+          r[3] * 0.5 +
+          (inf ? 4 : 0),
+      };
+    };
+    for (const { r, template } of needs) {
+      const [name, members] = snap.t![template]!;
+      const usable = members
+        .map((i) => snap.n[i] as string)
+        .filter(okMissing)
+        .map((n) => comboCardByName(ctx, n)!)
+        .sort((a, b) => (a.m || 0) - (b.m || 0) || a.n.localeCompare(b.n));
+      if (!usable.length) continue;
+      const others = (r[4] || []).filter((t) => t !== template);
+      const otherFills = fillInCards(ctx.spellbook!, [r[0], r[1], r[2], r[3], others], namesInDeck);
+      const held = [
+        ...r[0].map((i) => snap.n[i] as string),
+        ...(otherFills || []).map((f) => f[0]!),
+      ];
+      add(name, lineFor(r, held), {
+        choices: usable.length,
+        examples: usable.slice(0, 3).map((c) => c.n),
+      });
+    }
     for (const r of near) {
       const held = r[0].filter((i) => namesInDeck.has(snap.n[i])).sort((a, b) => a - b);
       const missIdx = r[0].find((i) => !namesInDeck.has(snap.n[i]));
@@ -143,26 +244,11 @@ export function comboNearMisses(
         if (c >= 2 && completeKeys.has(key.join(","))) ext = true;
       }
       if (ext) continue;
-      const cls = r[1] & 3,
-        inf = (r[1] & 4) !== 0,
-        heldNames = held.map((i) => snap.n[i] as string);
-      const cmdr = heldNames.some((n) => (commanders || []).includes(n));
-      add(missing, {
-        held: heldNames,
-        outcome: snap.o[r[2]] || null,
-        win: cls === 2,
-        inf,
-        len: r[0].length,
-        cmdr,
-        source: "spellbook",
-        rank:
-          cls * 100 -
-          r[0].length * 12 +
-          (heldNames.length >= 2 ? 20 : 0) +
-          (cmdr ? 15 : 0) +
-          r[3] * 0.5 +
-          (inf ? 4 : 0),
-      });
+      const fills = fillInCards(ctx.spellbook!, r, namesInDeck) || [];
+      add(
+        missing,
+        lineFor(r, [...held.map((i) => snap.n[i] as string), ...fills.map((f) => f[0]!)]),
+      );
     }
   }
   for (const combo of HARD_COMBOS) {
@@ -212,7 +298,14 @@ export function comboNearMisses(
         continue;
       keep.push(l);
     }
-    out.push({ missing: g.missing, mv: g.mv, count: g.lines.length, lines: keep, best: g.best });
+    out.push({
+      missing: g.missing,
+      mv: g.mv,
+      count: g.lines.length,
+      lines: keep,
+      best: g.best,
+      ...(g.fillIn ? { fillIn: g.fillIn } : {}),
+    });
   });
   out.sort((a, b) => b.best - a.best);
   // a single held card should not fill the list: at most 2 groups per lone held card

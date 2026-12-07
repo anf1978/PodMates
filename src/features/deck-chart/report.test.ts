@@ -203,6 +203,72 @@ describe("either-or alternatives in the deck (087)", () => {
   });
 });
 
+describe("fill-in pieces (097)", () => {
+  const altar = combo(
+    ["Ashnod's Altar", "Mikaeus, the Unhallowed", "Kitchen Finks / Murderous Redcap"],
+    {
+      outcome: "Infinite colorless mana",
+      source: "spellbook",
+      matchedNames: ["Ashnod's Altar", "Mikaeus, the Unhallowed", "Kitchen Finks"],
+      fillIns: [null, null, "Persist Creature"],
+    },
+  );
+  it("says which card fills the piece and lists the others in the deck", () => {
+    const el = mount(
+      keyPiecesTemplate(ports, {
+        ...emptyAgg,
+        detectedComboDetails: [altar],
+        detectedCombos: ["Ashnod's Altar + Mikaeus + Kitchen Finks / Murderous Redcap"],
+        deckCardNames: [
+          "Ashnod's Altar",
+          "Mikaeus, the Unhallowed",
+          "Kitchen Finks",
+          "Murderous Redcap",
+        ],
+      }),
+    );
+    expect(
+      [...el.querySelectorAll(".kp-alts")].map((r) => r.textContent?.replace(/\s+/g, " ").trim()),
+    ).toEqual([
+      "Kitchen Finks fills the piece any Persist Creature. Also in your deck: Murderous Redcap",
+    ]);
+  });
+  it("suggests a missing piece by its kind, with examples", () => {
+    const el = mount(
+      keyPiecesTemplate(ports, {
+        ...emptyAgg,
+        comboNear: [
+          {
+            missing: "Persist Creature",
+            mv: 0,
+            count: 1,
+            best: 100,
+            fillIn: { choices: 12, examples: ["Kitchen Finks", "Glen Elendra Archmage"] },
+            lines: [
+              {
+                held: ["Ashnod's Altar", "Mikaeus, the Unhallowed"],
+                outcome: "Infinite colorless mana",
+                win: false,
+                inf: true,
+                len: 3,
+                cmdr: false,
+                source: "spellbook",
+                rank: 100,
+              },
+            ],
+          },
+        ],
+      }),
+    );
+    expect(el.querySelector(".kp-near-head")!.textContent!.replace(/\s+/g, " ").trim()).toBe(
+      "+ any Persist Creature 12 cards in your colours fit · completes 1 line",
+    );
+    expect(
+      [...el.querySelectorAll(".kp-near .kp-alts .kp-chip")].map((c) => c.textContent),
+    ).toEqual(["Kitchen Finks", "Glen Elendra Archmage"]);
+  });
+});
+
 describe("two-card loops grouped by a shared piece (089)", () => {
   const loop = (a: string, b: string, what: string) => ({
     name: `${a} + ${b} (${what})`,

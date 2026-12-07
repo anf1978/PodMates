@@ -9,6 +9,7 @@ import {
   comboNearMisses,
   comboSlotsMatch,
   describeCombo,
+  fillInCards,
   matchSpellbookCombos,
 } from "./combos.ts";
 import { resolveCommanderName } from "./commanders.ts";
@@ -105,7 +106,9 @@ export function detectDeckCombos(ctx: EngineContext, agg: DeckAnalysis, deck: Co
     const hardSets = agg.detectedComboDetails.map((d) => d.matchedNames || []);
     const cand = [];
     for (const r of matchSpellbookCombos(ctx, namesInDeck)) {
-      const names = r[0].map((i) => sbNames[i]);
+      // A fill-in piece (097) is filled by the deck's cards that fit it; the first stands for it.
+      const fills = fillInCards(ctx.spellbook, r, namesInDeck) || [];
+      const names = [...r[0].map((i) => sbNames[i]!), ...fills.map((f) => f[0]!)];
       if (hardSets.some((h) => h.length && h.every((n) => names.includes(n)))) continue; // curated list already has this line
       const cmdr = names.some((n) => commanders.includes(n));
       if ((r[1] & 3) === 0) {
@@ -122,6 +125,7 @@ export function detectDeckCombos(ctx: EngineContext, agg: DeckAnalysis, deck: Co
       cand.push({
         r,
         names,
+        fills,
         cmdr,
         rank: (r[1] & 3) * 100 - names.length * 10 + (cmdr ? 5 : 0) + r[3] * 0.5,
       });
@@ -158,7 +162,19 @@ export function detectDeckCombos(ctx: EngineContext, agg: DeckAnalysis, deck: Co
       const cls = x.r[1] & 3,
         isInf = (x.r[1] & 4) !== 0,
         label = sbLabels[x.r[2]] || null;
-      const slots = x.names.map((n, i) => [n, ...backups[xi]![i]!.sort()]);
+      const named = x.r[0].length;
+      const slots = x.names.map((n, i) =>
+        i < named
+          ? [n, ...backups[xi]![i]!.sort()]
+          : [
+              ...x.fills[i - named]!,
+              ...backups[xi]![i]!.filter((b) => !x.fills[i - named]!.includes(b)).sort(),
+            ],
+      );
+      const templates = x.r[4];
+      const fillIns = templates
+        ? [...x.r[0].map(() => null), ...templates.map((t) => ctx.spellbook!.snap.t![t]![0])]
+        : null;
       const redundancy = slots.reduce((sum, slot) => sum + slot.length - 1, 0);
       const combo = { s: slots, o: label, t: isInf ? "infinite_combo" : "combo" };
       // A game-winning line counts in full; a game-warping one (infinite mana, extra combat phases, a lock)
@@ -189,6 +205,7 @@ export function detectDeckCombos(ctx: EngineContext, agg: DeckAnalysis, deck: Co
         source: "spellbook",
         comboClass: cls === 2 ? "win" : "warp",
         matchedNames: x.names,
+        ...(fillIns ? { fillIns } : {}),
       });
     });
   }

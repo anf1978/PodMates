@@ -1,9 +1,12 @@
-name: Spellbook Snapshot Build (run on demand; download the result from the run page)
+name: Spellbook Snapshot Build (run on demand)
 
-# Downloads the public Commander Spellbook data export once, boils it down to PodMates' compact
-# offline snapshot, and attaches two files to the run: spellbook-snapshot.json.gz and spellbook-stats.txt.
-# It changes nothing in the repo. Honest User-Agent; if the site refuses, the log says so and we stop.
-# Run it again whenever you want a fresher snapshot (then send me the two files).
+# Downloads the public Commander Spellbook data export once and builds PodMates' Spellbook data from it:
+# spellbook-snapshot.mjs boils the export down to a full snapshot (with its stats and the fill-in piece
+# report), and build-app-snapshot.mjs finds in Scryfall's bulk card data the cards that fill each
+# fill-in piece ("a persist creature", from the piece's Scryfall search) and writes public/data/SPELLBOOK_SNAPSHOT_B64.json. The result is pushed to
+# the wip/spellbook-refresh branch, where a session picks it up: re-pins the golden fixtures, reviews the
+# score changes and ships them with a change doc (docs/changes/097). It never merges anything itself.
+# Honest User-Agents; if a site refuses, the log says so and the run stops.
 
 on:
   workflow_dispatch:
@@ -11,17 +14,19 @@ on:
 permissions: {}
 
 concurrency:
-  group: spellbook-snapshot-${{ github.ref }}
+  group: spellbook-snapshot
   cancel-in-progress: false
 
 jobs:
   build:
     permissions:
-      contents: read
+      contents: write # push the wip/spellbook-refresh branch
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
+    env:
+      BRANCH: wip/spellbook-refresh
     steps:
-      - name: Get this repository (for the script)
+      - name: Get this repository (for the scripts)
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
@@ -34,10 +39,39 @@ jobs:
           curl --fail -sS -L -w "\nHTTP %{http_code}, %{size_download} bytes, %{time_total}s\n" -H "User-Agent: $UA" -o variants.json https://json.commanderspellbook.com/variants.json
           ls -l variants.json
 
-      - name: Build the snapshot and the stats
+      - name: Build the full snapshot and the stats
         run: node pipelines/spellbook/spellbook-snapshot.mjs variants.json out
 
-      - name: Attach the results to this run
+      - name: Scryfall bulk card data (for the fill-in pieces)
+        uses: ./.github/actions/scryfall-bulk
+        with:
+          type: oracle_cards
+          path: scryfall-bulk.jsonl
+
+      - name: Find the cards for the fill-in pieces and build the app data
+        run: |
+          node pipelines/spellbook/build-app-snapshot.mjs out/spellbook-snapshot.json.gz --bulk scryfall-bulk.jsonl --report out/app-snapshot.txt
+          {
+            echo '## Spellbook app data'
+            echo '```'
+            head -3 out/app-snapshot.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Push the data to its branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mkdir -p reports/spellbook
+          cp out/spellbook-stats.txt out/spellbook-templates.txt out/app-snapshot.txt reports/spellbook/
+          git switch -q -C "$BRANCH"
+          git add public/data/SPELLBOOK_SNAPSHOT_B64.json public/data/manifest.json reports/spellbook
+          git commit -q -m "[wip] data: Commander Spellbook refresh" -m "Built by $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          # The branch belongs to this workflow; each run replaces it.
+          git push -q --force origin "HEAD:refs/heads/$BRANCH"
+          echo "Pushed $(git rev-parse --short HEAD) to $BRANCH." | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Keep the files on the run page too
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: spellbook-snapshot

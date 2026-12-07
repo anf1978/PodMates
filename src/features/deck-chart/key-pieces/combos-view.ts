@@ -48,11 +48,17 @@ function comboChips(
   names: readonly string[],
   cmdrs: readonly string[],
   missing?: string,
+  missingIsPiece = false,
 ): TemplateResult[] {
   const chip = (n: string, miss: boolean) =>
     // prettier-ignore
-    html`<span class=${miss ? "kp-chip kp-chip-miss" : "kp-chip kp-chip-have"}>${miss ? html`<span class="kp-plus">+ </span>` : nothing}${cardNameLink(n)}${cmdrs.includes(n) ? html` <span class="kp-star" title="Your commander">★</span>` : nothing}</span>`;
+    html`<span class=${miss ? "kp-chip kp-chip-miss" : "kp-chip kp-chip-have"}>${miss ? html`<span class="kp-plus">+ </span>` : nothing}${miss && missingIsPiece ? fillInName(n) : cardNameLink(n)}${cmdrs.includes(n) ? html` <span class="kp-star" title="Your commander">★</span>` : nothing}</span>`;
   return names.map((n) => chip(n, false)).concat(missing ? [chip(missing, true)] : []);
+}
+
+/** A Spellbook fill-in piece ("Persist Creature"): any card of that kind works (097). */
+function fillInName(piece: string): TemplateResult {
+  return html`<span class="kp-fill-in">${"any " + piece}</span>`;
 }
 
 /** Facts only: type line and mana value, read from the card data. */
@@ -92,6 +98,8 @@ interface SlotAlternatives {
   /** The deck's other cards that fill the same slot. */
   others: string[];
   payoff: boolean;
+  /** The Spellbook fill-in piece this slot is, when it is one (097). */
+  fillIn: string | null;
 }
 
 /** Either-or slots the deck fills more than one way: a curated slot's alternatives that are in
@@ -112,13 +120,17 @@ function slotAlternatives(
         piece,
         others: inDeck.filter((n) => !shown.includes(n)),
         payoff: payoff && i === d.cards.length - 1,
+        fillIn: d.fillIns?.[i] ?? null,
       };
     })
-    .filter((s) => s.others.length > 0);
+    .filter((s) => s.others.length > 0 || s.fillIn);
 }
 
 function alternativesRow(s: SlotAlternatives, cmdrs: readonly string[]): TemplateResult {
   const n = s.others.length;
+  if (s.fillIn)
+    // prettier-ignore
+    return html`<div class="kp-alts kp-alts-fill-in">${cardNameLink(s.piece)}<span class="kp-soft"> fills the piece </span>${fillInName(s.fillIn)}<span class="kp-soft">${n ? ". Also in your deck:" : "."}</span> ${comboChips(s.others, cmdrs)}</div>`;
   if (s.payoff)
     // prettier-ignore
     return html`<div class="kp-alts"><span class="kp-soft">${n === 1 ? "Another payoff in your deck works with this loop:" : `${n} more payoffs in your deck work with this loop:`}</span> ${comboChips(s.others, cmdrs)}</div>`;
@@ -226,20 +238,25 @@ function loopBlock(l: TwoCardLoop | LoopGroup, commanders: readonly string[]): T
 function nearGroups(ports: ComboPorts, near: NearMissGroup[], agg: CombosAgg): TemplateResult[] {
   const cmdrs = agg.commanders || [];
   return near.map((g) => {
-    const meta = `MV ${g.mv} · completes ${g.count} line${g.count === 1 ? "" : "s"}`;
+    const completes = `completes ${g.count} line${g.count === 1 ? "" : "s"}`;
+    const meta = g.fillIn
+      ? `${g.fillIn.choices} card${g.fillIn.choices === 1 ? "" : "s"} in your colours fit · ${completes}`
+      : `MV ${g.mv} · ${completes}`;
+    const piece = g.fillIn ? (g.fillIn.examples[0] ?? g.missing) : g.missing;
     const lines = g.lines.map((l) => {
       const win = comboDisplayWin(l.outcome, l.win);
       const held = cmdrs.filter((n) => l.held.includes(n));
       // prettier-ignore
       return html`<details class="kp-near-line"><summary class="kp-near-summary">
           <div>${comboTag(win ? "Wins" : "Warps", win ? "win" : "warp")}${l.inf ? comboTag("Infinite", "plain") : nothing}</div>
-          <div class="kp-near-chips">${comboChips(l.held, cmdrs, g.missing)}</div>
+          <div class="kp-near-chips">${comboChips(l.held, cmdrs, g.missing, !!g.fillIn)}</div>
           <div class="kp-near-result"><span class="kp-soft">Result:</span> <strong>${comboNiceOutcome(l.outcome)}</strong> <span class="kp-soft kp-small">· how it works</span></div>
-        </summary>${comboDetailsBlock(ports, l.held.concat([g.missing]), l.outcome, win, held, nothing)}</details>`;
+        </summary>${comboDetailsBlock(ports, l.held.concat([piece]), l.outcome, win, held, nothing)}</details>`;
     });
     // prettier-ignore
     return html`<div class="kp-near">
-      <div class="kp-near-head"><span class="kp-plus">+ </span><strong>${cardNameLink(g.missing)}</strong> <span class="kp-soft kp-small">${meta}</span></div>
+      <div class="kp-near-head"><span class="kp-plus">+ </span><strong>${g.fillIn ? fillInName(g.missing) : cardNameLink(g.missing)}</strong> <span class="kp-soft kp-small">${meta}</span></div>
+      ${g.fillIn ? html`<div class="kp-alts kp-alts-fill-in"><span class="kp-soft">For example: </span>${comboChips(g.fillIn.examples, cmdrs)}</div>` : nothing}
       ${lines}
     </div>`;
   });
@@ -275,7 +292,7 @@ export function combosSection(ports: ComboPorts, agg: CombosAgg): TemplateResult
   const footer =
     "From PodMates’ own combo list plus a built-in copy of Commander Spellbook" +
     (date ? " (snapshot of " + String(date).slice(0, 10) + ")" : "") +
-    ". Lines that win the game or warp it are listed (infinite damage or mana, extra turns, locks), plus two-card infinite loops for the bracket. An infinite creature loop is also listed as a win with the cards in your deck that turn each creature entering or dying into damage or life loss. A line that just adds cards to a smaller combo is not listed again." +
+    ". Lines that win the game or warp it are listed (infinite damage or mana, extra turns, locks), plus two-card infinite loops for the bracket. An infinite creature loop is also listed as a win with the cards in your deck that turn each creature entering or dying into damage or life loss. A Spellbook line that needs a kind of card (“any persist creature”) counts when your deck holds one, and lists every card in your deck that fits. A line that just adds cards to a smaller combo is not listed again." +
     (sbMore > 0
       ? ` ${sbMore} more line${sbMore === 1 ? "" : "s"} also match${sbMore === 1 ? "es" : ""} this deck but only the ${sbShown} strongest Spellbook line${sbShown === 1 ? " is" : "s are"} scored, so a pile of overlapping combos cannot run away with the numbers.`
       : "");

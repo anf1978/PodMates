@@ -112,6 +112,14 @@ appear in Try a Deck and signed-in players get a "New in Try a Deck" notice. If 
 replaces the pull request with a fresh one. Decks whose cards aren't in the card database yet are listed as
 "Waiting" and come back automatically.
 
+## Refreshing the Commander Spellbook combos
+
+Spellbook's combo list grows every week, but PodMates' copy is refreshed only on request. Actions → **Spellbook
+Snapshot Build** → **Run workflow** on `main`. It builds the new data (about 10 minutes) and pushes it to the
+`wip/spellbook-refresh` branch; nothing changes on the site yet. Then ask a session to "take the Spellbook refresh":
+it brings the data in, re-checks every sample and reference deck, and ships the change with its score moves
+explained.
+
 ## Dependabot
 
 Dependabot opens at most one PR per week per ecosystem (npm, GitHub Actions), with minor and patch updates only. If

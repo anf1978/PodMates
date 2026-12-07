@@ -35,14 +35,22 @@ Workflow definitions stay in `.github/workflows/`; paths below are relative to t
 
 ## Commander Spellbook (`spellbook/`)
 
-- Inputs: the public `variants.json` export, streamed because it exceeds safe string sizes.
-- Outputs: `spellbook-snapshot.mjs <variants.json> <out-folder>` writes
-  `spellbook-snapshot.json.gz` and `spellbook-stats.txt`. `spellbook-compact.mjs` exports
-  the pure application-compaction/gzip helpers; it has no separate CLI.
-- Schedule: manual `spellbook-snapshot-probe.yml` only. Results are workflow artifacts,
-  never automatic application/engine baseline updates.
-- Secrets: no provider secrets; automatic `GITHUB_TOKEN` with read access for checkout.
-- Traffic: one identified export download; stop on refusal, do not crawl.
+- Inputs: the public `variants.json` export, streamed because it exceeds safe string sizes, and
+  Scryfall's `oracle_cards` bulk export (the shared `scryfall-bulk` action).
+- Outputs: `spellbook-snapshot.mjs <variants.json> <out-folder>` writes the full
+  `spellbook-snapshot.json.gz`, `spellbook-stats.txt` and `spellbook-templates.txt` (combos with fill-in
+  pieces and setup notes, `template-report.mjs`). `build-app-snapshot.mjs <full snapshot> --bulk <file>`
+  then finds the cards that fill each fill-in piece ("Persist Creature") by running the piece's Scryfall
+  search over the bulk data (`scryfall-query.mjs`, `resolve-templates.mjs`; a search it cannot read, or
+  one more than 400 cards match, leaves the piece out), compacts the snapshot (`spellbook-compact.mjs`)
+  and writes `public/data/SPELLBOOK_SNAPSHOT_B64.json` with its manifest entry (097).
+- Schedule: manual `spellbook-snapshot-probe.yml` only. It pushes the result to the
+  `wip/spellbook-refresh` branch (never merged as it is). A session fetches that branch, takes the data
+  file, re-pins the golden fixtures (`node tests/golden/generate-fixture.mjs --add public/data/cards.json`),
+  reviews the golden and reference-set changes and ships them with a change doc.
+- Secrets: no provider secrets; automatic `GITHUB_TOKEN` with `contents: write` to push that branch.
+- Traffic: one identified export download and the shared, cached Scryfall bulk download; no Scryfall
+  search calls (they are refused from shared CI machines). Stop on refusal, do not crawl.
 
 ## PriceScry (`pricescry/`)
 

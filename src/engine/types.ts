@@ -104,6 +104,9 @@ export interface ComboDetail {
   /** "spellbook" for a snapshot line, "payoff" for a loop + payoff line (combo-payoffs.ts). */
   source?: "spellbook" | "payoff";
   comboClass?: "win" | "warp";
+  /** Spellbook fill-in pieces (097): for each slot of `cards`, the piece's description when the slot is
+   * a fill-in piece (any card that fits works), otherwise null. Absent when the line has none. */
+  fillIns?: (string | null)[];
 }
 
 export interface TwoCardLoop {
@@ -124,11 +127,15 @@ export interface NearMissLine {
 }
 
 export interface NearMissGroup {
+  /** The missing card, or for a fill-in piece (097) its description ("Persist Creature"). */
   missing: string;
   mv: number;
   count: number;
   lines: NearMissLine[];
   best: number;
+  /** Set when the missing piece is a Spellbook fill-in piece: how many cards in the commander's
+   * colours could fill it, and the cheapest few. */
+  fillIn?: { choices: number; examples: string[] };
 }
 
 export interface ManaCurveContributor {
