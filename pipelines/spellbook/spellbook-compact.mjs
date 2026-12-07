@@ -7,7 +7,10 @@
 // more) is dropped, because wherever it matches, the smaller one matches too.
 //
 // v2 shape: { v:2, date, src, n:[card names], o:[outcome labels],
-//             c:[ [ [cardIdx,...], code, outcomeIdx, popLog ], ... ] }
+//             t:[ [templateName, [cardIdx,...]], ... ],      (fill-in pieces and the cards that fill them)
+//             c:[ [ [cardIdx,...], code, outcomeIdx, popLog, [templateIdx,...]? ], ... ] }
+// A row with a fifth element also needs, for each template listed, a card from that template's list
+// (not one of its named cards). `t` and the fifth element are optional: older snapshots have neither.
 //   code = class (1 or 2) + 4 if the combo is "infinite" (counts for the Bracket two-card-combo rule)
 //   popLog = round(log2(popularity + 1)), 0-17, used only to rank combos when a deck matches many
 import zlib from "zlib";
@@ -40,7 +43,16 @@ const LABEL_PRIORITY = [
   /^Infinite card draw$/i,
 ];
 
-export function compactSnapshot(v1) {
+/**
+ * @param {any} v1 the full snapshot from spellbook-snapshot.mjs
+ * @param {({ names: string[] | null } | undefined)[]} [resolutions] the cards that fill each of
+ *   `v1.t` (resolve-templates.mjs). Without them, rows that need a fill-in piece are left out.
+ */
+export function compactSnapshot(v1, resolutions = []) {
+  const fillable = (v1.t || []).map((_, i) => {
+    const r = resolutions[i];
+    return !!(r && r.names && r.names.length);
+  });
   const cls = v1.f.map((n) => (WIN_RE.test(n) ? 2 : WARP_RE.test(n) ? 1 : 0));
   const inf = v1.f.map((n) => INFINITE_RE.test(n) || WIN_RE.test(n));
   const labels = [],
@@ -61,32 +73,36 @@ export function compactSnapshot(v1) {
   };
   const rows = [];
   for (const r of v1.c) {
-    const [cards, , pop, , fi] = r;
+    const [cards, , pop, , fi, , tpl] = r;
     const c = Math.max(0, ...fi.map((i) => cls[i]));
     if (!c) continue;
+    if (tpl && !tpl.every((i) => fillable[i])) continue;
     const isInf = fi.some((i) => inf[i]);
     rows.push({
       cards: cards.slice().sort((a, b) => a - b),
+      tpl: tpl ? tpl.slice().sort((a, b) => a - b) : null,
       code: c + (isInf ? 4 : 0),
       out: labelFor(fi.filter((i) => cls[i] === c)),
       pop: Math.round(Math.log2((Number(pop) || 0) + 1)),
     });
   }
-  // identical card sets: keep the strongest
+  // identical pieces: keep the strongest
+  const keyOf = (r) => r.cards.join(",") + (r.tpl ? "|" + r.tpl.join(",") : "");
   const byKey = new Map();
   for (const r of rows) {
-    const k = r.cards.join(",");
+    const k = keyOf(r);
     const o = byKey.get(k);
     if (!o || (r.code & 3) > (o.code & 3) || ((r.code & 3) === (o.code & 3) && r.pop > o.pop))
       byKey.set(k, r);
   }
-  // drop supersets of another kept combo
-  const keys = new Set(byKey.keys());
+  // drop supersets of another kept all-named combo (a fill-in row whose named cards are already a
+  // combo is one too)
+  const keys = new Set([...byKey.values()].filter((r) => !r.tpl).map(keyOf));
   const kept = [];
   for (const r of byKey.values()) {
     const n = r.cards.length;
     let sup = false;
-    for (let mask = 1; mask < (1 << n) - 1 && !sup; mask++) {
+    for (let mask = 1; mask < (1 << n) - (r.tpl ? 0 : 1) && !sup; mask++) {
       let cnt = 0;
       const sub = [];
       for (let i = 0; i < n; i++)
@@ -105,8 +121,8 @@ export function compactSnapshot(v1) {
   const keptKeys = new Set(kept.map((r) => r.cards.join(",")));
   const loopBest = new Map();
   for (const r of v1.c) {
-    const [cards, , pop, , fi] = r;
-    if (cards.length !== 2 || fi.some((i) => cls[i])) continue; // two cards, no win/warp effect
+    const [cards, , pop, , fi, , tpl] = r;
+    if (tpl || cards.length !== 2 || fi.some((i) => cls[i])) continue; // two named cards, no win/warp effect
     const inf0 = fi.filter((i) => INFINITE_RE.test(v1.f[i]));
     if (!inf0.length) continue;
     const sorted = cards.slice().sort((a, b) => a - b),
@@ -135,8 +151,38 @@ export function compactSnapshot(v1) {
     }
     return j;
   };
-  const c2 = kept.map((r) => [r.cards.map(mapc), r.code, r.out, r.pop]);
-  return { v: 2, date: v1.date, src: v1.src, n: n2, o: labels, c: c2 };
+  const byName = new Map(v1.n.map((name, i) => [name, i]));
+  const extra = new Map(); // cards that only fill-in pieces name
+  const mapName = (name) => {
+    const i = byName.get(name);
+    if (i !== undefined) return mapc(i);
+    let j = extra.get(name);
+    if (j === undefined) {
+      j = n2.length;
+      extra.set(name, j);
+      n2.push(name);
+    }
+    return j;
+  };
+  const usedT = new Map(),
+    t2 = [];
+  const mapt = (i) => {
+    let j = usedT.get(i);
+    if (j === undefined) {
+      j = t2.length;
+      usedT.set(i, j);
+      t2.push([v1.t[i].name, resolutions[i].names.map(mapName)]);
+    }
+    return j;
+  };
+  const c2 = kept.map((r) =>
+    r.tpl
+      ? [r.cards.map(mapc), r.code, r.out, r.pop, r.tpl.map(mapt)]
+      : [r.cards.map(mapc), r.code, r.out, r.pop],
+  );
+  return t2.length
+    ? { v: 2, date: v1.date, src: v1.src, n: n2, o: labels, t: t2, c: c2 }
+    : { v: 2, date: v1.date, src: v1.src, n: n2, o: labels, c: c2 };
 }
 
 export function gzipJson(obj) {

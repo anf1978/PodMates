@@ -8,9 +8,11 @@
 //
 // Snapshot shape (all indexes refer to the two tables):
 //   { v:1, date:"2026-10-12T..", n:[card names], f:[feature names],
-//     c:[ [ [cardIdx,...], tag, popularity, manaValueNeeded, [featureIdx,...], prerequisitesFlag ], ... ] }
-// Only combos that are status OK, legal in Commander, made of 2-6 named cards, and with NO template
-// requirements ("any creature" style slots), because a named-card match cannot test those.
+//     t:[ { name, query } ],   // fill-in pieces ("templates"), each with its Scryfall search
+//     c:[ [ [cardIdx,...], tag, popularity, manaValueNeeded, [featureIdx,...], prerequisitesFlag, [templateIdx,...]? ], ... ] }
+// Only combos that are status OK, legal in Commander, and made of 2-6 pieces. A combo may need
+// fill-in pieces ("a persist creature") only when each one has a Scryfall search and is needed once:
+// build-app-snapshot.mjs looks those searches up, so the app can check them against a deck.
 import fs from "fs";
 import zlib from "zlib";
 import { StringDecoder } from "string_decoder";
@@ -25,6 +27,7 @@ fs.mkdirSync(outDir, { recursive: true });
 
 const names = new Map(),
   feats = new Map(),
+  templates = new Map(),
   rows = [];
 const stat = {
   total: 0,
@@ -32,6 +35,7 @@ const stat = {
   bySize: {},
   byTag: {},
   withRequires: 0,
+  withTemplates: 0,
   notLegal: 0,
   kept: 0,
   noNamedCards: 0,
@@ -52,6 +56,13 @@ const idx = (map, key) => {
     map.set(key, i);
   }
   return i;
+};
+// A requirement PodMates can check: one piece described by a Scryfall search.
+const templateOf = (req) => {
+  const t = (req && req.template) || {};
+  const query = String(t.scryfallQuery || "").trim();
+  if (!query || (req.quantity && req.quantity !== 1)) return null;
+  return { name: String(t.name || "").trim(), query };
 };
 const featName = (p) =>
   (p && p.feature && p.feature.name) || (p && p.name) || (typeof p === "string" ? p : null);
@@ -82,15 +93,19 @@ function handle(txt) {
     return;
   }
   addVariant(templateReport, v);
-  if (v.requires && v.requires.length) {
+  const requires = v.requires || [];
+  const tpl = requires.map(templateOf);
+  if (tpl.some((t) => !t)) {
     stat.withRequires++;
     return;
   }
   const cs = (v.uses || []).map((u) => u.card && u.card.name).filter(Boolean);
-  if (cs.length < 2 || cs.length > 6 || cs.length !== (v.uses || []).length) {
+  const pieces = cs.length + tpl.length;
+  if (cs.length < 1 || pieces < 2 || pieces > 6 || cs.length !== (v.uses || []).length) {
     stat.noNamedCards++;
     return;
   }
+  if (tpl.length) stat.withTemplates++;
   stat.bySize[cs.length] = (stat.bySize[cs.length] || 0) + 1;
   const tag = String(v.bracketTag || "?");
   stat.byTag[tag] = (stat.byTag[tag] || 0) + 1;
@@ -102,7 +117,9 @@ function handle(txt) {
   const fs_ = (v.produces || []).map(featName).filter(Boolean);
   fs_.forEach((f) => featCount.set(f, (featCount.get(f) || 0) + 1));
   const prereq = v.easyPrerequisites || v.notablePrerequisites ? 1 : 0;
-  rows.push([cs.map((n) => idx(names, n)), tag, pop, mv, fs_.map((f) => idx(feats, f)), prereq]);
+  const row = [cs.map((n) => idx(names, n)), tag, pop, mv, fs_.map((f) => idx(feats, f)), prereq];
+  if (tpl.length) row.push(tpl.map((t) => idx(templates, JSON.stringify(t))));
+  rows.push(row);
   stat.kept++;
 }
 
@@ -162,6 +179,7 @@ const snap = {
   src: stat.versionInfo,
   n: Array.from(names.keys()),
   f: Array.from(feats.keys()),
+  t: Array.from(templates.keys()).map((k) => JSON.parse(k)),
   c: rows,
 };
 const json = JSON.stringify(snap);
@@ -176,9 +194,11 @@ const lines = [];
 lines.push(`export timestamp ${timestamp}, version ${stat.versionInfo}`);
 lines.push(`combos in export ${stat.total}; statuses ${JSON.stringify(stat.status)}`);
 lines.push(
-  `dropped: not commander-legal ${stat.notLegal}; has template requirements ${stat.withRequires}; not 2-6 named cards ${stat.noNamedCards}`,
+  `dropped: not commander-legal ${stat.notLegal}; fill-in pieces PodMates cannot check ${stat.withRequires}; not 2-6 named cards ${stat.noNamedCards}`,
 );
-lines.push(`KEPT ${stat.kept}; unique cards ${names.size}; unique features ${feats.size}`);
+lines.push(
+  `KEPT ${stat.kept} (${stat.withTemplates} with fill-in pieces, ${templates.size} distinct); unique cards ${names.size}; unique features ${feats.size}`,
+);
 lines.push(
   `json bytes ${json.length}; gzipped ${gz.length}; base64 ${Math.ceil((gz.length * 4) / 3)}`,
 );

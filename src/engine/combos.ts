@@ -39,10 +39,42 @@ export function buildSpellbookIndex(snap: SpellbookSnapshot): SpellbookIndex {
     });
   });
   const nameIdx = new Map(snap.n.map((n, i) => [n, i]));
-  return { snap, nameIdx, byCard };
+  const fillers = (snap.t || []).map(([, cards]) => new Set(cards.map((i) => snap.n[i] as string)));
+  return { snap, nameIdx, byCard, fillers };
 }
 
-/** Every snapshot combo whose cards are ALL in the deck (names already exclude banned cards). */
+/** For a row that needs fill-in pieces (097), the deck's cards that fill each, the card used for it
+ * first; [] for a row with none; null when the deck cannot fill them all with different cards. */
+export function fillInCards(
+  index: SpellbookIndex,
+  row: SpellbookRow,
+  namesInDeck: ReadonlySet<string>,
+): string[][] | null {
+  const templates = row[4];
+  if (!templates) return [];
+  const named = new Set(row[0].map((i) => index.snap.n[i]));
+  const options = templates.map((t) => {
+    const fill = index.fillers[t];
+    return fill ? [...namesInDeck].filter((n) => fill.has(n) && !named.has(n)).sort() : [];
+  });
+  // Each fill-in piece needs its own card (rows rarely need more than two).
+  const used: string[] = [];
+  const assign = (k: number): boolean => {
+    if (k === options.length) return true;
+    for (const n of options[k]!) {
+      if (used.includes(n)) continue;
+      used.push(n);
+      if (assign(k + 1)) return true;
+      used.pop();
+    }
+    return false;
+  };
+  if (!assign(0)) return null;
+  return options.map((opts, k) => [used[k]!, ...opts.filter((n) => n !== used[k])]);
+}
+
+/** Every snapshot combo whose cards are ALL in the deck (names already exclude banned cards) and whose
+ * fill-in pieces the deck fills (097). */
 export function matchSpellbookCombos(
   ctx: EngineContext,
   namesInDeck: ReadonlySet<string>,
@@ -58,7 +90,7 @@ export function matchSpellbookCombos(
   const out: SpellbookRow[] = [];
   hits.forEach((cnt, k) => {
     const r = snap.c[k] as SpellbookRow;
-    if (cnt === r[0].length) out.push(r);
+    if (cnt === r[0].length && fillInCards(ctx.spellbook!, r, namesInDeck)) out.push(r);
   });
   return out;
 }
@@ -111,18 +143,25 @@ export function comboNearMisses(
     });
     const completeKeys = new Set<string>(),
       near: SpellbookRow[] = [];
+    const needs: { r: SpellbookRow; template: number }[] = [];
     hits.forEach((cnt, k) => {
       const r = snap.c[k] as SpellbookRow,
         len = r[0].length;
       if ((r[1] & 3) === 0) return; // two-card value loops are for the Bracket rule only
-      if (cnt === len)
+      const fills = fillInCards(ctx.spellbook!, r, namesInDeck);
+      if (cnt === len && fills)
         completeKeys.add(
           r[0]
             .slice()
             .sort((a, b) => a - b)
             .join(","),
         );
-      else if (cnt === len - 1) near.push(r);
+      else if (cnt === len - 1 && fills) near.push(r);
+      else if (cnt === len && r[4]) {
+        // Every named card is in: one fill-in piece short (097)?
+        const missing = r[4].filter((t, j) => !(fillInCards(ctx.spellbook!, [r[0], r[1], r[2], r[3], r[4]!.filter((_, i) => i !== j)], namesInDeck)));
+        if (r[4].length === 1 || missing.length === 1) needs.push({ r, template: r[4].length === 1 ? r[4][0]! : missing[0]! });
+      }
     });
     for (const r of near) {
       const held = r[0].filter((i) => namesInDeck.has(snap.n[i])).sort((a, b) => a - b);

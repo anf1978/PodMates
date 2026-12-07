@@ -78,7 +78,7 @@ describe("Spellbook template report", () => {
     const text = readFileSync(join(dir, "out", "spellbook-templates.txt"), "utf8");
     expect(text).toContain("Zero-cost spell");
     expect(readFileSync(join(dir, "out", "spellbook-stats.txt"), "utf8")).toContain(
-      "has template requirements 2",
+      "KEPT 3 (2 with fill-in pieces, 1 distinct)",
     );
   });
 });

@@ -6,16 +6,23 @@ export interface SpellbookSnapshot {
   n: string[];
   /** Outcome labels; rows refer to them by index. */
   o: string[];
-  /** [cardIdx[], code, outcomeIdx, popLog]; code = class (2 win, 1 warp, 0 value) + 4 if infinite. */
+  /** Fill-in pieces ("Persist Creature") and the cards that fill each; rows refer to them by index (097). */
+  t?: [name: string, cards: number[]][];
+  /** [cardIdx[], code, outcomeIdx, popLog, templateIdx[]?]; code = class (2 win, 1 warp, 0 value) + 4 if
+   * infinite. A row with templates also needs, for each, a card that fills it (not one of its named cards). */
   c: SpellbookRow[];
 }
 
-export type SpellbookRow = [cards: number[], code: number, outcome: number, popularity: number];
+export type SpellbookRow =
+  | [cards: number[], code: number, outcome: number, popularity: number]
+  | [cards: number[], code: number, outcome: number, popularity: number, templates: number[]];
 
 export interface SpellbookIndex {
   snap: SpellbookSnapshot;
   nameIdx: Map<string, number>;
   byCard: (number[] | undefined)[];
+  /** For each fill-in piece of `snap.t`, the names of the cards that fill it. */
+  fillers: ReadonlySet<string>[];
 }
 
 /** One Playgroup.gg commander win-rate record. */
