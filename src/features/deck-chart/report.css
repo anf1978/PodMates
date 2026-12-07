@@ -144,6 +144,9 @@
   margin-top: 6px;
   font-size: 13px;
 }
+.kp-fill-in {
+  font-style: italic;
+}
 .kp-turn {
   margin-top: 8px;
   font-size: 12.5px;

@@ -99,6 +99,16 @@ that requests the repository owner's review, and dispatches CI on it. `wip/` bra
 reviews the labels and taps **Merge**, which deploys through the gate as usual. With nothing new, it ends after the
 report on its Summary page. Permissions: `contents`, `pull-requests` and `actions` write; no secrets.
 
+### Commander Spellbook refresh (manual)
+
+`.github/workflows/spellbook-snapshot-probe.yml` runs only on demand. It downloads Spellbook's `variants.json` export
+and Scryfall's `oracle_cards` bulk data (the shared `scryfall-bulk` action), builds the full snapshot with
+`pipelines/spellbook/spellbook-snapshot.mjs`, finds the cards that fill each fill-in piece and writes
+`public/data/SPELLBOOK_SNAPSHOT_B64.json` with `build-app-snapshot.mjs` (097), then force-pushes the data file, its
+manifest entry and the reports to its own `wip/spellbook-refresh` branch. It opens no pull request and dispatches no
+CI: the golden fixtures and reference set must be re-pinned with it, so a session takes the data file into its own
+branch and ships it with a change doc. Permissions: `contents: write`; no secrets.
+
 ### Weekly data refreshes
 
 The card and commander win-rate rebuilds publish JSON files to the force-updated `data` branch using
@@ -228,7 +238,7 @@ Missing inputs fail rather than being counted as zero.
 
 The interim gates are **code <800,000 gzip bytes** and **code + boot data <3,500,000 gzip bytes** (decimal
 MB). **These are not the plan §10 target of <1,500,000 bytes.** The pinned `cards.json` alone is 2,213,592
-gzip bytes and the eager Spellbook is another 377,778; caching cannot make that first download smaller.
+gzip bytes and the eager Spellbook is another 458,578 (`097`); caching cannot make that first download smaller.
 The script prints the measured total and exact gap on every run. Meeting §10 requires a separately agreed
 card/Spellbook payload or loading redesign, not an unexplained relaxed definition of "initial".
 
@@ -236,6 +246,10 @@ card/Spellbook payload or loading redesign, not an unexplained relaxed definitio
 raised the code limit from 750,000 ([ADR 0009](adr/0009-code-budget-800k.md), `083`) once Mana Maelstrom had
 filled it, and asked to be reminded when headroom runs low (under about 10 KB). Raising it again is their
 decision; trimming (shared CSS for the storm effects, fewer layers) is the alternative.
+
+**Headroom (2026-12-07, after `097`):** code is 756,728 of 800,000 (about 43 KB left); code + boot data is 3,462,292
+of 3,500,000 (37,708 bytes left). The Spellbook refresh with fill-in pieces took most of the boot-data room; its
+`MAX_CARDS` cap (`pipelines/spellbook/resolve-templates.mjs`) is the lever if a later refresh runs over.
 
 The PWA e2e reports first-install and update gzip response-body bytes with a gzip/ETag local server.
 First install includes icons, shell precaching and duplicate initial uncontrolled requests; it is larger

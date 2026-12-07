@@ -7,9 +7,10 @@
 import { readInputAsText } from "../lib/io.mjs";
 import { compileQuery, UnsupportedQuery } from "./scryfall-query.mjs";
 
-/** A piece more cards than this can fill is left out: it would add thousands of names to the
- * snapshot for a piece almost any deck has. */
-export const MAX_CARDS = 1500;
+/** A piece more cards than this can fill is left out: its card list would grow the app's start-up data
+ * (a budgeted download, docs/deploy.md) for a piece almost any deck has. 400 keeps 1,611 of the
+ * 1,770 fill-in combos of the Dec 7, 2026 export (097). */
+export const MAX_CARDS = 400;
 
 /**
  * @typedef {{ name: string, query: string }} Template

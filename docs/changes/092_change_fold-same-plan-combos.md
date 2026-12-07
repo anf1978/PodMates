@@ -105,4 +105,4 @@ golden and `REFERENCE_SCORES.json` together). No stored data is involved.
 
 `088` (Spellbook backups), `087` (either-or rows), `076` (Versatility combo groups), `src/engine/CLAUDE.md`.
 
-Later changes: 094, 095
+Later changes: 094, 095, 097

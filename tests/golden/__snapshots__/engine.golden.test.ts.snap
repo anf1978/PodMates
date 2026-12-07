@@ -4122,6 +4122,26 @@ exports[`embedded sample decks > cmd2011-heavenlyinferno 1`] = `
         "mv": 4
       },
       {
+        "best": 186.5,
+        "count": 1,
+        "lines": [
+          {
+            "cmdr": false,
+            "held": [
+              "Pyrohemia"
+            ],
+            "inf": true,
+            "len": 2,
+            "outcome": "Near-infinite damage to all players",
+            "rank": 186.5,
+            "source": "spellbook",
+            "win": true
+          }
+        ],
+        "missing": "Smaug the Impenetrable",
+        "mv": 7
+      },
+      {
         "best": 186,
         "count": 1,
         "lines": [
@@ -4139,26 +4159,6 @@ exports[`embedded sample decks > cmd2011-heavenlyinferno 1`] = `
           }
         ],
         "missing": "Approach of the Second Sun",
-        "mv": 7
-      },
-      {
-        "best": 186,
-        "count": 1,
-        "lines": [
-          {
-            "cmdr": false,
-            "held": [
-              "Pyrohemia"
-            ],
-            "inf": true,
-            "len": 2,
-            "outcome": "Near-infinite damage to all players",
-            "rank": 186,
-            "source": "spellbook",
-            "win": true
-          }
-        ],
-        "missing": "Smaug the Impenetrable",
         "mv": 7
       },
       {
@@ -6305,7 +6305,7 @@ exports[`embedded sample decks > cmd2011-politicalpuppets 1`] = `
         "mv": 2
       },
       {
-        "best": 208,
+        "best": 208.5,
         "count": 1,
         "lines": [
           {
@@ -6317,12 +6317,32 @@ exports[`embedded sample decks > cmd2011-politicalpuppets 1`] = `
             "inf": true,
             "len": 3,
             "outcome": "Target opponent loses the game",
-            "rank": 208,
+            "rank": 208.5,
             "source": "spellbook",
             "win": true
           }
         ],
         "missing": "Nine Lives",
+        "mv": 3
+      },
+      {
+        "best": 199.5,
+        "count": 1,
+        "lines": [
+          {
+            "cmdr": true,
+            "held": [
+              "Zedruu the Greathearted"
+            ],
+            "inf": true,
+            "len": 2,
+            "outcome": "Target opponent loses the game at the beginning of their next upkeep",
+            "rank": 199.5,
+            "source": "spellbook",
+            "win": true
+          }
+        ],
+        "missing": "Kobayashi Maru Scenario",
         "mv": 3
       },
       {
@@ -6404,26 +6424,6 @@ exports[`embedded sample decks > cmd2011-politicalpuppets 1`] = `
         ],
         "missing": "Kitsa, Otterball Elite",
         "mv": 2
-      },
-      {
-        "best": 83,
-        "count": 1,
-        "lines": [
-          {
-            "cmdr": false,
-            "held": [
-              "Reins of Power"
-            ],
-            "inf": true,
-            "len": 2,
-            "outcome": "Infinite mana creatures you control can produce",
-            "rank": 83,
-            "source": "spellbook",
-            "win": false
-          }
-        ],
-        "missing": "Echo Mage",
-        "mv": 3
       }
     ],
     "commanderAlignment": 0,
@@ -7592,7 +7592,7 @@ exports[`embedded sample decks > cmd2013-eternalbargain 1`] = `
       {
         "bracketRelevant": true,
         "cards": [
-          "Sanguine Bond / Vizkopa Guildmage",
+          "Vizkopa Guildmage / Sanguine Bond",
           "Serra Avatar",
           "Disciple of Griselbrand"
         ],
@@ -7600,13 +7600,13 @@ exports[`embedded sample decks > cmd2013-eternalbargain 1`] = `
         "commanderPiece": false,
         "infinite": true,
         "matchedNames": [
-          "Sanguine Bond",
+          "Vizkopa Guildmage",
           "Serra Avatar",
           "Disciple of Griselbrand"
         ],
-        "outcome": "Near-infinite lifeloss for target opponent",
+        "outcome": "Near-infinite lifeloss",
         "pieceCosts": [
-          5,
+          2,
           7,
           2
         ],
@@ -7614,12 +7614,12 @@ exports[`embedded sample decks > cmd2013-eternalbargain 1`] = `
         "redundancy": 1,
         "reliability": 1.6099999999999999,
         "source": "spellbook",
-        "totalCastCost": 14,
+        "totalCastCost": 11,
         "winsAlone": true
       }
     ],
     "detectedCombos": [
-      "Sanguine Bond / Vizkopa Guildmage + Serra Avatar + Disciple of Griselbrand (Near-infinite lifeloss for target opponent)"
+      "Vizkopa Guildmage / Sanguine Bond + Serra Avatar + Disciple of Griselbrand (Near-infinite lifeloss)"
     ],
     "detectedLocks": [],
     "detectedSynergies": [
@@ -9157,7 +9157,7 @@ exports[`embedded sample decks > cmd2013-evasivemaneuvers 1`] = `
         "mv": 6
       },
       {
-        "best": 93.5,
+        "best": 94,
         "count": 1,
         "lines": [
           {
@@ -9169,7 +9169,7 @@ exports[`embedded sample decks > cmd2013-evasivemaneuvers 1`] = `
             "inf": true,
             "len": 3,
             "outcome": "Infinite colorless mana",
-            "rank": 93.5,
+            "rank": 94,
             "source": "spellbook",
             "win": false
           }
@@ -9235,8 +9235,8 @@ exports[`embedded sample decks > cmd2013-evasivemaneuvers 1`] = `
             "win": false
           }
         ],
-        "missing": "Selvala, Heart of the Wilds",
-        "mv": 3
+        "missing": "Wirewood Channeler",
+        "mv": 4
       }
     ],
     "commanderAlignment": 0,
@@ -10215,6 +10215,27 @@ exports[`embedded sample decks > cmd2013-mindseize 1`] = `
         "mv": 9
       },
       {
+        "best": 97.5,
+        "count": 1,
+        "lines": [
+          {
+            "cmdr": false,
+            "held": [
+              "Sol Ring",
+              "Wayfarer's Bauble"
+            ],
+            "inf": true,
+            "len": 3,
+            "outcome": "Infinite colorless mana",
+            "rank": 97.5,
+            "source": "spellbook",
+            "win": false
+          }
+        ],
+        "missing": "Hullbreaker Horror",
+        "mv": 7
+      },
+      {
         "best": 87.5,
         "count": 1,
         "lines": [
@@ -10293,26 +10314,6 @@ exports[`embedded sample decks > cmd2013-mindseize 1`] = `
         ],
         "missing": "Temporal Manipulation",
         "mv": 5
-      },
-      {
-        "best": 83,
-        "count": 1,
-        "lines": [
-          {
-            "cmdr": false,
-            "held": [
-              "Echo Mage"
-            ],
-            "inf": true,
-            "len": 2,
-            "outcome": "Infinite mana creatures you control can produce",
-            "rank": 83,
-            "source": "spellbook",
-            "win": false
-          }
-        ],
-        "missing": "Reins of Power",
-        "mv": 4
       }
     ],
     "commanderAlignment": 0.11666666666666667,
@@ -11295,7 +11296,7 @@ exports[`embedded sample decks > cmd2013-natureofthebeast 1`] = `
         "mv": 10
       },
       {
-        "best": 183.5,
+        "best": 184,
         "count": 1,
         "lines": [
           {
@@ -11306,7 +11307,7 @@ exports[`embedded sample decks > cmd2013-natureofthebeast 1`] = `
             "inf": true,
             "len": 2,
             "outcome": "Each opponent loses the game",
-            "rank": 183.5,
+            "rank": 184,
             "source": "spellbook",
             "win": true
           }
@@ -11315,7 +11316,7 @@ exports[`embedded sample decks > cmd2013-natureofthebeast 1`] = `
         "mv": 8
       },
       {
-        "best": 183,
+        "best": 183.5,
         "count": 1,
         "lines": [
           {
@@ -11326,7 +11327,7 @@ exports[`embedded sample decks > cmd2013-natureofthebeast 1`] = `
             "inf": true,
             "len": 2,
             "outcome": "Near-infinite damage",
-            "rank": 183,
+            "rank": 183.5,
             "source": "spellbook",
             "win": true
           }
@@ -12526,8 +12527,8 @@ exports[`embedded sample decks > cmd2013-powerhungry 1`] = `
           {
             "cmdr": false,
             "held": [
-              "Deathbringer Thoctar",
-              "Viscera Seer"
+              "Viscera Seer",
+              "Deathbringer Thoctar"
             ],
             "inf": true,
             "len": 3,
@@ -12575,19 +12576,19 @@ exports[`embedded sample decks > cmd2013-powerhungry 1`] = `
         "mv": 4
       },
       {
-        "best": 189.5,
+        "best": 190,
         "count": 1,
         "lines": [
           {
             "cmdr": false,
             "held": [
-              "Deathbringer Thoctar",
-              "Primal Vigor"
+              "Primal Vigor",
+              "Deathbringer Thoctar"
             ],
             "inf": true,
             "len": 3,
             "outcome": "Infinite damage",
-            "rank": 189.5,
+            "rank": 190,
             "source": "spellbook",
             "win": true
           }
@@ -12623,8 +12624,8 @@ exports[`embedded sample decks > cmd2013-powerhungry 1`] = `
           {
             "cmdr": false,
             "held": [
-              "Deathbringer Thoctar",
-              "Primal Vigor"
+              "Primal Vigor",
+              "Deathbringer Thoctar"
             ],
             "inf": true,
             "len": 3,
@@ -16189,8 +16190,8 @@ exports[`embedded sample decks > cmd2014-builtfromscratch 1`] = `
           {
             "cmdr": false,
             "held": [
-              "Pentavus",
-              "Everflowing Chalice"
+              "Everflowing Chalice",
+              "Pentavus"
             ],
             "inf": true,
             "len": 3,
@@ -17238,6 +17239,69 @@ exports[`embedded sample decks > cmd2014-forgedinstone 1`] = `
     "cmcSum": 225,
     "colorlessNonlandCount": 15,
     "comboNear": [
+      {
+        "best": 194,
+        "count": 1,
+        "lines": [
+          {
+            "cmdr": false,
+            "held": [
+              "Cathars' Crusade",
+              "Twilight Shepherd"
+            ],
+            "inf": true,
+            "len": 3,
+            "outcome": "Infinite damage",
+            "rank": 194,
+            "source": "spellbook",
+            "win": true
+          }
+        ],
+        "missing": "Blasting Station",
+        "mv": 3
+      },
+      {
+        "best": 95.5,
+        "count": 1,
+        "lines": [
+          {
+            "cmdr": false,
+            "held": [
+              "Cathars' Crusade",
+              "Twilight Shepherd"
+            ],
+            "inf": true,
+            "len": 3,
+            "outcome": "Infinite colorless mana",
+            "rank": 95.5,
+            "source": "spellbook",
+            "win": false
+          }
+        ],
+        "missing": "Ashnod's Altar",
+        "mv": 3
+      },
+      {
+        "best": 95,
+        "count": 1,
+        "lines": [
+          {
+            "cmdr": false,
+            "held": [
+              "Cathars' Crusade",
+              "Twilight Shepherd"
+            ],
+            "inf": true,
+            "len": 3,
+            "outcome": "Infinite colored mana",
+            "rank": 95,
+            "source": "spellbook",
+            "win": false
+          }
+        ],
+        "missing": "Phyrexian Altar",
+        "mv": 3
+      },
       {
         "best": 79.5,
         "count": 1,
@@ -19776,6 +19840,27 @@ exports[`embedded sample decks > cmd2014-peerthroughtime 1`] = `
         ],
         "missing": "Lithoform Engine",
         "mv": 4
+      },
+      {
+        "best": 97.5,
+        "count": 1,
+        "lines": [
+          {
+            "cmdr": false,
+            "held": [
+              "Sol Ring",
+              "Everflowing Chalice"
+            ],
+            "inf": true,
+            "len": 3,
+            "outcome": "Infinite colorless mana",
+            "rank": 97.5,
+            "source": "spellbook",
+            "win": false
+          }
+        ],
+        "missing": "Hullbreaker Horror",
+        "mv": 7
       },
       {
         "best": 87.5,
@@ -29255,7 +29340,7 @@ exports[`embedded sample decks > cmd2016-breedlethality 1`] = `
         "mv": 3
       },
       {
-        "best": 182,
+        "best": 183,
         "count": 1,
         "lines": [
           {
@@ -29266,13 +29351,13 @@ exports[`embedded sample decks > cmd2016-breedlethality 1`] = `
             "inf": true,
             "len": 2,
             "outcome": "Each opponent loses the game",
-            "rank": 182,
+            "rank": 183,
             "source": "spellbook",
             "win": true
           }
         ],
-        "missing": "Virulent Silencer",
-        "mv": 3
+        "missing": "Angel of Destiny",
+        "mv": 5
       },
       {
         "best": 181,
@@ -29281,8 +29366,8 @@ exports[`embedded sample decks > cmd2016-breedlethality 1`] = `
           {
             "cmdr": false,
             "held": [
-              "Corpsejack Menace",
               "Crystalline Crawler",
+              "Corpsejack Menace",
               "Hardened Scales"
             ],
             "inf": true,
@@ -29358,8 +29443,8 @@ exports[`embedded sample decks > cmd2016-breedlethality 1`] = `
           {
             "cmdr": false,
             "held": [
-              "Corpsejack Menace",
-              "Crystalline Crawler"
+              "Crystalline Crawler",
+              "Corpsejack Menace"
             ],
             "inf": true,
             "len": 3,
@@ -30513,6 +30598,26 @@ exports[`embedded sample decks > cmd2016-entropicuprising 1`] = `
         "mv": 3
       },
       {
+        "best": 84.5,
+        "count": 1,
+        "lines": [
+          {
+            "cmdr": false,
+            "held": [
+              "Kydele, Chosen of Kruphix"
+            ],
+            "inf": true,
+            "len": 2,
+            "outcome": "Infinite mana creatures you control can produce",
+            "rank": 84.5,
+            "source": "spellbook",
+            "win": false
+          }
+        ],
+        "missing": "Sword of the Paruns",
+        "mv": 4
+      },
+      {
         "best": 84,
         "count": 1,
         "lines": [
@@ -30531,26 +30636,6 @@ exports[`embedded sample decks > cmd2016-entropicuprising 1`] = `
         ],
         "missing": "Marina Vendrell's Grimoire",
         "mv": 6
-      },
-      {
-        "best": 84,
-        "count": 1,
-        "lines": [
-          {
-            "cmdr": false,
-            "held": [
-              "Kydele, Chosen of Kruphix"
-            ],
-            "inf": true,
-            "len": 2,
-            "outcome": "Infinite mana creatures you control can produce",
-            "rank": 84,
-            "source": "spellbook",
-            "win": false
-          }
-        ],
-        "missing": "Sword of the Paruns",
-        "mv": 4
       },
       {
         "best": 82.5,
@@ -31844,6 +31929,27 @@ exports[`embedded sample decks > cmd2016-inventsuperiority 1`] = `
         "mv": 4
       },
       {
+        "best": 97.5,
+        "count": 1,
+        "lines": [
+          {
+            "cmdr": false,
+            "held": [
+              "Sol Ring",
+              "Everflowing Chalice"
+            ],
+            "inf": true,
+            "len": 3,
+            "outcome": "Infinite colorless mana",
+            "rank": 97.5,
+            "source": "spellbook",
+            "win": false
+          }
+        ],
+        "missing": "Hullbreaker Horror",
+        "mv": 7
+      },
+      {
         "best": 92.5,
         "count": 1,
         "lines": [
@@ -31863,27 +31969,6 @@ exports[`embedded sample decks > cmd2016-inventsuperiority 1`] = `
         ],
         "missing": "Time Sieve",
         "mv": 2
-      },
-      {
-        "best": 90.5,
-        "count": 1,
-        "lines": [
-          {
-            "cmdr": false,
-            "held": [
-              "Sydri, Galvanic Genius",
-              "Everflowing Chalice"
-            ],
-            "inf": true,
-            "len": 3,
-            "outcome": "Infinite colorless mana",
-            "rank": 90.5,
-            "source": "spellbook",
-            "win": false
-          }
-        ],
-        "missing": "Voltaic Construct",
-        "mv": 4
       }
     ],
     "commanderAlignment": 0.19047619047619047,
@@ -34875,6 +34960,26 @@ exports[`embedded sample decks > cmd2016-stalwartunity 1`] = `
         "mv": 7
       },
       {
+        "best": 184.5,
+        "count": 1,
+        "lines": [
+          {
+            "cmdr": false,
+            "held": [
+              "Zedruu the Greathearted"
+            ],
+            "inf": true,
+            "len": 2,
+            "outcome": "Target opponent loses the game at the beginning of their next upkeep",
+            "rank": 184.5,
+            "source": "spellbook",
+            "win": true
+          }
+        ],
+        "missing": "Kobayashi Maru Scenario",
+        "mv": 3
+      },
+      {
         "best": 184,
         "count": 1,
         "lines": [
@@ -34913,26 +35018,6 @@ exports[`embedded sample decks > cmd2016-stalwartunity 1`] = `
         ],
         "missing": "Laboratory Maniac",
         "mv": 3
-      },
-      {
-        "best": 87.5,
-        "count": 1,
-        "lines": [
-          {
-            "cmdr": false,
-            "held": [
-              "Sol Ring"
-            ],
-            "inf": true,
-            "len": 2,
-            "outcome": "Infinite colorless mana",
-            "rank": 87.5,
-            "source": "spellbook",
-            "win": false
-          }
-        ],
-        "missing": "Tidespout Tyrant",
-        "mv": 8
       }
     ],
     "commanderAlignment": 0,
@@ -35983,11 +36068,11 @@ exports[`embedded sample decks > cmd2017-arcanewizardry 1`] = `
             "win": true
           }
         ],
-        "missing": "Niv-Mizzet, Visionary",
-        "mv": 6
+        "missing": "Curiosity",
+        "mv": 1
       },
       {
-        "best": 187.5,
+        "best": 187,
         "count": 1,
         "lines": [
           {
@@ -35998,13 +36083,13 @@ exports[`embedded sample decks > cmd2017-arcanewizardry 1`] = `
             "inf": true,
             "len": 2,
             "outcome": "Near-infinite damage",
-            "rank": 187.5,
+            "rank": 187,
             "source": "spellbook",
             "win": true
           }
         ],
-        "missing": "Curiosity",
-        "mv": 1
+        "missing": "Niv-Mizzet, Visionary",
+        "mv": 6
       },
       {
         "best": 183,
@@ -43701,6 +43786,27 @@ exports[`embedded sample decks > cmd2018-exquisiteinvention 1`] = `
         "mv": 12
       },
       {
+        "best": 97.5,
+        "count": 1,
+        "lines": [
+          {
+            "cmdr": false,
+            "held": [
+              "Sol Ring",
+              "Retrofitter Foundry"
+            ],
+            "inf": true,
+            "len": 3,
+            "outcome": "Infinite colorless mana",
+            "rank": 97.5,
+            "source": "spellbook",
+            "win": false
+          }
+        ],
+        "missing": "Hullbreaker Horror",
+        "mv": 7
+      },
+      {
         "best": 91.5,
         "count": 1,
         "lines": [
@@ -43720,27 +43826,6 @@ exports[`embedded sample decks > cmd2018-exquisiteinvention 1`] = `
         ],
         "missing": "Timestream Navigator",
         "mv": 2
-      },
-      {
-        "best": 90,
-        "count": 1,
-        "lines": [
-          {
-            "cmdr": false,
-            "held": [
-              "Dreamstone Hedron",
-              "Echo Storm"
-            ],
-            "inf": true,
-            "len": 3,
-            "outcome": "Infinite colorless mana",
-            "rank": 90,
-            "source": "spellbook",
-            "win": false
-          }
-        ],
-        "missing": "Rod of Absorption",
-        "mv": 3
       }
     ],
     "commanderAlignment": 0.16129032258064516,
@@ -47887,7 +47972,7 @@ exports[`embedded sample decks > cmd2019-facelessmenace 1`] = `
         "mv": 8
       },
       {
-        "best": 85.5,
+        "best": 86,
         "count": 1,
         "lines": [
           {
@@ -47898,7 +47983,7 @@ exports[`embedded sample decks > cmd2019-facelessmenace 1`] = `
             "inf": true,
             "len": 2,
             "outcome": "Infinite mana nonland permanents you control can produce",
-            "rank": 85.5,
+            "rank": 86,
             "source": "spellbook",
             "win": false
           }
@@ -55090,7 +55175,7 @@ exports[`embedded sample decks > cmd2020-arcanemaelstrom 1`] = `
         "mv": 2
       },
       {
-        "best": 183.5,
+        "best": 184,
         "count": 1,
         "lines": [
           {
@@ -55101,13 +55186,33 @@ exports[`embedded sample decks > cmd2020-arcanemaelstrom 1`] = `
             "inf": true,
             "len": 2,
             "outcome": "Near-infinite damage",
-            "rank": 183.5,
+            "rank": 184,
             "source": "spellbook",
             "win": true
           }
         ],
         "missing": "Yavimaya Bloomsage // Channel",
         "mv": 3
+      },
+      {
+        "best": 87.5,
+        "count": 1,
+        "lines": [
+          {
+            "cmdr": false,
+            "held": [
+              "Dualcaster Mage"
+            ],
+            "inf": true,
+            "len": 2,
+            "outcome": "Infinite mana lands you control can produce",
+            "rank": 87.5,
+            "source": "spellbook",
+            "win": false
+          }
+        ],
+        "missing": "Snap",
+        "mv": 2
       },
       {
         "best": 87.5,
@@ -55147,26 +55252,6 @@ exports[`embedded sample decks > cmd2020-arcanemaelstrom 1`] = `
           }
         ],
         "missing": "Ghostly Flicker",
-        "mv": 3
-      },
-      {
-        "best": 86,
-        "count": 1,
-        "lines": [
-          {
-            "cmdr": false,
-            "held": [
-              "Dualcaster Mage"
-            ],
-            "inf": true,
-            "len": 2,
-            "outcome": "Infinite card draw",
-            "rank": 86,
-            "source": "spellbook",
-            "win": false
-          }
-        ],
-        "missing": "Blur",
         "mv": 3
       },
       {
@@ -61628,8 +61713,8 @@ exports[`embedded sample decks > cmd2020-reapthetides 1`] = `
           {
             "cmdr": true,
             "held": [
-              "Ramunap Excavator",
-              "Aesi, Tyrant of Gyre Strait"
+              "Aesi, Tyrant of Gyre Strait",
+              "Ramunap Excavator"
             ],
             "inf": false,
             "len": 3,
@@ -61668,7 +61753,7 @@ exports[`embedded sample decks > cmd2020-reapthetides 1`] = `
             "inf": true,
             "len": 3,
             "outcome": "Infinite mana basic lands you control can produce",
-            "rank": 91.5,
+            "rank": 92,
             "source": "spellbook",
             "win": false
           }
@@ -61737,7 +61822,7 @@ exports[`embedded sample decks > cmd2020-reapthetides 1`] = `
         "mv": 1
       },
       {
-        "best": 85.5,
+        "best": 86,
         "count": 1,
         "lines": [
           {
@@ -61748,7 +61833,7 @@ exports[`embedded sample decks > cmd2020-reapthetides 1`] = `
             "inf": true,
             "len": 2,
             "outcome": "Infinite card draw",
-            "rank": 85.5,
+            "rank": 86,
             "source": "spellbook",
             "win": false
           }
@@ -68039,26 +68124,6 @@ exports[`embedded sample decks > cmd2020-timelesswisdom 1`] = `
           {
             "cmdr": false,
             "held": [
-              "Niv-Mizzet, the Firemind"
-            ],
-            "inf": true,
-            "len": 2,
-            "outcome": "Near-infinite damage",
-            "rank": 187.5,
-            "source": "spellbook",
-            "win": true
-          }
-        ],
-        "missing": "Niv-Mizzet, Visionary",
-        "mv": 6
-      },
-      {
-        "best": 187.5,
-        "count": 1,
-        "lines": [
-          {
-            "cmdr": false,
-            "held": [
               "Windfall"
             ],
             "inf": true,
@@ -68071,6 +68136,38 @@ exports[`embedded sample decks > cmd2020-timelesswisdom 1`] = `
         ],
         "missing": "Approach of the Second Sun",
         "mv": 7
+      },
+      {
+        "best": 187,
+        "count": 2,
+        "lines": [
+          {
+            "cmdr": false,
+            "held": [
+              "Niv-Mizzet, the Firemind"
+            ],
+            "inf": true,
+            "len": 2,
+            "outcome": "Near-infinite damage",
+            "rank": 187,
+            "source": "spellbook",
+            "win": true
+          },
+          {
+            "cmdr": false,
+            "held": [
+              "Brallin, Skyshark Rider"
+            ],
+            "inf": true,
+            "len": 2,
+            "outcome": "Near-infinite damage",
+            "rank": 185.5,
+            "source": "spellbook",
+            "win": true
+          }
+        ],
+        "missing": "Ophidian Eye",
+        "mv": 3
       },
       {
         "best": 186.5,
@@ -68099,8 +68196,8 @@ exports[`embedded sample decks > cmd2020-timelesswisdom 1`] = `
           {
             "cmdr": false,
             "held": [
-              "Vizier of Tumbling Sands",
-              "Azorius Chancery"
+              "Azorius Chancery",
+              "Vizier of Tumbling Sands"
             ],
             "inf": true,
             "len": 3,
@@ -68112,8 +68209,8 @@ exports[`embedded sample decks > cmd2020-timelesswisdom 1`] = `
           {
             "cmdr": false,
             "held": [
-              "Vizier of Tumbling Sands",
-              "Izzet Boilerworks"
+              "Izzet Boilerworks",
+              "Vizier of Tumbling Sands"
             ],
             "inf": true,
             "len": 3,
@@ -68133,8 +68230,8 @@ exports[`embedded sample decks > cmd2020-timelesswisdom 1`] = `
           {
             "cmdr": false,
             "held": [
-              "Vizier of Tumbling Sands",
-              "Azorius Chancery"
+              "Azorius Chancery",
+              "Vizier of Tumbling Sands"
             ],
             "inf": true,
             "len": 3,
@@ -68146,8 +68243,8 @@ exports[`embedded sample decks > cmd2020-timelesswisdom 1`] = `
           {
             "cmdr": false,
             "held": [
-              "Vizier of Tumbling Sands",
-              "Izzet Boilerworks"
+              "Izzet Boilerworks",
+              "Vizier of Tumbling Sands"
             ],
             "inf": true,
             "len": 3,
@@ -69455,6 +69552,27 @@ exports[`embedded sample decks > cmd2021-auraofcourage 1`] = `
         "mv": 3
       },
       {
+        "best": 97.5,
+        "count": 1,
+        "lines": [
+          {
+            "cmdr": false,
+            "held": [
+              "Sol Ring",
+              "Basilisk Collar"
+            ],
+            "inf": true,
+            "len": 3,
+            "outcome": "Infinite colorless mana",
+            "rank": 97.5,
+            "source": "spellbook",
+            "win": false
+          }
+        ],
+        "missing": "Hullbreaker Horror",
+        "mv": 7
+      },
+      {
         "best": 87.5,
         "count": 1,
         "lines": [
@@ -70552,7 +70670,7 @@ exports[`embedded sample decks > cmd2021-covencounters 1`] = `
             "inf": true,
             "len": 2,
             "outcome": "Infinite mana creatures you control can produce",
-            "rank": 85,
+            "rank": 85.5,
             "source": "spellbook",
             "win": false
           }
@@ -72822,8 +72940,8 @@ exports[`embedded sample decks > cmd2021-dungeonsofdeath 1`] = `
           {
             "cmdr": true,
             "held": [
-              "Sefris of the Hidden Ways",
-              "Radiant Solar"
+              "Radiant Solar",
+              "Sefris of the Hidden Ways"
             ],
             "inf": true,
             "len": 3,
@@ -72837,19 +72955,19 @@ exports[`embedded sample decks > cmd2021-dungeonsofdeath 1`] = `
         "mv": 5
       },
       {
-        "best": 206,
+        "best": 205.5,
         "count": 1,
         "lines": [
           {
             "cmdr": true,
             "held": [
-              "Sefris of the Hidden Ways",
-              "Radiant Solar"
+              "Radiant Solar",
+              "Sefris of the Hidden Ways"
             ],
             "inf": true,
             "len": 3,
             "outcome": "Near-infinite lifeloss for all players",
-            "rank": 206,
+            "rank": 205.5,
             "source": "spellbook",
             "win": true
           }
@@ -72864,9 +72982,9 @@ exports[`embedded sample decks > cmd2021-dungeonsofdeath 1`] = `
           {
             "cmdr": true,
             "held": [
+              "Radiant Solar",
               "Hostage Taker",
-              "Sefris of the Hidden Ways",
-              "Radiant Solar"
+              "Sefris of the Hidden Ways"
             ],
             "inf": true,
             "len": 4,
@@ -72879,8 +72997,8 @@ exports[`embedded sample decks > cmd2021-dungeonsofdeath 1`] = `
             "cmdr": true,
             "held": [
               "Phantom Steed",
-              "Sefris of the Hidden Ways",
-              "Radiant Solar"
+              "Radiant Solar",
+              "Sefris of the Hidden Ways"
             ],
             "inf": true,
             "len": 4,
@@ -72901,8 +73019,8 @@ exports[`embedded sample decks > cmd2021-dungeonsofdeath 1`] = `
             "cmdr": true,
             "held": [
               "Phantasmal Image",
-              "Sefris of the Hidden Ways",
-              "Radiant Solar"
+              "Radiant Solar",
+              "Sefris of the Hidden Ways"
             ],
             "inf": true,
             "len": 4,
@@ -72923,8 +73041,8 @@ exports[`embedded sample decks > cmd2021-dungeonsofdeath 1`] = `
             "cmdr": true,
             "held": [
               "Phantasmal Image",
-              "Sefris of the Hidden Ways",
-              "Radiant Solar"
+              "Radiant Solar",
+              "Sefris of the Hidden Ways"
             ],
             "inf": true,
             "len": 4,
@@ -73038,8 +73156,8 @@ exports[`embedded sample decks > cmd2021-dungeonsofdeath 1`] = `
       {
         "bracketRelevant": true,
         "cards": [
-          "Karmic Guide",
           "Phantom Steed",
+          "Karmic Guide",
           "Radiant Solar",
           "Hama Pashar, Ruin Seeker"
         ],
@@ -73047,15 +73165,15 @@ exports[`embedded sample decks > cmd2021-dungeonsofdeath 1`] = `
         "commanderPiece": false,
         "infinite": true,
         "matchedNames": [
-          "Karmic Guide",
           "Phantom Steed",
+          "Karmic Guide",
           "Radiant Solar",
           "Hama Pashar, Ruin Seeker"
         ],
         "outcome": "Near-infinite lifeloss",
         "pieceCosts": [
-          5,
           4,
+          5,
           6,
           3
         ],
@@ -73068,7 +73186,7 @@ exports[`embedded sample decks > cmd2021-dungeonsofdeath 1`] = `
       }
     ],
     "detectedCombos": [
-      "Karmic Guide + Phantom Steed + Radiant Solar + Hama Pashar, Ruin Seeker (Near-infinite lifeloss)"
+      "Phantom Steed + Karmic Guide + Radiant Solar + Hama Pashar, Ruin Seeker (Near-infinite lifeloss)"
     ],
     "detectedLocks": [],
     "detectedSynergies": [],
@@ -78008,7 +78126,7 @@ exports[`embedded sample decks > cmd2021-phantompremonition 1`] = `
         "mv": 3
       },
       {
-        "best": 81,
+        "best": 81.5,
         "count": 1,
         "lines": [
           {
@@ -78019,7 +78137,7 @@ exports[`embedded sample decks > cmd2021-phantompremonition 1`] = `
             "inf": false,
             "len": 2,
             "outcome": "Lock",
-            "rank": 81,
+            "rank": 81.5,
             "source": "spellbook",
             "win": false
           }
@@ -82517,8 +82635,8 @@ exports[`embedded sample decks > cmd2021-quantumquandrix 1`] = `
           {
             "cmdr": false,
             "held": [
-              "Esix, Fractal Bloom",
-              "Hornet Queen"
+              "Hornet Queen",
+              "Esix, Fractal Bloom"
             ],
             "inf": true,
             "len": 3,
@@ -86160,6 +86278,27 @@ exports[`embedded sample decks > cmd2021-undeadunleashed 1`] = `
     "cmcSum": 238,
     "colorlessNonlandCount": 3,
     "comboNear": [
+      {
+        "best": 194,
+        "count": 1,
+        "lines": [
+          {
+            "cmdr": false,
+            "held": [
+              "Rooftop Storm",
+              "Fleshbag Marauder"
+            ],
+            "inf": true,
+            "len": 3,
+            "outcome": "Each opponent sacrifices all creatures they control",
+            "rank": 194,
+            "source": "spellbook",
+            "win": true
+          }
+        ],
+        "missing": "Liliana, Untouched by Death",
+        "mv": 4
+      },
       {
         "best": 186.5,
         "count": 1,
@@ -93138,7 +93277,7 @@ exports[`embedded sample decks > cmd2021-witherbloomwitchcraft 1`] = `
         "mv": 6
       },
       {
-        "best": 86.5,
+        "best": 87,
         "count": 1,
         "lines": [
           {
@@ -93149,7 +93288,7 @@ exports[`embedded sample decks > cmd2021-witherbloomwitchcraft 1`] = `
             "inf": true,
             "len": 2,
             "outcome": "Infinite card draw",
-            "rank": 86.5,
+            "rank": 87,
             "source": "spellbook",
             "win": false
           }
@@ -94458,6 +94597,27 @@ exports[`embedded sample decks > cmd2022-bedeckedbrokers 1`] = `
     "colorlessNonlandCount": 11,
     "comboNear": [
       {
+        "best": 97.5,
+        "count": 1,
+        "lines": [
+          {
+            "cmdr": false,
+            "held": [
+              "Sol Ring",
+              "Everflowing Chalice"
+            ],
+            "inf": true,
+            "len": 3,
+            "outcome": "Infinite colorless mana",
+            "rank": 97.5,
+            "source": "spellbook",
+            "win": false
+          }
+        ],
+        "missing": "Hullbreaker Horror",
+        "mv": 7
+      },
+      {
         "best": 94,
         "count": 1,
         "lines": [
@@ -94611,26 +94771,6 @@ exports[`embedded sample decks > cmd2022-bedeckedbrokers 1`] = `
         ],
         "missing": "Umbral Mantle",
         "mv": 3
-      },
-      {
-        "best": 86.5,
-        "count": 1,
-        "lines": [
-          {
-            "cmdr": false,
-            "held": [
-              "Fathom Mage"
-            ],
-            "inf": true,
-            "len": 2,
-            "outcome": "Infinite card draw",
-            "rank": 86.5,
-            "source": "spellbook",
-            "win": false
-          }
-        ],
-        "missing": "Wizard Class",
-        "mv": 1
       }
     ],
     "commanderAlignment": 0.6290322580645161,
@@ -100349,24 +100489,25 @@ exports[`embedded sample decks > cmd2022-draconicdissent 1`] = `
         "mv": 4
       },
       {
-        "best": 87.5,
+        "best": 97.5,
         "count": 1,
         "lines": [
           {
             "cmdr": false,
             "held": [
-              "Sol Ring"
+              "Sol Ring",
+              "Wayfarer's Bauble"
             ],
             "inf": true,
-            "len": 2,
+            "len": 3,
             "outcome": "Infinite colorless mana",
-            "rank": 87.5,
+            "rank": 97.5,
             "source": "spellbook",
             "win": false
           }
         ],
-        "missing": "Tidespout Tyrant",
-        "mv": 8
+        "missing": "Hullbreaker Horror",
+        "mv": 7
       }
     ],
     "commanderAlignment": 0.25806451612903225,
@@ -103882,6 +104023,27 @@ exports[`embedded sample decks > cmd2022-forcesoftheimperium 1`] = `
     "colorlessNonlandCount": 12,
     "comboNear": [
       {
+        "best": 97.5,
+        "count": 1,
+        "lines": [
+          {
+            "cmdr": false,
+            "held": [
+              "Sol Ring",
+              "Everflowing Chalice"
+            ],
+            "inf": true,
+            "len": 3,
+            "outcome": "Infinite colorless mana",
+            "rank": 97.5,
+            "source": "spellbook",
+            "win": false
+          }
+        ],
+        "missing": "Hullbreaker Horror",
+        "mv": 7
+      },
+      {
         "best": 87.5,
         "count": 1,
         "lines": [
@@ -105869,6 +106031,27 @@ exports[`embedded sample decks > cmd2022-gravedanger 1`] = `
     "colorlessNonlandCount": 7,
     "comboNear": [
       {
+        "best": 194,
+        "count": 1,
+        "lines": [
+          {
+            "cmdr": false,
+            "held": [
+              "Liliana, Untouched by Death",
+              "Fleshbag Marauder"
+            ],
+            "inf": true,
+            "len": 3,
+            "outcome": "Each opponent sacrifices all creatures they control",
+            "rank": 194,
+            "source": "spellbook",
+            "win": true
+          }
+        ],
+        "missing": "Rooftop Storm",
+        "mv": 6
+      },
+      {
         "best": 186,
         "count": 1,
         "lines": [
@@ -105927,6 +106110,27 @@ exports[`embedded sample decks > cmd2022-gravedanger 1`] = `
         ],
         "missing": "Sway of the Stars",
         "mv": 10
+      },
+      {
+        "best": 97.5,
+        "count": 1,
+        "lines": [
+          {
+            "cmdr": false,
+            "held": [
+              "Sol Ring",
+              "Wayfarer's Bauble"
+            ],
+            "inf": true,
+            "len": 3,
+            "outcome": "Infinite colorless mana",
+            "rank": 97.5,
+            "source": "spellbook",
+            "win": false
+          }
+        ],
+        "missing": "Hullbreaker Horror",
+        "mv": 7
       },
       {
         "best": 87.5,
@@ -109841,6 +110045,27 @@ exports[`embedded sample decks > cmd2022-maestrosmassacre 1`] = `
         "mv": 4
       },
       {
+        "best": 97.5,
+        "count": 1,
+        "lines": [
+          {
+            "cmdr": false,
+            "held": [
+              "Sol Ring",
+              "Wayfarer's Bauble"
+            ],
+            "inf": true,
+            "len": 3,
+            "outcome": "Infinite colorless mana",
+            "rank": 97.5,
+            "source": "spellbook",
+            "win": false
+          }
+        ],
+        "missing": "Hullbreaker Horror",
+        "mv": 7
+      },
+      {
         "best": 87.5,
         "count": 1,
         "lines": [
@@ -111861,8 +112086,44 @@ exports[`embedded sample decks > cmd2022-mindflayarrrs 1`] = `
       "Island",
       "Swamp"
     ],
-    "detectedComboDetails": [],
-    "detectedCombos": [],
+    "detectedComboDetails": [
+      {
+        "bracketRelevant": true,
+        "cards": [
+          "Sol Ring",
+          "Hullbreaker Horror",
+          "Everflowing Chalice"
+        ],
+        "comboClass": "warp",
+        "commanderPiece": false,
+        "fillIns": [
+          null,
+          null,
+          "Permanent Castable for {C}"
+        ],
+        "infinite": true,
+        "matchedNames": [
+          "Sol Ring",
+          "Hullbreaker Horror",
+          "Everflowing Chalice"
+        ],
+        "outcome": "Infinite colorless mana",
+        "pieceCosts": [
+          1,
+          7,
+          0
+        ],
+        "pieceCount": 3,
+        "redundancy": 0,
+        "reliability": 0.755,
+        "source": "spellbook",
+        "totalCastCost": 8,
+        "winsAlone": false
+      }
+    ],
+    "detectedCombos": [
+      "Sol Ring + Hullbreaker Horror + Everflowing Chalice (Infinite colorless mana)"
+    ],
     "detectedLocks": [],
     "detectedSynergies": [],
     "detectedSynergyDetails": [],
@@ -112135,7 +112396,7 @@ exports[`embedded sample decks > cmd2022-mindflayarrrs 1`] = `
     "sacOutlets": 1,
     "sacOutletsWeighted": 1,
     "sacrificeMana": 0,
-    "spellbookMatched": 0,
+    "spellbookMatched": 1,
     "stax": 1,
     "staxCards": [
       "Phyrexian Revoker"
@@ -112724,9 +112985,9 @@ exports[`embedded sample decks > cmd2022-mindflayarrrs 1`] = `
   "axes": {
     "consistency": 5.2,
     "disruption": 5.6,
-    "powerLevel": 2.2,
+    "powerLevel": 2.8,
     "speed": 5.3,
-    "versatility": 6.3
+    "versatility": 6.8
   },
   "commanders": [
     "Captain N'ghathrod",
@@ -113326,8 +113587,8 @@ exports[`embedded sample decks > cmd2022-mishrasburnishedbanner 1`] = `
           {
             "cmdr": true,
             "held": [
-              "Mishra, Eminent One",
-              "Brudiclad, Telchor Engineer"
+              "Brudiclad, Telchor Engineer",
+              "Mishra, Eminent One"
             ],
             "inf": true,
             "len": 3,
@@ -113400,12 +113661,12 @@ exports[`embedded sample decks > cmd2022-mishrasburnishedbanner 1`] = `
             "cmdr": false,
             "held": [
               "Workshop Elders",
-              "Thran Dynamo"
+              "Dreamstone Hedron"
             ],
             "inf": true,
             "len": 3,
             "outcome": "Infinite colorless mana",
-            "rank": 90.5,
+            "rank": 90,
             "source": "spellbook",
             "win": false
           }
@@ -115052,7 +115313,7 @@ exports[`embedded sample decks > cmd2022-necrondynasties 1`] = `
         "mv": 4
       },
       {
-        "best": 185,
+        "best": 185.5,
         "count": 1,
         "lines": [
           {
@@ -115063,7 +115324,7 @@ exports[`embedded sample decks > cmd2022-necrondynasties 1`] = `
             "inf": true,
             "len": 2,
             "outcome": "Infinite damage",
-            "rank": 185,
+            "rank": 185.5,
             "source": "spellbook",
             "win": true
           }
@@ -115072,7 +115333,7 @@ exports[`embedded sample decks > cmd2022-necrondynasties 1`] = `
         "mv": 4
       },
       {
-        "best": 177,
+        "best": 177.5,
         "count": 1,
         "lines": [
           {
@@ -115085,7 +115346,7 @@ exports[`embedded sample decks > cmd2022-necrondynasties 1`] = `
             "inf": true,
             "len": 4,
             "outcome": "Each opponent sacrifices all creatures they control",
-            "rank": 177,
+            "rank": 177.5,
             "source": "spellbook",
             "win": true
           }
@@ -116710,6 +116971,27 @@ exports[`embedded sample decks > cmd2022-obscuraoperation 1`] = `
         "mv": 6
       },
       {
+        "best": 97.5,
+        "count": 1,
+        "lines": [
+          {
+            "cmdr": false,
+            "held": [
+              "Sol Ring",
+              "Currency Converter"
+            ],
+            "inf": true,
+            "len": 3,
+            "outcome": "Infinite colorless mana",
+            "rank": 97.5,
+            "source": "spellbook",
+            "win": false
+          }
+        ],
+        "missing": "Hullbreaker Horror",
+        "mv": 7
+      },
+      {
         "best": 87.5,
         "count": 1,
         "lines": [
@@ -116790,7 +117072,7 @@ exports[`embedded sample decks > cmd2022-obscuraoperation 1`] = `
         "mv": 6
       },
       {
-        "best": 85.5,
+        "best": 86,
         "count": 1,
         "lines": [
           {
@@ -116801,32 +117083,12 @@ exports[`embedded sample decks > cmd2022-obscuraoperation 1`] = `
             "inf": true,
             "len": 2,
             "outcome": "Infinite mana nonland permanents you control can produce",
-            "rank": 85.5,
+            "rank": 86,
             "source": "spellbook",
             "win": false
           }
         ],
         "missing": "Unstoppable Plan",
-        "mv": 3
-      },
-      {
-        "best": 84,
-        "count": 1,
-        "lines": [
-          {
-            "cmdr": false,
-            "held": [
-              "Sun Titan"
-            ],
-            "inf": true,
-            "len": 2,
-            "outcome": "Infinite turns",
-            "rank": 84,
-            "source": "spellbook",
-            "win": false
-          }
-        ],
-        "missing": "Second Chance",
         "mv": 3
       }
     ],
@@ -121780,6 +122042,27 @@ exports[`embedded sample decks > cmd2022-riveteersrampage 1`] = `
         "mv": 1
       },
       {
+        "best": 90,
+        "count": 1,
+        "lines": [
+          {
+            "cmdr": false,
+            "held": [
+              "Temur Sabertooth",
+              "Overgrown Battlement"
+            ],
+            "inf": true,
+            "len": 3,
+            "outcome": "Infinite green mana",
+            "rank": 90,
+            "source": "spellbook",
+            "win": false
+          }
+        ],
+        "missing": "Thousand-Year Elixir",
+        "mv": 3
+      },
+      {
         "best": 89.5,
         "count": 1,
         "lines": [
@@ -121801,27 +122084,6 @@ exports[`embedded sample decks > cmd2022-riveteersrampage 1`] = `
         "mv": 7
       },
       {
-        "best": 89.5,
-        "count": 1,
-        "lines": [
-          {
-            "cmdr": false,
-            "held": [
-              "Temur Sabertooth",
-              "Overgrown Battlement"
-            ],
-            "inf": true,
-            "len": 3,
-            "outcome": "Infinite green mana",
-            "rank": 89.5,
-            "source": "spellbook",
-            "win": false
-          }
-        ],
-        "missing": "Thousand-Year Elixir",
-        "mv": 3
-      },
-      {
         "best": 89,
         "count": 1,
         "lines": [
@@ -121839,8 +122101,8 @@ exports[`embedded sample decks > cmd2022-riveteersrampage 1`] = `
             "win": false
           }
         ],
-        "missing": "Tuktuk Rubblefort",
-        "mv": 3
+        "missing": "Mass Hysteria",
+        "mv": 1
       }
     ],
     "commanderAlignment": 0.06451612903225806,
@@ -123275,6 +123537,27 @@ exports[`embedded sample decks > cmd2022-ruinouspowers 1`] = `
         "mv": 6
       },
       {
+        "best": 97.5,
+        "count": 1,
+        "lines": [
+          {
+            "cmdr": false,
+            "held": [
+              "Sol Ring",
+              "Wayfarer's Bauble"
+            ],
+            "inf": true,
+            "len": 3,
+            "outcome": "Infinite colorless mana",
+            "rank": 97.5,
+            "source": "spellbook",
+            "win": false
+          }
+        ],
+        "missing": "Hullbreaker Horror",
+        "mv": 7
+      },
+      {
         "best": 87.5,
         "count": 1,
         "lines": [
@@ -123293,26 +123576,6 @@ exports[`embedded sample decks > cmd2022-ruinouspowers 1`] = `
         ],
         "missing": "Tidespout Tyrant",
         "mv": 8
-      },
-      {
-        "best": 85.5,
-        "count": 1,
-        "lines": [
-          {
-            "cmdr": false,
-            "held": [
-              "Exalted Flamer of Tzeentch"
-            ],
-            "inf": true,
-            "len": 2,
-            "outcome": "Infinite turns",
-            "rank": 85.5,
-            "source": "spellbook",
-            "win": false
-          }
-        ],
-        "missing": "Time Warp",
-        "mv": 5
       }
     ],
     "commanderAlignment": 0,
@@ -129705,6 +129968,27 @@ exports[`embedded sample decks > cmd2022-urzasironalliance 1`] = `
         "mv": 3
       },
       {
+        "best": 97.5,
+        "count": 1,
+        "lines": [
+          {
+            "cmdr": false,
+            "held": [
+              "Sol Ring",
+              "Relic of Progenitus"
+            ],
+            "inf": true,
+            "len": 3,
+            "outcome": "Infinite colorless mana",
+            "rank": 97.5,
+            "source": "spellbook",
+            "win": false
+          }
+        ],
+        "missing": "Hullbreaker Horror",
+        "mv": 7
+      },
+      {
         "best": 87.5,
         "count": 1,
         "lines": [
@@ -130885,25 +131169,25 @@ exports[`embedded sample decks > cmd2023-ahoymateys 1`] = `
         "mv": 2
       },
       {
-        "best": 89.5,
+        "best": 97.5,
         "count": 1,
         "lines": [
           {
             "cmdr": false,
             "held": [
-              "Coercive Recruiter",
-              "Skeleton Crew"
+              "Sol Ring",
+              "Wayfarer's Bauble"
             ],
             "inf": true,
             "len": 3,
-            "outcome": "Infinite mana creatures you control can produce",
-            "rank": 89.5,
+            "outcome": "Infinite colorless mana",
+            "rank": 97.5,
             "source": "spellbook",
             "win": false
           }
         ],
-        "missing": "Hell's Caretaker",
-        "mv": 4
+        "missing": "Hullbreaker Horror",
+        "mv": 7
       }
     ],
     "commanderAlignment": 0.12698412698412698,
@@ -140658,6 +140942,27 @@ exports[`embedded sample decks > cmd2023-divineconvocation 1`] = `
         "mv": 10
       },
       {
+        "best": 97.5,
+        "count": 1,
+        "lines": [
+          {
+            "cmdr": false,
+            "held": [
+              "Sol Ring",
+              "Skullclamp"
+            ],
+            "inf": true,
+            "len": 3,
+            "outcome": "Infinite colorless mana",
+            "rank": 97.5,
+            "source": "spellbook",
+            "win": false
+          }
+        ],
+        "missing": "Hullbreaker Horror",
+        "mv": 7
+      },
+      {
         "best": 94,
         "count": 2,
         "lines": [
@@ -140770,26 +141075,6 @@ exports[`embedded sample decks > cmd2023-divineconvocation 1`] = `
           }
         ],
         "missing": "Kiki-Jiki, Mirror Breaker",
-        "mv": 5
-      },
-      {
-        "best": 86,
-        "count": 1,
-        "lines": [
-          {
-            "cmdr": false,
-            "held": [
-              "The Locust God"
-            ],
-            "inf": true,
-            "len": 2,
-            "outcome": "Infinite card draw",
-            "rank": 86,
-            "source": "spellbook",
-            "win": false
-          }
-        ],
-        "missing": "Kindred Discovery",
         "mv": 5
       }
     ],
@@ -147300,6 +147585,26 @@ exports[`embedded sample decks > cmd2023-faedominion 1`] = `
         "mv": 3
       },
       {
+        "best": 86,
+        "count": 1,
+        "lines": [
+          {
+            "cmdr": false,
+            "held": [
+              "Snap"
+            ],
+            "inf": true,
+            "len": 2,
+            "outcome": "Infinite mana lands you control can produce",
+            "rank": 86,
+            "source": "spellbook",
+            "win": false
+          }
+        ],
+        "missing": "Naru Meha, Master Wizard",
+        "mv": 4
+      },
+      {
         "best": 81,
         "count": 2,
         "lines": [
@@ -147429,8 +147734,44 @@ exports[`embedded sample decks > cmd2023-faedominion 1`] = `
       "Island",
       "Swamp"
     ],
-    "detectedComboDetails": [],
-    "detectedCombos": [],
+    "detectedComboDetails": [
+      {
+        "bracketRelevant": true,
+        "cards": [
+          "Sol Ring",
+          "Hullbreaker Horror",
+          "Wayfarer's Bauble"
+        ],
+        "comboClass": "warp",
+        "commanderPiece": false,
+        "fillIns": [
+          null,
+          null,
+          "Permanent Castable for {C}"
+        ],
+        "infinite": true,
+        "matchedNames": [
+          "Sol Ring",
+          "Hullbreaker Horror",
+          "Wayfarer's Bauble"
+        ],
+        "outcome": "Infinite colorless mana",
+        "pieceCosts": [
+          1,
+          7,
+          1
+        ],
+        "pieceCount": 3,
+        "redundancy": 0,
+        "reliability": 0.75,
+        "source": "spellbook",
+        "totalCastCost": 9,
+        "winsAlone": false
+      }
+    ],
+    "detectedCombos": [
+      "Sol Ring + Hullbreaker Horror + Wayfarer's Bauble (Infinite colorless mana)"
+    ],
     "detectedLocks": [],
     "detectedSynergies": [],
     "detectedSynergyDetails": [],
@@ -147704,7 +148045,7 @@ exports[`embedded sample decks > cmd2023-faedominion 1`] = `
     "sacOutlets": 0,
     "sacOutletsWeighted": 0,
     "sacrificeMana": 0,
-    "spellbookMatched": 0,
+    "spellbookMatched": 1,
     "stax": 0,
     "staxCards": [],
     "staxWeighted": 0,
@@ -147972,9 +148313,9 @@ exports[`embedded sample decks > cmd2023-faedominion 1`] = `
   "axes": {
     "consistency": 4.7,
     "disruption": 5.8,
-    "powerLevel": 2.2,
-    "speed": 5.1,
-    "versatility": 6.3
+    "powerLevel": 2.8,
+    "speed": 5.3,
+    "versatility": 5.4
   },
   "commanders": [
     "Tegwyll, Duke of Splendor"
@@ -152183,6 +152524,27 @@ exports[`embedded sample decks > cmd2023-hostsofmordor 1`] = `
         "mv": 4
       },
       {
+        "best": 97.5,
+        "count": 1,
+        "lines": [
+          {
+            "cmdr": false,
+            "held": [
+              "Sol Ring",
+              "Everflowing Chalice"
+            ],
+            "inf": true,
+            "len": 3,
+            "outcome": "Infinite colorless mana",
+            "rank": 97.5,
+            "source": "spellbook",
+            "win": false
+          }
+        ],
+        "missing": "Hullbreaker Horror",
+        "mv": 7
+      },
+      {
         "best": 87.5,
         "count": 1,
         "lines": [
@@ -152221,26 +152583,6 @@ exports[`embedded sample decks > cmd2023-hostsofmordor 1`] = `
         ],
         "missing": "Helm of the Host",
         "mv": 4
-      },
-      {
-        "best": 85,
-        "count": 1,
-        "lines": [
-          {
-            "cmdr": false,
-            "held": [
-              "Scourge of the Throne"
-            ],
-            "inf": true,
-            "len": 2,
-            "outcome": "Infinite combat phases",
-            "rank": 85,
-            "source": "spellbook",
-            "win": false
-          }
-        ],
-        "missing": "Rionya, Fire Dancer",
-        "mv": 5
       }
     ],
     "commanderAlignment": 0.2903225806451613,
@@ -154347,24 +154689,25 @@ exports[`embedded sample decks > cmd2023-mastersofevil 1`] = `
         "mv": 4
       },
       {
-        "best": 87.5,
+        "best": 97.5,
         "count": 1,
         "lines": [
           {
             "cmdr": false,
             "held": [
-              "Sol Ring"
+              "Sol Ring",
+              "Wayfarer's Bauble"
             ],
             "inf": true,
-            "len": 2,
+            "len": 3,
             "outcome": "Infinite colorless mana",
-            "rank": 87.5,
+            "rank": 97.5,
             "source": "spellbook",
             "win": false
           }
         ],
-        "missing": "Tidespout Tyrant",
-        "mv": 8
+        "missing": "Hullbreaker Horror",
+        "mv": 7
       }
     ],
     "commanderAlignment": 0.20634920634920634,
@@ -157397,6 +157740,27 @@ exports[`embedded sample decks > cmd2023-planeswalkerparty 1`] = `
         "mv": 4
       },
       {
+        "best": 97.5,
+        "count": 1,
+        "lines": [
+          {
+            "cmdr": false,
+            "held": [
+              "Sol Ring",
+              "Wayfarer's Bauble"
+            ],
+            "inf": true,
+            "len": 3,
+            "outcome": "Infinite colorless mana",
+            "rank": 97.5,
+            "source": "spellbook",
+            "win": false
+          }
+        ],
+        "missing": "Hullbreaker Horror",
+        "mv": 7
+      },
+      {
         "best": 87.5,
         "count": 1,
         "lines": [
@@ -157437,7 +157801,7 @@ exports[`embedded sample decks > cmd2023-planeswalkerparty 1`] = `
         "mv": 8
       },
       {
-        "best": 86.5,
+        "best": 87,
         "count": 1,
         "lines": [
           {
@@ -157448,7 +157812,7 @@ exports[`embedded sample decks > cmd2023-planeswalkerparty 1`] = `
             "inf": true,
             "len": 2,
             "outcome": "Infinite mana permanents you control can produce",
-            "rank": 86.5,
+            "rank": 87,
             "source": "spellbook",
             "win": false
           }
@@ -157495,26 +157859,6 @@ exports[`embedded sample decks > cmd2023-planeswalkerparty 1`] = `
         ],
         "missing": "Teferi's Puzzle Box",
         "mv": 4
-      },
-      {
-        "best": 82,
-        "count": 1,
-        "lines": [
-          {
-            "cmdr": false,
-            "held": [
-              "Spark Double"
-            ],
-            "inf": false,
-            "len": 2,
-            "outcome": "Lock",
-            "rank": 82,
-            "source": "spellbook",
-            "win": false
-          }
-        ],
-        "missing": "Pramikon, Sky Rampart",
-        "mv": 3
       }
     ],
     "commanderAlignment": 0.24193548387096775,
@@ -159664,6 +160008,27 @@ exports[`embedded sample decks > cmd2023-ridersofrohan 1`] = `
         "mv": 4
       },
       {
+        "best": 97.5,
+        "count": 1,
+        "lines": [
+          {
+            "cmdr": false,
+            "held": [
+              "Sol Ring",
+              "Wayfarer's Bauble"
+            ],
+            "inf": true,
+            "len": 3,
+            "outcome": "Infinite colorless mana",
+            "rank": 97.5,
+            "source": "spellbook",
+            "win": false
+          }
+        ],
+        "missing": "Hullbreaker Horror",
+        "mv": 7
+      },
+      {
         "best": 87.5,
         "count": 1,
         "lines": [
@@ -159742,26 +160107,6 @@ exports[`embedded sample decks > cmd2023-ridersofrohan 1`] = `
         ],
         "missing": "The Jolly Balloon Man",
         "mv": 3
-      },
-      {
-        "best": 85.5,
-        "count": 1,
-        "lines": [
-          {
-            "cmdr": false,
-            "held": [
-              "Village Bell-Ringer"
-            ],
-            "inf": true,
-            "len": 2,
-            "outcome": "Infinite mana creatures you control can produce",
-            "rank": 85.5,
-            "source": "spellbook",
-            "win": false
-          }
-        ],
-        "missing": "Orthion, Hero of Lavabrink",
-        "mv": 4
       }
     ],
     "commanderAlignment": 0.1935483870967742,
@@ -160916,7 +161261,7 @@ exports[`embedded sample decks > cmd2023-sliverswarm 1`] = `
         "mv": 7
       },
       {
-        "best": 184.5,
+        "best": 185,
         "count": 1,
         "lines": [
           {
@@ -160927,7 +161272,7 @@ exports[`embedded sample decks > cmd2023-sliverswarm 1`] = `
             "inf": true,
             "len": 2,
             "outcome": "Near-infinite damage to target player",
-            "rank": 184.5,
+            "rank": 185,
             "source": "spellbook",
             "win": true
           }
@@ -163289,14 +163634,35 @@ exports[`embedded sample decks > cmd2023-tinkertime 1`] = `
         "mv": 4
       },
       {
+        "best": 97.5,
+        "count": 1,
+        "lines": [
+          {
+            "cmdr": false,
+            "held": [
+              "Sol Ring",
+              "Bloodforged Battle-Axe"
+            ],
+            "inf": true,
+            "len": 3,
+            "outcome": "Infinite colorless mana",
+            "rank": 97.5,
+            "source": "spellbook",
+            "win": false
+          }
+        ],
+        "missing": "Hullbreaker Horror",
+        "mv": 7
+      },
+      {
         "best": 95,
         "count": 1,
         "lines": [
           {
             "cmdr": false,
             "held": [
-              "Simic Growth Chamber",
-              "Tireless Provisioner"
+              "Tireless Provisioner",
+              "Simic Growth Chamber"
             ],
             "inf": true,
             "len": 3,
@@ -163328,26 +163694,6 @@ exports[`embedded sample decks > cmd2023-tinkertime 1`] = `
         ],
         "missing": "Tidespout Tyrant",
         "mv": 8
-      },
-      {
-        "best": 86.5,
-        "count": 1,
-        "lines": [
-          {
-            "cmdr": false,
-            "held": [
-              "Brass's Bounty"
-            ],
-            "inf": true,
-            "len": 2,
-            "outcome": "Infinite colored mana",
-            "rank": 86.5,
-            "source": "spellbook",
-            "win": false
-          }
-        ],
-        "missing": "Reiterate",
-        "mv": 3
       }
     ],
     "commanderAlignment": 0.46774193548387094,
@@ -165730,8 +166076,8 @@ exports[`embedded sample decks > cmd2023-velociramptor 1`] = `
           {
             "cmdr": false,
             "held": [
-              "Wrathful Raptors",
-              "Apex Altisaur"
+              "Apex Altisaur",
+              "Wrathful Raptors"
             ],
             "inf": true,
             "len": 3,
@@ -165751,8 +166097,8 @@ exports[`embedded sample decks > cmd2023-velociramptor 1`] = `
           {
             "cmdr": false,
             "held": [
-              "Wrathful Raptors",
-              "Apex Altisaur"
+              "Apex Altisaur",
+              "Wrathful Raptors"
             ],
             "inf": true,
             "len": 3,
@@ -165772,8 +166118,8 @@ exports[`embedded sample decks > cmd2023-velociramptor 1`] = `
           {
             "cmdr": false,
             "held": [
-              "Wrathful Raptors",
-              "Apex Altisaur"
+              "Apex Altisaur",
+              "Wrathful Raptors"
             ],
             "inf": true,
             "len": 3,
@@ -165814,8 +166160,8 @@ exports[`embedded sample decks > cmd2023-velociramptor 1`] = `
           {
             "cmdr": false,
             "held": [
-              "Wrathful Raptors",
-              "Apex Altisaur"
+              "Apex Altisaur",
+              "Wrathful Raptors"
             ],
             "inf": true,
             "len": 3,
@@ -165835,8 +166181,8 @@ exports[`embedded sample decks > cmd2023-velociramptor 1`] = `
           {
             "cmdr": false,
             "held": [
-              "Wrathful Raptors",
-              "Apex Altisaur"
+              "Apex Altisaur",
+              "Wrathful Raptors"
             ],
             "inf": true,
             "len": 3,
@@ -165856,8 +166202,8 @@ exports[`embedded sample decks > cmd2023-velociramptor 1`] = `
           {
             "cmdr": false,
             "held": [
-              "Wrathful Raptors",
-              "Apex Altisaur"
+              "Apex Altisaur",
+              "Wrathful Raptors"
             ],
             "inf": true,
             "len": 3,
@@ -165877,8 +166223,8 @@ exports[`embedded sample decks > cmd2023-velociramptor 1`] = `
           {
             "cmdr": false,
             "held": [
-              "Wrathful Raptors",
-              "Apex Altisaur"
+              "Apex Altisaur",
+              "Wrathful Raptors"
             ],
             "inf": true,
             "len": 3,
@@ -168141,8 +168487,8 @@ exports[`embedded sample decks > cmd2024-animatedarmy 1`] = `
           {
             "cmdr": false,
             "held": [
-              "Kodama of the East Tree",
-              "Gruul Turf"
+              "Gruul Turf",
+              "Kodama of the East Tree"
             ],
             "inf": true,
             "len": 3,
@@ -169408,7 +169754,7 @@ exports[`embedded sample decks > cmd2024-blamegame 1`] = `
             ],
             "inf": true,
             "len": 2,
-            "outcome": "Near-infinite damage to one opponent",
+            "outcome": "Near-infinite damage to target player",
             "rank": 185.5,
             "source": "spellbook",
             "win": true
@@ -170540,14 +170886,55 @@ exports[`embedded sample decks > cmd2024-creativeenergy 1`] = `
         "mv": 12
       },
       {
+        "best": 182,
+        "count": 1,
+        "lines": [
+          {
+            "cmdr": false,
+            "held": [
+              "Brudiclad, Telchor Engineer"
+            ],
+            "inf": true,
+            "len": 2,
+            "outcome": "Each opponent loses the game",
+            "rank": 182,
+            "source": "spellbook",
+            "win": true
+          }
+        ],
+        "missing": "Angel of Destiny",
+        "mv": 5
+      },
+      {
+        "best": 97.5,
+        "count": 1,
+        "lines": [
+          {
+            "cmdr": false,
+            "held": [
+              "Sol Ring",
+              "Wayfarer's Bauble"
+            ],
+            "inf": true,
+            "len": 3,
+            "outcome": "Infinite colorless mana",
+            "rank": 97.5,
+            "source": "spellbook",
+            "win": false
+          }
+        ],
+        "missing": "Hullbreaker Horror",
+        "mv": 7
+      },
+      {
         "best": 92,
         "count": 1,
         "lines": [
           {
             "cmdr": false,
             "held": [
-              "Lightning Runner",
-              "Brudiclad, Telchor Engineer"
+              "Brudiclad, Telchor Engineer",
+              "Lightning Runner"
             ],
             "inf": true,
             "len": 3,
@@ -170599,46 +170986,6 @@ exports[`embedded sample decks > cmd2024-creativeenergy 1`] = `
         ],
         "missing": "Intruder Alarm",
         "mv": 3
-      },
-      {
-        "best": 85,
-        "count": 1,
-        "lines": [
-          {
-            "cmdr": false,
-            "held": [
-              "Lightning Runner"
-            ],
-            "inf": true,
-            "len": 2,
-            "outcome": "Infinite combat phases",
-            "rank": 85,
-            "source": "spellbook",
-            "win": false
-          }
-        ],
-        "missing": "Rionya, Fire Dancer",
-        "mv": 5
-      },
-      {
-        "best": 85,
-        "count": 1,
-        "lines": [
-          {
-            "cmdr": false,
-            "held": [
-              "Legion Loyalty"
-            ],
-            "inf": true,
-            "len": 2,
-            "outcome": "Infinite combat phases",
-            "rank": 85,
-            "source": "spellbook",
-            "win": false
-          }
-        ],
-        "missing": "Éomer, Marshal of Rohan",
-        "mv": 4
       }
     ],
     "commanderAlignment": 0.6451612903225806,
@@ -173223,6 +173570,26 @@ exports[`embedded sample decks > cmd2024-deadlydisguise 1`] = `
         "mv": 2
       },
       {
+        "best": 185,
+        "count": 1,
+        "lines": [
+          {
+            "cmdr": false,
+            "held": [
+              "Saryth, the Viper's Fang"
+            ],
+            "inf": true,
+            "len": 2,
+            "outcome": "Destroy all creatures opponents control",
+            "rank": 185,
+            "source": "spellbook",
+            "win": true
+          }
+        ],
+        "missing": "Goblin Sharpshooter",
+        "mv": 3
+      },
+      {
         "best": 184.5,
         "count": 1,
         "lines": [
@@ -173241,26 +173608,6 @@ exports[`embedded sample decks > cmd2024-deadlydisguise 1`] = `
         ],
         "missing": "Hellkite Charger",
         "mv": 6
-      },
-      {
-        "best": 184.5,
-        "count": 1,
-        "lines": [
-          {
-            "cmdr": false,
-            "held": [
-              "Saryth, the Viper's Fang"
-            ],
-            "inf": true,
-            "len": 2,
-            "outcome": "Destroy all creatures opponents control",
-            "rank": 184.5,
-            "source": "spellbook",
-            "win": true
-          }
-        ],
-        "missing": "Goblin Sharpshooter",
-        "mv": 3
       },
       {
         "best": 184,
@@ -177046,8 +177393,8 @@ exports[`embedded sample decks > cmd2024-deepcluesea 1`] = `
           {
             "cmdr": false,
             "held": [
-              "Esix, Fractal Bloom",
-              "Hornet Queen"
+              "Hornet Queen",
+              "Esix, Fractal Bloom"
             ],
             "inf": true,
             "len": 3,
@@ -177141,6 +177488,27 @@ exports[`embedded sample decks > cmd2024-deepcluesea 1`] = `
         "mv": 4
       },
       {
+        "best": 97.5,
+        "count": 1,
+        "lines": [
+          {
+            "cmdr": false,
+            "held": [
+              "Sol Ring",
+              "Ransom Note"
+            ],
+            "inf": true,
+            "len": 3,
+            "outcome": "Infinite colorless mana",
+            "rank": 97.5,
+            "source": "spellbook",
+            "win": false
+          }
+        ],
+        "missing": "Hullbreaker Horror",
+        "mv": 7
+      },
+      {
         "best": 92,
         "count": 1,
         "lines": [
@@ -177180,26 +177548,6 @@ exports[`embedded sample decks > cmd2024-deepcluesea 1`] = `
         ],
         "missing": "Tidespout Tyrant",
         "mv": 8
-      },
-      {
-        "best": 86.5,
-        "count": 1,
-        "lines": [
-          {
-            "cmdr": false,
-            "held": [
-              "Chulane, Teller of Tales"
-            ],
-            "inf": true,
-            "len": 2,
-            "outcome": "Infinite card draw",
-            "rank": 86.5,
-            "source": "spellbook",
-            "win": false
-          }
-        ],
-        "missing": "Intruder Alarm",
-        "mv": 3
       }
     ],
     "commanderAlignment": 0.4603174603174603,
@@ -183518,6 +183866,27 @@ exports[`embedded sample decks > cmd2024-eldrazi-incursion 1`] = `
         "mv": 9
       },
       {
+        "best": 97.5,
+        "count": 1,
+        "lines": [
+          {
+            "cmdr": false,
+            "held": [
+              "Sol Ring",
+              "Everflowing Chalice"
+            ],
+            "inf": true,
+            "len": 3,
+            "outcome": "Infinite colorless mana",
+            "rank": 97.5,
+            "source": "spellbook",
+            "win": false
+          }
+        ],
+        "missing": "Hullbreaker Horror",
+        "mv": 7
+      },
+      {
         "best": 93.5,
         "count": 1,
         "lines": [
@@ -183537,27 +183906,6 @@ exports[`embedded sample decks > cmd2024-eldrazi-incursion 1`] = `
         ],
         "missing": "Parallel Lives",
         "mv": 4
-      },
-      {
-        "best": 93,
-        "count": 1,
-        "lines": [
-          {
-            "cmdr": false,
-            "held": [
-              "Eldrazi Displacer",
-              "Drowner of Hope"
-            ],
-            "inf": true,
-            "len": 3,
-            "outcome": "Infinite colorless mana",
-            "rank": 93,
-            "source": "spellbook",
-            "win": false
-          }
-        ],
-        "missing": "Ashnod's Altar",
-        "mv": 3
       }
     ],
     "commanderAlignment": 0,
@@ -189337,17 +189685,17 @@ exports[`embedded sample decks > cmd2024-graveyardoverdrive 1`] = `
             ],
             "inf": true,
             "len": 2,
-            "outcome": "Each opponent loses the game",
+            "outcome": "Near-infinite damage",
             "rank": 186.5,
             "source": "spellbook",
             "win": true
           }
         ],
-        "missing": "Blightsteel Colossus",
-        "mv": 12
+        "missing": "Jumbo Cactuar",
+        "mv": 7
       },
       {
-        "best": 186,
+        "best": 186.5,
         "count": 1,
         "lines": [
           {
@@ -189357,14 +189705,14 @@ exports[`embedded sample decks > cmd2024-graveyardoverdrive 1`] = `
             ],
             "inf": true,
             "len": 2,
-            "outcome": "Near-infinite damage",
-            "rank": 186,
+            "outcome": "Each opponent loses the game",
+            "rank": 186.5,
             "source": "spellbook",
             "win": true
           }
         ],
-        "missing": "Jumbo Cactuar",
-        "mv": 7
+        "missing": "Blightsteel Colossus",
+        "mv": 12
       },
       {
         "best": 94.5,
@@ -195074,25 +195422,25 @@ exports[`embedded sample decks > cmd2024-jumpscare 1`] = `
       {
         "bracketRelevant": true,
         "cards": [
+          "Retreat to Coralhelm",
           "Yedora, Grave Gardener",
           "Zimone, Mystery Unraveler",
-          "Retreat to Coralhelm",
           "Yavimaya Elder"
         ],
         "comboClass": "warp",
         "commanderPiece": true,
         "infinite": true,
         "matchedNames": [
+          "Retreat to Coralhelm",
           "Yedora, Grave Gardener",
           "Zimone, Mystery Unraveler",
-          "Retreat to Coralhelm",
           "Yavimaya Elder"
         ],
         "outcome": "Infinite card draw",
         "pieceCosts": [
+          3,
           5,
           4,
-          3,
           3
         ],
         "pieceCount": 4,
@@ -195105,7 +195453,7 @@ exports[`embedded sample decks > cmd2024-jumpscare 1`] = `
     ],
     "detectedCombos": [
       "Whisperwood Elemental / Sakura-Tribe Elder + Yedora, Grave Gardener + Zimone, Mystery Unraveler (Infinite green mana)",
-      "Yedora, Grave Gardener + Zimone, Mystery Unraveler + Retreat to Coralhelm + Yavimaya Elder (Infinite card draw)"
+      "Retreat to Coralhelm + Yedora, Grave Gardener + Zimone, Mystery Unraveler + Yavimaya Elder (Infinite card draw)"
     ],
     "detectedLocks": [],
     "detectedSynergies": [],
@@ -196236,6 +196584,27 @@ exports[`embedded sample decks > cmd2024-miracleworker 1`] = `
     "colorlessNonlandCount": 7,
     "comboNear": [
       {
+        "best": 97.5,
+        "count": 1,
+        "lines": [
+          {
+            "cmdr": false,
+            "held": [
+              "Sol Ring",
+              "Brainstone"
+            ],
+            "inf": true,
+            "len": 3,
+            "outcome": "Infinite colorless mana",
+            "rank": 97.5,
+            "source": "spellbook",
+            "win": false
+          }
+        ],
+        "missing": "Hullbreaker Horror",
+        "mv": 7
+      },
+      {
         "best": 87.5,
         "count": 1,
         "lines": [
@@ -196386,26 +196755,6 @@ exports[`embedded sample decks > cmd2024-miracleworker 1`] = `
         ],
         "missing": "Mystic Barrier",
         "mv": 5
-      },
-      {
-        "best": 78.5,
-        "count": 1,
-        "lines": [
-          {
-            "cmdr": false,
-            "held": [
-              "Phenomenon Investigators"
-            ],
-            "inf": false,
-            "len": 2,
-            "outcome": "Lock",
-            "rank": 78.5,
-            "source": "spellbook",
-            "win": false
-          }
-        ],
-        "missing": "The One Ring",
-        "mv": 4
       }
     ],
     "commanderAlignment": 0.1111111111111111,
@@ -200512,7 +200861,7 @@ exports[`embedded sample decks > cmd2024-mutantmenace 1`] = `
     "colorlessNonlandCount": 6,
     "comboNear": [
       {
-        "best": 180,
+        "best": 187,
         "count": 1,
         "lines": [
           {
@@ -200523,12 +200872,32 @@ exports[`embedded sample decks > cmd2024-mutantmenace 1`] = `
             "inf": true,
             "len": 2,
             "outcome": "Infinite mill for target opponent",
-            "rank": 180,
+            "rank": 187,
             "source": "spellbook",
             "win": true
           }
         ],
-        "missing": "Fleet Swallower",
+        "missing": "Jidoor, Aristocratic Capital // Overture",
+        "mv": 0
+      },
+      {
+        "best": 187,
+        "count": 1,
+        "lines": [
+          {
+            "cmdr": false,
+            "held": [
+              "Fraying Sanity"
+            ],
+            "inf": true,
+            "len": 2,
+            "outcome": "Infinite mill for target opponent",
+            "rank": 187,
+            "source": "spellbook",
+            "win": true
+          }
+        ],
+        "missing": "Terisian Mindbreaker",
         "mv": 7
       },
       {
@@ -202044,7 +202413,7 @@ exports[`embedded sample decks > cmd2024-peaceoffering 1`] = `
         "mv": 6
       },
       {
-        "best": 183.5,
+        "best": 184,
         "count": 1,
         "lines": [
           {
@@ -202055,7 +202424,7 @@ exports[`embedded sample decks > cmd2024-peaceoffering 1`] = `
             "inf": true,
             "len": 2,
             "outcome": "Each opponent sacrifices all permanents they control",
-            "rank": 183.5,
+            "rank": 184,
             "source": "spellbook",
             "win": true
           }
@@ -203695,6 +204064,27 @@ exports[`embedded sample decks > cmd2024-quickdraw 1`] = `
         "mv": 1
       },
       {
+        "best": 107,
+        "count": 1,
+        "lines": [
+          {
+            "cmdr": true,
+            "held": [
+              "Stella Lee, Wild Card",
+              "Elemental Eruption"
+            ],
+            "inf": true,
+            "len": 3,
+            "outcome": "Infinite mana creatures you control can produce",
+            "rank": 107,
+            "source": "spellbook",
+            "win": false
+          }
+        ],
+        "missing": "Intruder Alarm",
+        "mv": 3
+      },
+      {
         "best": 92.5,
         "count": 1,
         "lines": [
@@ -203806,26 +204196,6 @@ exports[`embedded sample decks > cmd2024-quickdraw 1`] = `
         ],
         "missing": "Rift Elemental",
         "mv": 1
-      },
-      {
-        "best": 85.5,
-        "count": 1,
-        "lines": [
-          {
-            "cmdr": false,
-            "held": [
-              "Rousing Refrain"
-            ],
-            "inf": true,
-            "len": 2,
-            "outcome": "Infinite red mana",
-            "rank": 85.5,
-            "source": "spellbook",
-            "win": false
-          }
-        ],
-        "missing": "Reiterate",
-        "mv": 3
       }
     ],
     "commanderAlignment": 0.24193548387096775,
@@ -205956,6 +206326,27 @@ exports[`embedded sample decks > cmd2024-revenantrecon 1`] = `
         "mv": 10
       },
       {
+        "best": 97.5,
+        "count": 1,
+        "lines": [
+          {
+            "cmdr": false,
+            "held": [
+              "Sol Ring",
+              "Everflowing Chalice"
+            ],
+            "inf": true,
+            "len": 3,
+            "outcome": "Infinite colorless mana",
+            "rank": 97.5,
+            "source": "spellbook",
+            "win": false
+          }
+        ],
+        "missing": "Hullbreaker Horror",
+        "mv": 7
+      },
+      {
         "best": 87.5,
         "count": 1,
         "lines": [
@@ -208025,6 +208416,39 @@ exports[`embedded sample decks > cmd2024-science 1`] = `
         "mv": 2
       },
       {
+        "best": 192,
+        "count": 2,
+        "lines": [
+          {
+            "cmdr": false,
+            "held": [
+              "Shaun, Father of Synths",
+              "Liberty Prime, Recharged"
+            ],
+            "inf": true,
+            "len": 3,
+            "outcome": "Infinite combat damage",
+            "rank": 192,
+            "source": "spellbook",
+            "win": true
+          },
+          {
+            "cmdr": false,
+            "held": [
+              "Loyal Apprentice"
+            ],
+            "inf": true,
+            "len": 2,
+            "outcome": "Infinite combat damage",
+            "rank": 186.5,
+            "source": "spellbook",
+            "win": true
+          }
+        ],
+        "missing": "Breath of Fury",
+        "mv": 4
+      },
+      {
         "best": 186.5,
         "count": 1,
         "lines": [
@@ -208065,26 +208489,6 @@ exports[`embedded sample decks > cmd2024-science 1`] = `
         "mv": 6
       },
       {
-        "best": 186.5,
-        "count": 1,
-        "lines": [
-          {
-            "cmdr": false,
-            "held": [
-              "Loyal Apprentice"
-            ],
-            "inf": true,
-            "len": 2,
-            "outcome": "Infinite combat damage",
-            "rank": 186.5,
-            "source": "spellbook",
-            "win": true
-          }
-        ],
-        "missing": "Breath of Fury",
-        "mv": 4
-      },
-      {
         "best": 183,
         "count": 1,
         "lines": [
@@ -208105,6 +208509,27 @@ exports[`embedded sample decks > cmd2024-science 1`] = `
         "mv": 6
       },
       {
+        "best": 97.5,
+        "count": 1,
+        "lines": [
+          {
+            "cmdr": false,
+            "held": [
+              "Sol Ring",
+              "Everflowing Chalice"
+            ],
+            "inf": true,
+            "len": 3,
+            "outcome": "Infinite colorless mana",
+            "rank": 97.5,
+            "source": "spellbook",
+            "win": false
+          }
+        ],
+        "missing": "Hullbreaker Horror",
+        "mv": 7
+      },
+      {
         "best": 87.5,
         "count": 1,
         "lines": [
@@ -208123,26 +208548,6 @@ exports[`embedded sample decks > cmd2024-science 1`] = `
         ],
         "missing": "Tidespout Tyrant",
         "mv": 8
-      },
-      {
-        "best": 86,
-        "count": 1,
-        "lines": [
-          {
-            "cmdr": false,
-            "held": [
-              "Panharmonicon"
-            ],
-            "inf": true,
-            "len": 2,
-            "outcome": "Infinite mana lands you control can produce",
-            "rank": 86,
-            "source": "spellbook",
-            "win": false
-          }
-        ],
-        "missing": "Palinchron",
-        "mv": 7
       }
     ],
     "commanderAlignment": 0.3492063492063492,
@@ -211916,12 +212321,12 @@ exports[`embedded sample decks > cmd2024-squirreledaway 1`] = `
           {
             "cmdr": false,
             "held": [
-              "Zulaport Cutthroat",
+              "Academy Manufactor",
               "Chatterfang, Squirrel General"
             ],
             "inf": true,
             "len": 3,
-            "outcome": "Infinite lifeloss",
+            "outcome": "Destroy all creatures opponents control",
             "rank": 195.5,
             "source": "spellbook",
             "win": true
@@ -211929,13 +212334,13 @@ exports[`embedded sample decks > cmd2024-squirreledaway 1`] = `
           {
             "cmdr": false,
             "held": [
-              "Chatterfang, Squirrel General",
-              "Academy Manufactor"
+              "Zulaport Cutthroat",
+              "Chatterfang, Squirrel General"
             ],
             "inf": true,
             "len": 3,
-            "outcome": "Destroy all creatures opponents control",
-            "rank": 195,
+            "outcome": "Infinite lifeloss",
+            "rank": 195.5,
             "source": "spellbook",
             "win": true
           },
@@ -216724,6 +217129,27 @@ exports[`embedded sample decks > cmd2024-trickyterrain 1`] = `
         "mv": 3
       },
       {
+        "best": 97.5,
+        "count": 1,
+        "lines": [
+          {
+            "cmdr": false,
+            "held": [
+              "Sol Ring",
+              "Expedition Map"
+            ],
+            "inf": true,
+            "len": 3,
+            "outcome": "Infinite colorless mana",
+            "rank": 97.5,
+            "source": "spellbook",
+            "win": false
+          }
+        ],
+        "missing": "Hullbreaker Horror",
+        "mv": 7
+      },
+      {
         "best": 94,
         "count": 1,
         "lines": [
@@ -216836,26 +217262,6 @@ exports[`embedded sample decks > cmd2024-trickyterrain 1`] = `
           }
         ],
         "missing": "Freed from the Real",
-        "mv": 3
-      },
-      {
-        "best": 86,
-        "count": 1,
-        "lines": [
-          {
-            "cmdr": false,
-            "held": [
-              "Mana Reflection"
-            ],
-            "inf": true,
-            "len": 2,
-            "outcome": "Infinite colorless mana",
-            "rank": 86,
-            "source": "spellbook",
-            "win": false
-          }
-        ],
-        "missing": "Basalt Monolith",
         "mv": 3
       }
     ],
@@ -219263,8 +219669,8 @@ exports[`embedded sample decks > cmd2025-counterblitz 1`] = `
           {
             "cmdr": false,
             "held": [
-              "Gatta and Luzzu",
-              "Walking Ballista"
+              "Walking Ballista",
+              "Gatta and Luzzu"
             ],
             "inf": true,
             "len": 3,
@@ -219284,8 +219690,8 @@ exports[`embedded sample decks > cmd2025-counterblitz 1`] = `
           {
             "cmdr": false,
             "held": [
-              "Gatta and Luzzu",
-              "Walking Ballista"
+              "Walking Ballista",
+              "Gatta and Luzzu"
             ],
             "inf": true,
             "len": 3,
@@ -219305,8 +219711,8 @@ exports[`embedded sample decks > cmd2025-counterblitz 1`] = `
           {
             "cmdr": false,
             "held": [
-              "Gatta and Luzzu",
-              "Walking Ballista"
+              "Walking Ballista",
+              "Gatta and Luzzu"
             ],
             "inf": true,
             "len": 3,
@@ -219347,8 +219753,8 @@ exports[`embedded sample decks > cmd2025-counterblitz 1`] = `
           {
             "cmdr": false,
             "held": [
-              "Gatta and Luzzu",
-              "Walking Ballista"
+              "Walking Ballista",
+              "Gatta and Luzzu"
             ],
             "inf": true,
             "len": 3,
@@ -219368,8 +219774,8 @@ exports[`embedded sample decks > cmd2025-counterblitz 1`] = `
           {
             "cmdr": false,
             "held": [
-              "Gatta and Luzzu",
-              "Walking Ballista"
+              "Walking Ballista",
+              "Gatta and Luzzu"
             ],
             "inf": true,
             "len": 3,
@@ -219389,8 +219795,8 @@ exports[`embedded sample decks > cmd2025-counterblitz 1`] = `
           {
             "cmdr": false,
             "held": [
-              "Gatta and Luzzu",
-              "Walking Ballista"
+              "Walking Ballista",
+              "Gatta and Luzzu"
             ],
             "inf": true,
             "len": 3,
@@ -219516,22 +219922,22 @@ exports[`embedded sample decks > cmd2025-counterblitz 1`] = `
       {
         "bracketRelevant": true,
         "cards": [
-          "Gatta and Luzzu",
           "Walking Ballista",
+          "Gatta and Luzzu",
           "Hardened Scales"
         ],
         "comboClass": "win",
         "commanderPiece": false,
         "infinite": true,
         "matchedNames": [
-          "Gatta and Luzzu",
           "Walking Ballista",
+          "Gatta and Luzzu",
           "Hardened Scales"
         ],
         "outcome": "Infinite damage",
         "pieceCosts": [
-          3,
           0,
+          3,
           1
         ],
         "pieceCount": 3,
@@ -219543,7 +219949,7 @@ exports[`embedded sample decks > cmd2025-counterblitz 1`] = `
       }
     ],
     "detectedCombos": [
-      "Gatta and Luzzu + Walking Ballista + Hardened Scales (Infinite damage)"
+      "Walking Ballista + Gatta and Luzzu + Hardened Scales (Infinite damage)"
     ],
     "detectedLocks": [],
     "detectedSynergies": [],
@@ -220935,8 +221341,8 @@ exports[`embedded sample decks > cmd2025-counterintelligence 1`] = `
           {
             "cmdr": false,
             "held": [
-              "Threefold Thunderhulk",
-              "Alibou, Ancient Witness"
+              "Alibou, Ancient Witness",
+              "Threefold Thunderhulk"
             ],
             "inf": true,
             "len": 3,
@@ -221003,7 +221409,7 @@ exports[`embedded sample decks > cmd2025-counterintelligence 1`] = `
       },
       {
         "best": 109.5,
-        "count": 3,
+        "count": 5,
         "lines": [
           {
             "cmdr": true,
@@ -221032,21 +221438,42 @@ exports[`embedded sample decks > cmd2025-counterintelligence 1`] = `
             "win": false
           },
           {
-            "cmdr": false,
+            "cmdr": true,
             "held": [
-              "Emry, Lurker of the Loch",
-              "Coretapper"
+              "Moxite Refinery",
+              "Inspirit, Flagship Vessel"
             ],
             "inf": true,
             "len": 3,
             "outcome": "Infinite turns",
-            "rank": 94,
+            "rank": 109.5,
             "source": "spellbook",
             "win": false
           }
         ],
         "missing": "Magistrate's Scepter",
         "mv": 3
+      },
+      {
+        "best": 97.5,
+        "count": 1,
+        "lines": [
+          {
+            "cmdr": false,
+            "held": [
+              "Sol Ring",
+              "Everflowing Chalice"
+            ],
+            "inf": true,
+            "len": 3,
+            "outcome": "Infinite colorless mana",
+            "rank": 97.5,
+            "source": "spellbook",
+            "win": false
+          }
+        ],
+        "missing": "Hullbreaker Horror",
+        "mv": 7
       },
       {
         "best": 92.5,
@@ -221068,53 +221495,6 @@ exports[`embedded sample decks > cmd2025-counterintelligence 1`] = `
         ],
         "missing": "Intruder Alarm",
         "mv": 3
-      },
-      {
-        "best": 92,
-        "count": 3,
-        "lines": [
-          {
-            "cmdr": false,
-            "held": [
-              "Cyberdrive Awakener",
-              "Everflowing Chalice"
-            ],
-            "inf": true,
-            "len": 3,
-            "outcome": "Infinite mana artifacts you control can produce",
-            "rank": 92,
-            "source": "spellbook",
-            "win": false
-          },
-          {
-            "cmdr": false,
-            "held": [
-              "Cyberdrive Awakener",
-              "Astral Cornucopia"
-            ],
-            "inf": true,
-            "len": 3,
-            "outcome": "Infinite mana artifacts you control can produce",
-            "rank": 92,
-            "source": "spellbook",
-            "win": false
-          },
-          {
-            "cmdr": false,
-            "held": [
-              "Cyberdrive Awakener",
-              "Empowered Autogenerator"
-            ],
-            "inf": true,
-            "len": 3,
-            "outcome": "Infinite mana artifacts you control can produce",
-            "rank": 91.5,
-            "source": "spellbook",
-            "win": false
-          }
-        ],
-        "missing": "Voltaic Construct",
-        "mv": 4
       }
     ],
     "commanderAlignment": 0.5666666666666667,
@@ -224604,14 +224984,35 @@ exports[`embedded sample decks > cmd2025-everyonesinvited 1`] = `
         "mv": 5
       },
       {
+        "best": 97.5,
+        "count": 1,
+        "lines": [
+          {
+            "cmdr": false,
+            "held": [
+              "Sol Ring",
+              "Universal Automaton"
+            ],
+            "inf": true,
+            "len": 3,
+            "outcome": "Infinite colorless mana",
+            "rank": 97.5,
+            "source": "spellbook",
+            "win": false
+          }
+        ],
+        "missing": "Hullbreaker Horror",
+        "mv": 7
+      },
+      {
         "best": 91.5,
         "count": 1,
         "lines": [
           {
             "cmdr": false,
             "held": [
-              "Harabaz Druid",
-              "Mirror Entity"
+              "Mirror Entity",
+              "Harabaz Druid"
             ],
             "inf": true,
             "len": 3,
@@ -224669,53 +225070,6 @@ exports[`embedded sample decks > cmd2025-everyonesinvited 1`] = `
           }
         ],
         "missing": "Seeker of Skybreak",
-        "mv": 2
-      },
-      {
-        "best": 91,
-        "count": 3,
-        "lines": [
-          {
-            "cmdr": false,
-            "held": [
-              "Maskwood Nexus",
-              "Magda, Brazen Outlaw"
-            ],
-            "inf": true,
-            "len": 3,
-            "outcome": "Infinite colored mana",
-            "rank": 91,
-            "source": "spellbook",
-            "win": false
-          },
-          {
-            "cmdr": false,
-            "held": [
-              "Arcane Adaptation",
-              "Magda, Brazen Outlaw"
-            ],
-            "inf": true,
-            "len": 3,
-            "outcome": "Infinite colored mana",
-            "rank": 91,
-            "source": "spellbook",
-            "win": false
-          },
-          {
-            "cmdr": false,
-            "held": [
-              "Rukarumel, Biologist",
-              "Magda, Brazen Outlaw"
-            ],
-            "inf": true,
-            "len": 3,
-            "outcome": "Infinite colored mana",
-            "rank": 91,
-            "source": "spellbook",
-            "win": false
-          }
-        ],
-        "missing": "Aphetto Alchemist",
         "mv": 2
       }
     ],
@@ -240172,7 +240526,7 @@ exports[`embedded sample decks > cmd2025-sultaiarisen 1`] = `
         "mv": 3
       },
       {
-        "best": 89,
+        "best": 89.5,
         "count": 1,
         "lines": [
           {
@@ -240184,7 +240538,7 @@ exports[`embedded sample decks > cmd2025-sultaiarisen 1`] = `
             "inf": true,
             "len": 3,
             "outcome": "Infinite card draw",
-            "rank": 89,
+            "rank": 89.5,
             "source": "spellbook",
             "win": false
           }
@@ -245694,8 +246048,8 @@ exports[`embedded sample decks > cmd2025-worldshaper 1`] = `
           {
             "cmdr": false,
             "held": [
-              "Horizon Explorer",
-              "Omnath, Locus of Rage"
+              "Omnath, Locus of Rage",
+              "Horizon Explorer"
             ],
             "inf": true,
             "len": 3,
@@ -249762,7 +250116,7 @@ exports[`embedded sample decks > cmd2026-blightcurse 1`] = `
         "mv": 5
       },
       {
-        "best": 185,
+        "best": 185.5,
         "count": 1,
         "lines": [
           {
@@ -249772,14 +250126,14 @@ exports[`embedded sample decks > cmd2026-blightcurse 1`] = `
             ],
             "inf": true,
             "len": 2,
-            "outcome": "Near-infinite damage to target player",
-            "rank": 185,
+            "outcome": "Near-infinite damage",
+            "rank": 185.5,
             "source": "spellbook",
             "win": true
           }
         ],
-        "missing": "Stuffy Doll",
-        "mv": 5
+        "missing": "Pain for All",
+        "mv": 3
       }
     ],
     "commanderAlignment": 0.6129032258064516,
@@ -259467,6 +259821,27 @@ exports[`embedded sample decks > cmd2026-doomprevails 1`] = `
         "mv": 4
       },
       {
+        "best": 97.5,
+        "count": 1,
+        "lines": [
+          {
+            "cmdr": false,
+            "held": [
+              "Sol Ring",
+              "Currency Converter"
+            ],
+            "inf": true,
+            "len": 3,
+            "outcome": "Infinite colorless mana",
+            "rank": 97.5,
+            "source": "spellbook",
+            "win": false
+          }
+        ],
+        "missing": "Hullbreaker Horror",
+        "mv": 7
+      },
+      {
         "best": 87.5,
         "count": 1,
         "lines": [
@@ -259487,7 +259862,7 @@ exports[`embedded sample decks > cmd2026-doomprevails 1`] = `
         "mv": 8
       },
       {
-        "best": 84.5,
+        "best": 85,
         "count": 1,
         "lines": [
           {
@@ -259498,7 +259873,7 @@ exports[`embedded sample decks > cmd2026-doomprevails 1`] = `
             "inf": true,
             "len": 2,
             "outcome": "Infinite turns",
-            "rank": 84.5,
+            "rank": 85,
             "source": "spellbook",
             "win": false
           }
@@ -261033,7 +261408,7 @@ exports[`embedded sample decks > cmd2026-fantasticfour 1`] = `
         "mv": 8
       },
       {
-        "best": 98.5,
+        "best": 99,
         "count": 1,
         "lines": [
           {
@@ -261044,7 +261419,7 @@ exports[`embedded sample decks > cmd2026-fantasticfour 1`] = `
             "inf": true,
             "len": 2,
             "outcome": "Infinite mana nonland permanents you control can produce",
-            "rank": 98.5,
+            "rank": 99,
             "source": "spellbook",
             "win": false
           }
@@ -261073,7 +261448,7 @@ exports[`embedded sample decks > cmd2026-fantasticfour 1`] = `
         "mv": 8
       },
       {
-        "best": 85,
+        "best": 85.5,
         "count": 1,
         "lines": [
           {
@@ -261084,7 +261459,7 @@ exports[`embedded sample decks > cmd2026-fantasticfour 1`] = `
             "inf": true,
             "len": 2,
             "outcome": "Infinite card draw",
-            "rank": 85,
+            "rank": 85.5,
             "source": "spellbook",
             "win": false
           }
@@ -262214,7 +262589,7 @@ exports[`embedded sample decks > cmd2026-federationfleet 1`] = `
     "colorlessNonlandCount": 13,
     "comboNear": [
       {
-        "best": 185.5,
+        "best": 186,
         "count": 1,
         "lines": [
           {
@@ -262225,7 +262600,7 @@ exports[`embedded sample decks > cmd2026-federationfleet 1`] = `
             "inf": true,
             "len": 2,
             "outcome": "Each opponent loses the game",
-            "rank": 185.5,
+            "rank": 186,
             "source": "spellbook",
             "win": true
           }
@@ -263782,7 +264157,7 @@ exports[`embedded sample decks > cmd2026-goblinstorm 1`] = `
         "mv": 4
       },
       {
-        "best": 184,
+        "best": 184.5,
         "count": 1,
         "lines": [
           {
@@ -263793,7 +264168,7 @@ exports[`embedded sample decks > cmd2026-goblinstorm 1`] = `
             "inf": true,
             "len": 2,
             "outcome": "Infinite combat damage",
-            "rank": 184,
+            "rank": 184.5,
             "source": "spellbook",
             "win": true
           }
@@ -266085,6 +266460,27 @@ exports[`embedded sample decks > cmd2026-keenengineering 1`] = `
         "mv": 12
       },
       {
+        "best": 97.5,
+        "count": 1,
+        "lines": [
+          {
+            "cmdr": false,
+            "held": [
+              "Sol Ring",
+              "Aether Spellbomb"
+            ],
+            "inf": true,
+            "len": 3,
+            "outcome": "Infinite colorless mana",
+            "rank": 97.5,
+            "source": "spellbook",
+            "win": false
+          }
+        ],
+        "missing": "Hullbreaker Horror",
+        "mv": 7
+      },
+      {
         "best": 87.5,
         "count": 1,
         "lines": [
@@ -268296,13 +268692,34 @@ exports[`embedded sample decks > cmd2026-landingparty 1`] = `
             "inf": true,
             "len": 2,
             "outcome": "Each opponent loses the game",
-            "rank": 183.5,
+            "rank": 184,
             "source": "spellbook",
             "win": true
           }
         ],
         "missing": "Biorhythm",
         "mv": 8
+      },
+      {
+        "best": 97.5,
+        "count": 1,
+        "lines": [
+          {
+            "cmdr": false,
+            "held": [
+              "Sol Ring",
+              "Jefferies Tube"
+            ],
+            "inf": true,
+            "len": 3,
+            "outcome": "Infinite colorless mana",
+            "rank": 97.5,
+            "source": "spellbook",
+            "win": false
+          }
+        ],
+        "missing": "Hullbreaker Horror",
+        "mv": 7
       },
       {
         "best": 87.5,
@@ -272181,6 +272598,26 @@ exports[`embedded sample decks > cmd2026-multiversereforged 1`] = `
         "mv": 5
       },
       {
+        "best": 185.5,
+        "count": 1,
+        "lines": [
+          {
+            "cmdr": false,
+            "held": [
+              "Niv-Mizzet, Ghost Counsel"
+            ],
+            "inf": true,
+            "len": 2,
+            "outcome": "Near-infinite lifeloss",
+            "rank": 185.5,
+            "source": "spellbook",
+            "win": true
+          }
+        ],
+        "missing": "Queza, Augur of Agonies",
+        "mv": 4
+      },
+      {
         "best": 185,
         "count": 1,
         "lines": [
@@ -272201,24 +272638,25 @@ exports[`embedded sample decks > cmd2026-multiversereforged 1`] = `
         "mv": 4
       },
       {
-        "best": 185,
+        "best": 97.5,
         "count": 1,
         "lines": [
           {
             "cmdr": false,
             "held": [
-              "Niv-Mizzet, Ghost Counsel"
+              "Sol Ring",
+              "Currency Converter"
             ],
             "inf": true,
-            "len": 2,
-            "outcome": "Near-infinite lifeloss",
-            "rank": 185,
+            "len": 3,
+            "outcome": "Infinite colorless mana",
+            "rank": 97.5,
             "source": "spellbook",
-            "win": true
+            "win": false
           }
         ],
-        "missing": "Queza, Augur of Agonies",
-        "mv": 4
+        "missing": "Hullbreaker Horror",
+        "mv": 7
       },
       {
         "best": 87.5,
@@ -273604,7 +274042,7 @@ exports[`embedded sample decks > cmd2026-oddsandends 1`] = `
         "mv": 4
       },
       {
-        "best": 185.5,
+        "best": 186,
         "count": 1,
         "lines": [
           {
@@ -273615,7 +274053,7 @@ exports[`embedded sample decks > cmd2026-oddsandends 1`] = `
             "inf": true,
             "len": 2,
             "outcome": "Each opponent loses the game",
-            "rank": 185.5,
+            "rank": 186,
             "source": "spellbook",
             "win": true
           }
@@ -273664,6 +274102,27 @@ exports[`embedded sample decks > cmd2026-oddsandends 1`] = `
         "mv": 5
       },
       {
+        "best": 97.5,
+        "count": 1,
+        "lines": [
+          {
+            "cmdr": false,
+            "held": [
+              "Sol Ring",
+              "Sensei's Divining Top"
+            ],
+            "inf": true,
+            "len": 3,
+            "outcome": "Infinite colorless mana",
+            "rank": 97.5,
+            "source": "spellbook",
+            "win": false
+          }
+        ],
+        "missing": "Hullbreaker Horror",
+        "mv": 7
+      },
+      {
         "best": 87.5,
         "count": 1,
         "lines": [
@@ -273682,26 +274141,6 @@ exports[`embedded sample decks > cmd2026-oddsandends 1`] = `
         ],
         "missing": "Tidespout Tyrant",
         "mv": 8
-      },
-      {
-        "best": 86.5,
-        "count": 1,
-        "lines": [
-          {
-            "cmdr": false,
-            "held": [
-              "Sensei's Divining Top"
-            ],
-            "inf": true,
-            "len": 2,
-            "outcome": "Infinite card draw",
-            "rank": 86.5,
-            "source": "spellbook",
-            "win": false
-          }
-        ],
-        "missing": "Fortune Teller's Talent",
-        "mv": 1
       }
     ],
     "commanderAlignment": 0,
@@ -274859,13 +275298,13 @@ exports[`embedded sample decks > cmd2026-prismariartistry 1`] = `
           {
             "cmdr": false,
             "held": [
-              "Twinflame",
-              "Brudiclad, Telchor Engineer"
+              "Brudiclad, Telchor Engineer",
+              "Twinflame"
             ],
             "inf": true,
             "len": 3,
             "outcome": "Infinite damage",
-            "rank": 192,
+            "rank": 192.5,
             "source": "spellbook",
             "win": true
           },
@@ -274905,8 +275344,8 @@ exports[`embedded sample decks > cmd2026-prismariartistry 1`] = `
           {
             "cmdr": false,
             "held": [
-              "Twinflame",
-              "Brudiclad, Telchor Engineer"
+              "Brudiclad, Telchor Engineer",
+              "Twinflame"
             ],
             "inf": true,
             "len": 3,
@@ -274938,8 +275377,8 @@ exports[`embedded sample decks > cmd2026-prismariartistry 1`] = `
           {
             "cmdr": false,
             "held": [
-              "Twinflame",
-              "Brudiclad, Telchor Engineer"
+              "Brudiclad, Telchor Engineer",
+              "Twinflame"
             ],
             "inf": true,
             "len": 3,
@@ -281368,7 +281807,7 @@ exports[`embedded sample decks > cmd2026-turtlepower 1`] = `
         "mv": 6
       },
       {
-        "best": 190.5,
+        "best": 191,
         "count": 2,
         "lines": [
           {
@@ -281380,7 +281819,7 @@ exports[`embedded sample decks > cmd2026-turtlepower 1`] = `
             "inf": true,
             "len": 3,
             "outcome": "Infinite damage",
-            "rank": 190.5,
+            "rank": 191,
             "source": "spellbook",
             "win": true
           },
@@ -281438,6 +281877,26 @@ exports[`embedded sample decks > cmd2026-turtlepower 1`] = `
             "win": true
           }
         ],
+        "missing": "Wound Reflection",
+        "mv": 6
+      },
+      {
+        "best": 186,
+        "count": 1,
+        "lines": [
+          {
+            "cmdr": false,
+            "held": [
+              "Shredder, Shadow Master"
+            ],
+            "inf": true,
+            "len": 2,
+            "outcome": "Each opponent loses the game",
+            "rank": 186,
+            "source": "spellbook",
+            "win": true
+          }
+        ],
         "missing": "Bloodletter of Aclazotz",
         "mv": 4
       },
@@ -281460,26 +281919,6 @@ exports[`embedded sample decks > cmd2026-turtlepower 1`] = `
         ],
         "missing": "Ob Nixilis, Captive Kingpin",
         "mv": 4
-      },
-      {
-        "best": 185.5,
-        "count": 1,
-        "lines": [
-          {
-            "cmdr": false,
-            "held": [
-              "Shredder, Shadow Master"
-            ],
-            "inf": true,
-            "len": 2,
-            "outcome": "Each opponent loses the game",
-            "rank": 185.5,
-            "source": "spellbook",
-            "win": true
-          }
-        ],
-        "missing": "Wound Reflection",
-        "mv": 6
       }
     ],
     "commanderAlignment": 0.639344262295082,
@@ -285544,6 +285983,27 @@ exports[`embedded sample decks > cmd2026-wearetheborg 1`] = `
         "mv": 3
       },
       {
+        "best": 97.5,
+        "count": 1,
+        "lines": [
+          {
+            "cmdr": false,
+            "held": [
+              "Sol Ring",
+              "Everflowing Chalice"
+            ],
+            "inf": true,
+            "len": 3,
+            "outcome": "Infinite colorless mana",
+            "rank": 97.5,
+            "source": "spellbook",
+            "win": false
+          }
+        ],
+        "missing": "Hullbreaker Horror",
+        "mv": 7
+      },
+      {
         "best": 87.5,
         "count": 1,
         "lines": [
@@ -286865,7 +287325,7 @@ exports[`embedded sample decks > cmd2026-witherbloompestilence 1`] = `
         "mv": 5
       },
       {
-        "best": 185.5,
+        "best": 186,
         "count": 1,
         "lines": [
           {
@@ -286876,7 +287336,7 @@ exports[`embedded sample decks > cmd2026-witherbloompestilence 1`] = `
             "inf": true,
             "len": 2,
             "outcome": "Near-infinite lifeloss",
-            "rank": 185.5,
+            "rank": 186,
             "source": "spellbook",
             "win": true
           }
@@ -286911,8 +287371,8 @@ exports[`embedded sample decks > cmd2026-witherbloompestilence 1`] = `
           {
             "cmdr": false,
             "held": [
-              "Pawn of Ulamog",
-              "Nether Traitor"
+              "Nether Traitor",
+              "Pawn of Ulamog"
             ],
             "inf": true,
             "len": 3,
@@ -286924,8 +287384,8 @@ exports[`embedded sample decks > cmd2026-witherbloompestilence 1`] = `
           {
             "cmdr": false,
             "held": [
-              "Blight Mound",
-              "Nether Traitor"
+              "Nether Traitor",
+              "Blight Mound"
             ],
             "inf": true,
             "len": 3,
@@ -292987,7 +293447,7 @@ exports[`embedded sample decks > grandarbiter 1`] = `
         "mv": 4
       },
       {
-        "best": 187,
+        "best": 187.5,
         "count": 1,
         "lines": [
           {
@@ -292998,7 +293458,7 @@ exports[`embedded sample decks > grandarbiter 1`] = `
             "inf": true,
             "len": 2,
             "outcome": "Win the game",
-            "rank": 187,
+            "rank": 187.5,
             "source": "spellbook",
             "win": true
           }
@@ -293023,8 +293483,8 @@ exports[`embedded sample decks > grandarbiter 1`] = `
             "win": true
           }
         ],
-        "missing": "Narset's Reversal",
-        "mv": 2
+        "missing": "Solve the Equation",
+        "mv": 3
       },
       {
         "best": 185,
@@ -293105,19 +293565,19 @@ exports[`embedded sample decks > grandarbiter 1`] = `
           {
             "cmdr": false,
             "held": [
-              "Archon of Emeria"
+              "Lavinia, Azorius Renegade"
             ],
             "inf": false,
             "len": 2,
             "outcome": "Lock",
-            "rank": 82,
+            "rank": 82.5,
             "source": "spellbook",
             "win": false
           },
           {
             "cmdr": false,
             "held": [
-              "Lavinia, Azorius Renegade"
+              "Archon of Emeria"
             ],
             "inf": false,
             "len": 2,
@@ -296453,6 +296913,34 @@ exports[`embedded sample decks > korvold 1`] = `
       {
         "bracketRelevant": true,
         "cards": [
+          "Academy Manufactor",
+          "Chatterfang, Squirrel General",
+          "Warren Soultrader"
+        ],
+        "comboClass": "win",
+        "commanderPiece": false,
+        "infinite": true,
+        "matchedNames": [
+          "Academy Manufactor",
+          "Chatterfang, Squirrel General",
+          "Warren Soultrader"
+        ],
+        "outcome": "Destroy all creatures opponents control",
+        "pieceCosts": [
+          3,
+          3,
+          3
+        ],
+        "pieceCount": 3,
+        "redundancy": 0,
+        "reliability": 1.56,
+        "source": "spellbook",
+        "totalCastCost": 9,
+        "winsAlone": true
+      },
+      {
+        "bracketRelevant": true,
+        "cards": [
           "Blood Artist / Zulaport Cutthroat",
           "Chatterfang, Squirrel General",
           "Warren Soultrader"
@@ -296481,54 +296969,26 @@ exports[`embedded sample decks > korvold 1`] = `
       {
         "bracketRelevant": true,
         "cards": [
-          "Chatterfang, Squirrel General",
-          "Warren Soultrader",
-          "Academy Manufactor"
+          "Reassembling Skeleton",
+          "Zulaport Cutthroat",
+          "Pitiless Plunderer",
+          "Warren Soultrader"
         ],
         "comboClass": "win",
         "commanderPiece": false,
         "infinite": true,
         "matchedNames": [
-          "Chatterfang, Squirrel General",
-          "Warren Soultrader",
-          "Academy Manufactor"
-        ],
-        "outcome": "Destroy all creatures opponents control",
-        "pieceCosts": [
-          3,
-          3,
-          3
-        ],
-        "pieceCount": 3,
-        "redundancy": 0,
-        "reliability": 1.56,
-        "source": "spellbook",
-        "totalCastCost": 9,
-        "winsAlone": true
-      },
-      {
-        "bracketRelevant": true,
-        "cards": [
+          "Reassembling Skeleton",
           "Zulaport Cutthroat",
-          "Warren Soultrader",
           "Pitiless Plunderer",
-          "Reassembling Skeleton"
-        ],
-        "comboClass": "win",
-        "commanderPiece": false,
-        "infinite": true,
-        "matchedNames": [
-          "Zulaport Cutthroat",
-          "Warren Soultrader",
-          "Pitiless Plunderer",
-          "Reassembling Skeleton"
+          "Warren Soultrader"
         ],
         "outcome": "Infinite lifeloss",
         "pieceCosts": [
           2,
-          3,
+          2,
           4,
-          2
+          3
         ],
         "pieceCount": 4,
         "redundancy": 0,
@@ -296596,9 +297056,9 @@ exports[`embedded sample decks > korvold 1`] = `
     "detectedCombos": [
       "Pitiless Plunderer + Ashnod's Altar + Reassembling Skeleton (infinite colorless mana and death triggers)",
       "Bootleggers' Stash / Old Gnawbone + Revel in Riches (Win the game at the beginning of your next upkeep)",
+      "Academy Manufactor + Chatterfang, Squirrel General + Warren Soultrader (Destroy all creatures opponents control)",
       "Blood Artist / Zulaport Cutthroat + Chatterfang, Squirrel General + Warren Soultrader (Infinite lifeloss)",
-      "Chatterfang, Squirrel General + Warren Soultrader + Academy Manufactor (Destroy all creatures opponents control)",
-      "Zulaport Cutthroat + Warren Soultrader + Pitiless Plunderer + Reassembling Skeleton (Infinite lifeloss)",
+      "Reassembling Skeleton + Zulaport Cutthroat + Pitiless Plunderer + Warren Soultrader (Infinite lifeloss)",
       "Chatterfang, Squirrel General + Pitiless Plunderer (Infinite colored mana)",
       "Pitiless Plunderer + Ashnod's Altar + Reassembling Skeleton + Blood Artist / Zulaport Cutthroat (infinite life loss as each creature dies)"
     ],
@@ -300025,9 +300485,9 @@ exports[`embedded sample decks > lumra 1`] = `
           {
             "cmdr": true,
             "held": [
-              "Horizon Explorer",
               "Lumra, Bellow of the Woods",
-              "Zuran Orb"
+              "Zuran Orb",
+              "Horizon Explorer"
             ],
             "inf": true,
             "len": 4,
@@ -300039,9 +300499,9 @@ exports[`embedded sample decks > lumra 1`] = `
           {
             "cmdr": true,
             "held": [
-              "Spelunking",
               "Lumra, Bellow of the Woods",
-              "Zuran Orb"
+              "Zuran Orb",
+              "Spelunking"
             ],
             "inf": true,
             "len": 4,
@@ -300053,9 +300513,9 @@ exports[`embedded sample decks > lumra 1`] = `
           {
             "cmdr": true,
             "held": [
-              "Spelunking",
               "Lumra, Bellow of the Woods",
-              "Sylvan Safekeeper"
+              "Sylvan Safekeeper",
+              "Spelunking"
             ],
             "inf": true,
             "len": 4,
@@ -300075,8 +300535,8 @@ exports[`embedded sample decks > lumra 1`] = `
           {
             "cmdr": true,
             "held": [
-              "Lumra, Bellow of the Woods",
               "Springheart Nantuko",
+              "Lumra, Bellow of the Woods",
               "Zuran Orb"
             ],
             "inf": true,
@@ -300111,8 +300571,8 @@ exports[`embedded sample decks > lumra 1`] = `
           {
             "cmdr": false,
             "held": [
-              "Ashaya, Soul of the Wild",
-              "Gaea's Cradle"
+              "Gaea's Cradle",
+              "Ashaya, Soul of the Wild"
             ],
             "inf": true,
             "len": 3,
@@ -300393,26 +300853,26 @@ exports[`embedded sample decks > lumra 1`] = `
       {
         "bracketRelevant": true,
         "cards": [
+          "Tireless Provisioner / Lotus Cobra / Nissa, Resurgent Animist",
           "Springheart Nantuko",
           "Zuran Orb",
-          "Lumra, Bellow of the Woods",
-          "Tireless Provisioner / Lotus Cobra / Nissa, Resurgent Animist"
+          "Lumra, Bellow of the Woods"
         ],
         "comboClass": "warp",
         "commanderPiece": true,
         "infinite": true,
         "matchedNames": [
+          "Tireless Provisioner",
           "Springheart Nantuko",
           "Zuran Orb",
-          "Lumra, Bellow of the Woods",
-          "Tireless Provisioner"
+          "Lumra, Bellow of the Woods"
         ],
         "outcome": "Infinite mana lands you control can produce",
         "pieceCosts": [
+          3,
           2,
           0,
-          6,
-          3
+          6
         ],
         "pieceCount": 4,
         "redundancy": 2,
@@ -300424,7 +300884,7 @@ exports[`embedded sample decks > lumra 1`] = `
     ],
     "detectedCombos": [
       "Food Chain + Command Beacon + Titania, Protector of Argoth (Infinite colored mana that can only be spent to cast creature spells)",
-      "Springheart Nantuko + Zuran Orb + Lumra, Bellow of the Woods + Tireless Provisioner / Lotus Cobra / Nissa, Resurgent Animist (Infinite mana lands you control can produce)"
+      "Tireless Provisioner / Lotus Cobra / Nissa, Resurgent Animist + Springheart Nantuko + Zuran Orb + Lumra, Bellow of the Woods (Infinite mana lands you control can produce)"
     ],
     "detectedLocks": [],
     "detectedSynergies": [],
@@ -304744,20 +305204,20 @@ exports[`embedded sample decks > showcase-kenrith-combo-reference 1`] = `
       {
         "bracketRelevant": true,
         "cards": [
-          "Niv-Mizzet, Parun",
-          "Curiosity"
+          "Curiosity",
+          "Niv-Mizzet, Parun"
         ],
         "comboClass": "win",
         "commanderPiece": false,
         "infinite": true,
         "matchedNames": [
-          "Niv-Mizzet, Parun",
-          "Curiosity"
+          "Curiosity",
+          "Niv-Mizzet, Parun"
         ],
         "outcome": "Near-infinite damage",
         "pieceCosts": [
-          6,
-          1
+          1,
+          6
         ],
         "pieceCount": 2,
         "redundancy": 0,
@@ -304882,7 +305342,7 @@ exports[`embedded sample decks > showcase-kenrith-combo-reference 1`] = `
       "Mikaeus, the Unhallowed + Triskelion (infinite damage)",
       "Duskmantle Guildmage + Mindcrank (infinite mill)",
       "Kiki-Jiki, Mirror Breaker / Splinter Twin + Pestermite / Deceiver Exarch (infinite tokens)",
-      "Niv-Mizzet, Parun + Curiosity (Near-infinite damage)",
+      "Curiosity + Niv-Mizzet, Parun (Near-infinite damage)",
       "Chain of Smog + Witherbloom Apprentice (Infinite lifeloss)",
       "Freed from the Real + Bloom Tender (Infinite mana of colors among permanents you control)",
       "Isochron Scepter + Dramatic Reversal + Kenrith, the Returned King / Walking Ballista (infinite damage or a deck-out win from a mana sink)",
@@ -305002,13 +305462,13 @@ exports[`embedded sample decks > showcase-kenrith-combo-reference 1`] = `
       },
       {
         "cards": [
-          "Walking Ballista",
-          "Mikaeus, the Unhallowed"
+          "Mikaeus, the Unhallowed",
+          "Walking Ballista"
         ],
-        "name": "Walking Ballista + Mikaeus, the Unhallowed (infinite death triggers)",
+        "name": "Mikaeus, the Unhallowed + Walking Ballista (infinite death triggers)",
         "pieceCosts": [
-          0,
-          6
+          6,
+          0
         ]
       },
       {
@@ -306493,10 +306953,44 @@ exports[`embedded sample decks > showcase-kinnan-siege-2026 1`] = `
         "reliability": 2.34,
         "totalCastCost": 5,
         "winsAlone": false
+      },
+      {
+        "bracketRelevant": true,
+        "cards": [
+          "Sol Ring",
+          "Hullbreaker Horror",
+          "Chrome Mox / Lotus Petal / Mana Vault / Mox Amber / Mox Diamond / Mox Opal / Springleaf Drum"
+        ],
+        "comboClass": "warp",
+        "commanderPiece": false,
+        "fillIns": [
+          null,
+          null,
+          "Permanent Castable for {C}"
+        ],
+        "infinite": true,
+        "matchedNames": [
+          "Sol Ring",
+          "Hullbreaker Horror",
+          "Chrome Mox"
+        ],
+        "outcome": "Infinite colorless mana",
+        "pieceCosts": [
+          1,
+          7,
+          0
+        ],
+        "pieceCount": 3,
+        "redundancy": 6,
+        "reliability": 1.07,
+        "source": "spellbook",
+        "totalCastCost": 8,
+        "winsAlone": false
       }
     ],
     "detectedCombos": [
-      "Kinnan, Bonder Prodigy + Basalt Monolith (infinite colorless mana)"
+      "Kinnan, Bonder Prodigy + Basalt Monolith (infinite colorless mana)",
+      "Sol Ring + Hullbreaker Horror + Chrome Mox / Lotus Petal / Mana Vault / Mox Amber / Mox Diamond / Mox Opal / Springleaf Drum (Infinite colorless mana)"
     ],
     "detectedLocks": [],
     "detectedSynergies": [],
@@ -306922,7 +307416,7 @@ exports[`embedded sample decks > showcase-kinnan-siege-2026 1`] = `
     "sacOutlets": 0,
     "sacOutletsWeighted": 0,
     "sacrificeMana": 0,
-    "spellbookMatched": 0,
+    "spellbookMatched": 1,
     "stax": 2,
     "staxCards": [
       "Mystic Remora",
@@ -307092,7 +307586,7 @@ exports[`embedded sample decks > showcase-kinnan-siege-2026 1`] = `
     "disruption": 9,
     "powerLevel": 10,
     "speed": 9.3,
-    "versatility": 5.8
+    "versatility": 6.3
   },
   "commanders": [
     "Kinnan, Bonder Prodigy"

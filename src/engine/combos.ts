@@ -73,6 +73,19 @@ export function fillInCards(
   return options.map((opts, k) => [used[k]!, ...opts.filter((n) => n !== used[k])]);
 }
 
+/** The fill-in pieces of a row that no card in the deck fills. */
+function unfilledTemplates(
+  index: SpellbookIndex,
+  row: SpellbookRow,
+  namesInDeck: ReadonlySet<string>,
+): number[] {
+  const named = new Set(row[0].map((i) => index.snap.n[i]));
+  return (row[4] || []).filter((t) => {
+    const fill = index.fillers[t];
+    return !fill || ![...namesInDeck].some((n) => fill.has(n) && !named.has(n));
+  });
+}
+
 /** Every snapshot combo whose cards are ALL in the deck (names already exclude banned cards) and whose
  * fill-in pieces the deck fills (097). */
 export function matchSpellbookCombos(
@@ -109,7 +122,14 @@ export function comboNearMisses(
   commanders: readonly string[] | null | undefined,
   identity: ReadonlySet<string> | null,
 ): NearMissGroup[] {
-  type Group = { missing: string; mv: number; lines: NearMissLine[]; best: number };
+  type FillIn = NonNullable<NearMissGroup["fillIn"]>;
+  type Group = {
+    missing: string;
+    mv: number;
+    lines: NearMissLine[];
+    best: number;
+    fillIn?: FillIn;
+  };
   const groups = new Map<string, Group>();
   const okMissing = (name: string) => {
     if (namesInDeck.has(name)) return false;
@@ -123,12 +143,13 @@ export function comboNearMisses(
         .every((x) => identity.has(x))
     );
   };
-  const add = (missing: string, line: NearMissLine) => {
-    let g = groups.get(missing);
+  const add = (missing: string, line: NearMissLine, fillIn?: FillIn) => {
+    const key = (fillIn ? "fill-in:" : "card:") + missing;
+    let g = groups.get(key);
     if (!g) {
-      const c = comboCardByName(ctx, missing);
-      g = { missing, mv: c ? c.m || 0 : 0, lines: [], best: -1e9 };
-      groups.set(missing, g);
+      const c = fillIn ? undefined : comboCardByName(ctx, missing);
+      g = { missing, mv: c ? c.m || 0 : 0, lines: [], best: -1e9, ...(fillIn ? { fillIn } : {}) };
+      groups.set(key, g);
     }
     g.lines.push(line);
     if (line.rank > g.best) g.best = line.rank;
@@ -158,11 +179,52 @@ export function comboNearMisses(
         );
       else if (cnt === len - 1 && fills) near.push(r);
       else if (cnt === len && r[4]) {
-        // Every named card is in: one fill-in piece short (097)?
-        const missing = r[4].filter((t, j) => !(fillInCards(ctx.spellbook!, [r[0], r[1], r[2], r[3], r[4]!.filter((_, i) => i !== j)], namesInDeck)));
-        if (r[4].length === 1 || missing.length === 1) needs.push({ r, template: r[4].length === 1 ? r[4][0]! : missing[0]! });
+        // Every named card is in and one fill-in piece has no card in the deck (097).
+        const empty = unfilledTemplates(ctx.spellbook!, r, namesInDeck);
+        if (empty.length === 1) needs.push({ r, template: empty[0]! });
       }
     });
+    const lineFor = (r: SpellbookRow, heldNames: string[]): NearMissLine => {
+      const cls = r[1] & 3,
+        inf = (r[1] & 4) !== 0,
+        pieces = r[0].length + (r[4] ? r[4].length : 0);
+      const cmdr = heldNames.some((n) => (commanders || []).includes(n));
+      return {
+        held: heldNames,
+        outcome: snap.o[r[2]] || null,
+        win: cls === 2,
+        inf,
+        len: pieces,
+        cmdr,
+        source: "spellbook",
+        rank:
+          cls * 100 -
+          pieces * 12 +
+          (heldNames.length >= 2 ? 20 : 0) +
+          (cmdr ? 15 : 0) +
+          r[3] * 0.5 +
+          (inf ? 4 : 0),
+      };
+    };
+    for (const { r, template } of needs) {
+      const [name, members] = snap.t![template]!;
+      const usable = members
+        .map((i) => snap.n[i] as string)
+        .filter(okMissing)
+        .map((n) => comboCardByName(ctx, n)!)
+        .sort((a, b) => (a.m || 0) - (b.m || 0) || a.n.localeCompare(b.n));
+      if (!usable.length) continue;
+      const others = (r[4] || []).filter((t) => t !== template);
+      const otherFills = fillInCards(ctx.spellbook!, [r[0], r[1], r[2], r[3], others], namesInDeck);
+      const held = [
+        ...r[0].map((i) => snap.n[i] as string),
+        ...(otherFills || []).map((f) => f[0]!),
+      ];
+      add(name, lineFor(r, held), {
+        choices: usable.length,
+        examples: usable.slice(0, 3).map((c) => c.n),
+      });
+    }
     for (const r of near) {
       const held = r[0].filter((i) => namesInDeck.has(snap.n[i])).sort((a, b) => a - b);
       const missIdx = r[0].find((i) => !namesInDeck.has(snap.n[i]));
@@ -182,26 +244,11 @@ export function comboNearMisses(
         if (c >= 2 && completeKeys.has(key.join(","))) ext = true;
       }
       if (ext) continue;
-      const cls = r[1] & 3,
-        inf = (r[1] & 4) !== 0,
-        heldNames = held.map((i) => snap.n[i] as string);
-      const cmdr = heldNames.some((n) => (commanders || []).includes(n));
-      add(missing, {
-        held: heldNames,
-        outcome: snap.o[r[2]] || null,
-        win: cls === 2,
-        inf,
-        len: r[0].length,
-        cmdr,
-        source: "spellbook",
-        rank:
-          cls * 100 -
-          r[0].length * 12 +
-          (heldNames.length >= 2 ? 20 : 0) +
-          (cmdr ? 15 : 0) +
-          r[3] * 0.5 +
-          (inf ? 4 : 0),
-      });
+      const fills = fillInCards(ctx.spellbook!, r, namesInDeck) || [];
+      add(
+        missing,
+        lineFor(r, [...held.map((i) => snap.n[i] as string), ...fills.map((f) => f[0]!)]),
+      );
     }
   }
   for (const combo of HARD_COMBOS) {
@@ -251,7 +298,14 @@ export function comboNearMisses(
         continue;
       keep.push(l);
     }
-    out.push({ missing: g.missing, mv: g.mv, count: g.lines.length, lines: keep, best: g.best });
+    out.push({
+      missing: g.missing,
+      mv: g.mv,
+      count: g.lines.length,
+      lines: keep,
+      best: g.best,
+      ...(g.fillIn ? { fillIn: g.fillIn } : {}),
+    });
   });
   out.sort((a, b) => b.best - a.best);
   // a single held card should not fill the list: at most 2 groups per lone held card
