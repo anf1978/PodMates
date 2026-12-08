@@ -59,3 +59,5 @@ app, so revert only together with a rows rebuild (`workflow_dispatch` with the d
 ## Related
 
 `102`, `103`, `104` (the code savings in the same request). `037` (the precon importer reads the card DB).
+
+Later changes: 106

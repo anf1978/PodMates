@@ -255,8 +255,7 @@ After `099` (setup needs): code 758,373, code + boot data 3,471,490 (28,510 byte
 
 **Headroom (2026-12-08, after `102`–`105`):** minifying (`102`), dropping re2js (`103`) and moving the images out of
 `index.html` (`104`) cut code to 485,712 of 800,000 (about 314 KB left); code + boot data is about 3,199,000
-(about 301 KB left). The card build writes the column layout from 2027-01-05 (`105`); the first scheduled build
-after that takes `cards.json` from about 2,213,600 to about 1,930,400 gzip bytes, leaving about 584 KB under
+(about 301 KB left). The card build writes the column layout (`105`, `106`); the first build after that takes `cards.json` from about 2,213,600 to about 1,930,400 gzip bytes, leaving about 584 KB under
 the total limit.
 
 The PWA e2e reports first-install and update gzip response-body bytes with a gzip/ETag local server.

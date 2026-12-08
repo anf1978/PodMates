@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { gzipSync, gunzipSync } from "node:zlib";
-import { COLUMN_LAYOUT_FROM, build, defaultLayout } from "./build-card-db.mjs";
+import { DEFAULT_LAYOUT, build } from "./build-card-db.mjs";
 import { cardTuples } from "../../src/cards/db-codec.js";
 import { validateDataset } from "../lib/dataset-files.mjs";
 
@@ -136,9 +136,8 @@ describe("card database builder", () => {
     expect(() => validateDataset("cards", readFileSync(output, "utf8"))).not.toThrow();
   });
 
-  it("keeps writing rows until installed copies of the app have had time to update", () => {
-    expect(defaultLayout(COLUMN_LAYOUT_FROM - 1)).toBe("rows");
-    expect(defaultLayout(COLUMN_LAYOUT_FROM)).toBe("columns");
+  it("writes the column layout by default", () => {
+    expect(DEFAULT_LAYOUT).toBe("columns");
   });
 
   it.each(["{broken", "[\n]\n"])("rejects malformed or implausibly empty input: %s", (text) => {
