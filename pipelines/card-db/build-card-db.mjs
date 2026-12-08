@@ -38,6 +38,18 @@
 import { readInputAsText, writeCompressedJson } from "../lib/io.mjs";
 import { isMain } from "../lib/cli.mjs";
 import { analyzeManaFace, combineManaFaces } from "../../src/shared/mana-production.ts";
+import { cardColumns } from "../../src/cards/db-codec.js";
+
+// The column layout (`{ v: 2, cols }`, one array per tuple position) gzips about 13% smaller than rows
+// (105). An installed copy of the app keeps its old code until its user taps Reload, and code from
+// before 105 reads only rows, so the scheduled builds keep writing rows until this date gives
+// those copies a month to update. Pass `layout` to choose explicitly.
+export const COLUMN_LAYOUT_FROM = Date.UTC(2027, 0, 5);
+
+/** @param {number} [now] @returns {"rows" | "columns"} */
+export function defaultLayout(now = Date.now()) {
+  return now >= COLUMN_LAYOUT_FROM ? "columns" : "rows";
+}
 
 const MIN_PLAUSIBLE_CARD_COUNT = 5000;
 // The real figure is ~2,000 cards that produce mana. If far fewer come out,
@@ -132,8 +144,12 @@ function cardToTuple(card) {
   ];
 }
 
-/** @param {string} bulkFilePath @param {string} outPath */
-export function build(bulkFilePath, outPath) {
+/**
+ * @param {string} bulkFilePath
+ * @param {string} outPath
+ * @param {{ layout?: "rows" | "columns" }} [options]
+ */
+export function build(bulkFilePath, outPath, { layout = defaultLayout() } = {}) {
   const { text, wasGzipped } = readInputAsText(bulkFilePath);
   console.log(
     wasGzipped
@@ -205,9 +221,11 @@ export function build(bulkFilePath, outPath) {
     );
   }
 
-  const payload = { cards, gc, banned };
+  const payload =
+    layout === "columns" ? { v: 2, cols: cardColumns(cards), gc, banned } : { cards, gc, banned };
   const b64Length = writeCompressedJson(outPath, payload);
   return {
+    layout,
     cardCount: cards.length,
     gcCount: gc.length,
     bannedCount: banned.length,
@@ -222,13 +240,18 @@ export function build(bulkFilePath, outPath) {
 }
 
 if (isMain(import.meta.url)) {
-  const [, , bulkFilePath, outPath] = process.argv;
-  if (!bulkFilePath) {
-    console.error("Usage: node build-card-db.mjs <scryfall-bulk-file> [output-file]");
+  const args = process.argv.slice(2);
+  const layoutArg = args.find((arg) => arg.startsWith("--layout="));
+  const [bulkFilePath, outPath] = args.filter((arg) => !arg.startsWith("--"));
+  const layout = layoutArg ? layoutArg.slice("--layout=".length) : defaultLayout();
+  if (!bulkFilePath || (layout !== "rows" && layout !== "columns")) {
+    console.error(
+      "Usage: node build-card-db.mjs <scryfall-bulk-file> [output-file] [--layout=rows|columns]",
+    );
     process.exit(1);
   }
   try {
-    const stats = build(bulkFilePath, outPath || "card-db-compressed.b64");
+    const stats = build(bulkFilePath, outPath || "card-db-compressed.b64", { layout });
     console.log("Build complete:", stats);
   } catch (err) {
     console.error("Build failed:", err.message);

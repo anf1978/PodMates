@@ -192,7 +192,8 @@ holds the decklist parser.
 
 `load-db.ts` starts `db.worker.ts`: the worker fetches the manifest-versioned `cards.json` URL resolved on
 the main thread (unchanged gzip/base64 string), decodes it and builds name indexes with the shared, type-checked
-`db-codec.js`. Plain card objects and index-entry arrays are cloned once; main-thread `Map` hydration
+`db-codec.js`. Its `cardTuples()` reads either payload layout: rows (`cards`, one tuple per card) or columns
+(`v: 2`, `cols`, one array per tuple position, `105`); the builder and dataset validator use the same helpers. Plain card objects and index-entry arrays are cloned once; main-thread `Map` hydration
 preserves card identity. Without Worker / worker-side decompression support the same codec runs
 on the main thread; without a main-thread `DecompressionStream` the existing unsupported-browser error shows.
 Real fetch/decode/index progress advances the bar and resets a 30-second stall deadline; there is no total-load

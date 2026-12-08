@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import { gunzipSync } from "node:zlib";
 import { datasetEntry } from "./dataset-manifest.mjs";
+import { cardTuples } from "../../src/cards/db-codec.js";
 
 export const datasetNames = ["cards", "tags", "winrates"];
 
@@ -10,10 +11,16 @@ export function validateDataset(name, value) {
       throw new Error("Cards must be a gzip/base64 string");
     }
     const data = JSON.parse(gunzipSync(Buffer.from(value, "base64")).toString("utf8"));
+    // Rows or columns (105); cardTuples throws on a payload with neither.
+    let cards;
+    try {
+      cards = cardTuples(data);
+    } catch (cause) {
+      throw new Error("Malformed or suspiciously small card database", { cause });
+    }
     if (
-      !Array.isArray(data.cards) ||
-      data.cards.length < 5000 ||
-      !data.cards.every(
+      cards.length < 5000 ||
+      !cards.every(
         (card) => Array.isArray(card) && card.length >= 16 && typeof card[0] === "string",
       ) ||
       !Array.isArray(data.gc) ||
@@ -28,7 +35,7 @@ export function validateDataset(name, value) {
       [13, 300],
       [14, 800],
     ]) {
-      if (data.cards.filter((card) => Boolean(card[field])).length < minimum) {
+      if (cards.filter((card) => Boolean(card[field])).length < minimum) {
         throw new Error(`Suspiciously few cards with field ${field}`);
       }
     }

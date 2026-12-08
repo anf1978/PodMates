@@ -9,8 +9,10 @@ Workflow definitions stay in `.github/workflows/`; paths below are relative to t
 
 - Inputs: Scryfall Oracle Cards bulk JSONL (plain or gzip, detected by magic bytes), plus
   Scryfall `otag:blink` and `otag:extra-combat` searches.
-- Outputs: `build-card-db.mjs <bulk> [output.b64]` writes the existing gzip/base64
-  16-field tuple payload; `fetch-function-tags.mjs [tags.json]` writes sorted front-face names.
+- Outputs: `build-card-db.mjs <bulk> [output.b64] [--layout=rows|columns]` writes the gzip/base64
+  16-field tuple payload, as rows (`cards`) or as columns (`v: 2`, `cols`: one array per tuple position,
+  about 13% smaller gzipped). Rows until 2027-01-05, then columns (`COLUMN_LAYOUT_FROM`, `105`), so installed
+  copies of the app from before `105` have a month to update; `fetch-function-tags.mjs [tags.json]` writes sorted front-face names.
   Malformed JSON rows and implausible counts fail before overwriting output.
 - Schedule: `rebuild-card-database.yml`, Monday 06:00 UTC and `workflow_dispatch`.
 - Secrets: automatic `GITHUB_TOKEN` (`contents: write`) for publication. No provider keys.

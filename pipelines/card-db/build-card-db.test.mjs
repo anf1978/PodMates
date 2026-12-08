@@ -5,7 +5,9 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { gzipSync, gunzipSync } from "node:zlib";
-import { build } from "./build-card-db.mjs";
+import { COLUMN_LAYOUT_FROM, build, defaultLayout } from "./build-card-db.mjs";
+import { cardTuples } from "../../src/cards/db-codec.js";
+import { validateDataset } from "../lib/dataset-files.mjs";
 
 const directories = [];
 afterEach(() => {
@@ -66,7 +68,12 @@ function paths() {
 }
 
 describe("card database builder", () => {
-  it.each([false, true])("builds the published tuple payload from gzip=%s input", (compressed) => {
+  it.each([
+    [false, "rows"],
+    [true, "rows"],
+    [false, "columns"],
+    [true, "columns"],
+  ])("builds the published tuple payload from gzip=%s input as %s", (compressed, layout) => {
     const { input, output } = paths();
     const text = `[\n${fixture()
       .map((card) => JSON.stringify(card))
@@ -77,10 +84,17 @@ describe("card database builder", () => {
       fileURLToPath(new URL("./build-card-db.mjs", import.meta.url)),
       input,
       output,
+      `--layout=${layout}`,
     ]);
     const payload = JSON.parse(gunzipSync(Buffer.from(readFileSync(output, "utf8"), "base64")));
-    expect(payload.cards).toHaveLength(6100);
-    expect(payload.cards[0]).toEqual([
+    expect(Boolean(payload.cards)).toBe(layout === "rows");
+    if (layout === "columns") {
+      expect(payload.v).toBe(2);
+      expect(payload.cols).toHaveLength(16);
+    }
+    const cards = cardTuples(payload);
+    expect(cards).toHaveLength(6100);
+    expect(cards[0]).toEqual([
       "Druid 0",
       "Creature",
       "{T}: Add {G}.",
@@ -98,8 +112,8 @@ describe("card database builder", () => {
       "",
       "",
     ]);
-    expect(payload.cards.find((card) => card[0] === "Walker 0")[13]).toBe("4");
-    expect(payload.cards.find((card) => card[0] === "Front 0 // Back 0")).toEqual([
+    expect(cards.find((card) => card[0] === "Walker 0")[13]).toBe("4");
+    expect(cards.find((card) => card[0] === "Front 0 // Back 0")).toEqual([
       "Front 0 // Back 0",
       "Creature",
       "{T}: Add {G}.",
@@ -119,6 +133,12 @@ describe("card database builder", () => {
     ]);
     expect(payload.gc).toEqual(["Druid 0"]);
     expect(payload.banned).toEqual(["Druid 300"]);
+    expect(() => validateDataset("cards", readFileSync(output, "utf8"))).not.toThrow();
+  });
+
+  it("keeps writing rows until installed copies of the app have had time to update", () => {
+    expect(defaultLayout(COLUMN_LAYOUT_FROM - 1)).toBe("rows");
+    expect(defaultLayout(COLUMN_LAYOUT_FROM)).toBe("columns");
   });
 
   it.each(["{broken", "[\n]\n"])("rejects malformed or implausibly empty input: %s", (text) => {

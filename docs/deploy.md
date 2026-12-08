@@ -253,6 +253,12 @@ of 3,500,000 (37,708 bytes left). The Spellbook refresh with fill-in pieces took
 `MAX_CARDS` cap (`pipelines/spellbook/resolve-templates.mjs`) is the lever if a later refresh runs over.
 After `099` (setup needs): code 758,373, code + boot data 3,471,490 (28,510 bytes left).
 
+**Headroom (2026-12-08, after `102`–`105`):** minifying (`102`), dropping re2js (`103`) and moving the images out of
+`index.html` (`104`) cut code to 485,712 of 800,000 (about 314 KB left); code + boot data is about 3,199,000
+(about 301 KB left). The card build writes the column layout from 2027-01-05 (`105`); the first scheduled build
+after that takes `cards.json` from about 2,213,600 to about 1,930,400 gzip bytes, leaving about 584 KB under
+the total limit.
+
 The PWA e2e reports first-install and update gzip response-body bytes with a gzip/ETag local server.
 First install includes icons, shell precaching and duplicate initial uncontrolled requests; it is larger
 than the budget's JS/CSS + boot-data metric. A code-change test builds a genuinely changed `main` chunk

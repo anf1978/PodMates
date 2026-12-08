@@ -7,8 +7,51 @@ import { cardFromTuple, cardName } from "./tuple.ts";
 
 /** @typedef {import("./tuple.ts").CardTuple} CardTuple */
 /** @typedef {import("./tuple.ts").CardRecord} CardRecord */
-/** @typedef {{cards: CardTuple[], gc: string[], banned: string[]}} CardPayload */
+/**
+ * The published payload comes in two layouts with the same fields. Rows (`cards`) hold one tuple per
+ * card; columns (`v: 2`, `cols`) hold one array per tuple position, which gzips about 13% smaller
+ * because each column's values look alike (105). Readers accept both.
+ * @typedef {{gc: string[], banned: string[], cards?: CardTuple[], v?: number, cols?: unknown[][]}} CardPayload
+ */
 /** @typedef {(message: string, percent: number) => void} Progress */
+
+/**
+ * The payload's card tuples, whichever layout it uses.
+ * @param {CardPayload} payload
+ * @returns {CardTuple[]}
+ */
+export function cardTuples(payload) {
+  if (Array.isArray(payload.cards)) return payload.cards;
+  const cols = payload.cols;
+  if (!Array.isArray(cols) || !cols.length || !cols.every(Array.isArray)) {
+    throw new Error("Card database has neither card rows nor card columns");
+  }
+  const count = cols[0].length;
+  if (!cols.every((col) => col.length === count)) {
+    throw new Error("Card database columns have different lengths");
+  }
+  /** @type {CardTuple[]} */
+  const rows = new Array(count);
+  for (let i = 0; i < count; i++) {
+    const row = new Array(cols.length);
+    for (let field = 0; field < cols.length; field++) row[field] = cols[field][i];
+    rows[i] = /** @type {CardTuple} */ (/** @type {unknown} */ (row));
+  }
+  return rows;
+}
+
+/**
+ * Card tuples as the column layout: one array per tuple position. Rows must all have the same length.
+ * @param {unknown[][]} rows
+ * @returns {unknown[][]}
+ */
+export function cardColumns(rows) {
+  const width = rows.length ? rows[0].length : 0;
+  if (rows.some((row) => row.length !== width)) {
+    throw new Error("Card rows have different lengths; refusing to write columns");
+  }
+  return Array.from({ length: width }, (_, field) => rows.map((row) => row[field]));
+}
 
 /**
  * @param {CardPayload} payload
@@ -18,8 +61,9 @@ import { cardFromTuple, cardName } from "./tuple.ts";
 export function decodeCardRecords(payload, report = () => {}) {
   const gcSet = new Set(payload.gc);
   const bannedSet = new Set(payload.banned);
-  return payload.cards.map((tuple, i) => {
-    if (i % 1024 === 0) report("Building card records...", 70 + (i / payload.cards.length) * 15);
+  const tuples = cardTuples(payload);
+  return tuples.map((tuple, i) => {
+    if (i % 1024 === 0) report("Building card records...", 70 + (i / tuples.length) * 15);
     return cardFromTuple(tuple, {
       gameChanger: gcSet.has(cardName(tuple)),
       banned: bannedSet.has(cardName(tuple)),

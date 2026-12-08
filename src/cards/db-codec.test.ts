@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { expect, it } from "vitest";
-import { decodeCardDatabase, decodeCardRecords } from "./db-codec.js";
+import { cardColumns, cardTuples, decodeCardDatabase, decodeCardRecords } from "./db-codec.js";
 import { buildLookupIndexes } from "./lookup.ts";
 
 it("preserves old tuple omissions, new face fields, and legality flags", () => {
@@ -97,4 +97,42 @@ it("rejects truncated compressed data and empty databases", async () => {
   await expect(decodeCardDatabase(Buffer.from(compressed).toString("base64"))).rejects.toThrow(
     "CARD_DB missing or empty",
   );
+});
+
+it("reads the column layout as the same cards as the row layout", () => {
+  const rows = [
+    ["Alpha", "Creature", "a", "{G}", "G", 1, "G2", "common", "G", 0, "1", "1", 0, "", "", ""],
+    [
+      "Beta",
+      "Planeswalker",
+      "b",
+      "{U}",
+      "U",
+      1,
+      "U2",
+      "rare",
+      "",
+      0,
+      "",
+      "",
+      0,
+      "4",
+      "back",
+      "Land",
+    ],
+  ];
+  const cols = cardColumns(rows);
+  expect(cols).toHaveLength(16);
+  expect(cols[0]).toEqual(["Alpha", "Beta"]);
+  const payload = { gc: ["Beta"], banned: ["Alpha"] };
+  expect(cardTuples({ ...payload, v: 2, cols })).toEqual(rows);
+  expect(decodeCardRecords({ ...payload, v: 2, cols })).toEqual(
+    decodeCardRecords({ ...payload, cards: rows as never }),
+  );
+});
+
+it("rejects a payload with neither rows nor matching columns", () => {
+  expect(() => cardTuples({ gc: [], banned: [] })).toThrow(/neither/);
+  expect(() => cardTuples({ gc: [], banned: [], cols: [["a", "b"], ["c"]] })).toThrow(/lengths/);
+  expect(() => cardColumns([["a", "b"], ["c"]])).toThrow(/lengths/);
 });
