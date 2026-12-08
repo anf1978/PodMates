@@ -43,7 +43,7 @@ flowchart TB
 
 ### Build
 
-`vite.config.js`'s `page-html` plugin emits `index.html` with its artwork unchanged, the theme pre-paint
+`vite.config.js`'s `page-html` plugin emits `index.html` (the logo and favicon are `public/` files, `104`), the theme pre-paint
 inlined and the CSP's script hashes computed. It builds one entry (`main`), substitutes `./src/main.ts` with the
 hashed chunk, and emits the linked stylesheets as hashed, minified assets. JavaScript is minified with esbuild
 (`102`). A missing `main` entry fails the build. See [deploy.md](deploy.md) for Pages deployment.

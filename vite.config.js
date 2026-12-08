@@ -94,7 +94,8 @@ export default defineConfig({
       registerType: "prompt",
       injectRegister: false,
       manifest: false,
-      includeAssets: ["manifest.webmanifest", "*.png"],
+      // The page logo and favicon are files (104), cached with the icons for offline use.
+      includeAssets: ["manifest.webmanifest", "*.png", "*.jpg"],
       workbox: {
         globPatterns: ["**/*.{html,js,css}"],
         globIgnores: ["**/db.worker-*.js"],

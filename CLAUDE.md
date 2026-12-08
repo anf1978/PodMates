@@ -160,9 +160,8 @@ origin/main` first (it drops the commits already merged), then work and push as 
    imports Firebase; only `src/ui/html.ts` imports lit-html.
 8. **Keep files under ~400 lines** (lint errors at 500; curated `src/data` tables exempt). Split by responsibility.
 9. **Styles:** CSS variables from `src/styles/tokens.css`; no inline `style=` except truly dynamic values.
-10. **Edit `index.html` in place; never regenerate it.** It holds two huge single lines (the base64 favicon near
-    the top and the header artwork `<img src="data:image/jpeg;base64` near `<header>`): grep for an id and do a
-    ranged read rather than printing the file.
+10. **Edit `index.html` in place; never regenerate it.** It is long (inline CSS and markup; the favicon and header
+    logo are files in `public/` since `104`): grep for an id and do a ranged read rather than printing the file.
 11. Keep the docs current (table below). Never commit secrets (the Firebase web
     `apiKey` in `src/services/cloud/firebase.ts` is public by design).
 
