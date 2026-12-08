@@ -1,5 +1,4 @@
 // Trade dialog lifecycle and repository actions; Ledger navigation is supplied through ports.
-import "./trades.css";
 import { html, render, type TemplateResult } from "../../ui/html";
 import { closeTryADeckModal, openTadOverlay } from "../../ui/tad-modal";
 import { showToast } from "../../ui/toast";

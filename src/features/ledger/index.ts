@@ -1,5 +1,4 @@
 // Public Ledger lifecycle: repositories own persistence; callers supply PriceScry pricing/actions.
-import "./ledger.css";
 import { getCurrentUser } from "../../services/cloud/session";
 import { loadTrades } from "../../services/cloud/trades";
 import { ledgerSnapshot, lotMetrics } from "../../services/trade-ledger";

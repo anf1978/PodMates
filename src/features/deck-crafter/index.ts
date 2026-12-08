@@ -1,5 +1,4 @@
 // Public Deck Crafter lifecycle and controller; page orchestration is injected until p3-6.
-import "./deck-crafter.css";
 import { render } from "../../ui/html";
 import { showToast } from "../../ui/toast";
 import { closeTryADeckModal, openTadOverlay } from "../../ui/tad-modal";

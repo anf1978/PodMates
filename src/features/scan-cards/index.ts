@@ -1,5 +1,4 @@
 // Scanner lifecycle and asynchronous photo runs; all Deck Crafter access is injected.
-import "./scan-cards.css";
 import type { CardRecord } from "../../cards/tuple";
 import type { LookupIndexes } from "../../cards/lookup";
 import { render } from "../../ui/html";

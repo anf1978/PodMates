@@ -1,6 +1,5 @@
 // Card art views: View Deck, a Card Type Frequency row's cards, one card's art and the commander
 // portraits above the radar. Callers pass the matched deck or entries; nothing reads page globals.
-import "./card-viewer.css";
 import { render } from "../../ui/html";
 import { closeModal } from "../../ui/modal";
 import { closeTryADeckModal, openTadOverlay } from "../../ui/tad-modal";

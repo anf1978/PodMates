@@ -1,5 +1,4 @@
 // In-app inbox lifecycle; repositories supply feeds, typed events supply navigation.
-import "./notifications.css";
 import { watchActivity } from "../../services/cloud/activity";
 import { loadMyPods } from "../../services/cloud/pods";
 import { getCurrentUser, onAuthChange } from "../../services/cloud/session";

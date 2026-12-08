@@ -1,5 +1,4 @@
 // Public lifecycle: loading/navigation are local; callers supply data and the deck-form handoff.
-import "./try-a-deck.css";
 import { render } from "../../ui/html";
 import { closeTryADeckModal, openTadOverlay } from "../../ui/tad-modal";
 import { reportError } from "../../services/report-error";

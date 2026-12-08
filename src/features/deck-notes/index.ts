@@ -1,7 +1,6 @@
 // Deck notes in View Deck: the primer at the top and a note button on each card. The owner of a saved
 // deck writes them; podmates who can see the deck read them. The page wiring (src/app/card-viewer.ts)
 // passes the deck and plugs the header and buttons into View Deck through `DeckNotesExtras`.
-import "./deck-notes.css";
 import { nothing, render } from "../../ui/html";
 import { closeModal } from "../../ui/modal";
 import { openTadOverlay } from "../../ui/tad-modal";

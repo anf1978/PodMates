@@ -1,5 +1,4 @@
 // Public export lifecycle; the caller provides the current chart, not a feature/global dependency.
-import "./export.css";
 import { render } from "../../ui/html";
 import { closeTryADeckModal, openTadOverlay } from "../../ui/tad-modal";
 import { setStatusText } from "../../ui/status";

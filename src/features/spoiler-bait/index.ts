@@ -1,5 +1,4 @@
 // Public Spoiler Bait lifecycle; repositories own all persisted votes.
-import "./spoiler-bait.css";
 import { getCurrentUser } from "../../services/cloud/session";
 import * as cloud from "../../services/cloud/spoiler-votes";
 import { on } from "../../services/events";

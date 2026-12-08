@@ -1,6 +1,5 @@
 // Public PriceScry API. Only this file and the ports load with the page; the screen, password gate and views are a
 // separate chunk fetched the first time someone opens PriceScry (see CLAUDE.md in this folder).
-import "./pricescry.css";
 import { on } from "../../services/events";
 import { reportError } from "../../services/report-error";
 export { configurePriceScry, type PriceScryPorts } from "./runtime";

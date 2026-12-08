@@ -45,7 +45,8 @@ flowchart TB
 
 `vite.config.js`'s `page-html` plugin emits `index.html` with its artwork unchanged, the theme pre-paint
 inlined and the CSP's script hashes computed. It builds one entry (`main`), substitutes `./src/main.ts` with the
-hashed chunk, and emits the linked stylesheets as hashed assets. A missing `main` entry fails the build. See [deploy.md](deploy.md) for Pages deployment.
+hashed chunk, and emits the linked stylesheets as hashed, minified assets. JavaScript is minified with esbuild
+(`102`). A missing `main` entry fails the build. See [deploy.md](deploy.md) for Pages deployment.
 
 `vite-plugin-pwa` runs Workbox `generateSW` after the HTML is emitted. It reuses the manifest/icons and
 precaches the shell and hashed chunks, excluding the DB worker. `src/services/pwa.ts` gates initial dataset
@@ -283,7 +284,8 @@ afterwards drops `outline:none`.
 A feature owns one user-facing area: `state.ts` (pure rules), `view.ts` / `panels/*.ts` (lit templates), a
 CSS file with a feature-scoped class prefix and tests. Its wiring lives in `src/app/<name>.ts`, which supplies
 the feature's ports; features never import each other or `src/app`.
-Feature CSS is a `<link>` in `index.html` plus an entry in `vite.config.js`'s stylesheet loop. Port legacy
+Feature CSS is a `<link>` in `index.html` plus an entry in `vite.config.js`'s stylesheet loop, and is never
+imported from TypeScript (an import builds a second, unlinked copy into `main.css`; `102`). Port legacy
 string templates with each rendered text run as a **single interpolation**: `` html`${pct}%` `` makes two text
 nodes, which Chrome lays out differently from the original one-string markup.
 

@@ -7,7 +7,6 @@ import { onDocumentClick, redrawIfOpen, showLoadDeckModal } from "./load-deck";
 import { configure, type SavedDecksPorts } from "./ports";
 import { saveCurrentDeck } from "./save";
 import { buildSavedDecksTable } from "./table";
-import "./saved-decks.css";
 
 // Keep the deck lists fresh without asking anyone to sign in again: when the app is opened or
 // brought back (home-screen icon, switching apps), when the network returns, and when sign-in is

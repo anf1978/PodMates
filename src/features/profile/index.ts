@@ -19,8 +19,6 @@ import {
   renderPlayerProfileContent,
 } from "./public-view";
 
-import "./profile.css";
-
 export { configureProfile } from "./runtime";
 export { loadAndMergeMyDecks } from "./decks";
 export interface ProfileOptions {

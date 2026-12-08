@@ -1,6 +1,4 @@
 // Public comparison mount and render lifecycle; ports bridge the remaining inline datasets.
-import "./comparison.css";
-import "./comparison-vfx.css";
 import { render, nothing } from "../../ui/html";
 import { balanceView } from "./balance-view";
 import { miniRadar, paceView } from "./charts";

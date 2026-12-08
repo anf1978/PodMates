@@ -1,6 +1,5 @@
 // Public API of the colour-theme feature: the Display settings tray. The saved theme and text
 // size are applied before first paint by prepaint.ts (inlined in <head>), not from here.
-import "./themes.css";
 import { render } from "../../ui/html";
 import { showToast } from "../../ui/toast";
 import { applyTextSize, applyTheme, currentTextSize, currentTheme, TEXT_SIZES } from "./apply";

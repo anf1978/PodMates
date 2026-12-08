@@ -1,5 +1,4 @@
 // Public pod lifecycle and controller; no DOM work happens until mount() is called.
-import "./pods.css";
 import { createPod, joinPodByInviteCode, loadMyPods } from "../../services/cloud/pods";
 import { getCurrentUser, onAuthChange } from "../../services/cloud/session";
 import { emit as emitAppEvent, on } from "../../services/events";

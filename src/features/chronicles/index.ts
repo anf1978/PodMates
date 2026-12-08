@@ -42,7 +42,6 @@ import {
 } from "./surveys";
 import { configureBattle, type BattleRuntime } from "./battle";
 import { clearActions, clearTemplate, type ClearActions } from "./clear";
-import "./chronicles.css";
 
 export interface ChroniclesRuntime extends BattleRuntime {
   podId: () => string | null;

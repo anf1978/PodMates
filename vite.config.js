@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { defineConfig } from "vite";
+import { defineConfig, transformWithEsbuild } from "vite";
 import { VitePWA } from "vite-plugin-pwa";
 import { withScriptHashes } from "./scripts/content-security-policy.mjs";
 import { conditionalDatasetRequests } from "./scripts/pwa-cache.mjs";
@@ -74,10 +74,12 @@ export default defineConfig({
           "./src/features/tutorials/tutorials.css",
           "./src/features/pricescry/pricescry.css",
         ]) {
+          const css = readFileSync(new URL(source, import.meta.url), "utf8");
           const reference = this.emitFile({
             type: "asset",
             name: source.split("/").pop(),
-            source: readFileSync(new URL(source, import.meta.url), "utf8"),
+            // Minified like the code (102); these linked files are the only stylesheets.
+            source: (await transformWithEsbuild(css, source, { loader: "css", minify: true })).code,
           });
           html = html.replaceAll(source, `./${this.getFileName(reference)}`);
         }
@@ -141,7 +143,8 @@ export default defineConfig({
     }),
   ],
   build: {
-    minify: false,
+    // esbuild minification (102). It was off while index.html still held large inline scripts.
+    minify: "esbuild",
     rollupOptions: {
       input: {
         main: fileURLToPath(new URL("./src/main.ts", import.meta.url)),

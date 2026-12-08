@@ -1,5 +1,4 @@
 // Impact modal lifecycle and repository actions; never writes the chart's standard analysis.
-import "./impact.css";
 import { html, nothing, render } from "../../ui/html";
 import { openTadOverlay, closeTryADeckModal } from "../../ui/tad-modal";
 import { showToast } from "../../ui/toast";

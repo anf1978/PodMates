@@ -7,7 +7,6 @@ import { showToast } from "../../ui/toast";
 import { render } from "../../ui/html";
 import { rememberedSignIn, validateCredentials, type AuthMode } from "./state";
 import { authBarTemplate, authTemplate } from "./view";
-import "./auth.css";
 
 export interface AuthRuntime {
   open: () => HTMLElement;

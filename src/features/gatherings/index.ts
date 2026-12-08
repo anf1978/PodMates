@@ -1,5 +1,4 @@
 // Public gathering API. Mounting only supplies a cleanup boundary; callers open views on demand.
-import "./gatherings.css";
 import { openHostGatheringOverlay as host } from "./host";
 import { paintOpenGatherings as paint } from "./landing";
 import { openLiveGatheringOverlay, stopGatheringPolling } from "./view";
