@@ -142,6 +142,10 @@ export default defineConfig({
       },
     }),
   ],
+  resolve: {
+    // Firestore's Pipelines regex engine, which the app never uses (103).
+    alias: { re2js: fileURLToPath(new URL("./scripts/re2js-stub.mjs", import.meta.url)) },
+  },
   build: {
     // esbuild minification (102). It was off while index.html still held large inline scripts.
     minify: "esbuild",
