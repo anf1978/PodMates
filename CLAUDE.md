@@ -7,7 +7,7 @@ Actions. `index.html` is static markup and CSS; all behaviour is typed modules i
 Full context: [docs/overview.md](docs/overview.md) · Architecture: [docs/architecture.md](docs/architecture.md) ·
 Terms: [docs/glossary.md](docs/glossary.md) · Plan: [docs/refactor-plan.md](docs/refactor-plan.md) ·
 History (frozen, pre-refactor): [docs/history/](docs/history/product-bible-2026-11-10.md) ·
-Deploy: [docs/deploy.md](docs/deploy.md) · **Phone workflow: [docs/phone-workflow.md](docs/phone-workflow.md)** ·
+**Open items: [docs/todo.md](docs/todo.md)** · Deploy: [docs/deploy.md](docs/deploy.md) · **Phone workflow: [docs/phone-workflow.md](docs/phone-workflow.md)** ·
 Change docs: [docs/changes/](docs/changes/README.md) · Decisions (Proposed until human agreement):
 [D1](docs/adr/0001-development-workflow.md), [D2](docs/adr/0002-ui-approach.md),
 [D3](docs/adr/0003-pricescry-location.md), [D4](docs/adr/0004-hosting.md),
@@ -164,6 +164,8 @@ origin/main` first (it drops the commits already merged), then work and push as 
     logo are files in `public/` since `104`): grep for an id and do a ranged read rather than printing the file.
 11. Keep the docs current (table below). Never commit secrets (the Firebase web
     `apiKey` in `src/services/cloud/firebase.ts` is public by design).
+12. **Open items:** read [docs/todo.md](docs/todo.md) at the start of a session and mention any open items to the
+    owner before other work. Remove an item in the push that finishes it; add items only when the owner asks.
 
 ## Docs ship with every change
 
