@@ -17,7 +17,8 @@ These describe current behaviour, not promises about the refactored architecture
 | Turn clock              | A Mana Maelstrom player's total time on their turns, from their Boon being summoned to End turn.                                      |
 | Chronicle               | A pod's saved match record: results, notes, lessons and feedback; the UI also calls these Chronicles & Stories.                       |
 | Bracket                 | Official Commander Brackets signals inferred from deck contents, separate from the app's five-axis profile.                           |
-| Game Changer            | A card on the official Commander Game Changers list used in bracket checks; not a pod-defined Impact card.                            |
+| Game Changer            | One of the 59 cards (Dec 2026) on the official Game Changers list, used in bracket checks; not an Impact card.                        |
+| Permanent Fast Mana     | The official Game Changer category of 12 fast-mana permanents: none in Bracket 3, at most three in Bracket 4.                         |
 | Impact card             | A default or pod-nominated high-impact card. Pod customisations affect only the separate Pod view, never the main scores.             |
 | Spark / Command Spark   | The weighted aggregate of Speed, Consistency, Versatility, Disruption and Power Level; not a win probability.                         |
 | Centrality              | Commander Centrality: how strongly a deck depends on its commander, rather than raw commander strength.                               |
