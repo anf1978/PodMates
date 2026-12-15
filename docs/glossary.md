@@ -16,7 +16,7 @@ These describe current behaviour, not promises about the refactored architecture
 | Game turn               | A Mana Maelstrom round: it goes up by one once every player still in the game has ended their turn.                                   |
 | Turn clock              | A Mana Maelstrom player's total time on their turns, from their Boon being summoned to End turn.                                      |
 | Chronicle               | A pod's saved match record: results, notes, lessons and feedback; the UI also calls these Chronicles & Stories.                       |
-| Bracket                 | Official Commander Brackets signals inferred from deck contents, separate from the app's five-axis profile.                           |
+| Bracket                 | Official Commander Bracket (1–2 Exhibition/Battlecruiser, 3 Clash, 4 High-Power, 5 Unlimited) read from the cards.                    |
 | Game Changer            | One of the 59 cards (Dec 2026) on the official Game Changers list, used in bracket checks; not an Impact card.                        |
 | Permanent Fast Mana     | The official Game Changer category of 12 fast-mana permanents: none in Bracket 3, at most three in Bracket 4.                         |
 | Impact card             | A default or pod-nominated high-impact card. Pod customisations affect only the separate Pod view, never the main scores.             |

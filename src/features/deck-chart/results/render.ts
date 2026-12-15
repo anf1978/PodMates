@@ -1,7 +1,7 @@
 // Paints the result panels into their page elements. Each paint starts from an empty area, as
 // the old innerHTML writes did, so nothing (open <details>, old badges) carries over.
 
-import type { BracketResult } from "../../../engine/brackets.ts";
+import { fastManaGameChangers, type BracketResult } from "../../../engine/brackets.ts";
 import type { SparkDiscrepancy } from "../../../engine/commander-tiers.ts";
 import type { SpiritBand } from "../../../engine/spark.ts";
 import type { TableFeel } from "../../../engine/table-feel.ts";
@@ -114,6 +114,7 @@ export function renderBracket(bracket: BracketResult, agg: (BracketAgg & object)
   updateChart({
     bracketKey: bracket && bracket.bracketKey,
     gameChangersHeld: agg && agg.gameChangers ? agg.gameChangers.length : 0,
+    fastManaHeld: agg && agg.gameChangers ? fastManaGameChangers(agg.gameChangers).length : 0,
   });
   paint("bracketArea", bracketTemplate(bracket, agg));
 }

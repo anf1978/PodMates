@@ -96,6 +96,13 @@ describe("combo text", () => {
     expect(
       comboBracketLine({ pieceCount: 2, cards: [], bracketRelevant: true, winsAlone: false }, 3),
     ).toMatch(/needs a payoff/);
+    // Dec 2026 rules: a slow two-card combo is Bracket 4 as well; speed is only shown.
+    expect(
+      comboBracketLine({ pieceCount: 2, cards: [], bracketRelevant: true, winsAlone: true }, 8),
+    ).toMatch(/Bracket 4 at least.*about turn 8/);
+    expect(
+      comboBracketLine({ pieceCount: 2, cards: [], bracketRelevant: false, winsAlone: true }, 3),
+    ).toBe("Bracket effect: none.");
   });
 });
 

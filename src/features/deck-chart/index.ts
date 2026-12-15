@@ -75,7 +75,11 @@ export function mount(page: DeckChartPorts): { runAnalysis(): Promise<void> } {
     data,
     loadKnowledge: () => page.loadKnowledge(),
     knowledge: () => page.knowledge(),
-    bracket: () => ({ key: currentChart().bracketKey, held: currentChart().gameChangersHeld }),
+    bracket: () => ({
+      key: currentChart().bracketKey,
+      held: currentChart().gameChangersHeld,
+      fastManaHeld: currentChart().fastManaHeld,
+    }),
   };
   const chart = () => runAnalysis(page, panels);
 

@@ -88,7 +88,7 @@ export const TOUR_STEPS: readonly TourStep[] = [
     id: "bracket",
     target: "#bracketArea",
     title: "Bracket",
-    text: "The official Commander Bracket the cards point to: Game Changers, combos, extra turns.",
+    text: "The official Commander Bracket the cards point to: Game Changers, fast mana, combos, extra turns.",
     advance: "next",
   },
   {

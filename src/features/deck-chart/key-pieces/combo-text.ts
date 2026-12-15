@@ -1,7 +1,6 @@
 // Plain-English text for a combo line: the general "how it works" template by outcome, the
 // bracket line and the merge of curated + Spellbook rows. Display only; no scoring here.
 
-import { EARLY_COMBO_BY_TURN } from "../../../engine/brackets.ts";
 import {
   COMBO_FINISH,
   COMBO_NEEDS_PAYOFF,
@@ -66,7 +65,7 @@ export function comboHow(outcome: string | null | undefined, win: boolean): stri
   else if (COMBO_NEEDS_PAYOFF[k]) end = (k === 'ownlib' || k === 'selfmill' || k === 'castlib' || k === 'putcreatures' || k === 'allwipe' || k === 'landdenial') ? '' : " This line breaks the game open but usually needs a payoff to finish.";
   else end = win ? " This line can finish the game by itself." : " This line breaks the game open but usually needs a payoff to finish.";
   return t + end;
-}
+};
 
 export function comboNiceOutcome(o: string | null | undefined): string {
   const s = String(o || "combo effect").trim();
@@ -131,15 +130,14 @@ export function comboBracketLine(
 ): string {
   const n = d.pieceCount || (d.cards || []).length;
   if (n >= 3)
-    return "Bracket effect: none. Combos of three or more cards do not change the bracket.";
+    return "Bracket effect: none. The brackets set no limit on combos of three or more cards.";
   if (n === 2 && d.bracketRelevant !== false) {
-    if (d.winsAlone !== false && turn !== null && turn !== undefined && turn <= EARLY_COMBO_BY_TURN)
-      return `Bracket effect: a two-card infinite combo that wins on its own and could be out by about turn ${turn}. This pushes the deck to Bracket 4.`;
+    const speed =
+      turn !== null && turn !== undefined ? ` It could be out by about turn ${turn}.` : "";
     return (
-      "Bracket effect: any two-card infinite combo makes a deck Bracket 3 at least. " +
-      (d.winsAlone === false
-        ? "This one needs a payoff to win, so it never pushes to Bracket 4 on speed."
-        : "It is too slow to push the deck to Bracket 4.")
+      "Bracket effect: a two-card combo makes the deck Bracket 4 at least; Brackets 1–3 allow none." +
+      (d.winsAlone === false ? " That holds even though this one needs a payoff to win." : "") +
+      speed
     );
   }
   return "Bracket effect: none.";

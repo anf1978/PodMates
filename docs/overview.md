@@ -42,7 +42,7 @@ tool, **PriceScry**, tracks card prices (shown in yen) and tries to predict pric
 - **Key Pieces & Combos** — from a hand-curated combo list plus an offline **Commander Spellbook** snapshot.
 - **Mana Curve** — expected mana available per turn.
 - **Win Condition & Table Vibe** — win-con detection, archetype match, "how this will feel at the table".
-- **Official Bracket Signals** — WotC Commander Brackets checks (Game Changers, two-card infinites, etc.).
+- **Official Bracket Signals** — WotC Commander Brackets checks (Dec 2026 rules: Game Changers, Permanent Fast Mana, two-card combos, extra turns, mass land denial).
 - **Card Type Frequency & Curve**, **Mana Base: Cost vs. Production**, **Synergy Profile**.
 - **Commander Track Record** — real win-rate data from Playgroup.gg.
 - **Commander Centrality** — how much the deck depends on its commander.

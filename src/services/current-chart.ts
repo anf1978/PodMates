@@ -19,9 +19,11 @@ export interface CurrentChart {
   scores: AxisScores | null;
   commandSpark: number | null;
   tierDiscrepancy: SparkDiscrepancy | null;
-  /** The detected bracket key and Game Changer count, for the "Cards you could add" note. */
+  /** The detected bracket key and Game Changer counts, for the "Cards you could add" note. */
   bracketKey: string | undefined;
   gameChangersHeld: number;
+  /** How many of those Game Changers are Permanent Fast Mana. */
+  fastManaHeld: number;
   /** True once a single deck has been charted (the results stay hidden until then). */
   hasResult: boolean;
 }
@@ -36,6 +38,7 @@ const chart: CurrentChart = {
   tierDiscrepancy: null,
   bracketKey: undefined,
   gameChangersHeld: 0,
+  fastManaHeld: 0,
   hasResult: false,
 };
 

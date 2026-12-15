@@ -91,11 +91,11 @@ export function detectSpiritBand(
       `${agg.gameChangers.length} Game Changer${agg.gameChangers.length > 1 ? "s" : ""} (${agg.gameChangers.slice(0, 4).join(", ")}${agg.gameChangers.length > 4 ? "…" : ""})`,
     );
   }
-  // Multi-piece combos (3+ cards) don't trigger the official Bracket 4
-  // threshold on their own (see detectBracket) but a deck that can still
-  // assemble one is genuinely sharper than one that can't -- this is
-  // exactly the kind of "sharp even when official signals stay in B1-2"
-  // case the Tuned/Focused bands exist to catch.
+  // Multi-piece combos (3+ cards) have no official bracket limit, and since
+  // Dec 2026 every two-card combo already sets Bracket 4 (see detectBracket),
+  // but a deck that can assemble a slower line is still sharper than one that
+  // can't. This calibrated signal keeps its original cut-off (3+ cards, or two
+  // cards online after turn five) so the Spirit Bands do not move.
   const spiritCurve = computeManaCurve(agg);
   const multiPieceCombos = (agg.detectedComboDetails || []).filter(
     (c) => c.pieceCount >= 3 || (c.pieceCount === 2 && !comboIsEarly(c, spiritCurve)),

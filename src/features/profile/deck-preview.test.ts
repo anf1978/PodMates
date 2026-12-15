@@ -25,7 +25,7 @@ const analysis = (): PublicProfileAnalysis =>
     style: "Value Midrange",
     pace: 6,
     scores: { speed: 5.25, consistency: 6, versatility: 7.5, disruption: 4, powerLevel: 6.75 },
-    bracket: { bracketKey: "3", bracket: "3 (Upgraded)" },
+    bracket: { bracketKey: "3", bracket: "3 (Clash)" },
     commandSpark: 6.04,
     totalCards: 100,
   }) as unknown as PublicProfileAnalysis;
@@ -78,7 +78,7 @@ it("shows the deck's stats, then charts it on request", async () => {
     );
   expect(pairs(".pp-deck-stats > div")).toEqual([
     ["Command Spark", "6.0"],
-    ["Bracket", "3 (Upgraded)"],
+    ["Bracket", "3 (Clash)"],
     ["Style", "Value Midrange"],
     ["Cards", "100"],
   ]);

@@ -13,7 +13,7 @@ Change docs: [docs/changes/](docs/changes/README.md) · Decisions (Proposed unti
 [D3](docs/adr/0003-pricescry-location.md), [D4](docs/adr/0004-hosting.md),
 [D5](docs/adr/0005-generated-data.md), [D6](docs/adr/0006-history-rewrite.md),
 [D7](docs/adr/0007-typescript-strictness.md), [D8](docs/adr/0008-no-pr-previews.md),
-[D9](docs/adr/0009-code-budget-800k.md).
+[D9](docs/adr/0009-code-budget-800k.md), [D10](docs/adr/0010-bracket-rules-reading.md).
 
 ## Commands
 

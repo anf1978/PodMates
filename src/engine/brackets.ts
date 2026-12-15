@@ -1,29 +1,33 @@
 import type { DeckAnalysis } from "./analyze-tallies.ts";
 import type { SpiritBand } from "./spark.ts";
 import type { ComboDetail, ManaCurvePoint } from "./types.ts";
+import { PERMANENT_FAST_MANA } from "../data/game-changers.ts";
 import { scorePowerLevel } from "./axes/power-level.ts";
 import { computeManaCurve } from "./axes/shared.ts";
 import { detectSpiritBand } from "./spark.ts";
 
-// ---- Bracket rules that depend on timing and quantity (Oct 2026) ----
-// Wizards' Oct 21, 2025 update expects at least six turns of play in Bracket 3 and at least four in
-// Bracket 4 (soft expectations, not strict limits; the original beta said no early-game two-card combos in
-// Bracket 3). So a two-card combo that can't win before turn six fits Bracket 3; Bracket 4 has no such limit. So a two-card combo only forces
-// Bracket 4 when THIS deck could realistically have it online by turn five.
-// "Online" is judged with the deck's own mana model (computeManaCurve): either both
-// pieces fit in one turn's mana, or they are cast on consecutive turns, cheapest
-// first, each paid from that turn's mana. It looks only at mana, not at drawing the
-// pieces, so it errs on the side of "could happen" -- a cheap combo in a deck with no
-// tutors still counts as early, because that is the fast hand Bracket 4 is about.
+// ---- Official bracket limits (Commander Brackets update, Dec 14, 2026) ----
+// Brackets 1-2 (Exhibition, Battlecruiser): no Game Changers, no two-card combos, at most one extra-turn card,
+// no mass land denial. Bracket 3 (Clash): up to three Game Changers, none from the Permanent Fast Mana category,
+// otherwise as Brackets 1-2. Bracket 4 (High-Power): up to six Game Changers, at most three of them Permanent
+// Fast Mana; two-card combos and extra turns allowed; still no mass land denial. Bracket 5 (Unlimited): no
+// limits. Brackets 1 and 2 share every card rule and differ only in intent, so a decklist shows "1-2".
+export const B3_MAX_GAME_CHANGERS = 3;
+
+export const B4_MAX_GAME_CHANGERS = 6;
+
+export const B4_MAX_FAST_MANA = 3;
+
+/** Extra-turn cards allowed below Bracket 4 ("no intent to take more than one extra turn"). */
+export const B3_MAX_EXTRA_TURN_CARDS = 1;
+
+// How soon a two-card combo could be online in THIS deck. Since Dec 14, 2026 speed no longer decides the bracket
+// (any two-card combo is Bracket 4 at least), but the turn is still shown beside each combo, and the Spirit Band's
+// "slower combo line" signal (spark.ts, calibrated) still uses this cut-off: a combo is "early" when it could be
+// online by turn five. "Online" is judged with the deck's own mana model (computeManaCurve): either both pieces fit
+// in one turn's mana, or they are cast on consecutive turns, cheapest first, each paid from that turn's mana. It
+// looks only at mana, not at drawing the pieces.
 export const EARLY_COMBO_BY_TURN = 5;
-
-// Extra turns: Brackets 2 and 3 allow a few that are not chained or looped. Wizards gives
-// no exact number, so these two cut-offs are THIS APP'S JUDGMENT, not an official figure:
-// from 3 extra-turn cards the deck is past "a few" (at least Bracket 3); from 5 it can
-// realistically chain them (Bracket 4).
-export const EXTRA_TURN_B3_AT = 3;
-
-export const EXTRA_TURN_B4_AT = 5;
 
 export function earliestComboTurn(
   detail: Pick<ComboDetail, "totalCastCost" | "pieceCosts" | "pieceCount">,
@@ -61,8 +65,9 @@ export function comboIsEarly(
   return t !== null && t <= EARLY_COMBO_BY_TURN;
 }
 
-// "Could function at a cEDH level": NOT a Bracket 5 band (cEDH is about the table you play at, which a
-// decklist cannot show). It only says the deck's numbers sit in the range of the 20 competitive lists in the
+// "Could function at a cEDH level": separate from the bracket. Since Dec 14, 2026 Bracket 5 is read from the cards
+// (mass land denial, more than six Game Changers or more than three Permanent Fast Mana), and Wizards expects a
+// Bracket 5 deck to hold its own in a cEDH pod; this flag only says the deck's numbers sit in the range of the 20 competitive lists in the
 // reference set. Fitted Oct 12, 2026: true for 18 of 20 cEDH lists, 10 of 36 tuned decks and 0 of 153 precons.
 // Re-checked Nov 28, 2026 on the re-sourced reference decks (055): 19 of 20 cEDH lists (not Etali), 11 of 36
 // tuned decks and 0 of 168 precons; unchanged by the opening-hand terms (057).
@@ -88,109 +93,154 @@ export function detectBracket(agg: DeckAnalysis, commandSpark: number): BracketR
     commandSpark >= CEDH_CAPABLE_MIN_SPARK &&
     power >= CEDH_CAPABLE_MIN_POWER &&
     sig >= CEDH_CAPABLE_MIN_SIGNALS;
-  r.cedhNote = r.cedhCapable
-    ? `Its numbers (Command Spark ${commandSpark.toFixed(1)}, Power Level ${power.toFixed(1)}, ${sig} tuning signals) sit in the range of the competitive tournament lists PodMates compares against, so this deck could function at a cEDH level. Whether it counts as Bracket 5 depends on how your table plays, not on the cards alone.`
-    : null;
+  const numbers = `Command Spark ${commandSpark.toFixed(1)}, Power Level ${power.toFixed(1)}, ${sig} tuning signals`;
+  r.cedhNote = !r.cedhCapable
+    ? null
+    : r.bracketKey === "5"
+      ? `Its numbers (${numbers}) sit in the range of the competitive tournament lists PodMates compares against, so it should hold its own in a cEDH pod, as Wizards expects of Bracket 5.`
+      : `Its numbers (${numbers}) sit in the range of the competitive tournament lists PodMates compares against, even though its cards stay inside Bracket ${r.bracketKey} limits. Wizards expects Bracket 5 decks to hold their own in a cEDH pod, so if this deck is built to win as fast as it can, call it Bracket 5 at the table.`;
   return r;
 }
 
+/** The deck's Game Changers that are in the Permanent Fast Mana category. */
+export function fastManaGameChangers(gameChangers: readonly string[]): string[] {
+  return [...new Set(gameChangers)].filter((n) => PERMANENT_FAST_MANA.has(n));
+}
+
+const BRACKET_NAMES: Readonly<Record<string, string>> = {
+  "1-2": "1–2 (Exhibition / Battlecruiser)",
+  "3": "3 (Clash)",
+  "4": "4 (High-Power)",
+  "5": "5 (Unlimited)",
+};
+
+/** The display name of a bracket key ("1-2", "3", "4" or "5"). */
+export function bracketName(key: string): string {
+  return BRACKET_NAMES[key] || key;
+}
+
 export function detectBracketCore(agg: DeckAnalysis, commandSpark: number): BracketResult {
-  const gcCount = agg.gameChangers.length;
-  const hasMld = agg.mld > 0;
-  // Only a TRUE two-card combo can drive the automatic Bracket 4 bump, and only an EARLY one
-  // (see EARLY_COMBO_BY_TURN above): official Bracket 3 explicitly allows a two-card combo that
-  // can't be assembled and won before turn six. A multi-piece combo (3+ cards) is meaningfully
-  // harder to assemble and disrupt, so it is not an automatic Bracket 4 on its own either.
-  // Both kinds are still surfaced (see detectSpiritBand).
+  const gameChangers = [...new Set(agg.gameChangers)];
+  const gcCount = gameChangers.length;
+  const fastMana = fastManaGameChangers(gameChangers);
+  const mld = agg.mld || 0;
+  const extraTurns = agg.extraTurn || 0;
+  // Every two-card combo counts (Bracket 4 at least), however fast: the Dec 2026 update removed Bracket 3's
+  // "not before turn six" allowance. Two-card infinite loops that win nothing by themselves count too: Wizards
+  // bars every two-card combo below Bracket 4, and PodMates reads a loop as one (ADR 0010). Combos of three or
+  // more cards have no bracket limit; they still feed the Spirit Band.
   const comboDetails = agg.detectedComboDetails || [];
   const manaCurve = computeManaCurve(agg);
-  type TwoCardLine = { name: string; turn: number | null; loop?: boolean };
-  const earlyTwoCard: TwoCardLine[] = [],
-    lateTwoCard: TwoCardLine[] = [],
-    multiPieceComboNames: string[] = [];
+  const twoCard: string[] = [],
+    multiPiece: string[] = [];
   comboDetails.forEach((c, i) => {
     const name = agg.detectedCombos[i] as string;
     if (c.pieceCount === 2 && c.bracketRelevant !== false) {
       const turn = earliestComboTurn(c, manaCurve);
-      (turn !== null && turn <= EARLY_COMBO_BY_TURN && c.winsAlone !== false
-        ? earlyTwoCard
-        : lateTwoCard
-      ).push({ name, turn });
-    } else if (c.pieceCount >= 3) multiPieceComboNames.push(name);
+      const speed = turn === null ? "not before turn ten" : `about turn ${turn}`;
+      twoCard.push(`${name} (${c.winsAlone === false ? "needs a payoff, " : ""}${speed})`);
+    } else if (c.pieceCount >= 3) multiPiece.push(name);
   });
-  // Two-card infinite value loops (infinite triggers/casts, no win by themselves): house rule says any two-card
-  // infinite combo makes a deck Bracket 3 at least, but they never push to Bracket 4 on speed.
   (agg.infiniteLoopTwoCard || []).forEach((l) =>
-    lateTwoCard.push({ name: l.name, turn: null, loop: true }),
+    twoCard.push(`${l.name} (an infinite loop that wins nothing by itself)`),
   );
-  const hasFastCombo = earlyTwoCard.length > 0;
-  const extraTurns = agg.extraTurn || 0;
-  const extraTurnChain = extraTurns >= EXTRA_TURN_B4_AT;
-  const extraTurnPackage = extraTurns >= EXTRA_TURN_B3_AT;
   const spirit = detectSpiritBand(agg, commandSpark);
-  const turnWord = (t: number | null) =>
-    t === null ? "much later than turn ten" : `about turn ${t}`;
+  const plural = (n: number, one: string, many: string) => (n === 1 ? one : many);
 
-  if (hasMld || hasFastCombo || gcCount >= 4 || extraTurnChain) {
-    return {
-      bracket: "4 (Optimized)",
-      bracketKey: "4",
-      spirit,
-      reasoning: [
-        hasMld ? `Contains mass land denial (${agg.mld} card(s)).` : null,
-        hasFastCombo
-          ? `Contains a known two-card combo that could be online by about turn ${EARLY_COMBO_BY_TURN} (${earlyTwoCard.map((x) => `${x.name}, ${turnWord(x.turn)}`).join("; ")}). Wizards expects Bracket 3 games to last at least six turns and Bracket 4 games at least four, so a combo this fast fits Bracket 4. (A guideline, not a hard rule.)`
-          : null,
-        gcCount >= 4 ? `Contains ${gcCount} Game Changers (over the Bracket 3 limit of 3).` : null,
-        extraTurnChain
-          ? `Contains ${extraTurns} extra-turn cards, enough to chain them. Wizards allows only a few extra turns in lower brackets, never chained; the exact cut-off of five is PodMates' own judgment.`
-          : null,
-        lateTwoCard.length
-          ? `Also contains ${lateTwoCard.length} two-card combo line(s) too slow to count on their own (${lateTwoCard.map((x) => x.name).join("; ")}).`
-          : null,
-        multiPieceComboNames.length
-          ? `Also contains ${multiPieceComboNames.length} multi-piece combo line(s) (3+ cards): ${multiPieceComboNames.join("; ")}.`
-          : null,
-      ].filter(Boolean),
-      note: 'Bracket 5 (cEDH) cannot be confirmed from a decklist alone — it depends on the local competitive meta, not just card choices. If the numbers reach the competitive range a separate line says so ("could function at a cEDH level"); if this deck is built for cEDH play, self-identify it as such.',
-    };
-  }
-
-  if (gcCount >= 1 || lateTwoCard.length || extraTurnPackage) {
-    return {
-      bracket: "3 (Upgraded)",
-      bracketKey: "3",
-      spirit,
-      reasoning: [
-        gcCount >= 1
-          ? `Contains ${gcCount} Game Changer(s): ${agg.gameChangers.join(", ")}.`
-          : null,
-        lateTwoCard.length
-          ? `Contains ${lateTwoCard.length} two-card combo line(s) that either would not be online before turn six in this deck or win nothing by themselves (${lateTwoCard.map((x) => `${x.name}, ${x.loop ? "an infinite loop that wins nothing by itself" : turnWord(x.turn)}`).join("; ")}). Any two-card infinite combo makes a deck Bracket 3 at least; only one that wins on its own and could be online by about turn five would be Bracket 4.`
-          : null,
-        extraTurnPackage
-          ? `Contains ${extraTurns} extra-turn cards: more than a few. Wizards gives no number; the cut-off of three is PodMates' own judgment, so treat this as a hint, not a rule.`
-          : null,
-        multiPieceComboNames.length
-          ? `Contains ${multiPieceComboNames.length} multi-piece combo line(s) requiring 3+ specific cards together (${multiPieceComboNames.join("; ")}) -- not an automatic Bracket 4, but see Spirit Band above.`
-          : null,
-        !lateTwoCard.length && !extraTurnPackage && !multiPieceComboNames.length
-          ? "No mass land denial, early two-card combos or extra-turn chains detected."
-          : null,
-      ].filter(Boolean),
-      note: null,
-    };
-  }
-
-  return {
-    bracket: "1–2 (Exhibition / Core)",
-    bracketKey: "1-2",
+  const gcLine = gcCount
+    ? `Contains ${gcCount} ${plural(gcCount, "Game Changer", "Game Changers")}: ${gameChangers.join(", ")}.`
+    : null;
+  const fastManaLine = fastMana.length
+    ? `${fastMana.length} of them ${plural(fastMana.length, "is", "are")} Permanent Fast Mana (${fastMana.join(", ")}).`
+    : null;
+  const twoCardLine = twoCard.length
+    ? `Contains ${twoCard.length} two-card ${plural(twoCard.length, "combo", "combos")}: ${twoCard.join("; ")}.`
+    : null;
+  const extraTurnLine =
+    extraTurns > B3_MAX_EXTRA_TURN_CARDS
+      ? `Contains ${extraTurns} extra-turn cards; Brackets 1–3 allow at most one.`
+      : extraTurns === 1
+        ? "Contains one extra-turn card: fine in any bracket as long as the deck has no way to recur or loop it."
+        : null;
+  const multiPieceLine = multiPiece.length
+    ? `Also contains ${multiPiece.length} combo ${plural(multiPiece.length, "line", "lines")} of three or more cards (${multiPiece.join("; ")}); the brackets set no limit on these, but see the Spirit Band.`
+    : null;
+  const result = (key: string, reasoning: (string | null)[], note: string | null) => ({
+    bracket: bracketName(key),
+    bracketKey: key,
     spirit,
-    reasoning: [
-      multiPieceComboNames.length
-        ? `No Game Changers or mass land denial detected. Contains ${multiPieceComboNames.length} multi-piece combo line(s) requiring 3+ specific cards together (${multiPieceComboNames.join("; ")}), which isn't an automatic Bracket 4 -- see Spirit Band above.`
-        : "No Game Changers, mass land denial, extra-turn chains or known combo lines detected.",
-    ],
-    note: "Official brackets alone cannot show the real range inside B1–2 — see Deck Craft in the Table Vibe box for a finer read.",
+    reasoning: reasoning.filter(Boolean),
+    note,
+  });
+
+  if (mld > 0 || gcCount > B4_MAX_GAME_CHANGERS || fastMana.length > B4_MAX_FAST_MANA) {
+    return result(
+      "5",
+      [
+        mld > 0
+          ? `Contains mass land denial (${mld} ${plural(mld, "card", "cards")}), which only Bracket 5 allows.`
+          : null,
+        gcCount > B4_MAX_GAME_CHANGERS
+          ? `Contains ${gcCount} Game Changers, over the Bracket 4 limit of ${B4_MAX_GAME_CHANGERS}: ${gameChangers.join(", ")}.`
+          : gcLine,
+        fastMana.length > B4_MAX_FAST_MANA
+          ? `${fastMana.length} of them are Permanent Fast Mana, over the Bracket 4 limit of ${B4_MAX_FAST_MANA} (${fastMana.join(", ")}).`
+          : fastManaLine,
+        twoCardLine,
+        multiPieceLine,
+      ],
+      "Bracket 5 (Unlimited) has no limits and includes cEDH, but is not only cEDH: a deck lands here by its cards alone.",
+    );
+  }
+
+  const b4 = {
+    gc: gcCount > B3_MAX_GAME_CHANGERS,
+    fastMana: fastMana.length > 0,
+    twoCard: twoCard.length > 0,
+    extraTurns: extraTurns > B3_MAX_EXTRA_TURN_CARDS,
   };
+  if (b4.gc || b4.fastMana || b4.twoCard || b4.extraTurns) {
+    return result(
+      "4",
+      [
+        b4.gc
+          ? `Contains ${gcCount} Game Changers, over the Bracket 3 limit of ${B3_MAX_GAME_CHANGERS} (Bracket 4 allows up to ${B4_MAX_GAME_CHANGERS}): ${gameChangers.join(", ")}.`
+          : gcLine,
+        b4.fastMana
+          ? `${fastMana.length} ${plural(fastMana.length, "is", "are")} Permanent Fast Mana (${fastMana.join(", ")}): none are allowed in Bracket 3, up to ${B4_MAX_FAST_MANA} in Bracket 4.`
+          : null,
+        b4.twoCard
+          ? `${twoCardLine} Brackets 1–3 allow no two-card combos at all; Bracket 4 allows them.`
+          : null,
+        extraTurnLine,
+        multiPieceLine,
+      ],
+      "Wizards expects Bracket 4 games to last at least five turns. A deck built to win faster than that, or to compete in cEDH pods, belongs in Bracket 5 whatever its cards.",
+    );
+  }
+
+  if (gcCount > 0) {
+    return result(
+      "3",
+      [
+        gcLine,
+        extraTurnLine,
+        multiPieceLine,
+        !extraTurnLine && !multiPieceLine
+          ? "No Permanent Fast Mana, two-card combos, extra-turn chains or mass land denial detected."
+          : null,
+      ],
+      null,
+    );
+  }
+
+  return result(
+    "1-2",
+    [
+      "No Game Changers, two-card combos, mass land denial or extra-turn chains detected.",
+      extraTurnLine,
+      multiPieceLine,
+    ],
+    "Brackets 1 (Exhibition) and 2 (Battlecruiser) share every card rule and differ only in intent: Exhibition decks put a theme first, Battlecruiser decks a strategy. See Deck Craft in the Table Vibe box for a finer read.",
+  );
 }

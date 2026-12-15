@@ -231,7 +231,7 @@ export function groupLoops(loops: readonly TwoCardLoop[]): (LoopGroup | TwoCardL
 }
 
 const LOOP_BRACKET =
-  "Bracket effect: any two-card infinite combo makes a deck Bracket 3 at least. A loop with no win of its own never pushes to Bracket 4. It is not scored.";
+  "Bracket effect: a two-card infinite loop counts as a two-card combo, so the deck is Bracket 4 at least, even though this loop wins nothing by itself. It is not scored.";
 
 function loopGroupBlock(g: LoopGroup, commanders: readonly string[]): TemplateResult {
   const partners = g.loops.map((x) => x.partner);

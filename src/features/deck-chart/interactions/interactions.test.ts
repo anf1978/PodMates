@@ -143,6 +143,28 @@ describe("cards you could add", () => {
     expect(host.querySelectorAll(".ix-pick-why")[2]?.textContent).toBe("– makes Treasure");
   });
 
+  it("warns about the Dec 2026 bracket limits, Permanent Fast Mana included", () => {
+    const warning = (name: string, bracket: Parameters<typeof sheetTemplate>[3]) => {
+      const host = document.createElement("div");
+      const pick = { n: name, m: 1, why: "mana", g: true };
+      const items = [{ title: "Ramp", sub: "x", groups: [{ label: "Ramp", list: [pick] }] }];
+      render(sheetTemplate({ items, identity: "" }, new Set(), emptyKnowledge, bracket), host);
+      return host.querySelector(".ix-gc-warn")?.textContent ?? null;
+    };
+    expect(warning("Mana Vault", { key: "3", held: 1 })).toBe(
+      "⚠ Permanent Fast Mana Game Changer: adding it lifts this deck to Bracket 4",
+    );
+    expect(warning("Mana Vault", { key: "1-2", held: 0 })).toMatch(/Bracket 4/);
+    expect(warning("Rhystic Study", { key: "4", held: 6 })).toBe(
+      "⚠ Game Changer: would be your 7th, over the Bracket 4 limit of 6",
+    );
+    expect(warning("Mox Opal", { key: "4", held: 4, fastManaHeld: 3 })).toBe(
+      "⚠ Permanent Fast Mana: would be your 4th, over the Bracket 4 limit of 3",
+    );
+    expect(warning("Mox Opal", { key: "4", held: 4, fastManaHeld: 2 })).toBeNull();
+    expect(warning("Mana Vault", { key: "5", held: 9 })).toBeNull();
+  });
+
   it("says so when nothing fits", () => {
     const host = document.createElement("div");
     render(

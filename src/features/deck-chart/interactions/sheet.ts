@@ -2,6 +2,7 @@
 // community-list knowledge on first use (showing the shared info dialog meanwhile), then
 // searches the whole card database for additions. Display only.
 
+import { PERMANENT_FAST_MANA } from "../../../data/game-changers.ts";
 import { cardNameLink } from "../../../ui/card-name.ts";
 import { html, nothing, render } from "../../../ui/html.ts";
 import type { TemplateResult } from "../../../ui/html.ts";
@@ -24,7 +25,14 @@ export interface SuggestionPorts {
   loadKnowledge(): Promise<void>;
   knowledge(): Knowledge;
   /** The chart's bracket band key ("1-2", "3", ...) and Game Changers already in the deck. */
-  bracket(): { key: string | undefined; held: number };
+  bracket(): BracketHeld;
+}
+
+/** The chart's bracket key, its Game Changer count and how many of those are Permanent Fast Mana. */
+export interface BracketHeld {
+  key: string | undefined;
+  held: number;
+  fastManaHeld?: number;
 }
 
 let current: SuggestionContext | null = null;
@@ -34,22 +42,38 @@ export function setSuggestionContext(ctx: SuggestionContext | null): void {
   current = ctx;
 }
 
-/** Game Changer note for a suggested card. Warns when adding it would push the deck up a bracket. */
-function gcNote(bracket: { key: string | undefined; held: number }): TemplateResult {
+/**
+ * Game Changer note for a suggested card. Warns when adding it would push the deck up a bracket
+ * (limits of the Dec 14, 2026 update: 3 in Bracket 3 with no Permanent Fast Mana, 6 in Bracket 4
+ * with at most 3 Permanent Fast Mana).
+ */
+function gcNote(bracket: BracketHeld, name: string): TemplateResult {
   const { key, held } = bracket;
+  const fastHeld = bracket.fastManaHeld || 0;
+  const fast = PERMANENT_FAST_MANA.has(name);
   const warn = (txt: string) =>
     html` <span class="ix-gc-warn" title="Game Changer">${"⚠ " + txt}</span>`;
+  if ((key === "1-2" || key === "3") && fast)
+    return warn("Permanent Fast Mana Game Changer: adding it lifts this deck to Bracket 4");
   if (key === "1-2") return warn("Game Changer: adding it lifts this deck to Bracket 3");
   if (key === "3" && held >= 3)
     return warn("Game Changer: would be your 4th, over the Bracket 3 limit of 3");
+  if (key === "4" && held >= 6)
+    return warn("Game Changer: would be your 7th, over the Bracket 4 limit of 6");
+  if (key === "4" && fast && fastHeld >= 3)
+    return warn("Permanent Fast Mana: would be your 4th, over the Bracket 4 limit of 3");
   return html` <span class="ix-gc">(Game Changer)</span>`;
 }
 
-function pickRow(c: IxPick, knowledge: Knowledge, gc: () => TemplateResult): TemplateResult {
+function pickRow(
+  c: IxPick,
+  knowledge: Knowledge,
+  gc: (name: string) => TemplateResult,
+): TemplateResult {
   const badge = knowBadge(knowledge, c.n);
   const why = "– " + c.why + (c.m ? ", MV " + c.m : "");
   // prettier-ignore
-  return html`<div class="ix-pick"><span aria-hidden="true" class="ix-pick-plus">+</span><span>${cardNameLink(c.n)}${badge ? html` <span class="ix-badge" title=${badge.reason}>${badge.text}</span>` : nothing}${c.g ? gc() : nothing} <span class="ix-pick-why">${why}</span></span></div>`;
+  return html`<div class="ix-pick"><span aria-hidden="true" class="ix-pick-plus">+</span><span>${cardNameLink(c.n)}${badge ? html` <span class="ix-badge" title=${badge.reason}>${badge.text}</span>` : nothing}${c.g ? gc(c.n) : nothing} <span class="ix-pick-why">${why}</span></span></div>`;
 }
 
 function itemTemplate(
@@ -58,7 +82,7 @@ function itemTemplate(
   items: IxSuggestion[],
   inDeck: ReadonlySet<string>,
   knowledge: Knowledge,
-  gc: () => TemplateResult,
+  gc: (name: string) => TemplateResult,
 ): TemplateResult {
   const isCard = inDeck.has(
     String(it.title)
@@ -100,9 +124,9 @@ export function sheetTemplate(
   data: SuggestionResult,
   inDeck: ReadonlySet<string>,
   knowledge: Knowledge,
-  bracket: { key: string | undefined; held: number },
+  bracket: BracketHeld,
 ): TemplateResult {
-  const gc = () => gcNote(bracket);
+  const gc = (name: string) => gcNote(bracket, name);
   const body = data.items.length
     ? data.items.map((it, ix) => itemTemplate(it, ix, data.items, inDeck, knowledge, gc))
     : html`<div class="ix-empty">No clear additions found for this deck's main interactions.</div>`;

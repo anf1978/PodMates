@@ -62,7 +62,11 @@ with everything else; refitting is still deliberate, never quiet. Reference Spar
   lists; the tool-signal count carries the bands together with Spark. Re-checked Nov 28, 2026 after 057:
   136/168 precons Core, 35/36 tuned and all cEDH Tuned. Dec 4, 2026 after 076/077: 145/172 precons Core,
   35/36 tuned and all cEDH Tuned.
-- **cEDH-capable flag** (`brackets.ts`): not a Bracket 5 band. Fitted Oct 12, 2026 (18/20 cEDH, 10/36 tuned,
+- **Brackets** (`brackets.ts`): the official limits of the Dec 14, 2026 update (Game Changers 0/3/6, Permanent
+  Fast Mana 0/3 from `src/data/game-changers.ts`, no two-card combos below Bracket 4, one extra-turn card, mass
+  land denial only in Bracket 5); PodMates' readings of the open points are ADR 0010. Not calibrated, and not in
+  the golden snapshot. `EARLY_COMBO_BY_TURN` now only feeds the Spirit Band's calibrated "slower combo" signal.
+- **cEDH-capable flag** (`brackets.ts`): separate from Bracket 5, which is read from the cards (ADR 0010). Fitted Oct 12, 2026 (18/20 cEDH, 10/36 tuned,
   0/153 precons); Nov 28, 2026 after 057: 19/20 cEDH, 11/36 tuned, 0/168 precons. Dec 4, 2026 after 076/077:
   18/20 cEDH (Tayam's Spark 7.9), 11/36 tuned, 0/172 precons; the 8.0 Spark threshold was not refit.
 - **Opening hands** (`opening-hand/`, 057): Speed's early-spending term is centred on 8.5 mana spent on

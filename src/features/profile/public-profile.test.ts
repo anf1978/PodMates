@@ -157,7 +157,7 @@ describe("public profile collection analytics", () => {
     expect(computeProfileVibeTrait([analysis()])).toBeNull();
   });
 
-  it("groups only inferred brackets in their stable order, never inferring cEDH", () => {
+  it("groups the inferred brackets in their stable order, Bracket 5 included", () => {
     expect(
       computeProfileBracketDistribution([
         { bracket: { bracketKey: "4" } },
@@ -165,12 +165,14 @@ describe("public profile collection analytics", () => {
         { bracket: { bracketKey: "1-2" } },
         { bracket: { bracketKey: "3" } },
         { bracket: { bracketKey: "5" } },
+        { bracket: { bracketKey: "cEDH" } },
         {},
       ]),
     ).toEqual([
-      { key: "1-2", label: "1–2 (Exhibition / Core)", count: 1 },
-      { key: "3", label: "3 (Upgraded)", count: 2 },
-      { key: "4", label: "4 (Optimized)", count: 1 },
+      { key: "1-2", label: "1–2 (Exhibition / Battlecruiser)", count: 1 },
+      { key: "3", label: "3 (Clash)", count: 2 },
+      { key: "4", label: "4 (High-Power)", count: 1 },
+      { key: "5", label: "5 (Unlimited)", count: 1 },
     ]);
   });
 
