@@ -120,6 +120,14 @@ Snapshot Build** → **Run workflow** on `main`. It builds the new data (about 1
 it brings the data in, re-checks every sample and reference deck, and ships the change with its score moves
 explained.
 
+## Refreshing the committed card database
+
+The live site always uses the weekly card build, but the tests are pinned to a committed copy that only changes on
+request, for example after Wizards changes the Game Changers list. Actions → **Card Database Fallback Refresh** →
+**Run workflow** on `main` (a minute). It pushes the copy to the `wip/card-db-refresh` branch; nothing changes on the
+site yet. Then ask a session to "take the card database refresh": it re-pins the tests, refits what depends on
+them and ships the change with its score moves explained.
+
 ## Dependabot
 
 Dependabot opens at most one PR per week per ecosystem (npm, GitHub Actions), with minor and patch updates only. If

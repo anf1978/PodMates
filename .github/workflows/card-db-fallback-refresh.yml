@@ -1,0 +1,56 @@
+name: Card Database Fallback Refresh (run on demand)
+
+# Copies the card database that Rebuild Card Database last published on the data branch into the committed
+# fallback snapshot public/data/cards.json (with its manifest entry), byte for byte and checked against the
+# published manifest (pipelines/card-db/take-published-db.mjs). The result is pushed to the wip/card-db-refresh
+# branch, where a session picks it up: re-pins the golden fixtures (npm run golden:fixture), refits what depends
+# on them and ships it with a change doc. It never merges anything itself and calls no outside service.
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: card-db-fallback-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    permissions:
+      contents: write # push the wip/card-db-refresh branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      BRANCH: wip/card-db-refresh
+    steps:
+      - name: Get this repository (for the scripts)
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+
+      - name: Take the published card database
+        run: |
+          git fetch -q --depth=1 origin data
+          mkdir -p "$RUNNER_TEMP/published"
+          git show FETCH_HEAD:cards.json > "$RUNNER_TEMP/published/cards.json"
+          git show FETCH_HEAD:manifest.json > "$RUNNER_TEMP/published/manifest.json"
+          node pipelines/card-db/take-published-db.mjs "$RUNNER_TEMP/published" public/data | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "From the data branch at $(git rev-parse --short FETCH_HEAD)." | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Push it to its branch
+        run: |
+          if git diff --quiet -- public/data; then
+            echo "The committed fallback already matches the published card database." | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -q -C "$BRANCH"
+          git add public/data/cards.json public/data/manifest.json
+          git commit -q -m "[wip] data: committed card database refresh" -m "Built by $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          # The branch belongs to this workflow; each run replaces it.
+          git push -q --force origin "HEAD:refs/heads/$BRANCH"
+          echo "Pushed $(git rev-parse --short HEAD) to $BRANCH." | tee -a "$GITHUB_STEP_SUMMARY"

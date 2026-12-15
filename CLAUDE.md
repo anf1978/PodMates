@@ -45,7 +45,9 @@ and on PRs, and writes a readable summary on the run's Summary page (`scripts/ci
 (`scripts/resolve-deploy-commit.mjs`). **Precon Import** (weekly, after the card rebuild) proposes new precons for
 Try a Deck as a `wip/precon-import` pull request that a human merges. **Update Snapshots** (manual) rewrites golden and Playwright snapshots on a
 branch without a terminal. **Spellbook Snapshot Build** (manual) rebuilds the Commander Spellbook data and pushes it to
-`wip/spellbook-refresh` for a session to take in with re-pinned fixtures (`pipelines/README.md`). Details: `docs/deploy.md`.
+`wip/spellbook-refresh` for a session to take in with re-pinned fixtures (`pipelines/README.md`). **Card Database
+Fallback Refresh** (manual) copies the published card database into the committed `public/data/cards.json` on
+`wip/card-db-refresh`, taken in the same way. Details: `docs/deploy.md`.
 
 ## Map
 
