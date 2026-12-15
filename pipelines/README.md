@@ -18,6 +18,13 @@ Workflow definitions stay in `.github/workflows/`; paths below are relative to t
   Publication uses `lib/publish-datasets.mjs`: `data` on main, otherwise `data-<source-branch>`,
   retaining validated sibling datasets and manifest dates.
 - Traffic: identified requests, 120 ms between Scryfall search pages; bounded transient retries.
+- Committed fallback: `public/data/cards.json` is the card database the golden fixtures are pinned to
+  (`db-codec.test.ts` checks the two together); it is not refreshed weekly. The manual
+  `card-db-fallback-refresh.yml` runs `take-published-db.mjs <published-dir> <public-data-dir>`, which copies the
+  `data` branch's `cards.json` byte for byte with its manifest entry (it must match the published SHA-256 and size
+  and decode to a full database with Game Changers, or nothing is written), and pushes it to the
+  `wip/card-db-refresh` branch (never merged as it is). A session takes the two files, re-pins the fixtures
+  (`npm run golden:fixture`), refits the default impact cards and reference set, and ships them with a change doc.
 - The manual `scryfall-tags.yml` research export runs `scryfall-tags.mjs`, preserving
   all 19 tags and full printed names in `scryfall-tags.json`. It is not replaced by
   the two-tag, normalized front-face export used by the app.

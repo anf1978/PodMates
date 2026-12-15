@@ -109,6 +109,16 @@ manifest entry and the reports to its own `wip/spellbook-refresh` branch. It ope
 CI: the golden fixtures and reference set must be re-pinned with it, so a session takes the data file into its own
 branch and ships it with a change doc. Permissions: `contents: write`; no secrets.
 
+### Committed card database refresh (manual)
+
+`.github/workflows/card-db-fallback-refresh.yml` runs only on demand. It copies the `cards.json` that **Rebuild Card
+Database** last published on the `data` branch into the committed fallback `public/data/cards.json` with
+`pipelines/card-db/take-published-db.mjs` (checked against the published manifest), and force-pushes it with its
+manifest entry to its own `wip/card-db-refresh` branch. It calls no outside service, opens no pull request and
+dispatches no CI: the golden fixtures, default impact cards and reference set are pinned to that file, so a session
+takes it into its own branch and ships them together with a change doc (`114`). Permissions: `contents: write`; no
+secrets.
+
 ### Weekly data refreshes
 
 The card and commander win-rate rebuilds publish JSON files to the force-updated `data` branch using
