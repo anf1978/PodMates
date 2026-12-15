@@ -1,0 +1,93 @@
+export timestamp 2026-12-15T12:11:56.470538+00:00, version 7.6.7
+combos in export 133804; statuses {"OK":133433,"E":371}
+dropped: not commander-legal 4034; fill-in pieces PodMates cannot check 1585; not 2-6 named cards 13
+KEPT 127801 (5425 with fill-in pieces, 152 distinct); unique cards 7486; unique features 1098
+json bytes 6276809; gzipped 919054; base64 1225406
+by size {"1":2,"2":5100,"3":54439,"4":58430,"5":9805,"6":25}
+by bracketTag {"P":4448,"E":99279,"S":12701,"O":4111,"R":6994,"C":268}
+popularity percentiles: p50 1 p75 14 p90 176 p99 5174 max 382332; combos with popularity > 0: 72000
+  tag P: n 4448, median popularity 1, p90 191
+  tag E: n 99279, median popularity 1, p90 104
+  tag S: n 12701, median popularity 15, p90 1191
+  tag O: n 4111, median popularity 1, p90 187
+  tag R: n 6994, median popularity 3, p90 380
+  tag C: n 268, median popularity 6, p90 4476
+manaValueNeeded distribution {"0":73462,"1":13808,"2":12750,"3":7132,"4":5430,"5":3622,"6":4446,"7":2240,"8":2113,"9":1045,"10":718,"11":317,"12":248,"13":117,"14":59,"15":45,"16":26,"17":41,"18":10,"19":1,"20":171}
+--- produced features (name: combos), top 70 ---
+84178	Infinite creature ETB
+73910	Infinite creature LTB
+59844	Infinite death triggers
+57520	Infinite creature sacrifice triggers
+28930	Infinite storm count
+17682	Infinite artifact ETB
+16709	Infinite +1/+1 counters on a creature
+15895	Infinite artifact LTB
+15104	Infinite creature tokens
+15059	Infinite lifegain triggers
+14808	Infinite colored mana
+13175	Infinite draw triggers
+12693	Infinite landfall triggers
+12390	Infinite artifact sacrifice triggers
+11579	Infinite colorless mana
+10559	Infinite card draw
+10219	Infinite lifegain
+9795	Infinite magecraft triggers
+9372	Near-infinite creature ETB
+8691	Infinite damage
+7563	Near-infinite creature LTB
+7231	Infinite artifact tokens
+6986	Lock
+6666	Near-infinite death triggers
+6291	Near-infinite creature sacrifice triggers
+5920	Infinite mana creatures you control can produce
+5616	Infinite self-mill
+5481	Near-infinite storm count
+5430	Infinite turns
+5072	Infinite creature tokens with haste
+5009	Infinite untap of creatures you control
+4622	Infinite lifeloss
+4320	Infinite +1/+1 counters on creatures you control
+4267	Infinite mana lands you control can produce
+4003	Infinite tapped creature tokens
+3918	Infinite self-discard triggers
+3852	Infinitely large creature until end of turn
+3844	Infinite combat phases
+3773	Infinite scry 1
+3318	Infinite red mana
+2986	Near-infinite lifegain triggers
+2952	Infinite green mana
+2893	Near-infinite artifact ETB
+2683	Infinite Treasure tokens
+2658	Near-infinite artifact LTB
+2622	Infinite mill
+2504	Infinite combat damage
+2367	Infinite blinking
+1946	Infinite untap of lands you control
+1938	Infinite surveil
+1919	Near-infinite lifegain
+1824	Near-infinite lifeloss
+1703	Infinite Blood tokens
+1646	Near-infinite creature tokens
+1582	Infinite looting
+1431	Near-infinite +1/+1 counters on a creature
+1425	Near-infinite damage
+1398	Near-infinite landfall triggers
+1263	Infinite charge counters on a permanent
+1200	Infinite black mana
+1092	Near-infinite magecraft triggers
+1091	Target opponent loses the game
+1045	Infinite rummaging
+1017	Win the game
+1016	Infinite untap of creatures
+995	Infinite tapped Forest tokens
+994	Infinite blinking of nonland permanents
+975	Put all lands from your library and graveyard onto the battlefield
+933	Infinite proliferate
+931	Near-infinite colored mana
+--- first combo, field shapes ---
+keys: id, status, uses, requires, produces, of, includes, identity, manaNeeded, manaValueNeeded, easyPrerequisites, notablePrerequisites, description, notes, popularity, salt, saltVoteCount, spoiler, bracketTag, legalities, prices, variantCount
+requires: []
+produces: [{"feature":{"id":69,"name":"Infinite mana artifacts you control can produce","uncountable":true,"status":"S"},"quantity":1},{"feature":{"id":115,"name":"Infinite +1/+1 counters on creatures you control","uncountable":true,"status":"S"},"quantity":1},{"feature":{"id":2408,"name":"Infinite artifact ETB","uncountable":true,"status":"H"},"quantity":1},{"feature":{"id":2409,"name":"Infinite artifact LTB","uncountable":true,"status":"H"},"quantity":1},{"feature":{"id":4,"name":"Infinite creature ETB"
+of: [{"id":30554}]
+includes: [{"id":26672},{"id":26345},{"id":30554}]
+use0: {"card":{"id":4986,"name":"Teshar, Ancestor's Apostle","oracleId":"d4193f50-33b5-4201-ba03-eb135eced7ff","spoiler":false,"faces":1,"typeLine":"Legendary Creature — Bird Cleric","imageUriFrontPng":"URL","imageUriFrontLarge":"URL","imageUriFrontNormal":"URL","imageUriFrontSmall":"URL","imageUriFrontArtCrop":"URL","layoutRotationFront":null,"imageUriBackPng":null,"imageUriBackLarge":null,"imageUriBackNormal":null,"imageUriBackSmall":null,"imageUriBackArtCrop":null},"zoneLocations":["B"],"battlefieldCardState":"","exileCardState":"","libraryCardState":"","graveyardCardState":"","mustBeCommander":false,"quantity":1,"usedFace":null}
