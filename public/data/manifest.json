@@ -1,11 +1,11 @@
 {
   "files": {
     "cards.json": {
-      "version": "bb701be33322",
-      "generatedAt": "2026-11-10T14:22:23.360Z",
-      "sha256": "bb701be33322c11efc919253204092f1d5ba78b2cbc380b3ec8d4a7b455539a2",
-      "bytes": 2939143,
-      "source": "Committed extraction snapshot"
+      "version": "ae6eec8ccbf3",
+      "generatedAt": "2026-12-14T23:45:44.509Z",
+      "sha256": "ae6eec8ccbf3f5cfcafd09e786940fede62c87fc84d6f0cbae5b85985ce239f6",
+      "bytes": 2578479,
+      "source": "Scryfall Oracle Cards"
     },
     "IMPACT_CANDS.json": {
       "version": "0a737a8b6d77",
