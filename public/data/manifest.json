@@ -1,11 +1,11 @@
 {
   "files": {
     "cards.json": {
-      "version": "bb701be33322",
-      "generatedAt": "2026-11-10T14:22:23.360Z",
-      "sha256": "bb701be33322c11efc919253204092f1d5ba78b2cbc380b3ec8d4a7b455539a2",
-      "bytes": 2939143,
-      "source": "Committed extraction snapshot"
+      "version": "ae6eec8ccbf3",
+      "generatedAt": "2026-12-14T23:45:44.509Z",
+      "sha256": "ae6eec8ccbf3f5cfcafd09e786940fede62c87fc84d6f0cbae5b85985ce239f6",
+      "bytes": 2578479,
+      "source": "Scryfall Oracle Cards"
     },
     "IMPACT_CANDS.json": {
       "version": "0a737a8b6d77",
@@ -36,10 +36,10 @@
       "source": "pipelines/reference-corpus/benchmark-baselines.mjs"
     },
     "REFERENCE_SCORES.json": {
-      "version": "1829c68d5e1e",
-      "generatedAt": "2026-12-15T12:44:22.708Z",
-      "sha256": "1829c68d5e1e14e84f9454fb4f0f8f6896d12bf780372428fa58aa8a1c7ee49f",
-      "bytes": 4668,
+      "version": "0dd17d9b581f",
+      "generatedAt": "2026-12-15T13:34:31.560Z",
+      "sha256": "0dd17d9b581f14272fa95ed6400a9bf45090a8ed4b31f7f58f0dfe8043280146",
+      "bytes": 4665,
       "source": "pipelines/reference-corpus/benchmark-baselines.mjs"
     },
     "REFERENCE_TIERS.json": {

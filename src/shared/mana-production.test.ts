@@ -1,6 +1,7 @@
 // Fixed vectors taken from the card-database build before its copy of this logic was merged with the engine's.
-// The digest covers the 7621 originally pinned card faces (the precon importer only appends cards after them):
-// a change here changes `pm`/`rt` in the next published card database.
+// The digest covers the first 7621 pinned card faces (the precon importer only appends cards after them):
+// a change here changes `pm`/`rt` in the next published card database. Re-pinned with the fixtures in 115 (a full
+// re-pin reorders the cards); every card in both the old and new fixtures with unchanged text gave the same result.
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
@@ -37,7 +38,7 @@ describe("mana production", () => {
     const digest = createHash("sha256")
       .update(JSON.stringify(CARDS.slice(0, 7621).map(produce)))
       .digest("hex");
-    expect(digest).toBe("9faa7c16adaf1386c56afec2dace2533440076881b2adf13ac3368942182a98f");
+    expect(digest).toBe("3e0dfb8f92e8025430c0a063bd8abd193afe2bd6c112699721beb8406494f0d4");
   });
   it("prefers sustained mana over a one-shot ability", () => {
     expect(

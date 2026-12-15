@@ -68,7 +68,8 @@ with everything else; refitting is still deliberate, never quiet. Reference Spar
   the golden snapshot. `EARLY_COMBO_BY_TURN` now only feeds the Spirit Band's calibrated "slower combo" signal.
 - **cEDH-capable flag** (`brackets.ts`): separate from Bracket 5, which is read from the cards (ADR 0010). Fitted Oct 12, 2026 (18/20 cEDH, 10/36 tuned,
   0/153 precons); Nov 28, 2026 after 057: 19/20 cEDH, 11/36 tuned, 0/168 precons. Dec 4, 2026 after 076/077:
-  18/20 cEDH (Tayam's Spark 7.9), 11/36 tuned, 0/172 precons; the 8.0 Spark threshold was not refit.
+  18/20 cEDH (Tayam's Spark 7.9), 11/36 tuned, 0/172 precons; the 8.0 Spark threshold was not refit. Dec 15, 2026 after 115 (59-card
+  Game Changers list): 18/20 cEDH, 12/30 tuned (Muldrotha in, Phelddagrif out; count unchanged); not refit.
 - **Opening hands** (`opening-hand/`, 057): Speed's early-spending term is centred on 8.5 mana spent on
   turns 1-4 (`SPEED_SPENT_BASELINE`, precon median 8.4) and Consistency's reliability term on 0.70
   working-start minus flood (`CONSISTENCY_RELIABILITY_BASELINE`, precon median 0.71). 1,000 games per deck
@@ -123,7 +124,7 @@ reasoning and effect counts are there). Changing any of them is an `/engine-chan
   (`SETUP_NEEDS`, `src/data/setup-needs.ts`); a checked need nothing meets halves the line (099).
 - **Default impact cards** add 0.25 Power each, capped at 2.0 (`IMPACT_PTS_PER_CARD`, `IMPACT_PTS_CAP`). The list
   is fitted by `pipelines/reference-corpus/impact-cards.mjs` from the stored reference decks and pinned by its
-  test (058). A default impact card that is also a Game Changer in the deck earns only the Game Changer credit
+  test (058; refit Dec 15, 2026 in 115 to 24 cards). A default impact card that is also a Game Changer in the deck earns only the Game Changer credit
   (111; a pod's own list counts as chosen). No soft
   cap or Game Changer taper: "some decks are just built to break their bracket; we can see that from the scores"
   (Rev. 3.3).

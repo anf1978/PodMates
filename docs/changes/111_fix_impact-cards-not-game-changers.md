@@ -58,3 +58,5 @@ list and the reference scores) needs the owner's go-ahead; see How it works.
 ## Related
 
 `058` (Impact cards refit), `108` (Game Changer table), `109` (bracket rules).
+
+Later changes: 115

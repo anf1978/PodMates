@@ -5,16 +5,14 @@
 // (>= 7 of 20 cEDH lists, at most 2 of 30 tuned lists, at most 1 precon; lands
 // only when they are fast mana), ordered by cEDH play. Its test fails when this
 // table and the rule disagree. First fitted Oct 12, 2026 on the October lists;
-// re-fitted Nov 28, 2026 (058). Refitting moves Power: an /engine-change. Pods
+// re-fitted Nov 28, 2026 (058) and Dec 15, 2026 (115: Gemstone Caverns, Mox Opal,
+// Mox Amber and Tainted Pact became Game Changers). Refitting moves Power: an /engine-change. Pods
 // can propose their own list; that only ever feeds the separate "Pod view" Power
 // figure, never the standard radar, Spark or bands.
 export const DEFAULT_IMPACT_CARDS: readonly string[] = [
-  "Gemstone Caverns",
-  "Mox Opal",
   "Pact of Negation",
   "Flusterstorm",
   "Mental Misstep",
-  "Mox Amber",
   "Ragavan, Nimble Pilferer",
   "Simian Spirit Guide",
   "Mindbreak Trap",
@@ -35,6 +33,5 @@ export const DEFAULT_IMPACT_CARDS: readonly string[] = [
   "Flare of Duplication",
   "Mockingbird",
   "Red Elemental Blast",
-  "Tainted Pact",
   "Tataru Taru",
 ];

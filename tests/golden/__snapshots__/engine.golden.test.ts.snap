@@ -293821,12 +293821,12 @@ exports[`embedded sample decks > grandarbiter 1`] = `
     ],
     "gameChangers": [
       "Grand Arbiter Augustin IV",
-      "Consecrated Sphinx",
       "Drannith Magistrate",
       "Rhystic Study",
       "Cyclonic Rift",
       "Enlightened Tutor",
       "Fierce Guardianship",
+      "Mana Drain",
       "Mystical Tutor",
       "Teferi's Protection",
       "Narset, Parter of Veils",
@@ -295098,6 +295098,7 @@ exports[`embedded sample decks > kess 1`] = `
       "Rhystic Study",
       "Underworld Breach",
       "Cyclonic Rift",
+      "Mana Drain",
       "Mystical Tutor",
       "Vampiric Tutor",
       "Demonic Tutor",
@@ -296134,7 +296135,7 @@ exports[`embedded sample decks > kess 1`] = `
   "axes": {
     "consistency": 7.2,
     "disruption": 10,
-    "powerLevel": 8.3,
+    "powerLevel": 8.7,
     "speed": 9.8,
     "versatility": 6.7
   },
@@ -305460,6 +305461,8 @@ exports[`embedded sample decks > showcase-kenrith-combo-reference 1`] = `
     ],
     "gameChangers": [
       "Thassa's Oracle",
+      "Demonic Consultation",
+      "Tainted Pact",
       "Demonic Tutor",
       "Vampiric Tutor",
       "Imperial Seal",
@@ -305474,7 +305477,9 @@ exports[`embedded sample decks > showcase-kenrith-combo-reference 1`] = `
       "Mox Diamond",
       "Grim Monolith",
       "Force of Will",
-      "Fierce Guardianship"
+      "Fierce Guardianship",
+      "Mana Drain",
+      "Gemstone Caverns"
     ],
     "infectCount": 0,
     "infiniteLoopTwoCard": [
@@ -307106,16 +307111,18 @@ exports[`embedded sample decks > showcase-kinnan-siege-2026 1`] = `
       "Swan Song"
     ],
     "gameChangers": [
-      "Consecrated Sphinx",
       "Fierce Guardianship",
       "Force of Will",
       "Chrome Mox",
       "Grim Monolith",
       "Mana Vault",
+      "Mox Amber",
       "Mox Diamond",
+      "Mox Opal",
       "The One Ring",
       "Rhystic Study",
-      "Ancient Tomb"
+      "Ancient Tomb",
+      "Gemstone Caverns"
     ],
     "infectCount": 0,
     "landBuffingWeighted": 0,

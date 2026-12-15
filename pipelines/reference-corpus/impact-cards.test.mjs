@@ -19,7 +19,10 @@ describe("default impact cards", () => {
       expect(x.precons, x.name).toBeLessThanOrEqual(1);
     }
     const names = fitted.map((x) => x.name);
-    expect(names).toContain("Gemstone Caverns");
+    // A fast-mana land counts; a dual land does not; a Game Changer never does (Gemstone Caverns since
+    // Dec 14, 2026, 115).
+    expect(names).toContain("City of Traitors");
     expect(names).not.toContain("Volcanic Island");
+    expect(names).not.toContain("Gemstone Caverns");
   });
 });
