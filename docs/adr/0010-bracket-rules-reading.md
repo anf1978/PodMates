@@ -1,7 +1,8 @@
 # ADR 0010: How PodMates reads the December 2026 Commander Brackets from a decklist
 
-**Status:** Proposed (2026-12-15; Claude applied the suggested answers when the owner said to start, pending the
-owner's agreement)
+**Status:** Point 1 accepted (2026-12-15: the owner agreed that "two card combos that do nothing by themselves
+are still two card combos"); points 2–4 proposed (Claude applied the suggested answers when the owner said to
+start, pending the owner's agreement)
 
 ## Context
 
@@ -34,6 +35,5 @@ A few points still need a reading before code can apply them:
 ## Consequences
 
 On the 180 sample decks (pinned fixtures), 14 precons move from Bracket 3 to 4 (one winning two-card combo, six
-loops that win nothing, seven lines that need a payoff) and 7 decks from 4 to 5. If the owner prefers loops that
-win nothing to stay out of the rule, `detectBracketCore` (`src/engine/brackets.ts`) and its mirror
-`comboBracketLine` (`combo-text.ts`) change together, and this ADR is updated. Change doc `109`.
+loops that win nothing, seven lines that need a payoff) and 7 decks from 4 to 5. The owner confirmed point 1, so these
+moves stand. Change docs `109` and `113`.
