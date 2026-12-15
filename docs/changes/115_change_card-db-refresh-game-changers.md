@@ -35,8 +35,8 @@ small: one sample deck and ten tuned or cEDH reference lists move in Power Level
 - `public/data/REFERENCE_SCORES.json` (+ manifest): rebuilt with
   `node pipelines/reference-corpus/benchmark-baselines.mjs --update-public-data --from-fixtures`.
 - `src/shared/mana-production.test.ts`: digest re-pinned (see Testing). `src/engine/axes/power-level.test.ts` uses
-  Pact of Negation (still a default) instead of Mox Opal. `tests/e2e/impact.spec.ts` adds Pact of Negation
-  instead of Gemstone Caverns to show an Impact card in the deck.
+  Pact of Negation (still a default) instead of Mox Opal. `tests/e2e/impact.spec.ts` adds City of Traitors
+  instead of Gemstone Caverns to show an Impact card in the deck (colourless, so the Naya Uril list stays legal).
 - `src/engine/CLAUDE.md`: calibration notes updated. The `111` rule (a default Impact card that is a Game Changer
   scores only as a Game Changer) stays as a safeguard; after this refit no default is a Game Changer.
 - No Firestore changes.
