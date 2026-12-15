@@ -96,16 +96,16 @@ with everything else; refitting is still deliberate, never quiet. Reference Spar
 Owner decisions recorded in the [Product Bible](../../docs/history/product-bible-2026-11-10.md) (historical; the
 reasoning and effect counts are there). Changing any of them is an `/engine-change` and needs the owner's say.
 
-- **Bracket timing** (Rev. 3.1, `brackets.ts`): a true two-card combo forces Bracket 4 only if it can be online by
-  turn five (`EARLY_COMBO_BY_TURN = 5`) and wins by itself; otherwise it fits Bracket 3. Extra turns: 3+ cards means
-  at least Bracket 3, 5+ means Bracket 4 (`EXTRA_TURN_B3_AT`, `EXTRA_TURN_B4_AT`, this app's judgment, not Wizards').
-- **House rule** (Passes 37–38): any two-card infinite combo, curated or Spellbook, puts a deck at Bracket 3 or
-  higher. Two-card infinite value loops (`agg.infiniteLoopTwoCard`) set only that Bracket 3 floor: they are never
-  scored, listed or used for Bracket 4. Combos of 3+ pieces set no floor. When the deck also holds an enter or death
-  damage/drain payoff, `combo-payoffs.ts` adds a scored three-card "loop + payoff" win line (085), at most one per loop;
-  an infinite-mana line plus a repeatable mana-only damage/drain ability gets a win line from `combo-mana-sinks.ts` (090);
-  a mana-only "target player draws" (Kenrith: opponents deck out) or Walking Ballista-style counters count as sinks (094).
-- **Bracket 5 is never assigned.** "Could function at a cEDH level" (`cedhCapable`) is a separate note (Rev. 3.5).
+- **Brackets** (Dec 14, 2026 update, `109`, ADR 0010, superseding Rev. 3.1, 3.5 and the Passes 37–38 house rule):
+  any bracket-relevant two-card combo, including one that needs a payoff, and any two-card infinite loop
+  (`agg.infiniteLoopTwoCard`) puts a deck at Bracket 4 or higher, however slow. Two or more extra-turn cards mean
+  Bracket 4. Bracket 5 is assigned from the cards (mass land denial, more than six Game Changers, more than three
+  Permanent Fast Mana); "Could function at a cEDH level" (`cedhCapable`) stays a separate note. Combos of 3+ pieces
+  set no bracket. Loops are still never scored or listed as win lines; when the deck also holds an enter or death
+  damage/drain payoff, `combo-payoffs.ts` adds a scored three-card "loop + payoff" win line (085), at most one per
+  loop; an infinite-mana line plus a repeatable mana-only damage/drain ability gets a win line from
+  `combo-mana-sinks.ts` (090); a mana-only "target player draws" (Kenrith: opponents deck out) or Walking
+  Ballista-style counters count as sinks (094).
 - **Banned cards are left out of scoring** but still listed; the commander is not treated as a drawable library card
   (Rev. 3.2).
 - **Spellbook combos count in the standard scores** under the "win or warp" rule, at most the 6 strongest lines per
@@ -123,7 +123,8 @@ reasoning and effect counts are there). Changing any of them is an `/engine-chan
   (`SETUP_NEEDS`, `src/data/setup-needs.ts`); a checked need nothing meets halves the line (099).
 - **Default impact cards** add 0.25 Power each, capped at 2.0 (`IMPACT_PTS_PER_CARD`, `IMPACT_PTS_CAP`). The list
   is fitted by `pipelines/reference-corpus/impact-cards.mjs` from the stored reference decks and pinned by its
-  test (058). No soft
+  test (058). A default impact card that is also a Game Changer in the deck earns only the Game Changer credit
+  (111; a pod's own list counts as chosen). No soft
   cap or Game Changer taper: "some decks are just built to break their bracket; we can see that from the scores"
   (Rev. 3.3).
 - **Archetype offsets and staples baselines describe precons**, not the tuned and cEDH tiers, so tier mix does not

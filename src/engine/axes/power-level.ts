@@ -68,10 +68,14 @@ export function scorePowerLevel(agg: DeckAnalysis, impactList?: readonly string[
   // Baselined at 0.35 so an ordinary deck's normal share of "whenever"/
   // "{T}:" cards doesn't earn credit -- only genuine density above that.
   const enginePts = Math.min(Math.max((agg.engineRatio || 0) - 0.35, 0) * 6.0, 1.5);
-  const impactPts = Math.min(
-    impactCardsInDeck(agg, impactList).length * IMPACT_PTS_PER_CARD,
-    IMPACT_PTS_CAP,
+  // Default impact cards are by definition not Game Changers. When Wizards moves one onto the Game Changers
+  // list (Dec 2026: Gemstone Caverns, Mox Opal, Mox Amber, Tainted Pact) before the defaults are refit, it
+  // earns its Game Changer credit only, never both (111). A pod's own list is counted as the pod chose it.
+  const gameChangers = new Set(agg.gameChangers.map((n) => n.toLowerCase()));
+  const impactHits = impactCardsInDeck(agg, impactList).filter(
+    (n) => impactList || !gameChangers.has(n.toLowerCase()),
   );
+  const impactPts = Math.min(impactHits.length * IMPACT_PTS_PER_CARD, IMPACT_PTS_CAP);
   const raw =
     1.0 +
     gcPts +
