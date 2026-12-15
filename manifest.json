@@ -1,0 +1,25 @@
+{
+  "files": {
+    "cards.json": {
+      "version": "ae6eec8ccbf3",
+      "generatedAt": "2026-12-14T23:45:44.509Z",
+      "sha256": "ae6eec8ccbf3f5cfcafd09e786940fede62c87fc84d6f0cbae5b85985ce239f6",
+      "bytes": 2578479,
+      "source": "Scryfall Oracle Cards"
+    },
+    "tags.json": {
+      "version": "06ab328639b4",
+      "generatedAt": "2026-12-14T23:45:44.512Z",
+      "sha256": "06ab328639b44863a3064f8b22b0e5ff2a5168839f266ad9b27b2a81f42920fd",
+      "bytes": 4821,
+      "source": "Scryfall function tags"
+    },
+    "winrates.json": {
+      "version": "2cbd6e4d2754",
+      "generatedAt": "2026-12-15T03:59:54.009Z",
+      "sha256": "2cbd6e4d275454df4c15c84fdefaae56a552b12682bdb02406dd20209b5bd9f1",
+      "bytes": 89474,
+      "source": "Playgroup.gg commander win-rates"
+    }
+  }
+}
