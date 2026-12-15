@@ -12645,8 +12645,8 @@ exports[`embedded sample decks > cmd2013-powerhungry 1`] = `
           {
             "cmdr": false,
             "held": [
-              "Primal Vigor",
-              "Goblin Bombardment"
+              "Goblin Bombardment",
+              "Primal Vigor"
             ],
             "inf": true,
             "len": 3,
@@ -16203,8 +16203,8 @@ exports[`embedded sample decks > cmd2014-builtfromscratch 1`] = `
           {
             "cmdr": false,
             "held": [
-              "Pentavus",
-              "Dreamstone Hedron"
+              "Dreamstone Hedron",
+              "Pentavus"
             ],
             "inf": true,
             "len": 3,
@@ -18585,7 +18585,7 @@ exports[`embedded sample decks > cmd2014-guidedbynature 1`] = `
         "mv": 3
       },
       {
-        "best": 87,
+        "best": 87.5,
         "count": 2,
         "lines": [
           {
@@ -18596,7 +18596,7 @@ exports[`embedded sample decks > cmd2014-guidedbynature 1`] = `
             "inf": true,
             "len": 2,
             "outcome": "Infinite mana creatures you control can produce",
-            "rank": 87,
+            "rank": 87.5,
             "source": "spellbook",
             "win": false
           },
@@ -36024,8 +36024,8 @@ exports[`embedded sample decks > cmd2017-arcanewizardry 1`] = `
           {
             "cmdr": false,
             "held": [
-              "Archaeomancer",
-              "Clone Legion"
+              "Clone Legion",
+              "Archaeomancer"
             ],
             "inf": true,
             "len": 3,
@@ -36037,8 +36037,8 @@ exports[`embedded sample decks > cmd2017-arcanewizardry 1`] = `
           {
             "cmdr": false,
             "held": [
-              "Izzet Chronarch",
-              "Clone Legion"
+              "Clone Legion",
+              "Izzet Chronarch"
             ],
             "inf": true,
             "len": 3,
@@ -61692,8 +61692,8 @@ exports[`embedded sample decks > cmd2020-reapthetides 1`] = `
           {
             "cmdr": true,
             "held": [
-              "Aesi, Tyrant of Gyre Strait",
-              "Trench Behemoth"
+              "Trench Behemoth",
+              "Aesi, Tyrant of Gyre Strait"
             ],
             "inf": true,
             "len": 3,
@@ -69593,7 +69593,7 @@ exports[`embedded sample decks > cmd2021-auraofcourage 1`] = `
         "mv": 8
       },
       {
-        "best": 85,
+        "best": 85.5,
         "count": 2,
         "lines": [
           {
@@ -69604,7 +69604,7 @@ exports[`embedded sample decks > cmd2021-auraofcourage 1`] = `
             "inf": true,
             "len": 2,
             "outcome": "Infinitely large creature until end of turn",
-            "rank": 85,
+            "rank": 85.5,
             "source": "spellbook",
             "win": false
           },
@@ -72029,30 +72029,6 @@ exports[`embedded sample decks > cmd2021-draconicrage 1`] = `
     "freeInteractionCards": [],
     "gameChangers": [],
     "infectCount": 0,
-    "infiniteLoopTwoCard": [
-      {
-        "cards": [
-          "Vrondiss, Rage of Ancients",
-          "Scourge of Valkas"
-        ],
-        "name": "Vrondiss, Rage of Ancients + Scourge of Valkas (infinite death triggers)",
-        "pieceCosts": [
-          5,
-          5
-        ]
-      },
-      {
-        "cards": [
-          "Warstorm Surge",
-          "Vrondiss, Rage of Ancients"
-        ],
-        "name": "Warstorm Surge + Vrondiss, Rage of Ancients (infinite death triggers)",
-        "pieceCosts": [
-          6,
-          5
-        ]
-      }
-    ],
     "landBuffingWeighted": 0,
     "landCount": 39,
     "landEngine": 2,
@@ -82668,8 +82644,8 @@ exports[`embedded sample decks > cmd2021-quantumquandrix 1`] = `
           {
             "cmdr": true,
             "held": [
-              "Adrix and Nev, Twincasters",
-              "Rite of Replication"
+              "Rite of Replication",
+              "Adrix and Nev, Twincasters"
             ],
             "inf": true,
             "len": 3,
@@ -86285,8 +86261,8 @@ exports[`embedded sample decks > cmd2021-undeadunleashed 1`] = `
           {
             "cmdr": false,
             "held": [
-              "Rooftop Storm",
-              "Fleshbag Marauder"
+              "Fleshbag Marauder",
+              "Rooftop Storm"
             ],
             "inf": true,
             "len": 3,
@@ -94723,14 +94699,14 @@ exports[`embedded sample decks > cmd2022-bedeckedbrokers 1`] = `
             ],
             "inf": true,
             "len": 2,
-            "outcome": "Infinite blue mana",
+            "outcome": "Infinitely large creatures you control until end of turn",
             "rank": 87,
             "source": "spellbook",
             "win": false
           }
         ],
-        "missing": "Machine God's Effigy",
-        "mv": 4
+        "missing": "Tyvar, the Pummeler",
+        "mv": 3
       },
       {
         "best": 87,
@@ -94743,14 +94719,14 @@ exports[`embedded sample decks > cmd2022-bedeckedbrokers 1`] = `
             ],
             "inf": true,
             "len": 2,
-            "outcome": "Infinite green mana",
+            "outcome": "Infinite blue mana",
             "rank": 87,
             "source": "spellbook",
             "win": false
           }
         ],
-        "missing": "Swift Reconfiguration",
-        "mv": 1
+        "missing": "Machine God's Effigy",
+        "mv": 4
       },
       {
         "best": 86.5,
@@ -106037,8 +106013,8 @@ exports[`embedded sample decks > cmd2022-gravedanger 1`] = `
           {
             "cmdr": false,
             "held": [
-              "Liliana, Untouched by Death",
-              "Fleshbag Marauder"
+              "Fleshbag Marauder",
+              "Liliana, Untouched by Death"
             ],
             "inf": true,
             "len": 3,
@@ -113635,8 +113611,8 @@ exports[`embedded sample decks > cmd2022-mishrasburnishedbanner 1`] = `
           {
             "cmdr": true,
             "held": [
-              "Mishra, Eminent One",
-              "Thran Dynamo"
+              "Thran Dynamo",
+              "Mishra, Eminent One"
             ],
             "inf": true,
             "len": 3,
@@ -113648,8 +113624,8 @@ exports[`embedded sample decks > cmd2022-mishrasburnishedbanner 1`] = `
           {
             "cmdr": true,
             "held": [
-              "Mishra, Eminent One",
-              "Dreamstone Hedron"
+              "Dreamstone Hedron",
+              "Mishra, Eminent One"
             ],
             "inf": true,
             "len": 3,
@@ -113661,8 +113637,8 @@ exports[`embedded sample decks > cmd2022-mishrasburnishedbanner 1`] = `
           {
             "cmdr": false,
             "held": [
-              "Workshop Elders",
-              "Dreamstone Hedron"
+              "Dreamstone Hedron",
+              "Workshop Elders"
             ],
             "inf": true,
             "len": 3,
@@ -131109,7 +131085,7 @@ exports[`embedded sample decks > cmd2023-ahoymateys 1`] = `
       },
       {
         "best": 186.5,
-        "count": 1,
+        "count": 2,
         "lines": [
           {
             "cmdr": false,
@@ -131118,14 +131094,26 @@ exports[`embedded sample decks > cmd2023-ahoymateys 1`] = `
             ],
             "inf": true,
             "len": 2,
-            "outcome": "Infinite combat damage",
+            "outcome": "Infinite damage",
             "rank": 186.5,
             "source": "spellbook",
             "win": true
+          },
+          {
+            "cmdr": false,
+            "held": [
+              "Timestream Navigator"
+            ],
+            "inf": true,
+            "len": 2,
+            "outcome": "Infinite turns",
+            "rank": 85,
+            "source": "spellbook",
+            "win": false
           }
         ],
-        "missing": "Delina, Wild Mage",
-        "mv": 4
+        "missing": "Kiki-Jiki, Mirror Breaker",
+        "mv": 5
       },
       {
         "best": 106.5,
@@ -141056,11 +141044,11 @@ exports[`embedded sample decks > cmd2023-divineconvocation 1`] = `
             "win": false
           }
         ],
-        "missing": "The Jolly Balloon Man",
-        "mv": 3
+        "missing": "Kiki-Jiki, Mirror Breaker",
+        "mv": 5
       },
       {
-        "best": 87,
+        "best": 86.5,
         "count": 1,
         "lines": [
           {
@@ -141071,13 +141059,13 @@ exports[`embedded sample decks > cmd2023-divineconvocation 1`] = `
             "inf": true,
             "len": 2,
             "outcome": "Infinite mana creatures you control can produce",
-            "rank": 87,
+            "rank": 86.5,
             "source": "spellbook",
             "win": false
           }
         ],
-        "missing": "Kiki-Jiki, Mirror Breaker",
-        "mv": 5
+        "missing": "Gilraen, Dúnedain Protector",
+        "mv": 3
       }
     ],
     "commanderAlignment": 0.03278688524590164,
@@ -156047,7 +156035,7 @@ exports[`embedded sample decks > cmd2023-paradoxpower 1`] = `
     "colorlessNonlandCount": 8,
     "comboNear": [
       {
-        "best": 99,
+        "best": 99.5,
         "count": 1,
         "lines": [
           {
@@ -156058,7 +156046,7 @@ exports[`embedded sample decks > cmd2023-paradoxpower 1`] = `
             "inf": true,
             "len": 2,
             "outcome": "Infinite mana creatures you control with counters on them can produce",
-            "rank": 99,
+            "rank": 99.5,
             "source": "spellbook",
             "win": false
           }
@@ -160092,7 +160080,7 @@ exports[`embedded sample decks > cmd2023-ridersofrohan 1`] = `
         "mv": 5
       },
       {
-        "best": 87,
+        "best": 85.5,
         "count": 1,
         "lines": [
           {
@@ -160103,13 +160091,13 @@ exports[`embedded sample decks > cmd2023-ridersofrohan 1`] = `
             "inf": true,
             "len": 2,
             "outcome": "Infinite mana creatures you control can produce",
-            "rank": 87,
+            "rank": 85.5,
             "source": "spellbook",
             "win": false
           }
         ],
-        "missing": "The Jolly Balloon Man",
-        "mv": 3
+        "missing": "Orthion, Hero of Lavabrink",
+        "mv": 4
       }
     ],
     "commanderAlignment": 0.1935483870967742,
@@ -210497,6 +210485,26 @@ exports[`embedded sample decks > cmd2024-scrappysurvivors 1`] = `
           {
             "cmdr": false,
             "held": [
+              "Puresteel Paladin"
+            ],
+            "inf": true,
+            "len": 2,
+            "outcome": "Infinitely large creature until end of turn",
+            "rank": 85.5,
+            "source": "spellbook",
+            "win": false
+          }
+        ],
+        "missing": "Crackdown Construct",
+        "mv": 4
+      },
+      {
+        "best": 85.5,
+        "count": 1,
+        "lines": [
+          {
+            "cmdr": false,
+            "held": [
               "Bighorner Rancher"
             ],
             "inf": true,
@@ -210529,26 +210537,6 @@ exports[`embedded sample decks > cmd2024-scrappysurvivors 1`] = `
         ],
         "missing": "Aggravated Assault",
         "mv": 3
-      },
-      {
-        "best": 85,
-        "count": 1,
-        "lines": [
-          {
-            "cmdr": false,
-            "held": [
-              "Puresteel Paladin"
-            ],
-            "inf": true,
-            "len": 2,
-            "outcome": "Infinitely large creature until end of turn",
-            "rank": 85,
-            "source": "spellbook",
-            "win": false
-          }
-        ],
-        "missing": "Crackdown Construct",
-        "mv": 4
       }
     ],
     "commanderAlignment": 0.4032258064516129,
@@ -212326,8 +212314,8 @@ exports[`embedded sample decks > cmd2024-squirreledaway 1`] = `
           {
             "cmdr": false,
             "held": [
-              "Academy Manufactor",
-              "Chatterfang, Squirrel General"
+              "Chatterfang, Squirrel General",
+              "Academy Manufactor"
             ],
             "inf": true,
             "len": 3,
@@ -212339,8 +212327,8 @@ exports[`embedded sample decks > cmd2024-squirreledaway 1`] = `
           {
             "cmdr": false,
             "held": [
-              "Zulaport Cutthroat",
-              "Chatterfang, Squirrel General"
+              "Chatterfang, Squirrel General",
+              "Zulaport Cutthroat"
             ],
             "inf": true,
             "len": 3,
@@ -222595,7 +222583,7 @@ exports[`embedded sample decks > cmd2025-eternalmight 1`] = `
     "colorlessNonlandCount": 7,
     "comboNear": [
       {
-        "best": 195,
+        "best": 195.5,
         "count": 2,
         "lines": [
           {
@@ -222607,7 +222595,7 @@ exports[`embedded sample decks > cmd2025-eternalmight 1`] = `
             "inf": true,
             "len": 3,
             "outcome": "Infinite lifeloss",
-            "rank": 195,
+            "rank": 195.5,
             "source": "spellbook",
             "win": true
           },
@@ -222635,8 +222623,8 @@ exports[`embedded sample decks > cmd2025-eternalmight 1`] = `
           {
             "cmdr": false,
             "held": [
-              "Rot Hulk",
-              "Fleshbag Marauder"
+              "Fleshbag Marauder",
+              "Rot Hulk"
             ],
             "inf": true,
             "len": 3,
@@ -224867,8 +224855,8 @@ exports[`embedded sample decks > cmd2025-everyonesinvited 1`] = `
           {
             "cmdr": false,
             "held": [
-              "Atla Palani, Nest Tender",
-              "Arcane Adaptation"
+              "Arcane Adaptation",
+              "Atla Palani, Nest Tender"
             ],
             "inf": true,
             "len": 3,
@@ -224901,8 +224889,8 @@ exports[`embedded sample decks > cmd2025-everyonesinvited 1`] = `
           {
             "cmdr": false,
             "held": [
-              "Atla Palani, Nest Tender",
-              "Arcane Adaptation"
+              "Arcane Adaptation",
+              "Atla Palani, Nest Tender"
             ],
             "inf": true,
             "len": 3,
@@ -224967,26 +224955,6 @@ exports[`embedded sample decks > cmd2025-everyonesinvited 1`] = `
         ],
         "missing": "Mayael's Aria",
         "mv": 3
-      },
-      {
-        "best": 183,
-        "count": 1,
-        "lines": [
-          {
-            "cmdr": false,
-            "held": [
-              "Moritte of the Frost"
-            ],
-            "inf": true,
-            "len": 2,
-            "outcome": "Infinite damage",
-            "rank": 183,
-            "source": "spellbook",
-            "win": true
-          }
-        ],
-        "missing": "Rakdos Joins Up",
-        "mv": 5
       },
       {
         "best": 97.5,
@@ -225075,6 +225043,53 @@ exports[`embedded sample decks > cmd2025-everyonesinvited 1`] = `
           }
         ],
         "missing": "Seeker of Skybreak",
+        "mv": 2
+      },
+      {
+        "best": 91,
+        "count": 3,
+        "lines": [
+          {
+            "cmdr": false,
+            "held": [
+              "Maskwood Nexus",
+              "Magda, Brazen Outlaw"
+            ],
+            "inf": true,
+            "len": 3,
+            "outcome": "Infinite colored mana",
+            "rank": 91,
+            "source": "spellbook",
+            "win": false
+          },
+          {
+            "cmdr": false,
+            "held": [
+              "Arcane Adaptation",
+              "Magda, Brazen Outlaw"
+            ],
+            "inf": true,
+            "len": 3,
+            "outcome": "Infinite colored mana",
+            "rank": 91,
+            "source": "spellbook",
+            "win": false
+          },
+          {
+            "cmdr": false,
+            "held": [
+              "Rukarumel, Biologist",
+              "Magda, Brazen Outlaw"
+            ],
+            "inf": true,
+            "len": 3,
+            "outcome": "Infinite colored mana",
+            "rank": 91,
+            "source": "spellbook",
+            "win": false
+          }
+        ],
+        "missing": "Aphetto Alchemist",
         "mv": 2
       }
     ],
@@ -228481,7 +228496,7 @@ exports[`embedded sample decks > cmd2025-limitbreak 1`] = `
             "inf": true,
             "len": 2,
             "outcome": "Infinitely large creature until end of turn",
-            "rank": 85,
+            "rank": 85.5,
             "source": "spellbook",
             "win": false
           }
@@ -229718,6 +229733,27 @@ exports[`embedded sample decks > cmd2025-livingenergy 1`] = `
         "mv": 4
       },
       {
+        "best": 109.5,
+        "count": 1,
+        "lines": [
+          {
+            "cmdr": true,
+            "held": [
+              "Saheeli, Radiant Creator",
+              "Academy Ruins"
+            ],
+            "inf": true,
+            "len": 3,
+            "outcome": "Infinite turns",
+            "rank": 109.5,
+            "source": "spellbook",
+            "win": false
+          }
+        ],
+        "missing": "Gonti's Aether Heart",
+        "mv": 6
+      },
+      {
         "best": 109,
         "count": 1,
         "lines": [
@@ -229736,27 +229772,6 @@ exports[`embedded sample decks > cmd2025-livingenergy 1`] = `
           }
         ],
         "missing": "Brudiclad, Telchor Engineer",
-        "mv": 6
-      },
-      {
-        "best": 109,
-        "count": 1,
-        "lines": [
-          {
-            "cmdr": true,
-            "held": [
-              "Saheeli, Radiant Creator",
-              "Academy Ruins"
-            ],
-            "inf": true,
-            "len": 3,
-            "outcome": "Infinite turns",
-            "rank": 109,
-            "source": "spellbook",
-            "win": false
-          }
-        ],
-        "missing": "Gonti's Aether Heart",
         "mv": 6
       }
     ],
@@ -249994,7 +250009,7 @@ exports[`embedded sample decks > cmd2026-blightcurse 1`] = `
             "cmdr": false,
             "held": [
               "Grave Venerations",
-              "Hapatra, Vizier of Poisons"
+              "Flourishing Defenses"
             ],
             "inf": true,
             "len": 3,
@@ -250007,12 +250022,12 @@ exports[`embedded sample decks > cmd2026-blightcurse 1`] = `
             "cmdr": false,
             "held": [
               "Grave Venerations",
-              "Flourishing Defenses"
+              "Hapatra, Vizier of Poisons"
             ],
             "inf": true,
             "len": 3,
             "outcome": "Near-infinite lifeloss",
-            "rank": 194,
+            "rank": 194.5,
             "source": "spellbook",
             "win": true
           }
@@ -250111,17 +250126,17 @@ exports[`embedded sample decks > cmd2026-blightcurse 1`] = `
             ],
             "inf": true,
             "len": 2,
-            "outcome": "Near-infinite damage to one opponent",
+            "outcome": "Near-infinite damage",
             "rank": 186,
             "source": "spellbook",
             "win": true
           }
         ],
-        "missing": "Brash Taunter",
-        "mv": 5
+        "missing": "Pain for All",
+        "mv": 3
       },
       {
-        "best": 185.5,
+        "best": 186,
         "count": 1,
         "lines": [
           {
@@ -250131,14 +250146,14 @@ exports[`embedded sample decks > cmd2026-blightcurse 1`] = `
             ],
             "inf": true,
             "len": 2,
-            "outcome": "Near-infinite damage",
-            "rank": 185.5,
+            "outcome": "Near-infinite damage to one opponent",
+            "rank": 186,
             "source": "spellbook",
             "win": true
           }
         ],
-        "missing": "Pain for All",
-        "mv": 3
+        "missing": "Brash Taunter",
+        "mv": 5
       }
     ],
     "commanderAlignment": 0.6129032258064516,
@@ -258126,6 +258141,28 @@ exports[`embedded sample decks > cmd2026-danceoftheelements 1`] = `
         "mv": 3
       },
       {
+        "best": 177,
+        "count": 1,
+        "lines": [
+          {
+            "cmdr": false,
+            "held": [
+              "Maelstrom Wanderer",
+              "Jegantha, the Wellspring",
+              "Horde of Notions"
+            ],
+            "inf": true,
+            "len": 4,
+            "outcome": "Infinite damage",
+            "rank": 177,
+            "source": "spellbook",
+            "win": true
+          }
+        ],
+        "missing": "Evereth, Viceroy of Plunder",
+        "mv": 3
+      },
+      {
         "best": 176.5,
         "count": 1,
         "lines": [
@@ -258146,28 +258183,6 @@ exports[`embedded sample decks > cmd2026-danceoftheelements 1`] = `
         ],
         "missing": "Vish Kal, Blood Arbiter",
         "mv": 7
-      },
-      {
-        "best": 176.5,
-        "count": 1,
-        "lines": [
-          {
-            "cmdr": false,
-            "held": [
-              "Maelstrom Wanderer",
-              "Jegantha, the Wellspring",
-              "Horde of Notions"
-            ],
-            "inf": true,
-            "len": 4,
-            "outcome": "Infinite damage",
-            "rank": 176.5,
-            "source": "spellbook",
-            "win": true
-          }
-        ],
-        "missing": "Evereth, Viceroy of Plunder",
-        "mv": 3
       },
       {
         "best": 108.5,
@@ -277034,7 +277049,7 @@ exports[`embedded sample decks > cmd2026-quandrixunlimited 1`] = `
     "colorlessNonlandCount": 7,
     "comboNear": [
       {
-        "best": 186,
+        "best": 186.5,
         "count": 1,
         "lines": [
           {
@@ -277045,7 +277060,7 @@ exports[`embedded sample decks > cmd2026-quandrixunlimited 1`] = `
             "inf": true,
             "len": 2,
             "outcome": "Win the game",
-            "rank": 186,
+            "rank": 186.5,
             "source": "spellbook",
             "win": true
           }
@@ -277104,13 +277119,13 @@ exports[`embedded sample decks > cmd2026-quandrixunlimited 1`] = `
             ],
             "inf": true,
             "len": 2,
-            "outcome": "Infinite colored mana",
+            "outcome": "Infinite mana creatures you control can produce",
             "rank": 86.5,
             "source": "spellbook",
             "win": false
           }
         ],
-        "missing": "Pemmin's Aura",
+        "missing": "Umbral Mantle",
         "mv": 3
       },
       {
@@ -277130,7 +277145,7 @@ exports[`embedded sample decks > cmd2026-quandrixunlimited 1`] = `
             "win": false
           }
         ],
-        "missing": "Freed from the Real",
+        "missing": "Pemmin's Aura",
         "mv": 3
       },
       {
@@ -291274,7 +291289,7 @@ exports[`embedded sample decks > cmd2026-wretchedranks 1`] = `
             "inf": true,
             "len": 3,
             "outcome": "Infinite lifeloss",
-            "rank": 195,
+            "rank": 195.5,
             "source": "spellbook",
             "win": true
           }
@@ -296658,7 +296673,7 @@ exports[`embedded sample decks > korvold 1`] = `
             "inf": true,
             "len": 3,
             "outcome": "Infinite lifeloss",
-            "rank": 195.5,
+            "rank": 196,
             "source": "spellbook",
             "win": true
           },
@@ -296933,16 +296948,16 @@ exports[`embedded sample decks > korvold 1`] = `
       {
         "bracketRelevant": true,
         "cards": [
-          "Academy Manufactor",
           "Chatterfang, Squirrel General",
+          "Academy Manufactor",
           "Warren Soultrader"
         ],
         "comboClass": "win",
         "commanderPiece": false,
         "infinite": true,
         "matchedNames": [
-          "Academy Manufactor",
           "Chatterfang, Squirrel General",
+          "Academy Manufactor",
           "Warren Soultrader"
         ],
         "outcome": "Destroy all creatures opponents control",
@@ -296961,22 +296976,22 @@ exports[`embedded sample decks > korvold 1`] = `
       {
         "bracketRelevant": true,
         "cards": [
-          "Blood Artist / Zulaport Cutthroat",
           "Chatterfang, Squirrel General",
+          "Blood Artist / Zulaport Cutthroat",
           "Warren Soultrader"
         ],
         "comboClass": "win",
         "commanderPiece": false,
         "infinite": true,
         "matchedNames": [
-          "Blood Artist",
           "Chatterfang, Squirrel General",
+          "Blood Artist",
           "Warren Soultrader"
         ],
         "outcome": "Infinite lifeloss",
         "pieceCosts": [
-          2,
           3,
+          2,
           3
         ],
         "pieceCount": 3,
@@ -297077,8 +297092,8 @@ exports[`embedded sample decks > korvold 1`] = `
     "detectedCombos": [
       "Pitiless Plunderer + Ashnod's Altar + Reassembling Skeleton (infinite colorless mana and death triggers)",
       "Bootleggers' Stash / Old Gnawbone + Revel in Riches (Win the game at the beginning of your next upkeep)",
-      "Academy Manufactor + Chatterfang, Squirrel General + Warren Soultrader (Destroy all creatures opponents control)",
-      "Blood Artist / Zulaport Cutthroat + Chatterfang, Squirrel General + Warren Soultrader (Infinite lifeloss)",
+      "Chatterfang, Squirrel General + Academy Manufactor + Warren Soultrader (Destroy all creatures opponents control)",
+      "Chatterfang, Squirrel General + Blood Artist / Zulaport Cutthroat + Warren Soultrader (Infinite lifeloss)",
       "Reassembling Skeleton + Zulaport Cutthroat + Pitiless Plunderer + Warren Soultrader (Infinite lifeloss)",
       "Chatterfang, Squirrel General + Pitiless Plunderer (Infinite colored mana)",
       "Pitiless Plunderer + Ashnod's Altar + Reassembling Skeleton + Blood Artist / Zulaport Cutthroat (infinite life loss as each creature dies)"
@@ -300506,8 +300521,8 @@ exports[`embedded sample decks > lumra 1`] = `
           {
             "cmdr": true,
             "held": [
-              "Lumra, Bellow of the Woods",
               "Zuran Orb",
+              "Lumra, Bellow of the Woods",
               "Horizon Explorer"
             ],
             "inf": true,
@@ -300520,8 +300535,8 @@ exports[`embedded sample decks > lumra 1`] = `
           {
             "cmdr": true,
             "held": [
-              "Lumra, Bellow of the Woods",
               "Zuran Orb",
+              "Lumra, Bellow of the Woods",
               "Spelunking"
             ],
             "inf": true,
@@ -300534,8 +300549,8 @@ exports[`embedded sample decks > lumra 1`] = `
           {
             "cmdr": true,
             "held": [
-              "Lumra, Bellow of the Woods",
               "Sylvan Safekeeper",
+              "Lumra, Bellow of the Woods",
               "Spelunking"
             ],
             "inf": true,
@@ -300556,9 +300571,9 @@ exports[`embedded sample decks > lumra 1`] = `
           {
             "cmdr": true,
             "held": [
+              "Zuran Orb",
               "Springheart Nantuko",
-              "Lumra, Bellow of the Woods",
-              "Zuran Orb"
+              "Lumra, Bellow of the Woods"
             ],
             "inf": true,
             "len": 4,
@@ -300592,8 +300607,8 @@ exports[`embedded sample decks > lumra 1`] = `
           {
             "cmdr": false,
             "held": [
-              "Gaea's Cradle",
-              "Ashaya, Soul of the Wild"
+              "Ashaya, Soul of the Wild",
+              "Gaea's Cradle"
             ],
             "inf": true,
             "len": 3,
@@ -300647,8 +300662,8 @@ exports[`embedded sample decks > lumra 1`] = `
           {
             "cmdr": false,
             "held": [
-              "Ramunap Excavator",
-              "Azusa, Lost but Seeking"
+              "Azusa, Lost but Seeking",
+              "Ramunap Excavator"
             ],
             "inf": false,
             "len": 3,
@@ -300875,25 +300890,25 @@ exports[`embedded sample decks > lumra 1`] = `
       {
         "bracketRelevant": true,
         "cards": [
+          "Zuran Orb",
           "Tireless Provisioner / Lotus Cobra / Nissa, Resurgent Animist",
           "Springheart Nantuko",
-          "Zuran Orb",
           "Lumra, Bellow of the Woods"
         ],
         "comboClass": "warp",
         "commanderPiece": true,
         "infinite": true,
         "matchedNames": [
+          "Zuran Orb",
           "Tireless Provisioner",
           "Springheart Nantuko",
-          "Zuran Orb",
           "Lumra, Bellow of the Woods"
         ],
         "outcome": "Infinite mana lands you control can produce",
         "pieceCosts": [
+          0,
           3,
           2,
-          0,
           6
         ],
         "pieceCount": 4,
@@ -300907,7 +300922,7 @@ exports[`embedded sample decks > lumra 1`] = `
     ],
     "detectedCombos": [
       "Food Chain + Command Beacon + Titania, Protector of Argoth (Infinite colored mana that can only be spent to cast creature spells)",
-      "Tireless Provisioner / Lotus Cobra / Nissa, Resurgent Animist + Springheart Nantuko + Zuran Orb + Lumra, Bellow of the Woods (Infinite mana lands you control can produce)"
+      "Zuran Orb + Tireless Provisioner / Lotus Cobra / Nissa, Resurgent Animist + Springheart Nantuko + Lumra, Bellow of the Woods (Infinite mana lands you control can produce)"
     ],
     "detectedLocks": [],
     "detectedSynergies": [],
@@ -302918,7 +302933,7 @@ exports[`embedded sample decks > purphoros 1`] = `
             "inf": true,
             "len": 3,
             "outcome": "Infinite damage",
-            "rank": 192,
+            "rank": 192.5,
             "source": "spellbook",
             "win": true
           }
