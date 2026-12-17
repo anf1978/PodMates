@@ -15,6 +15,6 @@ its change doc in the commit. Add items only when the owner asks.
 The first visit still downloads far more than the plan §10 target of <1,500,000 gzip bytes; `npm run budget`
 prints the gap. Code is about 515 KB after `102`–`104`, and `106` makes `cards.json` about 13% smaller, but the card
 database and the eager Spellbook are still most of it. `docs/deploy.md` (Bundle budget and the plan target gap)
-says meeting §10 needs an agreed card/Spellbook loading redesign. Write a short proposal in `docs/proposals/` with
-options (for example lazy or split card data, or loading the Spellbook only when combos are shown) and agree one
-with the owner before building it.
+says meeting §10 needs an agreed card/Spellbook loading redesign. The proposal is
+[docs/proposals/first-load-size.md](proposals/first-load-size.md) (2026-12-17; recommends loading card text and the
+Spellbook after first paint). The owner picks an option; record it as an ADR before building it.
