@@ -6,10 +6,9 @@ its change doc in the commit. Add items only when the owner asks.
 
 ## 1. Tidy stale branches and pull requests
 
-- `wip/setup-needs` (2026-12-07) looks superseded by `099` (Spellbook setup needs, already on `main`). Check that
-  nothing on it is missing from `main`, then ask the owner to delete the branch.
-- Dependabot PR #78 (npm group, opened 2026-12-09): see whether CI passes on it, and tell the owner whether it can
-  be merged or needs a change.
+- `wip/setup-needs` (2026-12-07): checked 2026-12-17. Both its commits are on `main` (`098`, and `099` re-did the
+  `[wip]` setup-needs commit with every file it adds), so nothing is lost. The owner deletes the branch (GitHub →
+  Branches); then remove this item. (PR #78 was closed when #80 replaced and merged it.)
 
 ## 2. Plan the first-load size (plan §10)
 

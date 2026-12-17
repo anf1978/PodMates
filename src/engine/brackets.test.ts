@@ -111,9 +111,20 @@ describe("detectBracketCore (Dec 14, 2026 rules)", () => {
     );
   });
 
-  it("allows one extra-turn card below Bracket 4, not two", () => {
-    expect(key({ extraTurn: 1 })).toBe("1-2");
-    expect(key({ extraTurn: 2 })).toBe("4");
+  it("allows one extra-turn card below Bracket 4, not two (extra-turns.test.ts has the chain rules)", () => {
+    const chain = (cards: string[]) => ({
+      extraTurnChain: {
+        ...{ forOthers: [], selfLoss: [], chance: [], multi: [], repeatable: [] },
+        cards,
+        recurrable: [],
+        spells: [],
+        escapes: [],
+        recursion: [],
+        copies: [],
+      },
+    });
+    expect(key(chain(["Time Warp"]))).toBe("1-2");
+    expect(key(chain(["Time Warp", "Temporal Manipulation"]))).toBe("4");
   });
 
   it("keeps the cEDH-capable note separate from the bracket", () => {

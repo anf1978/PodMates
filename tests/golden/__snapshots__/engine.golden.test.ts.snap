@@ -50926,10 +50926,33 @@ exports[`embedded sample decks > cmd2019-mysticintellect 1`] = `
     "extraLand": 0,
     "extraTurn": 1,
     "extraTurnChain": {
+      "cards": [
+        "Ral Zarek"
+      ],
+      "chance": [],
+      "copies": [
+        {
+          "maxMv": null,
+          "name": "Sevinne, the Chronoclasm"
+        },
+        {
+          "maxMv": null,
+          "name": "Increasing Vengeance"
+        }
+      ],
       "escapes": [],
-      "recursion": [],
+      "forOthers": [],
+      "multi": [
+        "Ral Zarek"
+      ],
+      "recurrable": [],
+      "recursion": [
+        "Backdraft Hellkite",
+        "Mystic Retrieval"
+      ],
       "repeatable": [],
-      "selfLoss": []
+      "selfLoss": [],
+      "spells": []
     },
     "extraTurnWeighted": 1,
     "fastMana": 1,
@@ -55423,10 +55446,36 @@ exports[`embedded sample decks > cmd2020-arcanemaelstrom 1`] = `
     "extraLand": 0,
     "extraTurn": 1,
     "extraTurnChain": {
+      "cards": [],
+      "chance": [],
+      "copies": [
+        {
+          "maxMv": null,
+          "name": "Kalamax, the Stormsire"
+        },
+        {
+          "maxMv": null,
+          "name": "Dualcaster Mage"
+        },
+        {
+          "maxMv": null,
+          "name": "Twinning Staff"
+        },
+        {
+          "maxMv": null,
+          "name": "Swarm Intelligence"
+        }
+      ],
       "escapes": [],
+      "forOthers": [
+        "Eon Frolicker"
+      ],
+      "multi": [],
+      "recurrable": [],
       "recursion": [],
       "repeatable": [],
-      "selfLoss": []
+      "selfLoss": [],
+      "spells": []
     },
     "extraTurnWeighted": 1,
     "fastMana": 1,
@@ -65235,10 +65284,26 @@ exports[`embedded sample decks > cmd2020-sneakattack 1`] = `
     "extraLand": 0,
     "extraTurn": 1,
     "extraTurnChain": {
+      "cards": [
+        "Notorious Throng"
+      ],
+      "chance": [],
+      "copies": [],
       "escapes": [],
+      "forOthers": [],
+      "multi": [],
+      "recurrable": [
+        "Notorious Throng"
+      ],
       "recursion": [],
       "repeatable": [],
-      "selfLoss": []
+      "selfLoss": [],
+      "spells": [
+        {
+          "mv": 4,
+          "name": "Notorious Throng"
+        }
+      ]
     },
     "extraTurnWeighted": 1,
     "fastMana": 1,
@@ -131341,10 +131406,19 @@ exports[`embedded sample decks > cmd2023-ahoymateys 1`] = `
     "extraLand": 0,
     "extraTurn": 1,
     "extraTurnChain": {
+      "cards": [
+        "Timestream Navigator"
+      ],
+      "chance": [],
+      "copies": [],
       "escapes": [],
+      "forOthers": [],
+      "multi": [],
+      "recurrable": [],
       "recursion": [],
       "repeatable": [],
-      "selfLoss": []
+      "selfLoss": [],
+      "spells": []
     },
     "extraTurnWeighted": 1,
     "fastMana": 1,
@@ -132881,12 +132955,26 @@ exports[`embedded sample decks > cmd2023-blastfromthepast 1`] = `
     "extraLand": 1,
     "extraTurn": 1,
     "extraTurnChain": {
+      "cards": [
+        "Twice Upon a Time // Unlikely Meeting"
+      ],
+      "chance": [],
+      "copies": [],
       "escapes": [
         "Adric, Mathematical Genius"
       ],
+      "forOthers": [],
+      "multi": [],
+      "recurrable": [],
       "recursion": [],
       "repeatable": [],
-      "selfLoss": []
+      "selfLoss": [],
+      "spells": [
+        {
+          "mv": 6,
+          "name": "Twice Upon a Time // Unlikely Meeting"
+        }
+      ]
     },
     "extraTurnWeighted": 0.76,
     "fastMana": 1,
@@ -142638,12 +142726,29 @@ exports[`embedded sample decks > cmd2023-eldrazi-unbound 1`] = `
     "extraLand": 0,
     "extraTurn": 1,
     "extraTurnChain": {
-      "escapes": [],
-      "recursion": [
-        "Mirrorpool"
+      "cards": [
+        "Rise of the Eldrazi"
       ],
+      "chance": [],
+      "copies": [
+        {
+          "maxMv": null,
+          "name": "Mirrorpool"
+        }
+      ],
+      "escapes": [],
+      "forOthers": [],
+      "multi": [],
+      "recurrable": [],
+      "recursion": [],
       "repeatable": [],
-      "selfLoss": []
+      "selfLoss": [],
+      "spells": [
+        {
+          "mv": 12,
+          "name": "Rise of the Eldrazi"
+        }
+      ]
     },
     "extraTurnWeighted": 0.5,
     "fastMana": 2,
@@ -143766,10 +143871,30 @@ exports[`embedded sample decks > cmd2023-elvencouncil 1`] = `
     "extraLand": 0,
     "extraTurn": 1,
     "extraTurnChain": {
+      "cards": [
+        "Plea for Power"
+      ],
+      "chance": [
+        "Plea for Power"
+      ],
+      "copies": [],
       "escapes": [],
-      "recursion": [],
+      "forOthers": [],
+      "multi": [],
+      "recurrable": [
+        "Plea for Power"
+      ],
+      "recursion": [
+        "Seeds of Renewal"
+      ],
       "repeatable": [],
-      "selfLoss": []
+      "selfLoss": [],
+      "spells": [
+        {
+          "mv": 4,
+          "name": "Plea for Power"
+        }
+      ]
     },
     "extraTurnWeighted": 1,
     "fastMana": 1,
@@ -156345,10 +156470,26 @@ exports[`embedded sample decks > cmd2023-paradoxpower 1`] = `
     "extraLand": 0,
     "extraTurn": 1,
     "extraTurnChain": {
+      "cards": [
+        "Twice Upon a Time // Unlikely Meeting"
+      ],
+      "chance": [],
+      "copies": [],
       "escapes": [],
-      "recursion": [],
+      "forOthers": [],
+      "multi": [],
+      "recurrable": [],
+      "recursion": [
+        "The Fugitive Doctor"
+      ],
       "repeatable": [],
-      "selfLoss": []
+      "selfLoss": [],
+      "spells": [
+        {
+          "mv": 6,
+          "name": "Twice Upon a Time // Unlikely Meeting"
+        }
+      ]
     },
     "extraTurnWeighted": 0.76,
     "fastMana": 1,
@@ -162806,12 +162947,21 @@ exports[`embedded sample decks > cmd2023-timeywimey 1`] = `
     "extraLand": 0,
     "extraTurn": 1,
     "extraTurnChain": {
+      "cards": [
+        "Regenerations Restored"
+      ],
+      "chance": [],
+      "copies": [],
       "escapes": [
         "Everybody Lives!"
       ],
+      "forOthers": [],
+      "multi": [],
+      "recurrable": [],
       "recursion": [],
       "repeatable": [],
-      "selfLoss": []
+      "selfLoss": [],
+      "spells": []
     },
     "extraTurnWeighted": 1,
     "fastMana": 1,
@@ -171198,10 +171348,19 @@ exports[`embedded sample decks > cmd2024-creativeenergy 1`] = `
     "extraLand": 0,
     "extraTurn": 1,
     "extraTurnChain": {
+      "cards": [
+        "Gonti's Aether Heart"
+      ],
+      "chance": [],
+      "copies": [],
       "escapes": [],
+      "forOthers": [],
+      "multi": [],
+      "recurrable": [],
       "recursion": [],
       "repeatable": [],
-      "selfLoss": []
+      "selfLoss": [],
+      "spells": []
     },
     "extraTurnWeighted": 0.76,
     "fastMana": 1,
@@ -202688,10 +202847,19 @@ exports[`embedded sample decks > cmd2024-peaceoffering 1`] = `
     "extraLand": 2,
     "extraTurn": 1,
     "extraTurnChain": {
+      "cards": [],
+      "chance": [],
+      "copies": [],
       "escapes": [],
+      "forOthers": [
+        "Perch Protection"
+      ],
+      "multi": [],
+      "recurrable": [],
       "recursion": [],
       "repeatable": [],
-      "selfLoss": []
+      "selfLoss": [],
+      "spells": []
     },
     "extraTurnWeighted": 0.76,
     "fastMana": 1,
@@ -307153,10 +307321,26 @@ exports[`embedded sample decks > showcase-kinnan-siege-2026 1`] = `
     "extraLand": 0,
     "extraTurn": 1,
     "extraTurnChain": {
+      "cards": [],
+      "chance": [],
+      "copies": [
+        {
+          "maxMv": null,
+          "name": "Twincast"
+        }
+      ],
       "escapes": [],
-      "recursion": [],
+      "forOthers": [
+        "Emrakul, the Promised End"
+      ],
+      "multi": [],
+      "recurrable": [],
+      "recursion": [
+        "Colossal Skyturtle"
+      ],
       "repeatable": [],
-      "selfLoss": []
+      "selfLoss": [],
+      "spells": []
     },
     "extraTurnWeighted": 0.5,
     "fastMana": 12,

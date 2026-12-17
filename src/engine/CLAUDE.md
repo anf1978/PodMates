@@ -99,9 +99,11 @@ reasoning and effect counts are there). Changing any of them is an `/engine-chan
 
 - **Brackets** (Dec 14, 2026 update, `109`, ADR 0010, superseding Rev. 3.1, 3.5 and the Passes 37–38 house rule):
   any bracket-relevant two-card combo, including one that needs a payoff, and any two-card infinite loop
-  (`agg.infiniteLoopTwoCard`) puts a deck at Bracket 4 or higher, however slow. Two or more extra-turn cards that
-  can chain mean Bracket 4, and so does one repeatable source or an infinite-turns combo (`extra-turns.ts`, 116):
-  Final Fortune-style cards count only with an escape (end the turn, counter the trigger, can't lose). Bracket 5 is assigned from the cards (mass land denial, more than six Game Changers, more than three
+  (`agg.infiniteLoopTwoCard`) puts a deck at Bracket 4 or higher, however slow. Any way to chain extra turns
+  means Bracket 4 (`extra-turns.ts`, 116, 117): two extra-turn cards that can follow one another, a multi-turn or
+  repeatable source, an extra-turn spell plus recursion (if it stays in the graveyard) or a copy effect, or an
+  infinite-turns combo. Final Fortune-style cards count only with an escape (end the turn, counter the trigger,
+  can't lose); extra turns for an opponent never count; this reading is the bracket's only, not `PATTERNS`. Bracket 5 is assigned from the cards (mass land denial, more than six Game Changers, more than three
   Permanent Fast Mana); "Could function at a cEDH level" (`cedhCapable`) stays a separate note. Combos of 3+ pieces
   set no bracket, except an infinite-turns loop. Loops are still never scored or listed as win lines; when the deck also holds an enter or death
   damage/drain payoff, `combo-payoffs.ts` adds a scored three-card "loop + payoff" win line (085), at most one per
