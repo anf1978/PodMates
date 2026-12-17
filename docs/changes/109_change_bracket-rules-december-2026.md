@@ -102,3 +102,5 @@ commit to restore the old rules and names.
 
 `108` (Game Changer categories), `062` and `064` (mass land denial), `085` and `098` (two-card loops and the old
 Bracket 3 house rule), ADR 0010.
+
+Later changes: 116

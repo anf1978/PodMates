@@ -165,6 +165,20 @@ export const CURATED_RAMP_UNTAPPERS: ReadonlySet<string> = new Set([
   "Aphetto Alchemist",
 ]);
 
+// Permanents that take extra turns again and again on their own (116): one of these is already "more than one
+// extra turn" for the brackets. Hand-picked from every card whose extra turn is not a one-shot (a sacrifice,
+// exile or ultimate); Medomai the Ageless is left out ("can't attack during extra turns"), and Time Vault needs an
+// untapper, which is a combo the Spellbook lists.
+export const REPEATABLE_EXTRA_TURN_SOURCES: ReadonlySet<string> = new Set([
+  "Time Sieve",
+  "Magistrate's Scepter",
+  "Magosi, the Waterveil",
+  "Lighthouse Chronologist",
+  "Sage of Hours",
+  "Wanderwine Prophets",
+  "Ichormoon Gauntlet",
+]);
+
 export const CURATED_STAX: ReadonlySet<string> = new Set([
   // Genuinely persistent/recurring restrictions only -- one-shot, single-
   // turn effects (a one-time edict sorcery, an instant that locks something

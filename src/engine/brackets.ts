@@ -5,6 +5,7 @@ import { PERMANENT_FAST_MANA } from "../data/game-changers.ts";
 import { scorePowerLevel } from "./axes/power-level.ts";
 import { computeManaCurve } from "./axes/shared.ts";
 import { detectSpiritBand } from "./spark.ts";
+import { readExtraTurnVerdict } from "./extra-turns.ts";
 
 // ---- Official bracket limits (Commander Brackets update, Dec 14, 2026) ----
 // Brackets 1-2 (Exhibition, Battlecruiser): no Game Changers, no two-card combos, at most one extra-turn card,
@@ -124,7 +125,6 @@ export function detectBracketCore(agg: DeckAnalysis, commandSpark: number): Brac
   const gcCount = gameChangers.length;
   const fastMana = fastManaGameChangers(gameChangers);
   const mld = agg.mld || 0;
-  const extraTurns = agg.extraTurn || 0;
   // Every two-card combo counts (Bracket 4 at least), however fast: the Dec 2026 update removed Bracket 3's
   // "not before turn six" allowance. Two-card infinite loops that win nothing by themselves count too: Wizards
   // bars every two-card combo below Bracket 4, and PodMates reads a loop as one (ADR 0010). Combos of three or
@@ -156,12 +156,9 @@ export function detectBracketCore(agg: DeckAnalysis, commandSpark: number): Brac
   const twoCardLine = twoCard.length
     ? `Contains ${twoCard.length} two-card ${plural(twoCard.length, "combo", "combos")}: ${twoCard.join("; ")}.`
     : null;
-  const extraTurnLine =
-    extraTurns > B3_MAX_EXTRA_TURN_CARDS
-      ? `Contains ${extraTurns} extra-turn cards; Brackets 1–3 allow at most one.`
-      : extraTurns === 1
-        ? "Contains one extra-turn card: fine in any bracket as long as the deck has no way to recur or loop it."
-        : null;
+  // Extra turns count only when they can chain (116): Final Fortune-style cards lose at the end of their turn.
+  const extraTurnVerdict = readExtraTurnVerdict(agg, B3_MAX_EXTRA_TURN_CARDS);
+  const extraTurnLine = extraTurnVerdict.lines.length ? extraTurnVerdict.lines.join(" ") : null;
   const multiPieceLine = multiPiece.length
     ? `Also contains ${multiPiece.length} combo ${plural(multiPiece.length, "line", "lines")} of three or more cards (${multiPiece.join("; ")}); the brackets set no limit on these, but see the Spirit Band.`
     : null;
@@ -197,7 +194,7 @@ export function detectBracketCore(agg: DeckAnalysis, commandSpark: number): Brac
     gc: gcCount > B3_MAX_GAME_CHANGERS,
     fastMana: fastMana.length > 0,
     twoCard: twoCard.length > 0,
-    extraTurns: extraTurns > B3_MAX_EXTRA_TURN_CARDS,
+    extraTurns: extraTurnVerdict.overLimit,
   };
   if (b4.gc || b4.fastMana || b4.twoCard || b4.extraTurns) {
     return result(

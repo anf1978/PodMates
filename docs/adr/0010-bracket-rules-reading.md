@@ -25,7 +25,10 @@ A few points still need a reading before code can apply them:
    combo below Bracket 4 and gives no exception for loops; the deck containing one is what matters. Lines marked
    not bracket-relevant and combos of three or more cards set no bracket.
 2. **Extra turns:** two or more extra-turn cards make a deck Bracket 4; one is allowed below it, with a reminder
-   that it must not be recurred or looped (PodMates cannot see recursion).
+   that it must not be recurred or looped. Since `116` only cards that can chain count: Final Fortune-style cards
+   (you lose at the end of the extra turn) count only when the deck can end the turn, counter the trigger or stop
+   the loss; a repeatable extra-turn permanent or a combo that loops extra turns makes a deck Bracket 4 by itself;
+   one extra-turn spell plus cards that can recast or copy it is named but not counted (intent).
 3. **cEDH flag stays separate.** Bracket 5 is read from the cards alone (mass land denial, more than six Game
    Changers, more than three Permanent Fast Mana). The "could function at a cEDH level" line keeps its fitted
    thresholds; for a deck whose cards say Bracket 4 or lower it now suggests calling the deck Bracket 5 if it is

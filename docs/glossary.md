@@ -18,6 +18,7 @@ These describe current behaviour, not promises about the refactored architecture
 | Chronicle               | A pod's saved match record: results, notes, lessons and feedback; the UI also calls these Chronicles & Stories.                       |
 | Bracket                 | Official Commander Bracket (1–2 Exhibition/Battlecruiser, 3 Clash, 4 High-Power, 5 Unlimited) read from the cards.                    |
 | Game Changer            | One of the 59 cards (Dec 2026) on the official Game Changers list, used in bracket checks; not an Impact card.                        |
+| Extra-turn chain        | Taking more than one extra turn: two extra-turn cards that can follow one another, a repeatable source or a turn loop (116).          |
 | Permanent Fast Mana     | The official Game Changer category of 12 fast-mana permanents: none in Bracket 3, at most three in Bracket 4.                         |
 | Impact card             | A default or pod-nominated high-impact card. Pod customisations affect only the separate Pod view, never the main scores.             |
 | Spark / Command Spark   | The weighted aggregate of Speed, Consistency, Versatility, Disruption and Power Level; not a win probability.                         |

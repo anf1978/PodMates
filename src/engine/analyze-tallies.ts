@@ -6,6 +6,7 @@ import type {
   ThemeScore,
   TwoCardLoop,
 } from "./types.ts";
+import type { ExtraTurnChain } from "./extra-turns.ts";
 import type { OpeningHandStats } from "./opening-hand/index.ts";
 
 /** The running totals `analyzeDeck` starts from; every count begins at zero. */
@@ -185,6 +186,8 @@ export interface DeckAnalysis extends DeckTallies {
   spellbookMatched: number;
   /** Two-card value loops: a Bracket signal only, never scored. Absent when there are none. */
   infiniteLoopTwoCard?: TwoCardLoop[];
+  /** What decides whether the deck's extra turns chain (116). Absent when the deck has no extra-turn card. */
+  extraTurnChain?: ExtraTurnChain;
   /** One-card-away combos (display only). */
   comboNear: NearMissGroup[];
   detectedLocks: { cards: string[]; outcome: string | null }[];

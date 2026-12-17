@@ -3,6 +3,7 @@ import { tallyCard } from "./analyze-card.ts";
 import type { CardPassTotals } from "./analyze-card.ts";
 import { detectDeckCombos } from "./analyze-combos.ts";
 import { createDeckTallies } from "./analyze-tallies.ts";
+import { readExtraTurnChain } from "./extra-turns.ts";
 import type { DeckAnalysis } from "./analyze-tallies.ts";
 import { resolveCommanderName } from "./commanders.ts";
 import type { EngineContext } from "./context.ts";
@@ -68,6 +69,8 @@ export function analyzeDeck(
   agg.commanderNames = [...commanderCardNames];
   const frame = { commanderCardNames, colorIdentity: deckColorIdentity };
   for (const entry of matchedCards) tallyCard(agg, t, frame, entry);
+  const extraTurnChain = readExtraTurnChain(matchedCards);
+  if (extraTurnChain) agg.extraTurnChain = extraTurnChain;
   agg.openingHand = simulateOpeningHands(
     matchedCards,
     [...commanderCardNames],

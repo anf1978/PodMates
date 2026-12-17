@@ -50925,6 +50925,12 @@ exports[`embedded sample decks > cmd2019-mysticintellect 1`] = `
     "expensiveInteraction": 8,
     "extraLand": 0,
     "extraTurn": 1,
+    "extraTurnChain": {
+      "escapes": [],
+      "recursion": [],
+      "repeatable": [],
+      "selfLoss": []
+    },
     "extraTurnWeighted": 1,
     "fastMana": 1,
     "fastManaCards": [
@@ -55416,6 +55422,12 @@ exports[`embedded sample decks > cmd2020-arcanemaelstrom 1`] = `
     "expensiveInteraction": 5,
     "extraLand": 0,
     "extraTurn": 1,
+    "extraTurnChain": {
+      "escapes": [],
+      "recursion": [],
+      "repeatable": [],
+      "selfLoss": []
+    },
     "extraTurnWeighted": 1,
     "fastMana": 1,
     "fastManaCards": [
@@ -65222,6 +65234,12 @@ exports[`embedded sample decks > cmd2020-sneakattack 1`] = `
     "expensiveInteraction": 6,
     "extraLand": 0,
     "extraTurn": 1,
+    "extraTurnChain": {
+      "escapes": [],
+      "recursion": [],
+      "repeatable": [],
+      "selfLoss": []
+    },
     "extraTurnWeighted": 1,
     "fastMana": 1,
     "fastManaCards": [
@@ -131322,6 +131340,12 @@ exports[`embedded sample decks > cmd2023-ahoymateys 1`] = `
     "expensiveInteraction": 3,
     "extraLand": 0,
     "extraTurn": 1,
+    "extraTurnChain": {
+      "escapes": [],
+      "recursion": [],
+      "repeatable": [],
+      "selfLoss": []
+    },
     "extraTurnWeighted": 1,
     "fastMana": 1,
     "fastManaCards": [
@@ -132856,6 +132880,14 @@ exports[`embedded sample decks > cmd2023-blastfromthepast 1`] = `
     "expensiveInteraction": 8,
     "extraLand": 1,
     "extraTurn": 1,
+    "extraTurnChain": {
+      "escapes": [
+        "Adric, Mathematical Genius"
+      ],
+      "recursion": [],
+      "repeatable": [],
+      "selfLoss": []
+    },
     "extraTurnWeighted": 0.76,
     "fastMana": 1,
     "fastManaCards": [
@@ -142605,6 +142637,14 @@ exports[`embedded sample decks > cmd2023-eldrazi-unbound 1`] = `
     "expensiveInteraction": 9,
     "extraLand": 0,
     "extraTurn": 1,
+    "extraTurnChain": {
+      "escapes": [],
+      "recursion": [
+        "Mirrorpool"
+      ],
+      "repeatable": [],
+      "selfLoss": []
+    },
     "extraTurnWeighted": 0.5,
     "fastMana": 2,
     "fastManaCards": [
@@ -143725,6 +143765,12 @@ exports[`embedded sample decks > cmd2023-elvencouncil 1`] = `
     "expensiveInteraction": 5,
     "extraLand": 0,
     "extraTurn": 1,
+    "extraTurnChain": {
+      "escapes": [],
+      "recursion": [],
+      "repeatable": [],
+      "selfLoss": []
+    },
     "extraTurnWeighted": 1,
     "fastMana": 1,
     "fastManaCards": [
@@ -156298,6 +156344,12 @@ exports[`embedded sample decks > cmd2023-paradoxpower 1`] = `
     "expensiveInteraction": 3,
     "extraLand": 0,
     "extraTurn": 1,
+    "extraTurnChain": {
+      "escapes": [],
+      "recursion": [],
+      "repeatable": [],
+      "selfLoss": []
+    },
     "extraTurnWeighted": 0.76,
     "fastMana": 1,
     "fastManaCards": [
@@ -162753,6 +162805,14 @@ exports[`embedded sample decks > cmd2023-timeywimey 1`] = `
     "expensiveInteraction": 6,
     "extraLand": 0,
     "extraTurn": 1,
+    "extraTurnChain": {
+      "escapes": [
+        "Everybody Lives!"
+      ],
+      "recursion": [],
+      "repeatable": [],
+      "selfLoss": []
+    },
     "extraTurnWeighted": 1,
     "fastMana": 1,
     "fastManaCards": [
@@ -171137,6 +171197,12 @@ exports[`embedded sample decks > cmd2024-creativeenergy 1`] = `
     "expensiveInteraction": 5,
     "extraLand": 0,
     "extraTurn": 1,
+    "extraTurnChain": {
+      "escapes": [],
+      "recursion": [],
+      "repeatable": [],
+      "selfLoss": []
+    },
     "extraTurnWeighted": 0.76,
     "fastMana": 1,
     "fastManaCards": [
@@ -202621,6 +202687,12 @@ exports[`embedded sample decks > cmd2024-peaceoffering 1`] = `
     "expensiveInteraction": 3,
     "extraLand": 2,
     "extraTurn": 1,
+    "extraTurnChain": {
+      "escapes": [],
+      "recursion": [],
+      "repeatable": [],
+      "selfLoss": []
+    },
     "extraTurnWeighted": 0.76,
     "fastMana": 1,
     "fastManaCards": [
@@ -307080,6 +307152,12 @@ exports[`embedded sample decks > showcase-kinnan-siege-2026 1`] = `
     "expensiveInteraction": 2,
     "extraLand": 0,
     "extraTurn": 1,
+    "extraTurnChain": {
+      "escapes": [],
+      "recursion": [],
+      "repeatable": [],
+      "selfLoss": []
+    },
     "extraTurnWeighted": 0.5,
     "fastMana": 12,
     "fastManaCards": [
