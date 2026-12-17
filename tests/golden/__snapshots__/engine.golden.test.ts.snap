@@ -55444,7 +55444,7 @@ exports[`embedded sample decks > cmd2020-arcanemaelstrom 1`] = `
     "equipmentCount": 1,
     "expensiveInteraction": 5,
     "extraLand": 0,
-    "extraTurn": 1,
+    "extraTurn": 0,
     "extraTurnChain": {
       "cards": [],
       "chance": [],
@@ -55477,7 +55477,7 @@ exports[`embedded sample decks > cmd2020-arcanemaelstrom 1`] = `
       "selfLoss": [],
       "spells": []
     },
-    "extraTurnWeighted": 1,
+    "extraTurnWeighted": 0,
     "fastMana": 1,
     "fastManaCards": [
       "Sol Ring"
@@ -56176,9 +56176,7 @@ exports[`embedded sample decks > cmd2020-arcanemaelstrom 1`] = `
       "drain": [
         "Prophetic Bolt"
       ],
-      "extraTurn": [
-        "Eon Frolicker"
-      ],
+      "extraTurn": [],
       "infect": [],
       "millOpponent": [
         "Nascent Metamorph"
@@ -56195,7 +56193,7 @@ exports[`embedded sample decks > cmd2020-arcanemaelstrom 1`] = `
   "axes": {
     "consistency": 3.8,
     "disruption": 5.9,
-    "powerLevel": 3.5,
+    "powerLevel": 3.2,
     "speed": 3.6,
     "versatility": 6.6
   },
@@ -202845,7 +202843,7 @@ exports[`embedded sample decks > cmd2024-peaceoffering 1`] = `
     "equipmentCount": 1,
     "expensiveInteraction": 3,
     "extraLand": 2,
-    "extraTurn": 1,
+    "extraTurn": 0,
     "extraTurnChain": {
       "cards": [],
       "chance": [],
@@ -202861,7 +202859,7 @@ exports[`embedded sample decks > cmd2024-peaceoffering 1`] = `
       "selfLoss": [],
       "spells": []
     },
-    "extraTurnWeighted": 0.76,
+    "extraTurnWeighted": 0,
     "fastMana": 1,
     "fastManaCards": [
       "Sol Ring"
@@ -203897,9 +203895,7 @@ exports[`embedded sample decks > cmd2024-peaceoffering 1`] = `
       "drain": [
         "Psychosis Crawler"
       ],
-      "extraTurn": [
-        "Perch Protection"
-      ],
+      "extraTurn": [],
       "infect": [
         "Bloodroot Apothecary"
       ],
@@ -203915,7 +203911,7 @@ exports[`embedded sample decks > cmd2024-peaceoffering 1`] = `
   "axes": {
     "consistency": 5.7,
     "disruption": 5.2,
-    "powerLevel": 4,
+    "powerLevel": 3.7,
     "speed": 4.9,
     "versatility": 5.7
   },
@@ -307319,7 +307315,7 @@ exports[`embedded sample decks > showcase-kinnan-siege-2026 1`] = `
     "equipmentCount": 0,
     "expensiveInteraction": 2,
     "extraLand": 0,
-    "extraTurn": 1,
+    "extraTurn": 0,
     "extraTurnChain": {
       "cards": [],
       "chance": [],
@@ -307342,7 +307338,7 @@ exports[`embedded sample decks > showcase-kinnan-siege-2026 1`] = `
       "selfLoss": [],
       "spells": []
     },
-    "extraTurnWeighted": 0.5,
+    "extraTurnWeighted": 0,
     "fastMana": 12,
     "fastManaCards": [
       "Elvish Spirit Guide",
@@ -307893,9 +307889,7 @@ exports[`embedded sample decks > showcase-kinnan-siege-2026 1`] = `
     "winPathCards": {
       "burnFace": [],
       "drain": [],
-      "extraTurn": [
-        "Emrakul, the Promised End"
-      ],
+      "extraTurn": [],
       "infect": [],
       "millOpponent": [],
       "voltron": []

@@ -97,7 +97,7 @@ panel names the cards. Unusual wordings may be missed. Undo with `git revert` an
 
 ## Follow-ups
 
-- The calibrated scores still use `PATTERNS.extraTurn`, which misses "two extra turns" (Time Stretch, Teferi,
+- (Done in `118`.) The calibrated scores still use `PATTERNS.extraTurn`, which misses "two extra turns" (Time Stretch, Teferi,
   Master of Time) and counts extra turns given to opponents. Fixing it moves Power and win paths for every such deck:
   an `/engine-change` for the owner to ask for.
 - Bracket 5 reasoning lists no extra-turn line (unchanged).
@@ -105,3 +105,5 @@ panel names the cards. Unusual wordings may be missed. Undo with `git revert` an
 ## Related
 
 `116`, `109`, ADR 0010.
+
+Later changes: 118

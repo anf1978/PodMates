@@ -29,17 +29,17 @@
       "source": "pipelines/reference-corpus/benchmark-baselines.mjs"
     },
     "PRECON_FINGERPRINTS.json": {
-      "version": "7ac1fdf510f1",
-      "generatedAt": "2026-12-04T08:46:33.224Z",
-      "sha256": "7ac1fdf510f119a6729d8181a57af0430bbeed7464de806630598a79b80e2bc4",
-      "bytes": 60609,
+      "version": "ed5097f7dc11",
+      "generatedAt": "2026-12-17T12:30:20.688Z",
+      "sha256": "ed5097f7dc11deda25eca73e0b387af29c56165ec36f02d2e25608a893b41a0a",
+      "bytes": 60571,
       "source": "pipelines/reference-corpus/benchmark-baselines.mjs"
     },
     "REFERENCE_SCORES.json": {
-      "version": "0dd17d9b581f",
-      "generatedAt": "2026-12-15T13:34:31.560Z",
-      "sha256": "0dd17d9b581f14272fa95ed6400a9bf45090a8ed4b31f7f58f0dfe8043280146",
-      "bytes": 4665,
+      "version": "95ccd17eeaac",
+      "generatedAt": "2026-12-17T12:30:20.687Z",
+      "sha256": "95ccd17eeaac4771094f8a34e11e5090afcfd6d6e8e76f991380b0c6d12601e1",
+      "bytes": 4667,
       "source": "pipelines/reference-corpus/benchmark-baselines.mjs"
     },
     "REFERENCE_TIERS.json": {

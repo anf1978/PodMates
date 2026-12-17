@@ -103,7 +103,7 @@ reasoning and effect counts are there). Changing any of them is an `/engine-chan
   means Bracket 4 (`extra-turns.ts`, 116, 117): two extra-turn cards that can follow one another, a multi-turn or
   repeatable source, an extra-turn spell plus recursion (if it stays in the graveyard) or a copy effect, or an
   infinite-turns combo. Final Fortune-style cards count only with an escape (end the turn, counter the trigger,
-  can't lose); extra turns for an opponent never count; this reading is the bracket's only, not `PATTERNS`. Bracket 5 is assigned from the cards (mass land denial, more than six Game Changers, more than three
+  can't lose); extra turns for an opponent never count. The scores use the same card reading (`extra-turn-text.ts`, 118). Bracket 5 is assigned from the cards (mass land denial, more than six Game Changers, more than three
   Permanent Fast Mana); "Could function at a cEDH level" (`cedhCapable`) stays a separate note. Combos of 3+ pieces
   set no bracket, except an infinite-turns loop. Loops are still never scored or listed as win lines; when the deck also holds an enter or death
   damage/drain payoff, `combo-payoffs.ts` adds a scored three-card "loop + payoff" win line (085), at most one per

@@ -7,6 +7,7 @@ import {
   FREE_INTERACTION_NAMES,
 } from "../data/curated-cards.ts";
 import type { CardRecord } from "../cards/tuple.ts";
+import { givesOwnExtraTurn } from "./extra-turn-text.ts";
 import { PATTERNS } from "./patterns.ts";
 import type { CardTags, CardTraits } from "./types.ts";
 
@@ -234,7 +235,8 @@ export function classifyCard(card: CardRecord): CardTraits {
   // all lands" phrasing above -- requires "land" to actually appear in the
   // text too, so this doesn't false-positive on non-land keep-one effects.
   if (/sacrifices? the rest/i.test(text) && /\bland\b/i.test(text)) tags.mld = true;
-  if (PATTERNS.extraTurn.test(text)) tags.extraTurn = true;
+  // An extra turn for the card's controller only: "two extra turns" counts, an opponent's turn does not (118).
+  if (givesOwnExtraTurn(text)) tags.extraTurn = true;
   // "!isLand" removed -- was a blunt attempt to exclude fetchlands that
   // ended up also wrongly excluding genuine tutor effects printed on a
   // land (see PATTERNS.tutor comment); the pattern's own refined lookahead

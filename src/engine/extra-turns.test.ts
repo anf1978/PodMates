@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import type { CardRecord } from "../cards/tuple.ts";
 import { createDeckTallies, type DeckAnalysis } from "./analyze-tallies.ts";
 import { detectBracketCore } from "./brackets.ts";
+import { classifyCard } from "./classify.ts";
 import { readExtraTurnChain } from "./extra-turns.ts";
 import type { ComboDetail } from "./types.ts";
 
@@ -241,5 +242,22 @@ describe("extra-turn chains in the bracket", () => {
     });
     expect(r.bracketKey).toBe("4");
     expect(r.reasoning.join(" ")).toContain("a combo loops extra turns");
+  });
+});
+
+describe("extra-turn cards in the scores (118)", () => {
+  const tagged = (name: string) => {
+    const [t, o, m] = ORACLE[name]!;
+    return classifyCard({ n: name, t, o, m } as CardRecord).extraTurn;
+  };
+
+  it("tags 'two extra turns' and the deck's own extra turns", () => {
+    expect(tagged("Time Stretch")).toBe(true);
+    expect(tagged("Time Warp")).toBe(true);
+    expect(tagged("Final Fortune")).toBe(true);
+  });
+
+  it("does not tag an extra turn given to an opponent", () => {
+    expect(tagged("Eon Frolicker")).toBe(false);
   });
 });

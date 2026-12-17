@@ -169,7 +169,6 @@ export const PATTERNS = {
   // that keep their other types (Stormtide Leviathan) and not Blood Sun (mana abilities stay).
   mldLock:
     /(nonbasic lands are (mountains|islands|swamps|forests|plains)|if a land is tapped for mana, it produces|(players|your opponents) can't untap more than (one|two) (nonbasic )?(lands?|permanents)|(nonbasic )?lands don't untap during their controllers' untap steps|(islands|swamps|forests|mountains|plains) don't untap during their controllers' untap steps|return all (lands|permanents) to their owners' hands)/i,
-  extraTurn: /(takes? an? extra turn|additional turn after this one|extra turn after this)/i,
   // Excludes basic-land-type words (not just the literal word "land") so
   // classic fetchlands ("search for a Forest or Plains card") don't count
   // as tutors -- but unlike a blanket land-type exclusion at the call site,

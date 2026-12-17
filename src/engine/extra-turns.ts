@@ -11,10 +11,15 @@
 // Final Fortune-style cards end their extra turn with "you lose the game", so they lead nowhere unless the deck can
 // end the turn, counter that trigger or stop the loss (Sundial of the Infinite, Stifle, Platinum Angel). Extra
 // turns given to an opponent (Eon Frolicker, Emrakul, the Promised End) are not the deck's own. This reading is the
-// bracket's only: the calibrated scores still use PATTERNS.extraTurn.
+// bracket's only: the scores use the same card reading (extra-turn-text.ts, 118).
 import { REPEATABLE_EXTRA_TURN_SOURCES } from "../data/curated-cards.ts";
 import type { DeckAnalysis } from "./analyze-tallies.ts";
 import { normalizeText, stripReminderText } from "./classify.ts";
+import {
+  givesOwnExtraTurn,
+  sentences,
+  turnSentences as turnSentencesOf,
+} from "./extra-turn-text.ts";
 import type { DeckEntry } from "./types.ts";
 
 /** The deck's extra-turn cards and the cards that decide whether they chain. Names, one entry per card name
@@ -45,11 +50,6 @@ export interface ExtraTurnChain {
   copies: { name: string; maxMv: number | null }[];
 }
 
-/** One sentence that gives a turn: "take an extra turn", "takes two extra turns", "an additional turn". */
-const GIVES_TURN = /\btakes? (an|two|three) extra turns?\b|additional turn after this one/;
-/** The extra turn goes to someone else: an opponent, "that player", a gift, the Hydra, a random player. */
-const FOR_OTHERS =
-  /(target opponent|that player|an opponent|the hydra|the player who|chosen (player|opponent))\b[^.]*extra turn|gift an extra turn/;
 const MULTI =
   /\b(two|three) extra turns\b|extra turn after this one for each|for each [^.]*take an extra turn/;
 const SELF_LOSS = /you lose the game/;
@@ -70,8 +70,6 @@ const copiesSpells = (text: string) =>
     (s) => COPY.test(s) && !(/copy (that|the) spell/.test(s) && /\btargets?\b/.test(s)),
   );
 const COPY_MV_CAP = /mana value (\d+) or less/;
-
-const sentences = (text: string) => text.split(/[.\n]/);
 
 function exilesOrShufflesItself(text: string, name: string): boolean {
   const own = name.split(" // ")[0]!.toLowerCase();
@@ -100,11 +98,9 @@ export function readExtraTurnChain(entries: readonly DeckEntry[]): ExtraTurnChai
   };
   for (const { qty, card } of entries) {
     const text = stripReminderText(normalizeText(card.o));
-    const turnSentences = sentences(text).filter(
-      (s) => GIVES_TURN.test(s) || /gift an extra turn/.test(s),
-    );
+    const turnSentences = turnSentencesOf(text);
     if (turnSentences.length) {
-      const own = turnSentences.some((s) => !FOR_OTHERS.test(s) && GIVES_TURN.test(s));
+      const own = givesOwnExtraTurn(text);
       if (!own) chain.forOthers.push(card.n);
       else {
         for (let i = 0; i < qty; i++) chain.cards.push(card.n);
