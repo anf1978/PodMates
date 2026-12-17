@@ -1,6 +1,7 @@
-import { datasetUrl, loadDataset } from "../data/load-dataset";
+import { datasetUrl, loadDataset, loadManifest } from "../data/load-dataset";
 import { reportError } from "../services/report-error";
-import { decodeCardDatabase } from "./db-codec.js";
+import { applyCardText, decodeCardDatabase, decodeGzipBase64Json } from "./db-codec.js";
+import type { CardTextPayload } from "./db-codec.js";
 import { buildLookupIndexes } from "./lookup.ts";
 import type { Card, WorkerMessage } from "./db.worker";
 
@@ -9,9 +10,20 @@ type Database = {
   cards: Card[];
   compressed: string;
   indexes: ReturnType<typeof buildLookupIndexes>;
+  /** True when the cards came from the core file and still need the card text file (119). */
+  textSplit: boolean;
 };
 
+/** The core file when the deploy published the split (119, ADR 0011); the whole database otherwise. */
+export async function cardDatasetName(): Promise<"cards-core" | "cards"> {
+  const manifest = await loadManifest();
+  return manifest.files["cards-core.json"] && manifest.files["cards-text.json"]
+    ? "cards-core"
+    : "cards";
+}
+
 export function loadCardDatabase(report: Progress): Promise<Database> {
+  const dataset = cardDatasetName();
   let worker: Worker | undefined;
   let timer: ReturnType<typeof setTimeout>;
   let settled = false;
@@ -40,14 +52,15 @@ export function loadCardDatabase(report: Progress): Promise<Database> {
     const fallback = async () => {
       try {
         progress("Loading card database on the main thread...", 8);
-        const compressed = await loadDataset<string>("cards");
+        const name = await dataset;
+        const compressed = await loadDataset<string>(name);
         if (settled) return;
         const cards = await decodeCardDatabase(compressed, progress);
         if (settled) return;
         const indexes = buildLookupIndexes(cards, progress);
         settled = true;
         cleanup();
-        resolve({ cards, compressed, indexes });
+        resolve({ cards, compressed, indexes, textSplit: name === "cards-core" });
       } catch (error) {
         fail(error instanceof Error ? error : new Error(String(error)));
       }
@@ -82,13 +95,21 @@ export function loadCardDatabase(report: Progress): Promise<Database> {
           performance.measure("pm-card-index-hydration", "pm-card-index-hydration-start");
           settled = true;
           cleanup();
-          resolve({ cards: data.cards, compressed: data.compressed, indexes });
+          void dataset.then((name) =>
+            resolve({
+              cards: data.cards,
+              compressed: data.compressed,
+              indexes,
+              textSplit: name === "cards-core",
+            }),
+          );
         }
       };
       worker.onerror = (event) => fail(new Error(`Card database worker failed: ${event.message}`));
       worker.onmessageerror = () =>
         fail(new Error("Could not receive the card database worker result"));
-      void datasetUrl("cards")
+      void dataset
+        .then((name) => datasetUrl(name))
         .then((url) => {
           if (!settled) worker?.postMessage({ url: new URL(url, document.baseURI).href });
         })
@@ -97,4 +118,11 @@ export function loadCardDatabase(report: Progress): Promise<Database> {
       fail(error instanceof Error ? error : new Error(String(error)));
     }
   });
+}
+
+/** Fills the core file's cards with their Oracle text from the card text file (119), in place. */
+export async function loadCardText(cards: Card[], report: Progress): Promise<void> {
+  report("Loading card text...", 96);
+  const compressed = await loadDataset<string>("cards-text");
+  applyCardText(cards, (await decodeGzipBase64Json(compressed)) as CardTextPayload);
 }

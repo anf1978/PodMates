@@ -2,13 +2,13 @@ import { gzipSync } from "node:zlib";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { buildLookupIndexes } from "../cards/lookup";
 import type { CardRecord } from "../cards/tuple";
-import { loadCardDatabase } from "../cards/load-db";
+import { loadCardDatabase, loadCardText } from "../cards/load-db";
 import { loadDataset, updateDataFreshness } from "../data/load-dataset";
 import type { SpellbookSnapshot } from "../engine/context";
 import { reportError } from "./report-error";
 import { bootCardDatabase, type StaticDatasets } from "./card-db-boot";
 
-vi.mock("../cards/load-db", () => ({ loadCardDatabase: vi.fn() }));
+vi.mock("../cards/load-db", () => ({ loadCardDatabase: vi.fn(), loadCardText: vi.fn() }));
 vi.mock("../data/load-dataset", () => ({
   loadDataset: vi.fn(),
   updateDataFreshness: vi.fn(),
@@ -31,6 +31,7 @@ const database = {
   cards: [card],
   compressed: "original card payload",
   indexes: buildLookupIndexes([card]),
+  textSplit: false,
 };
 const snapshot: SpellbookSnapshot = {
   n: ["Example", "Another card"],
@@ -125,6 +126,38 @@ it.each(["dataset", "freshness", "database", "empty database"])(
     expect(page.loadingSpellbook).not.toHaveBeenCalled();
   },
 );
+
+it("publishes the core cards first and reports ready only once their text is merged (119)", async () => {
+  vi.mocked(loadCardDatabase).mockResolvedValue({ ...database, textSplit: true });
+  let release!: () => void;
+  vi.mocked(loadCardText).mockReturnValue(
+    new Promise<void>((resolve) => {
+      release = resolve;
+    }),
+  );
+  const page = ports();
+  const boot = bootCardDatabase(page);
+  await vi.waitFor(() => expect(page.spellbook).toHaveBeenCalled());
+  expect(page.database).toHaveBeenCalled();
+  expect(loadCardText).toHaveBeenCalledWith(database.cards, page.progress);
+  expect(page.ready).not.toHaveBeenCalled();
+  release();
+  await boot;
+  expect(page.ready).toHaveBeenCalled();
+});
+
+it("does not report ready when the card text cannot load", async () => {
+  vi.mocked(loadCardDatabase).mockResolvedValue({ ...database, textSplit: true });
+  vi.mocked(loadCardText).mockRejectedValue(new Error("Card text file does not match"));
+  const page = ports();
+  await expect(bootCardDatabase(page)).rejects.toThrow("Card text file does not match");
+  expect(page.ready).not.toHaveBeenCalled();
+});
+
+it("skips the text file for a whole database", async () => {
+  await bootCardDatabase(ports());
+  expect(loadCardText).not.toHaveBeenCalled();
+});
 
 it("keeps analysis available with curated combos when the optional snapshot cannot decode", async () => {
   vi.mocked(loadDataset).mockImplementation(async (name) =>

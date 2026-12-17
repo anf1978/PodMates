@@ -1,4 +1,4 @@
-import { loadCardDatabase } from "../cards/load-db";
+import { loadCardDatabase, loadCardText } from "../cards/load-db";
 import { loadDataset, updateDataFreshness } from "../data/load-dataset";
 import { buildSpellbookIndex } from "../engine/combos";
 import type { CommanderTierRecord, SpellbookIndex, SpellbookSnapshot } from "../engine/context";
@@ -85,6 +85,12 @@ export async function bootCardDatabase(ports: BootPorts): Promise<void> {
     ]);
     ports.database(database);
     if (!database.cards?.length) throw new Error("CARD_DB missing or empty after decompression");
+    // The card text downloads alongside the Spellbook once the core file is in (119); it is required, so
+    // nothing reports ready (and nothing charts) until it has been merged into the cards.
+    const text = database.textSplit
+      ? loadCardText(database.cards, ports.progress)
+      : Promise.resolve();
+    text.catch(() => {}); // Awaited below; this only keeps an early failure from being reported twice.
 
     ports.loadingSpellbook();
     let spellbook: SpellbookIndex | null = null;
@@ -93,6 +99,7 @@ export async function bootCardDatabase(ports: BootPorts): Promise<void> {
     } catch {
       ports.spellbook(null);
     }
+    await text;
     ports.ready(
       `Ready — ${database.cards.length.toLocaleString()} cards${spellbook ? " and " + spellbook.snap.c.length.toLocaleString() + " combos (Spellbook lines that win, warp or loop)" : ""} loaded.` +
         (spellbook

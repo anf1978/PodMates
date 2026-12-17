@@ -13,7 +13,8 @@ Change docs: [docs/changes/](docs/changes/README.md) · Decisions (Proposed unti
 [D3](docs/adr/0003-pricescry-location.md), [D4](docs/adr/0004-hosting.md),
 [D5](docs/adr/0005-generated-data.md), [D6](docs/adr/0006-history-rewrite.md),
 [D7](docs/adr/0007-typescript-strictness.md), [D8](docs/adr/0008-no-pr-previews.md),
-[D9](docs/adr/0009-code-budget-800k.md), [D10](docs/adr/0010-bracket-rules-reading.md).
+[D9](docs/adr/0009-code-budget-800k.md), [D10](docs/adr/0010-bracket-rules-reading.md),
+[D11](docs/adr/0011-first-load-card-split.md).
 
 ## Commands
 
@@ -23,7 +24,8 @@ Node.js 22.18+ (pipelines run `src/shared/*.ts` with built-in type stripping). `
 - `npm run check` — typecheck + lint + unit + golden tests (and the change-doc and feature-doc tests). CI runs it on
   every pushed branch, so running it locally is optional (useful when `node_modules` exists; it takes about a minute).
 - `npm run test:rules` — Firestore emulator tests (Java 21+), separate from `check`; no rules deployment.
-- `npm run build && npm run budget` — gzip code (<800,000) + boot-data (<3,500,000 total) ratchet (also CI and
+- `npm run build && npm run budget` — gzip code (<800,000), first load (code + card core + small datasets,
+  <1,500,000, ADR 0011) and ready-to-chart (+ card text and Spellbook, <3,500,000) ratchet (also CI and
   post-assembly deploy). Interim limits and the unmet plan §10 target are documented in `docs/deploy.md`.
 - `npm run e2e` — Playwright (Chromium). Most specs run on an isolated build preview (port 4183); the
   `*.modules.spec.ts` specs run on a Vite dev server (port + 1) and reach the page's modules with
@@ -69,6 +71,8 @@ Fallback Refresh** (manual) copies the published card database into the committe
   relative imports, no DOM or Node APIs; lint keeps it a leaf. `pipelines/lib/shared-runtime.test.mjs` runs them
   under plain `node`.
 - `src/cards/` — card tuples (`tuple.ts`), DB worker + codec, lookup, decklist parser, ranked name search (`search.ts`).
+  The page loads `cards-core.json` first and merges `cards-text.json` (Oracle text) before Ready (`119`); the deploy
+  and `vite.config.js` split them from `cards.json` with `pipelines/lib/split-card-db.mjs`.
 - `src/data/` — curated tables (`combos.ts`, `game-changers.ts`, …) and the dataset loader (`load-dataset.ts`).
 - `src/services/` — shared state and behaviour below the features:
   - `card-data.ts` — the card DB, lookup indexes, Spellbook, win-rates, tags, lazy deck library and knowledge,

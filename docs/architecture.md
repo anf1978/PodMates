@@ -55,8 +55,8 @@ caches survive code deployments: NetworkFirst for the manifest, StaleWhileRevali
 dataset URLs, CacheFirst with expiry/size limits for Scryfall card art only. No cloud/Worker API is cached.
 Offline DB boot uses the existing main-thread codec because its web worker is deliberately uncached.
 Only previously requested lazy datasets are available offline. See [recovery and budget](deploy.md#emergency-kill-switch);
-the current card payload alone exceeds the plan's 1.5 MB target, so the documented interim CI ratchet is
-800 KB code / 3.5 MB including boot data, not a claim that §10 is met.
+since `119` (ADR 0011) the first load (code, card core and small datasets) meets the plan's 1.5 MB target; the
+card text and Spellbook follow before the first chart, within 3.5 MB in all.
 
 ### Accessibility
 
@@ -190,8 +190,8 @@ an opponent-draw ability such as Kenrith's, or Walking Ballista-style counters (
 `buildLookupIndexes`, `levenshtein`, `fuzzyFindCard`, `getCard` and `matchDecklist`; `parse-decklist.ts`
 holds the decklist parser.
 
-`load-db.ts` starts `db.worker.ts`: the worker fetches the manifest-versioned `cards.json` URL resolved on
-the main thread (unchanged gzip/base64 string), decodes it and builds name indexes with the shared, type-checked
+`load-db.ts` starts `db.worker.ts`: the worker fetches the manifest-versioned `cards-core.json` URL (or
+`cards.json` when the manifest lists no split files, `119`) resolved on the main thread (unchanged gzip/base64 string), decodes it and builds name indexes with the shared, type-checked
 `db-codec.js`. Its `cardTuples()` reads either payload layout: rows (`cards`, one tuple per card) or columns
 (`v: 2`, `cols`, one array per tuple position, `105`); the builder and dataset validator use the same helpers. Plain card objects and index-entry arrays are cloned once; main-thread `Map` hydration
 preserves card identity. Without Worker / worker-side decompression support the same codec runs
@@ -202,7 +202,9 @@ timeout. Worker errors and stalls terminate the worker and use the boot error UI
 and engine-facing card modules keep their existing service-free import restrictions.
 
 `src/services/card-db-boot.ts` owns required dataset loading, freshness, DB orchestration and the optional
-Spellbook gzip/base64 decode/index with its 15-second deadline. `src/services/card-data.ts` calls it once
+Spellbook gzip/base64 decode/index with its 15-second deadline. With the split card files it fetches
+`cards-text.json` beside the Spellbook (`loadCardText`) and merges the Oracle text into the same card objects
+(`applyCardText` checks count and names) before Ready; that text is required data. `src/services/card-data.ts` calls it once
 (`bootCardData`) and owns the results: the card DB and lookup indexes, Spellbook index, win-rates, Tagger tag
 sets, the lazy deck library and card knowledge, the ranked card search and `pageContext()`. Features receive
 them through ports from `src/app/`. `src/services/boot-status.ts` owns the loading bar (`#dbStatus`,

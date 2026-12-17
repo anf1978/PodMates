@@ -88,7 +88,8 @@ Workflow definitions stay in `.github/workflows/`; paths below are relative to t
   source branch (`GITHUB_REF_NAME`), revision (`GITHUB_SHA`), or an explicit assembly data ref.
 - Outputs: `publish-datasets.mjs <cards|winrates> <input> [tags.json]` lease-pushes an
   orphan data-only commit; `assemble-datasets.mjs [data-ref]` writes `dist/data/` and
-  provenance without resetting sibling metadata. `dataset-manifest.mjs` also supports
+  provenance without resetting sibling metadata, and adds `cards-core.json` and `cards-text.json` split
+  from `cards.json` by `split-card-db.mjs` (`119`, ADR 0011; the Vite build does the same). `dataset-manifest.mjs` also supports
   the extraction/generation tools under `scripts/`.
 - Schedule: publication follows the two Monday rebuilds; assembly runs in `deploy.yml`
   on main pushes, successful main rebuilds, or manual build-only dispatch.

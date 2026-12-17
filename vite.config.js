@@ -1,14 +1,60 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { defineConfig, transformWithEsbuild } from "vite";
 import { VitePWA } from "vite-plugin-pwa";
 import { withScriptHashes } from "./scripts/content-security-policy.mjs";
 import { conditionalDatasetRequests } from "./scripts/pwa-cache.mjs";
 import { inlineThemePrepaint } from "./scripts/theme-prepaint.mjs";
+import { addSplitCardFiles } from "./pipelines/lib/split-card-db.mjs";
+
+let outDir = "dist";
 
 export default defineConfig({
   base: "./",
   plugins: [
+    {
+      // The page loads the card database as two files split from cards.json (119, ADR 0011): served from
+      // memory by the dev server, written into the build. Deploys add them again after assembling the
+      // published data (pipelines/lib/assemble-datasets.mjs).
+      name: "card-database-split",
+      configResolved(config) {
+        outDir = resolve(config.root, config.build.outDir);
+      },
+      configureServer(server) {
+        let cached;
+        const split = () => {
+          const cards = readFileSync("public/data/cards.json", "utf8");
+          if (cached?.cards !== cards) {
+            const manifest = JSON.parse(readFileSync("public/data/manifest.json", "utf8"));
+            const files = addSplitCardFiles({ "cards.json": cards }, manifest);
+            files["manifest.json"] = JSON.stringify(manifest, null, 2) + "\n";
+            cached = { cards, files };
+          }
+          return cached.files;
+        };
+        server.middlewares.use((req, res, next) => {
+          const name = /\/data\/(manifest|cards-core|cards-text)\.json$/.exec(
+            (req.url || "").split("?")[0],
+          )?.[1];
+          if (!name) return next();
+          res.setHeader("Content-Type", "application/json");
+          res.end(split()[`${name}.json`]);
+        });
+      },
+      closeBundle() {
+        const dir = join(outDir, "data");
+        if (!existsSync(join(dir, "cards.json"))) return;
+        const manifest = JSON.parse(readFileSync(join(dir, "manifest.json"), "utf8"));
+        const files = addSplitCardFiles(
+          { "cards.json": readFileSync(join(dir, "cards.json"), "utf8") },
+          manifest,
+        );
+        for (const name of ["cards-core.json", "cards-text.json"])
+          writeFileSync(join(dir, name), files[name]);
+        writeFileSync(join(dir, "manifest.json"), JSON.stringify(manifest, null, 2) + "\n");
+      },
+    },
     {
       // Before Vite's own HTML handling, so the classic tag is matched as written.
       name: "development-theme-prepaint",

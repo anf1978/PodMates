@@ -2,21 +2,24 @@ import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import type { WorkerMessage } from "./db.worker";
 
 const hash = "a".repeat(64);
-function mockDatasetFetch(body: string) {
+function mockDatasetFetch(body: string, names = ["cards.json"]) {
   vi.stubGlobal(
     "fetch",
     vi.fn(async (url: string) =>
       url.endsWith("manifest.json")
         ? Response.json({
-            files: {
-              "cards.json": {
-                version: "test",
-                generatedAt: "2026-11-10T00:00:00Z",
-                sha256: hash,
-                bytes: body.length,
-                source: "Test pipeline",
-              },
-            },
+            files: Object.fromEntries(
+              names.map((name) => [
+                name,
+                {
+                  version: "test",
+                  generatedAt: "2026-11-10T00:00:00Z",
+                  sha256: hash,
+                  bytes: body.length,
+                  source: "Test pipeline",
+                },
+              ]),
+            ),
           })
         : new Response(body),
     ),
@@ -160,4 +163,25 @@ it("terminates the worker when the manifest fails, without fetching unversioned 
   await expect(loadCardDatabase(vi.fn())).rejects.toThrow("Could not load dataset manifest");
   expect(TestWorker.instances[0].postMessage).not.toHaveBeenCalled();
   expect(TestWorker.instances[0].terminate).toHaveBeenCalledTimes(1);
+});
+
+it("loads the core file when the split card database is published (119)", async () => {
+  mockDatasetFetch('"H4sI"', ["cards.json", "cards-core.json", "cards-text.json"]);
+  vi.useFakeTimers();
+  const { loadCardDatabase } = await import("./load-db");
+  const promise = loadCardDatabase(vi.fn());
+  const worker = TestWorker.instances[0];
+  await vi.advanceTimersByTimeAsync(0);
+  expect(worker.postMessage).toHaveBeenCalledWith({
+    url: `https://example.test/PodMates/data/cards-core.json?v=${hash}`,
+  });
+  worker.onmessage({
+    data: {
+      type: "ready",
+      cards: [],
+      compressed: "core",
+      indexes: { byExactName: [], byFrontFaceName: [], byBackFaceName: [] },
+    },
+  });
+  await expect(promise).resolves.toMatchObject({ textSplit: true });
 });

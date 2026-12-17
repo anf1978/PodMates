@@ -72,11 +72,12 @@ export function decodeCardRecords(payload, report = () => {}) {
 }
 
 /**
+ * Decodes a published gzip/base64 dataset string into its JSON value (the card database, its text file).
  * @param {string} compressed
  * @param {Progress} [report]
- * @returns {Promise<CardRecord[]>}
+ * @returns {Promise<unknown>}
  */
-export async function decodeCardDatabase(compressed, report = () => {}) {
+export async function decodeGzipBase64Json(compressed, report = () => {}) {
   if (typeof DecompressionStream === "undefined") {
     throw new Error(
       "This browser doesn't support DecompressionStream, which the card database requires. Try updating your browser, or use a recent Chrome or Safari.",
@@ -123,9 +124,53 @@ export async function decodeCardDatabase(compressed, report = () => {}) {
     );
   });
   report("Parsing card data...", 65);
-  /** @type {CardPayload} */
-  const payload = JSON.parse(new TextDecoder().decode(merged));
+  return JSON.parse(new TextDecoder().decode(merged));
+}
+
+/**
+ * @param {string} compressed
+ * @param {Progress} [report]
+ * @returns {Promise<CardRecord[]>}
+ */
+export async function decodeCardDatabase(compressed, report = () => {}) {
+  const payload = /** @type {CardPayload} */ (await decodeGzipBase64Json(compressed, report));
   const cards = decodeCardRecords(payload, report);
   if (!cards.length) throw new Error("CARD_DB missing or empty after decompression");
   return cards;
+}
+
+/**
+ * The card text file split from the card database (119): the Oracle text of each card's faces, in card order.
+ * @typedef {{ count: number, check: string[], o: string[], ob: (string | null | undefined)[] }} CardTextPayload
+ */
+
+/**
+ * Fills each record's Oracle text from the card text file, in place. The records must be the core file's, in
+ * its order; a text file from another build is refused rather than merged onto the wrong cards.
+ * @param {CardRecord[]} cards
+ * @param {CardTextPayload} text
+ */
+export function applyCardText(cards, text) {
+  const count = cards.length;
+  const expected = count ? [cards[0].n, cards[Math.floor(count / 2)].n, cards[count - 1].n] : [];
+  if (
+    !text ||
+    text.count !== count ||
+    !Array.isArray(text.o) ||
+    text.o.length !== count ||
+    !Array.isArray(text.ob) ||
+    text.ob.length !== count ||
+    !Array.isArray(text.check) ||
+    text.check.join("\u0000") !== expected.join("\u0000")
+  ) {
+    throw new Error(
+      "Card text file does not match the card database; reload the page to fetch both again",
+    );
+  }
+  for (let i = 0; i < count; i++) {
+    const card = cards[i];
+    card.o = text.o[i] || "";
+    // Same as the tuple accessor: a missing back face stays undefined.
+    card.ob = text.ob[i] ?? undefined;
+  }
 }

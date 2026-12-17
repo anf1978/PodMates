@@ -3,17 +3,19 @@ import { resolve, join, relative } from "node:path";
 import { gzipSync } from "node:zlib";
 
 const root = resolve(process.argv[2] ?? "dist");
-const bootData = [
+// What the page fetches before a visitor can search for cards (plan §10 "first load"), and what it fetches
+// right after to chart decks: the card text split from cards.json and the Spellbook (119, ADR 0011).
+const firstLoadData = [
   "manifest",
-  "cards",
+  "cards-core",
   "tags",
   "winrates",
-  "SPELLBOOK_SNAPSHOT_B64",
   "REFERENCE_SCORES",
   "REFERENCE_TIERS",
   "STAPLES_BASELINE",
   "MANABASE_BASELINE",
 ];
+const chartData = ["cards-text", "SPELLBOOK_SNAPSHOT_B64"];
 
 async function codeBytes(directory) {
   let bytes = 0;
@@ -32,14 +34,21 @@ async function codeBytes(directory) {
 
 // Count all chunks (even lazy ones), the uncached DB worker and the full inline HTML.
 const code = await codeBytes(root);
-let data = 0;
-for (const name of bootData) {
-  data += gzipSync(await readFile(join(root, "data", `${name}.json`))).length;
-}
-const total = code + data;
-console.log(`Code including inline HTML: ${code}; boot data: ${data}; total: ${total} gzip bytes`);
-console.log(`Plan §10 target: <1500000; current gap: ${Math.max(0, total - 1_499_999)} bytes`);
-// Interim ratchet: the pinned cards alone exceed the plan target. See docs/deploy.md and ADR 0009.
-if (code >= 800_000 || total >= 3_500_000) {
-  throw new Error("Bundle budget exceeded: code <800000 and code + boot data <3500000 gzip bytes");
+const gzipped = async (names) => {
+  let bytes = 0;
+  for (const name of names)
+    bytes += gzipSync(await readFile(join(root, "data", `${name}.json`))).length;
+  return bytes;
+};
+const first = code + (await gzipped(firstLoadData));
+const total = first + (await gzipped(chartData));
+console.log(
+  `Code including inline HTML: ${code}; first load (code + card core + small data): ${first}`,
+);
+console.log(`Ready to chart (first load + card text + Spellbook): ${total} gzip bytes`);
+console.log(`Plan §10 first-load target: <1500000; headroom: ${1_499_999 - first} bytes`);
+if (code >= 800_000 || first >= 1_500_000 || total >= 3_500_000) {
+  throw new Error(
+    "Bundle budget exceeded: code <800000, first load <1500000 and ready-to-chart total <3500000 gzip bytes",
+  );
 }

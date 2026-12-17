@@ -247,11 +247,11 @@ JS/CSS file plus the full HTML (including its inline CSS; images are not counted
 and their manifest. Counting all chunks, including lazy chunks and the uncached worker, is conservative.
 Missing inputs fail rather than being counted as zero.
 
-The interim gates are **code <800,000 gzip bytes** and **code + boot data <3,500,000 gzip bytes** (decimal
-MB). **These are not the plan §10 target of <1,500,000 bytes.** The pinned `cards.json` alone is 2,213,592
-gzip bytes and the eager Spellbook is another 466,125 (`099`); caching cannot make that first download smaller.
-The script prints the measured total and exact gap on every run. Meeting §10 requires a separately agreed
-card/Spellbook payload or loading redesign, not an unexplained relaxed definition of "initial".
+The gates are **code <800,000 gzip bytes**, **first load <1,500,000** (the plan §10 target: code, manifest,
+`cards-core.json`, tags, win-rates and the four reference files; ADR 0011, `119`) and **ready to chart
+<3,500,000** (first load plus `cards-text.json` and the Spellbook). The build and the deploy's assembly split
+`cards-core.json` and `cards-text.json` from `cards.json` (`pipelines/lib/split-card-db.mjs`), which is still
+published for older cached pages. The script prints each total and its headroom.
 
 **Headroom (2026-12-05, after `082`):** code is 749,559 of 800,000 gzip bytes, about 50 KB left. The owner
 raised the code limit from 750,000 ([ADR 0009](adr/0009-code-budget-800k.md), `083`) once Mana Maelstrom had
@@ -267,6 +267,9 @@ After `099` (setup needs): code 758,373, code + boot data 3,471,490 (28,510 byte
 `index.html` (`104`) cut code to 485,712 of 800,000 (about 314 KB left); code + boot data is about 3,199,000
 (about 301 KB left). The card build writes the column layout (`105`, `106`); the first build after that takes `cards.json` from about 2,213,600 to about 1,930,400 gzip bytes, leaving about 584 KB under
 the total limit.
+
+**Headroom (2026-12-17, after `119`):** code 488,648 of 800,000; first load 1,119,953 of 1,500,000 (about 380 KB
+left); ready to chart 2,903,882 of 3,500,000 (about 596 KB left).
 
 The PWA e2e reports first-install and update gzip response-body bytes with a gzip/ETag local server.
 First install includes icons, shell precaching and duplicate initial uncontrolled requests; it is larger

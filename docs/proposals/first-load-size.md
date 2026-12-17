@@ -1,6 +1,7 @@
 # Proposal: meet the first-load target (plan §10)
 
-Status: **Proposed**. Nothing is built until the owner picks an option (open item 2 in `docs/todo.md`).
+Status: **Option A chosen and built** (2026-12-17, ADR 0011, change doc `119`). The first load is now 1,119,953 gzip
+bytes. Option B is still open.
 
 ## The gap
 

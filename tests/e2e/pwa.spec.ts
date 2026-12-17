@@ -15,7 +15,11 @@ test("second visit charts offline without caching workers or cloud requests", as
       page.evaluate(async () =>
         (await caches.open("pm-datasets"))
           .keys()
-          .then((keys) => keys.some((key) => new URL(key.url).pathname.endsWith("/cards.json"))),
+          .then((keys) =>
+            ["/cards-core.json", "/cards-text.json"].every((name) =>
+              keys.some((key) => new URL(key.url).pathname.endsWith(name)),
+            ),
+          ),
       ),
     )
     .toBe(true);

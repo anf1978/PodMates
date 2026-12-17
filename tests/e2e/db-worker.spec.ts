@@ -14,10 +14,11 @@ async function expectViewDeck(page: Page, decklist: string, cards: string[]) {
 for (const mode of ["worker", "main-thread fallback"] as const) {
   test(`card DB uses ${mode} and preserves lookup identity`, async ({ page }) => {
     const workers: string[] = [];
-    let cardRequests = 0;
+    const cardRequests: string[] = [];
     page.on("worker", (worker) => workers.push(worker.url()));
     page.on("request", (request) => {
-      if (new URL(request.url()).pathname.endsWith("/data/cards.json")) cardRequests++;
+      const name = /\/data\/(cards[\w-]*)\.json$/.exec(new URL(request.url()).pathname)?.[1];
+      if (name) cardRequests.push(name);
     });
     if (mode === "main-thread fallback") {
       await page.addInitScript(() => Object.defineProperty(window, "Worker", { value: undefined }));
@@ -27,7 +28,8 @@ for (const mode of ["worker", "main-thread fallback"] as const) {
     await expect(page.locator("#dbStatus")).toContainText(/^Ready .* cards.*loaded/);
     await expect(page.getByRole("button", { name: "Chart Deck", exact: true })).toBeEnabled();
     expect(workers).toHaveLength(mode === "worker" ? 1 : 0);
-    expect(cardRequests).toBe(1);
+    // The core file before Ready's search, the card text before charting; never the whole file (119).
+    expect(cardRequests.sort()).toEqual(["cards-core", "cards-text"]);
     // Split cards resolve by full, front-face and back-face name.
     await expectViewDeck(page, "1 Fire // Ice\n1 Commit\n1 Petty Theft\n1 Sol Ring", [
       "Fire // Ice",
