@@ -66,3 +66,5 @@ numbers have been seen.
 
 `105`, `106` (column layout), `099` (Spellbook size), ADR 0009 (code budget), ADR 0011,
 `docs/proposals/first-load-size.md`.
+
+Later changes: 120

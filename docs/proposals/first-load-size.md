@@ -1,7 +1,7 @@
 # Proposal: meet the first-load target (plan §10)
 
 Status: **Option A chosen and built** (2026-12-17, ADR 0011, change doc `119`). The first load is now 1,119,953 gzip
-bytes. Option B is still open.
+bytes. Option B is declined (2026-12-18, `120`): the owner keeps the card text whole, since in some pods anything goes.
 
 ## The gap
 

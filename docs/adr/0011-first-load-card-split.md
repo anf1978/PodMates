@@ -30,4 +30,5 @@ are what the deck form, card search and decklist checking need.
   first chart are unchanged (2,903,882); a visit that never charts (MyPods, PriceScry) saves about 1.3 MB.
 - Tuple positions and the published `cards.json` schema do not change; the split is derived at build and deploy
   time (`pipelines/lib/split-card-db.mjs`), so the weekly card bots need no change.
-- Option B (a smaller text file) stays open as a later engine change.
+- Option B (a smaller text file) is declined (2026-12-18): the card text stays whole, every card and its reminder
+  text, because players do not always follow the rules and in some pods anything goes (`120`).
