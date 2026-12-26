@@ -6,12 +6,13 @@ Date: 2026-12-26
 
 When the owner pasted the import service file (`123`) into Cloudflare, every deck link import failed. The file used
 a setting that Cloudflare does not accept, although the tests, which run on Node, do. The setting is replaced.
-**It takes effect once the owner pastes the corrected `deck-link-sync-worker.js` into Cloudflare.**
+The owner deployed
+the corrected file the same day.
 
 ## What users see
 
-Until the corrected file is pasted, Import Deck, linking and re-sync show "Unexpected failure: Invalid redirect
-value". Afterwards they work again.
+Between the two pastes, Import Deck, linking and re-sync showed "Unexpected failure: Invalid redirect
+value". They work again now.
 
 ## How it works
 
@@ -27,7 +28,8 @@ the comparison recorded in `031`.
 - By hand in Cloudflare's runtime (Miniflare 3, compatibility dates 2023-01-01 and 2025-06-01): the old file gives the
   live error; the new one returns a real Archidekt deck with 100 cards, reads a Moxfield-shaped deck and refuses a
   redirect.
-- After pasting: import an Archidekt and a Moxfield link.
+- Live Worker after the deploy: three Archidekt decks match their page (100, 100 and 90 cards); three Moxfield decks
+  return their 98 or 99 other cards plus the commander names, which the site adds to make 100 (`121`).
 
 ## Risks and rollback
 
@@ -36,7 +38,7 @@ in the Worker needs updating. To undo, use Cloudflare's Deployments → Rollback
 
 ## Follow-ups
 
-The owner pastes the corrected file.
+None.
 
 ## Related
 

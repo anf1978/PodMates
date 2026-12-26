@@ -34,7 +34,7 @@ Until it is pasted, imports behave as before. To undo, paste the previous versio
 
 ## Follow-ups
 
-The owner pastes the file into Cloudflare.
+None. Live since 2026-12-26, with the correction in `124`.
 
 ## Related
 
