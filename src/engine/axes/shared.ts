@@ -20,6 +20,28 @@ export function clamp(n: number, min = 1, max = 10): number {
   return Math.max(min, Math.min(max, n));
 }
 
+/**
+ * Credit for a count that keeps growing but never passes `cap` (127). The first few cards are worth
+ * almost `perUnit` each and every further one a little less, so two decks that both used to hit a hard
+ * cap can still be told apart.
+ */
+export function softCap(amount: number, perUnit: number, cap: number): number {
+  return cap * (1 - Math.exp((-Math.max(amount || 0, 0) * perUnit) / cap));
+}
+
+/** The raw score above which an axis bends towards 10 instead of running into it (127). */
+export const TOP_KNEE = 8;
+const TOP_BEND = 3;
+
+/** An axis score: 1 to 10, one decimal, with everything above TOP_KNEE easing towards 10. */
+export function axisScore(raw: number): number {
+  const eased =
+    raw <= TOP_KNEE
+      ? raw
+      : TOP_KNEE + (10 - TOP_KNEE) * (1 - Math.exp(-(raw - TOP_KNEE) / TOP_BEND));
+  return clamp(Math.round(eased * 10) / 10);
+}
+
 // Expected mana available per turn, turns 0 (opening hand) through 10 --
 // hypergeometric expectation, not a randomized simulation, so it's fast
 // and deterministic (same spirit as everything else in this app). Models

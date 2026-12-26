@@ -64,7 +64,7 @@ it("identifies sudden and low-agency tables without changing any score", () => {
   expect(risks[0]).toContain("could end the game before Quiet and Control");
   expect(risks[1]).toContain("long, low-agency night");
   expect(risks[2]).toContain("Quiet has very low interaction");
-  expect(generatePodSummary([fast, quiet, control])).toContain("strong disruption");
+  expect(generatePodSummary([fast, quiet, control])).toContain("strong Venom");
 });
 it("escapes player/deck text, opens the sorted deck and cancels dismissed async details", async () => {
   const host = document.createElement("div");

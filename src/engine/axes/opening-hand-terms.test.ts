@@ -36,23 +36,23 @@ const deck = (openingHand: OpeningHandStats | null): DeckAnalysis =>
   }) as unknown as DeckAnalysis;
 
 describe("Consistency's mana-base reliability", () => {
-  // Four tutors lift the base to 3.7, clear of the 1-10 clamp.
+  // Eight tutors lift the base clear of the 1-10 clamp, and below the bend at 8.
   const at = (oh: OpeningHandStats | null) =>
-    scoreConsistency({ ...deck(oh), tutor: 4, tutorWeighted: 4 } as DeckAnalysis);
+    scoreConsistency({ ...deck(oh), tutor: 8, tutorWeighted: 8 } as DeckAnalysis);
+  const neutral = at(null);
+  // Scores round to one decimal, so a difference can be off by just under 0.1.
+  const moves = (over: Partial<OpeningHandStats>, by: number) =>
+    expect(Math.abs(at(stats(over)) - neutral - by)).toBeLessThan(0.099);
 
   it("adds nothing for a typical precon's working-start minus flood rate", () => {
-    expect(at(stats({}))).toBe(3.7);
+    expect(at(stats({}))).toBe(neutral);
   });
 
   it("is worth 0.5 per 0.1 of working-start minus flood, from -1.5 to +0.75", () => {
-    expect(at(stats({ functionalStart: 0.8, flood: 0.0 }))).toBe(4.2);
-    expect(at(stats({ functionalStart: 0.55, flood: 0.05 }))).toBe(2.7);
-    expect(at(stats({ functionalStart: 1, flood: 0 }))).toBe(4.5); // capped at +0.75 (4.45)
-    expect(at(stats({ functionalStart: 0.3, flood: 0.2 }))).toBe(2.2); // floor -1.5
-  });
-
-  it("is neutral when the deck could not be simulated", () => {
-    expect(at(null)).toBe(3.7);
+    moves({ functionalStart: 0.8, flood: 0.0 }, 0.5);
+    moves({ functionalStart: 0.55, flood: 0.05 }, -1);
+    moves({ functionalStart: 1, flood: 0 }, 0.75);
+    moves({ functionalStart: 0.3, flood: 0.2 }, -1.5);
   });
 });
 

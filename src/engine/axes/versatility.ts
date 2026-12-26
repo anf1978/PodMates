@@ -1,5 +1,5 @@
 import type { DeckAnalysis } from "../analyze-tallies.ts";
-import { clamp } from "./shared.ts";
+import { axisScore, softCap } from "./shared.ts";
 import { comboGroupCredit, versatilityPathCount } from "./versatility-paths.ts";
 
 export function scoreVersatility(agg: DeckAnalysis): number {
@@ -19,9 +19,10 @@ export function scoreVersatility(agg: DeckAnalysis): number {
   // max both terms and reach 10.
   const winPts = Math.min(versatilityPathCount(agg) * 1.5, 3.0);
   const comboVersatilityPts = Math.min(comboGroupCredit(agg) * 0.7, 2.5);
-  const featurePts = Math.min((agg.versatilityFeatures || 0) * 0.18, 3.0);
-  const modePts = Math.min((agg.versatilityModes || 0) * 0.08, 1.0);
-  const drawPts = Math.min((agg.drawWeighted || agg.draw) * 0.04, 0.6);
+  // Every deck covers about seven jobs, so breadth counts from there (127).
+  const featurePts = softCap((agg.versatilityFeatures || 0) - 7, 0.42, 5);
+  const modePts = softCap(agg.versatilityModes, 0.1, 1.4);
+  const drawPts = softCap(agg.drawWeighted || agg.draw, 0.045, 0.9);
   // Sacrifice outlets are a real functional-breadth signal previously
   // untracked here entirely -- they let a deck respond to removal by
   // sacrificing in response, and often fuel a second plan (aristocrats)
@@ -32,5 +33,5 @@ export function scoreVersatility(agg: DeckAnalysis): number {
   // count specifically broadens what a deck can DO, versus how fast it
   // gets there, which Speed already covers.)
   const raw = 1.0 + winPts + comboVersatilityPts + featurePts + modePts + drawPts + sacOutletPts;
-  return clamp(Math.round(raw * 10) / 10);
+  return axisScore(raw);
 }

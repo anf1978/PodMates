@@ -6,7 +6,7 @@ const AXES = [
   { key: "speed", label: "Speed" },
   { key: "consistency", label: "Consistency", short: "Consist." },
   { key: "versatility", label: "Versatility", short: "Versat." },
-  { key: "disruption", label: "Disruption", short: "Disrupt." },
+  { key: "disruption", label: "Venom", short: "Venom" },
   { key: "powerLevel", label: "Power Level", short: "Power" },
 ];
 const SCORES = { speed: 6.2, consistency: 7.45, versatility: 5, disruption: 0, powerLevel: 9.9 };
@@ -100,7 +100,7 @@ describe("radarChartSvg", () => {
       "Speed ⓘ",
       "Consist. ⓘ",
       "Versat. ⓘ",
-      "Disrupt. ⓘ",
+      "Venom ⓘ",
       "Power ⓘ",
     ]);
     expect(texts(narrow, "axis-percentile")).toEqual([]);

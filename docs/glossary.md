@@ -21,7 +21,7 @@ These describe current behaviour, not promises about the refactored architecture
 | Extra-turn chain        | More than one extra turn in a row: several extra-turn cards, a multi-turn or repeatable card, recurring or copying one, a loop.       |
 | Permanent Fast Mana     | The official Game Changer category of 12 fast-mana permanents: none in Bracket 3, at most three in Bracket 4.                         |
 | Impact card             | A default or pod-nominated high-impact card. Pod customisations affect only the separate Pod view, never the main scores.             |
-| Spark / Command Spark   | The weighted aggregate of Speed, Consistency, Versatility, Disruption and Power Level; not a win probability.                         |
+| Spark / Command Spark   | The weighted aggregate of Speed, Consistency, Versatility, Venom and Power Level; not a win probability.                              |
 | Centrality              | Commander Centrality: how strongly a deck depends on its commander, rather than raw commander strength.                               |
 | precon                  | A publisher's ready-to-play preconstructed Commander deck; also a reference tier and Try a Deck sample category.                      |
 | cEDH                    | Competitive Commander: decks built for highly optimised play, also used as a reference-corpus tier.                                   |
@@ -37,7 +37,7 @@ These describe current behaviour, not promises about the refactored architecture
 | Combo group             | Combos that share a card other than the commander; Versatility credits each group once, at its best combo (076).                      |
 | Loop payoff line        | A win combo PodMates adds itself: an infinite creature loop plus the deck's own enter or death damage/drain payoff (085).             |
 | Combo backup            | A card that can stand in for one piece of a detected combo; listed with the line and credited in its reliability (087, 088).          |
-| Disruption              | Profile axis describing the deck's tools for interfering with opponents.                                                              |
+| Venom                   | Profile axis: how potent the deck's tools for hurting opponents' plans are. Called Disruption until `127`; stored as `disruption`.    |
 | Power Level             | Profile axis describing the deck's strength signals; not interchangeable with its bracket or Spark.                                   |
 | Deck Crafter            | In-app search-and-add deck builder, also labelled Build a Deck.                                                                       |
 | Deck Log                | The Deck Chart panel with a saved deck's history: first save, charts by its owner and podmates, battles, wins and card changes.       |

@@ -6,7 +6,7 @@ export const AXES: { key: Axis; label: string; mini: string }[] = [
   { key: "speed", label: "Speed", mini: "Speed" },
   { key: "consistency", label: "Consistency", mini: "Consist." },
   { key: "versatility", label: "Versatility", mini: "Versat." },
-  { key: "disruption", label: "Disruption", mini: "Disrupt." },
+  { key: "disruption", label: "Venom", mini: "Venom" },
   { key: "powerLevel", label: "Power Level", mini: "Power" },
 ];
 export const tierOrder: Record<string, number> = { S: 0, A: 1, B: 2, C: 3, D: 4 };
@@ -60,7 +60,7 @@ export function generatePodSummary(decks: readonly ComparisonDeck[]): string {
     avg("speed") >= 7 ? "high-speed" : avg("speed") >= 5 ? "moderate-paced" : "slow-building";
   const interaction =
     avg("disruption") >= 6
-      ? "heavy disruption throughout"
+      ? "potent Venom throughout"
       : avg("disruption") >= 3.5
         ? "a fair amount of interaction"
         : "relatively low interaction — mostly combat-focused";
@@ -72,7 +72,7 @@ export function generatePodSummary(decks: readonly ComparisonDeck[]): string {
   const style = top && top[1] >= Math.ceil(decks.length / 2) ? `, leaning ${top[0]}` : "";
   const callouts: string[] = [];
   for (const [key, label] of [
-    ["disruption", "disruption"],
+    ["disruption", "Venom"],
     ["speed", "speed"],
     ["powerLevel", "raw power"],
   ] as const) {
@@ -158,7 +158,7 @@ export function analyzePaceInteractionRisks(decks: readonly ComparisonDeck[]): s
     const others = heavy.filter((x) => x !== d).map(name);
     if (others.length)
       risks.push(
-        `${name(d)} has very low interaction and shares a table with ${others.join(", ")}'s heavy disruption — ${name(d)} may have no way to respond if things go wrong.`,
+        `${name(d)} has very low interaction and shares a table with ${others.join(", ")}'s potent Venom — ${name(d)} may have no way to respond if things go wrong.`,
       );
   }
   return risks;

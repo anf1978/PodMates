@@ -99,7 +99,7 @@ export function renderMyDeckSummary(deck: ProfileDeck): TemplateResult {
         <div class="profile-spark-label">Spark</div>
       </div>
       <div class="profile-axes">
-        ${chip("Speed", summary.speed)}${chip("Consist.", summary.consistency)}${chip("Versat.", summary.versatility)}${chip("Disrupt.", summary.disruption)}${chip("Power", summary.powerLevel)}
+        ${chip("Speed", summary.speed)}${chip("Consist.", summary.consistency)}${chip("Versat.", summary.versatility)}${chip("Venom", summary.disruption)}${chip("Power", summary.powerLevel)}
       </div>
     </div>
     <button class="ghost profile-price-button" data-action="open-chart" data-id=${deck.id}>

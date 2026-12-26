@@ -74,7 +74,7 @@ export const TOUR_STEPS: readonly TourStep[] = [
     id: "radar",
     target: "#chartArea",
     title: "The deck's profile",
-    text: "Five scores from 1 to 10: Speed, Consistency, Versatility, Disruption and Power Level. The percentages compare it with precons, tuned decks and cEDH lists.",
+    text: "Five scores from 1 to 10: Speed, Consistency, Versatility, Venom and Power Level. The percentages compare it with precons, tuned decks and cEDH lists.",
     advance: "next",
   },
   {

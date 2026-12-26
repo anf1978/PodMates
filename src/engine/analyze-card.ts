@@ -3,7 +3,7 @@ import { classifyCard, normalizeText, stripReminderText } from "./classify.ts";
 import { deriveManaProduction } from "./mana.ts";
 import { REAL_CARD_TYPES, VERSATILITY_FEATURE_KEYS } from "./synergy.ts";
 import type { DeckAnalysis } from "./analyze-tallies.ts";
-import type { DeckEntry } from "./types.ts";
+import type { CardTraits, DeckEntry } from "./types.ts";
 
 /** A power/toughness boost ("+2/+0", "+X/+X"): the piece adds to a threat, not only protects it. */
 const GRANTS_STATS = /[+-](\d+|X)\/[+-](\d+|X)/i;
@@ -29,6 +29,19 @@ export interface CardPassTotals {
   cmdrEngine: number;
   versatilityFeatures: Set<string>;
   versatilityModes: number;
+}
+
+/** Free interaction (FREE_INTERACTION_NAMES) that only shields its own side of the table. */
+const FREE_SHIELDS: ReadonlySet<string> = new Set([
+  "Flawless Maneuver",
+  "Veil of Summer",
+  "Autumn's Veil",
+]);
+
+/** Whether an interaction card acts on opponents, rather than only protecting your own cards (127). */
+export function actsOnOpponents(c: CardTraits, name: string): boolean {
+  if (c.freeInteraction) return !FREE_SHIELDS.has(name);
+  return c.removal || c.counterMagic || c.wipe || c.stax || c.discard;
 }
 
 /** Adds one decklist line to the running totals. */
@@ -272,6 +285,11 @@ export function tallyCard(
   }
   if (c.cheapInteraction) agg.cheapInteraction += qty;
   if (c.expensiveInteraction) agg.expensiveInteraction += qty;
+  if (actsOnOpponents(c, card.n)) {
+    if (c.freeInteraction) agg.venomFree += qty;
+    if (c.cheapInteraction) agg.venomCheap += qty;
+    if (c.expensiveInteraction) agg.venomExpensive += qty;
+  }
 
   // Versatility inputs: distinct functional capabilities plus meaningful modes.
   VERSATILITY_FEATURE_KEYS.forEach((k) => {

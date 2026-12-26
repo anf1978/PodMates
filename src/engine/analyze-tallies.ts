@@ -134,6 +134,10 @@ export function createDeckTallies() {
     cheapInteraction: 0,
     expensiveInteraction: 0,
     freeInteractionCards: [] as string[],
+    // The same three buckets without cards that only protect: what Venom counts (127).
+    venomFree: 0,
+    venomCheap: 0,
+    venomExpensive: 0,
     // Pairwise synergy graph (from buildSynergyModel)
     synergyEdges: [] as SynergyEdge[],
     synergyEngineCards: [] as string[],

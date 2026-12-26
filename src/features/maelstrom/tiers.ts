@@ -16,7 +16,7 @@ export const AXIS_LABEL: Record<Axis, string> = {
   speed: "Speed",
   consistency: "Consistency",
   versatility: "Versatility",
-  disruption: "Disruption",
+  disruption: "Venom",
   powerLevel: "Power Level",
 };
 

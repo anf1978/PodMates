@@ -3,7 +3,7 @@ import { computeManaCurve } from "./axes/shared.ts";
 import { EARLY_COMBO_BY_TURN, comboIsEarly } from "./brackets.ts";
 
 /** Command Spark: weighted average of the five axes. Power Level and
- * Disruption are weighted up (they most directly predict whether a deck
+ * Venom (`disruption`) are weighted up (they most directly predict whether a deck
  * will dominate or overwhelm a table — the thing that actually matters for
  * matching decks into fair, closely-fought games), while Speed, Consistency,
  * and Versatility are weighted down (they describe a deck's own internal
@@ -52,6 +52,8 @@ export function computeSpark(
  * Tuned; 34 of 36 tuned decks Tuned; all 20 cEDH lists Tuned; signal medians unchanged (2 / 5 / 6).
  * After the opening-hand terms in Speed and Consistency (057): 136 of 168 precons Core, 32 Focused, none
  * Tuned; 35 of 36 tuned decks Tuned; all 20 cEDH lists Tuned. Thresholds unchanged.
+ * After the axis rework (127): 142 of 172 precons Core, 30 Focused, none Tuned; 37 of 38 tuned decks Tuned; all
+ * 20 cEDH lists Tuned. Thresholds unchanged.
  * There is deliberately no cEDH band (see the "could function at a cEDH level" note in detectBracket). */
 export const SPIRIT_TUNED_SPARK = 6.0,
   SPIRIT_TUNED_SIGNALS = 5;

@@ -37,7 +37,7 @@ tool, **PriceScry**, tracks card prices (shown in yen) and tries to predict pric
 
 **What you get back** (each is a collapsible panel)
 
-- **Deck Profile radar** on five axes — _Speed, Consistency, Versatility, Disruption, Power Level_ — each with a
+- **Deck Profile radar** on five axes — _Speed, Consistency, Versatility, Venom, Power Level_ — each with a
   percentile and tier placement against a **224-deck reference corpus** (precon / tuned / cEDH).
 - **Key Pieces & Combos** — from a hand-curated combo list plus an offline **Commander Spellbook** snapshot.
 - **Mana Curve** — expected mana available per turn.

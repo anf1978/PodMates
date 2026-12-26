@@ -16,7 +16,7 @@ export const DECKS_TABLE_COLUMNS: readonly DecksTableColumn[] = [
   { key: "speed", label: "Speed", numeric: true },
   { key: "consistency", label: "Consistency", numeric: true },
   { key: "versatility", label: "Versatility", numeric: true },
-  { key: "disruption", label: "Disruption", numeric: true },
+  { key: "disruption", label: "Venom", numeric: true },
   { key: "powerLevel", label: "Power", numeric: true },
   { key: "commandSpark", label: "Spark", numeric: true },
   { key: "pctPrecon", label: "Precon %", numeric: true, pct: true },

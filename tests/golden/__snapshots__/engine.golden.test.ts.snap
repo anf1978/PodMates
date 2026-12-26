@@ -2320,6 +2320,9 @@ exports[`embedded sample decks > cmd2011-counterpunch 1`] = `
       "Sorcery": 9
     },
     "untapper": 0,
+    "venomCheap": 9,
+    "venomExpensive": 7,
+    "venomFree": 0,
     "versatilityFeatures": 13,
     "versatilityModes": 2,
     "winPathCards": {
@@ -2345,10 +2348,10 @@ exports[`embedded sample decks > cmd2011-counterpunch 1`] = `
   },
   "axes": {
     "consistency": 3.3,
-    "disruption": 5.4,
-    "powerLevel": 2.9,
+    "disruption": 5.6,
+    "powerLevel": 3.3,
     "speed": 4.5,
-    "versatility": 5.5
+    "versatility": 5.2
   },
   "commanders": [
     "Ghave, Guru of Spores"
@@ -3699,6 +3702,9 @@ exports[`embedded sample decks > cmd2011-devourforpower 1`] = `
       "Sorcery": 12
     },
     "untapper": 0,
+    "venomCheap": 4,
+    "venomExpensive": 8,
+    "venomFree": 0,
     "versatilityFeatures": 16,
     "versatilityModes": 5,
     "winPathCards": {
@@ -3722,11 +3728,11 @@ exports[`embedded sample decks > cmd2011-devourforpower 1`] = `
     "wipeWeighted": 1
   },
   "axes": {
-    "consistency": 3.7,
-    "disruption": 5.5,
-    "powerLevel": 2.6,
-    "speed": 4.3,
-    "versatility": 6.3
+    "consistency": 3.8,
+    "disruption": 5,
+    "powerLevel": 2.8,
+    "speed": 4,
+    "versatility": 6
   },
   "commanders": [
     "The Mimeoplasm"
@@ -4716,6 +4722,9 @@ exports[`embedded sample decks > cmd2011-heavenlyinferno 1`] = `
       "Sorcery": 7
     },
     "untapper": 0,
+    "venomCheap": 7,
+    "venomExpensive": 15,
+    "venomFree": 0,
     "versatilityFeatures": 17,
     "versatilityModes": 3,
     "winPathCards": {
@@ -4734,11 +4743,11 @@ exports[`embedded sample decks > cmd2011-heavenlyinferno 1`] = `
     "wipeWeighted": 5.779999999999999
   },
   "axes": {
-    "consistency": 3.1,
-    "disruption": 8.2,
-    "powerLevel": 2.3,
-    "speed": 3.2,
-    "versatility": 6
+    "consistency": 3.3,
+    "disruption": 7.6,
+    "powerLevel": 2.6,
+    "speed": 3,
+    "versatility": 5.9
   },
   "commanders": [
     "Kaalia of the Vast"
@@ -5899,6 +5908,9 @@ exports[`embedded sample decks > cmd2011-mirrormastery 1`] = `
       "Sorcery": 13
     },
     "untapper": 1,
+    "venomCheap": 4,
+    "venomExpensive": 5,
+    "venomFree": 0,
     "versatilityFeatures": 18,
     "versatilityModes": 7,
     "winPathCards": {
@@ -5923,11 +5935,11 @@ exports[`embedded sample decks > cmd2011-mirrormastery 1`] = `
     "wipeWeighted": 4.64
   },
   "axes": {
-    "consistency": 4,
-    "disruption": 8,
-    "powerLevel": 2.6,
-    "speed": 3.8,
-    "versatility": 6.5
+    "consistency": 4.1,
+    "disruption": 6.5,
+    "powerLevel": 2.9,
+    "speed": 4.2,
+    "versatility": 6.4
   },
   "commanders": [
     "Riku of Two Reflections"
@@ -6881,6 +6893,9 @@ exports[`embedded sample decks > cmd2011-politicalpuppets 1`] = `
       "Sorcery": 5
     },
     "untapper": 2,
+    "venomCheap": 11,
+    "venomExpensive": 5,
+    "venomFree": 1,
     "versatilityFeatures": 15,
     "versatilityModes": 3,
     "winPathCards": {
@@ -6905,11 +6920,11 @@ exports[`embedded sample decks > cmd2011-politicalpuppets 1`] = `
     "wipeWeighted": 2.76
   },
   "axes": {
-    "consistency": 3.5,
-    "disruption": 8.7,
-    "powerLevel": 2.8,
-    "speed": 4.4,
-    "versatility": 6
+    "consistency": 3.7,
+    "disruption": 8,
+    "powerLevel": 3.3,
+    "speed": 4.1,
+    "versatility": 5.7
   },
   "commanders": [
     "Zedruu the Greathearted"
@@ -8674,6 +8689,9 @@ exports[`embedded sample decks > cmd2013-eternalbargain 1`] = `
       "Sorcery": 8
     },
     "untapper": 3,
+    "venomCheap": 6,
+    "venomExpensive": 3,
+    "venomFree": 0,
     "versatilityFeatures": 15,
     "versatilityModes": 1,
     "winPathCards": {
@@ -8696,11 +8714,11 @@ exports[`embedded sample decks > cmd2013-eternalbargain 1`] = `
     "wipeWeighted": 2.88
   },
   "axes": {
-    "consistency": 3.5,
-    "disruption": 6.3,
-    "powerLevel": 3.6,
-    "speed": 3.4,
-    "versatility": 5.4
+    "consistency": 3.6,
+    "disruption": 5.1,
+    "powerLevel": 4.1,
+    "speed": 3.3,
+    "versatility": 5.1
   },
   "commanders": [
     "Oloro, Ageless Ascetic"
@@ -9752,6 +9770,9 @@ exports[`embedded sample decks > cmd2013-evasivemaneuvers 1`] = `
       "Sorcery": 5
     },
     "untapper": 4,
+    "venomCheap": 5,
+    "venomExpensive": 5,
+    "venomFree": 0,
     "versatilityFeatures": 14,
     "versatilityModes": 4,
     "winPathCards": {
@@ -9779,11 +9800,11 @@ exports[`embedded sample decks > cmd2013-evasivemaneuvers 1`] = `
     "wipeWeighted": 1.52
   },
   "axes": {
-    "consistency": 3.8,
-    "disruption": 5.3,
-    "powerLevel": 2.4,
+    "consistency": 3.9,
+    "disruption": 4.6,
+    "powerLevel": 2.7,
     "speed": 4.8,
-    "versatility": 5.7
+    "versatility": 5.4
   },
   "commanders": [
     "Derevi, Empyrial Tactician"
@@ -10819,6 +10840,9 @@ exports[`embedded sample decks > cmd2013-mindseize 1`] = `
       "Sorcery": 12
     },
     "untapper": 1,
+    "venomCheap": 9,
+    "venomExpensive": 7,
+    "venomFree": 0,
     "versatilityFeatures": 15,
     "versatilityModes": 6,
     "winPathCards": {
@@ -10848,11 +10872,11 @@ exports[`embedded sample decks > cmd2013-mindseize 1`] = `
     "wipeWeighted": 4.4
   },
   "axes": {
-    "consistency": 3.8,
-    "disruption": 8.6,
-    "powerLevel": 2.2,
-    "speed": 3.2,
-    "versatility": 6.3
+    "consistency": 3.7,
+    "disruption": 7.5,
+    "powerLevel": 2.4,
+    "speed": 3,
+    "versatility": 6
   },
   "commanders": [
     "Jeleva, Nephalia's Scourge"
@@ -12109,6 +12133,9 @@ exports[`embedded sample decks > cmd2013-natureofthebeast 1`] = `
       "Sorcery": 13
     },
     "untapper": 0,
+    "venomCheap": 7,
+    "venomExpensive": 9,
+    "venomFree": 0,
     "versatilityFeatures": 15,
     "versatilityModes": 7,
     "winPathCards": {
@@ -12140,10 +12167,10 @@ exports[`embedded sample decks > cmd2013-natureofthebeast 1`] = `
   },
   "axes": {
     "consistency": 2.7,
-    "disruption": 7.7,
-    "powerLevel": 2.2,
-    "speed": 2.9,
-    "versatility": 6.4
+    "disruption": 6.6,
+    "powerLevel": 2.4,
+    "speed": 2.7,
+    "versatility": 6
   },
   "commanders": [
     "Marath, Will of the Wild"
@@ -15696,6 +15723,9 @@ exports[`embedded sample decks > cmd2013-powerhungry 1`] = `
       "Unknown": 1
     },
     "untapper": 0,
+    "venomCheap": 7,
+    "venomExpensive": 5,
+    "venomFree": 0,
     "versatilityFeatures": 14,
     "versatilityModes": 5,
     "winPathCards": {
@@ -15726,11 +15756,11 @@ exports[`embedded sample decks > cmd2013-powerhungry 1`] = `
     "wipeWeighted": 4.4
   },
   "axes": {
-    "consistency": 2.9,
-    "disruption": 7.1,
-    "powerLevel": 1.9,
-    "speed": 3.4,
-    "versatility": 6.2
+    "consistency": 3,
+    "disruption": 6.3,
+    "powerLevel": 2.1,
+    "speed": 3.3,
+    "versatility": 5.9
   },
   "commanders": [
     "Prossh, Skyraider of Kher"
@@ -16900,6 +16930,9 @@ exports[`embedded sample decks > cmd2014-builtfromscratch 1`] = `
       "Sorcery": 5
     },
     "untapper": 1,
+    "venomCheap": 4,
+    "venomExpensive": 8,
+    "venomFree": 0,
     "versatilityFeatures": 13,
     "versatilityModes": 2,
     "winPathCards": {
@@ -16918,11 +16951,11 @@ exports[`embedded sample decks > cmd2014-builtfromscratch 1`] = `
     "wipeWeighted": 2.5
   },
   "axes": {
-    "consistency": 5.5,
-    "disruption": 5.6,
-    "powerLevel": 2.1,
-    "speed": 4.7,
-    "versatility": 5.7
+    "consistency": 5.7,
+    "disruption": 4.6,
+    "powerLevel": 2.3,
+    "speed": 5,
+    "versatility": 5.3
   },
   "commanders": [
     "Daretti, Scrap Savant"
@@ -18172,6 +18205,9 @@ exports[`embedded sample decks > cmd2014-forgedinstone 1`] = `
       "Sorcery": 7
     },
     "untapper": 0,
+    "venomCheap": 7,
+    "venomExpensive": 5,
+    "venomFree": 0,
     "versatilityFeatures": 16,
     "versatilityModes": 3,
     "winPathCards": {
@@ -18197,11 +18233,11 @@ exports[`embedded sample decks > cmd2014-forgedinstone 1`] = `
     "wipeWeighted": 2.64
   },
   "axes": {
-    "consistency": 4.9,
-    "disruption": 6.9,
-    "powerLevel": 1.9,
-    "speed": 4,
-    "versatility": 6
+    "consistency": 4.8,
+    "disruption": 5.7,
+    "powerLevel": 2.1,
+    "speed": 3.9,
+    "versatility": 5.8
   },
   "commanders": [
     "Nahiri, the Lithomancer"
@@ -19394,6 +19430,9 @@ exports[`embedded sample decks > cmd2014-guidedbynature 1`] = `
       "Sorcery": 10
     },
     "untapper": 0,
+    "venomCheap": 2,
+    "venomExpensive": 6,
+    "venomFree": 0,
     "versatilityFeatures": 13,
     "versatilityModes": 2,
     "winPathCards": {
@@ -19412,11 +19451,11 @@ exports[`embedded sample decks > cmd2014-guidedbynature 1`] = `
     "wipeWeighted": 2.52
   },
   "axes": {
-    "consistency": 5.4,
-    "disruption": 5,
-    "powerLevel": 2.7,
-    "speed": 5.1,
-    "versatility": 5.6
+    "consistency": 5.2,
+    "disruption": 3.9,
+    "powerLevel": 3,
+    "speed": 5.3,
+    "versatility": 5.2
   },
   "commanders": [
     "Freyalise, Llanowar's Fury"
@@ -20343,6 +20382,9 @@ exports[`embedded sample decks > cmd2014-peerthroughtime 1`] = `
       "Sorcery": 7
     },
     "untapper": 1,
+    "venomCheap": 6,
+    "venomExpensive": 4,
+    "venomFree": 0,
     "versatilityFeatures": 12,
     "versatilityModes": 5,
     "winPathCards": {
@@ -20362,10 +20404,10 @@ exports[`embedded sample decks > cmd2014-peerthroughtime 1`] = `
   },
   "axes": {
     "consistency": 5.5,
-    "disruption": 5.9,
-    "powerLevel": 2,
-    "speed": 4.1,
-    "versatility": 5.7
+    "disruption": 4.9,
+    "powerLevel": 2.4,
+    "speed": 3.8,
+    "versatility": 5.2
   },
   "commanders": [
     "Teferi, Temporal Archmage"
@@ -22003,6 +22045,9 @@ exports[`embedded sample decks > cmd2014-sworntodarkness 1`] = `
       "Sorcery": 13
     },
     "untapper": 0,
+    "venomCheap": 3,
+    "venomExpensive": 12,
+    "venomFree": 0,
     "versatilityFeatures": 15,
     "versatilityModes": 4,
     "winPathCards": {
@@ -22025,10 +22070,10 @@ exports[`embedded sample decks > cmd2014-sworntodarkness 1`] = `
   },
   "axes": {
     "consistency": 4.7,
-    "disruption": 5.6,
-    "powerLevel": 2.3,
-    "speed": 5.2,
-    "versatility": 6.2
+    "disruption": 5.2,
+    "powerLevel": 2.6,
+    "speed": 5,
+    "versatility": 5.9
   },
   "commanders": [
     "Ob Nixilis of the Black Oath"
@@ -23182,6 +23227,9 @@ exports[`embedded sample decks > cmd2015-callthespirits 1`] = `
       "Sorcery": 7
     },
     "untapper": 0,
+    "venomCheap": 7,
+    "venomExpensive": 6,
+    "venomFree": 0,
     "versatilityFeatures": 15,
     "versatilityModes": 5,
     "winPathCards": {
@@ -23210,10 +23258,10 @@ exports[`embedded sample decks > cmd2015-callthespirits 1`] = `
   },
   "axes": {
     "consistency": 4.4,
-    "disruption": 5.1,
-    "powerLevel": 1.9,
-    "speed": 4.4,
-    "versatility": 6
+    "disruption": 5.3,
+    "powerLevel": 2.1,
+    "speed": 4.1,
+    "versatility": 5.8
   },
   "commanders": [
     "Daxos the Returned"
@@ -25794,6 +25842,9 @@ exports[`embedded sample decks > cmd2015-plunderthegraves 1`] = `
       "Sorcery": 10
     },
     "untapper": 0,
+    "venomCheap": 3,
+    "venomExpensive": 9,
+    "venomFree": 0,
     "versatilityFeatures": 14,
     "versatilityModes": 4,
     "winPathCards": {
@@ -25814,10 +25865,10 @@ exports[`embedded sample decks > cmd2015-plunderthegraves 1`] = `
   },
   "axes": {
     "consistency": 4.2,
-    "disruption": 4.7,
-    "powerLevel": 1.6,
-    "speed": 4.6,
-    "versatility": 6.1
+    "disruption": 4.5,
+    "powerLevel": 1.8,
+    "speed": 4.4,
+    "versatility": 5.7
   },
   "commanders": [
     "Meren of Clan Nel Toth"
@@ -26872,6 +26923,9 @@ exports[`embedded sample decks > cmd2015-seizecontrol 1`] = `
       "Sorcery": 15
     },
     "untapper": 3,
+    "venomCheap": 6,
+    "venomExpensive": 4,
+    "venomFree": 0,
     "versatilityFeatures": 16,
     "versatilityModes": 2,
     "winPathCards": {
@@ -26893,11 +26947,11 @@ exports[`embedded sample decks > cmd2015-seizecontrol 1`] = `
     "wipeWeighted": 4
   },
   "axes": {
-    "consistency": 4.4,
-    "disruption": 6.9,
-    "powerLevel": 1.9,
-    "speed": 3.6,
-    "versatility": 6.1
+    "consistency": 4.7,
+    "disruption": 5.6,
+    "powerLevel": 2.2,
+    "speed": 3.4,
+    "versatility": 5.9
   },
   "commanders": [
     "Mizzix of the Izmagnus"
@@ -27849,6 +27903,9 @@ exports[`embedded sample decks > cmd2015-swellthehost 1`] = `
       "Sorcery": 7
     },
     "untapper": 0,
+    "venomCheap": 4,
+    "venomExpensive": 8,
+    "venomFree": 0,
     "versatilityFeatures": 12,
     "versatilityModes": 1,
     "winPathCards": {
@@ -27866,11 +27923,11 @@ exports[`embedded sample decks > cmd2015-swellthehost 1`] = `
     "wipeWeighted": 2.16
   },
   "axes": {
-    "consistency": 5.3,
-    "disruption": 5.7,
-    "powerLevel": 1.6,
-    "speed": 4,
-    "versatility": 5.4
+    "consistency": 5.1,
+    "disruption": 4.7,
+    "powerLevel": 1.8,
+    "speed": 3.6,
+    "versatility": 4.8
   },
   "commanders": [
     "Ezuri, Claw of Progress"
@@ -28915,6 +28972,9 @@ exports[`embedded sample decks > cmd2015-wadeintobattle 1`] = `
       "Sorcery": 5
     },
     "untapper": 0,
+    "venomCheap": 6,
+    "venomExpensive": 6,
+    "venomFree": 0,
     "versatilityFeatures": 14,
     "versatilityModes": 2,
     "winPathCards": {
@@ -28940,11 +29000,11 @@ exports[`embedded sample decks > cmd2015-wadeintobattle 1`] = `
     "wipeWeighted": 6.04
   },
   "axes": {
-    "consistency": 5,
-    "disruption": 6.8,
-    "powerLevel": 1.8,
-    "speed": 4.6,
-    "versatility": 5.6
+    "consistency": 4.9,
+    "disruption": 5.8,
+    "powerLevel": 2.1,
+    "speed": 4.5,
+    "versatility": 5.3
   },
   "commanders": [
     "Kalemne, Disciple of Iroas"
@@ -30158,6 +30218,9 @@ exports[`embedded sample decks > cmd2016-breedlethality 1`] = `
       "Sorcery": 9
     },
     "untapper": 0,
+    "venomCheap": 5,
+    "venomExpensive": 4,
+    "venomFree": 0,
     "versatilityFeatures": 13,
     "versatilityModes": 6,
     "winPathCards": {
@@ -30172,11 +30235,11 @@ exports[`embedded sample decks > cmd2016-breedlethality 1`] = `
     "wipeWeighted": 3.4
   },
   "axes": {
-    "consistency": 3.9,
-    "disruption": 6.3,
-    "powerLevel": 2.5,
-    "speed": 4.1,
-    "versatility": 5.8
+    "consistency": 4.2,
+    "disruption": 4.9,
+    "powerLevel": 2.8,
+    "speed": 4.5,
+    "versatility": 5.4
   },
   "commanders": [
     "Atraxa, Praetors' Voice"
@@ -31318,6 +31381,9 @@ exports[`embedded sample decks > cmd2016-entropicuprising 1`] = `
       "Unknown": 1
     },
     "untapper": 1,
+    "venomCheap": 5,
+    "venomExpensive": 10,
+    "venomFree": 0,
     "versatilityFeatures": 12,
     "versatilityModes": 2,
     "winPathCards": {
@@ -31337,10 +31403,10 @@ exports[`embedded sample decks > cmd2016-entropicuprising 1`] = `
   },
   "axes": {
     "consistency": 3,
-    "disruption": 5.7,
-    "powerLevel": 2.7,
-    "speed": 3.8,
-    "versatility": 5.4
+    "disruption": 5.4,
+    "powerLevel": 3.1,
+    "speed": 3.9,
+    "versatility": 4.9
   },
   "commanders": [
     "Yidris, Maelstrom Wielder"
@@ -33095,6 +33161,9 @@ exports[`embedded sample decks > cmd2016-inventsuperiority 1`] = `
       "Sorcery": 9
     },
     "untapper": 0,
+    "venomCheap": 4,
+    "venomExpensive": 4,
+    "venomFree": 0,
     "versatilityFeatures": 15,
     "versatilityModes": 2,
     "winPathCards": {
@@ -33119,11 +33188,11 @@ exports[`embedded sample decks > cmd2016-inventsuperiority 1`] = `
     "wipeWeighted": 1.76
   },
   "axes": {
-    "consistency": 5.5,
-    "disruption": 4.9,
-    "powerLevel": 2.8,
-    "speed": 5,
-    "versatility": 6.1
+    "consistency": 5.7,
+    "disruption": 4.1,
+    "powerLevel": 3.2,
+    "speed": 5.3,
+    "versatility": 5.8
   },
   "commanders": [
     "Breya, Etherium Shaper"
@@ -34435,6 +34504,9 @@ exports[`embedded sample decks > cmd2016-openhostility 1`] = `
       "Unknown": 1
     },
     "untapper": 2,
+    "venomCheap": 12,
+    "venomExpensive": 3,
+    "venomFree": 0,
     "versatilityFeatures": 14,
     "versatilityModes": 6,
     "winPathCards": {
@@ -34466,11 +34538,11 @@ exports[`embedded sample decks > cmd2016-openhostility 1`] = `
     "wipeWeighted": 0
   },
   "axes": {
-    "consistency": 4.1,
-    "disruption": 4.9,
-    "powerLevel": 2,
-    "speed": 4.6,
-    "versatility": 5.9
+    "consistency": 4.2,
+    "disruption": 5.7,
+    "powerLevel": 2.3,
+    "speed": 4.7,
+    "versatility": 5.5
   },
   "commanders": [
     "Saskia the Unyielding"
@@ -35576,6 +35648,9 @@ exports[`embedded sample decks > cmd2016-stalwartunity 1`] = `
       "Sorcery": 11
     },
     "untapper": 2,
+    "venomCheap": 6,
+    "venomExpensive": 5,
+    "venomFree": 1,
     "versatilityFeatures": 14,
     "versatilityModes": 7,
     "winPathCards": {
@@ -35597,11 +35672,11 @@ exports[`embedded sample decks > cmd2016-stalwartunity 1`] = `
     "wipeWeighted": 0.5
   },
   "axes": {
-    "consistency": 3.1,
-    "disruption": 6.4,
-    "powerLevel": 2.9,
-    "speed": 3.4,
-    "versatility": 6.2
+    "consistency": 3.3,
+    "disruption": 6.2,
+    "powerLevel": 3.5,
+    "speed": 3.6,
+    "versatility": 5.9
   },
   "commanders": [
     "Kynaios and Tiro of Meletis"
@@ -37258,6 +37333,9 @@ exports[`embedded sample decks > cmd2017-arcanewizardry 1`] = `
       "Sorcery": 5
     },
     "untapper": 0,
+    "venomCheap": 9,
+    "venomExpensive": 10,
+    "venomFree": 0,
     "versatilityFeatures": 17,
     "versatilityModes": 5,
     "winPathCards": {
@@ -37284,11 +37362,11 @@ exports[`embedded sample decks > cmd2017-arcanewizardry 1`] = `
     "wipeWeighted": 2.8
   },
   "axes": {
-    "consistency": 3.2,
-    "disruption": 7.3,
-    "powerLevel": 2.5,
-    "speed": 4.2,
-    "versatility": 6.4
+    "consistency": 3.1,
+    "disruption": 6.9,
+    "powerLevel": 2.6,
+    "speed": 4,
+    "versatility": 6.2
   },
   "commanders": [
     "Inalla, Archmage Ritualist"
@@ -38507,6 +38585,9 @@ exports[`embedded sample decks > cmd2017-draconicdomination 1`] = `
       "Unknown": 1
     },
     "untapper": 1,
+    "venomCheap": 2,
+    "venomExpensive": 12,
+    "venomFree": 0,
     "versatilityFeatures": 16,
     "versatilityModes": 5,
     "winPathCards": {
@@ -38531,10 +38612,10 @@ exports[`embedded sample decks > cmd2017-draconicdomination 1`] = `
   },
   "axes": {
     "consistency": 3.6,
-    "disruption": 6.1,
-    "powerLevel": 1.4,
-    "speed": 3.5,
-    "versatility": 6.2
+    "disruption": 5.1,
+    "powerLevel": 1.5,
+    "speed": 3.4,
+    "versatility": 6
   },
   "commanders": [
     "The Ur-Dragon"
@@ -39713,6 +39794,9 @@ exports[`embedded sample decks > cmd2017-felineferocity 1`] = `
       "Sorcery": 8
     },
     "untapper": 1,
+    "venomCheap": 6,
+    "venomExpensive": 4,
+    "venomFree": 0,
     "versatilityFeatures": 14,
     "versatilityModes": 6,
     "winPathCards": {
@@ -39746,11 +39830,11 @@ exports[`embedded sample decks > cmd2017-felineferocity 1`] = `
     "wipeWeighted": 0.88
   },
   "axes": {
-    "consistency": 5.1,
-    "disruption": 5.2,
-    "powerLevel": 2.5,
-    "speed": 3.5,
-    "versatility": 6
+    "consistency": 5.3,
+    "disruption": 4.8,
+    "powerLevel": 2.8,
+    "speed": 3.3,
+    "versatility": 5.7
   },
   "commanders": [
     "Arahbo, Roar of the World"
@@ -42022,6 +42106,9 @@ exports[`embedded sample decks > cmd2017-vampiricbloodlust 1`] = `
       "Sorcery": 11
     },
     "untapper": 0,
+    "venomCheap": 6,
+    "venomExpensive": 6,
+    "venomFree": 0,
     "versatilityFeatures": 15,
     "versatilityModes": 2,
     "winPathCards": {
@@ -42057,11 +42144,11 @@ exports[`embedded sample decks > cmd2017-vampiricbloodlust 1`] = `
     "wipeWeighted": 1.6400000000000001
   },
   "axes": {
-    "consistency": 4,
-    "disruption": 6.2,
-    "powerLevel": 4.1,
-    "speed": 4,
-    "versatility": 7.5
+    "consistency": 3.9,
+    "disruption": 5.7,
+    "powerLevel": 4.9,
+    "speed": 3.7,
+    "versatility": 7.3
   },
   "commanders": [
     "Edgar Markov"
@@ -43183,6 +43270,9 @@ exports[`embedded sample decks > cmd2018-adaptiveenchantment 1`] = `
       "Sorcery": 7
     },
     "untapper": 2,
+    "venomCheap": 5,
+    "venomExpensive": 2,
+    "venomFree": 0,
     "versatilityFeatures": 12,
     "versatilityModes": 2,
     "winPathCards": {
@@ -43213,11 +43303,11 @@ exports[`embedded sample decks > cmd2018-adaptiveenchantment 1`] = `
     "wipeWeighted": 2.6399999999999997
   },
   "axes": {
-    "consistency": 3,
-    "disruption": 5.5,
-    "powerLevel": 2.6,
-    "speed": 3.5,
-    "versatility": 5.3
+    "consistency": 2.9,
+    "disruption": 4.4,
+    "powerLevel": 3.1,
+    "speed": 3.2,
+    "versatility": 4.8
   },
   "commanders": [
     "Estrid, the Masked"
@@ -44620,6 +44710,9 @@ exports[`embedded sample decks > cmd2018-exquisiteinvention 1`] = `
       "Sorcery": 7
     },
     "untapper": 1,
+    "venomCheap": 4,
+    "venomExpensive": 3,
+    "venomFree": 0,
     "versatilityFeatures": 12,
     "versatilityModes": 1,
     "winPathCards": {
@@ -44640,11 +44733,11 @@ exports[`embedded sample decks > cmd2018-exquisiteinvention 1`] = `
     "wipeWeighted": 1.5
   },
   "axes": {
-    "consistency": 5.8,
-    "disruption": 4.5,
-    "powerLevel": 1.9,
-    "speed": 4.1,
-    "versatility": 5.4
+    "consistency": 5.9,
+    "disruption": 3.9,
+    "powerLevel": 2.7,
+    "speed": 4.3,
+    "versatility": 4.8
   },
   "commanders": [
     "Saheeli, the Gifted"
@@ -46417,6 +46510,9 @@ exports[`embedded sample decks > cmd2018-naturesvengeance 1`] = `
       "Unknown": 1
     },
     "untapper": 0,
+    "venomCheap": 6,
+    "venomExpensive": 5,
+    "venomFree": 0,
     "versatilityFeatures": 15,
     "versatilityModes": 10,
     "winPathCards": {
@@ -46435,10 +46531,10 @@ exports[`embedded sample decks > cmd2018-naturesvengeance 1`] = `
   },
   "axes": {
     "consistency": 2.3,
-    "disruption": 5.7,
-    "powerLevel": 2.8,
-    "speed": 3.5,
-    "versatility": 6.5
+    "disruption": 5.1,
+    "powerLevel": 3.2,
+    "speed": 3.6,
+    "versatility": 6.1
   },
   "commanders": [
     "Lord Windgrace"
@@ -47467,6 +47563,9 @@ exports[`embedded sample decks > cmd2018-subjectivereality 1`] = `
       "Sorcery": 12
     },
     "untapper": 0,
+    "venomCheap": 4,
+    "venomExpensive": 6,
+    "venomFree": 0,
     "versatilityFeatures": 16,
     "versatilityModes": 5,
     "winPathCards": {
@@ -47488,11 +47587,11 @@ exports[`embedded sample decks > cmd2018-subjectivereality 1`] = `
     "wipeWeighted": 1.6400000000000001
   },
   "axes": {
-    "consistency": 3.2,
-    "disruption": 4.9,
-    "powerLevel": 2.2,
-    "speed": 3.7,
-    "versatility": 6.4
+    "consistency": 3.4,
+    "disruption": 4.6,
+    "powerLevel": 2.4,
+    "speed": 3.5,
+    "versatility": 6.2
   },
   "commanders": [
     "Aminatou, the Fateshifter"
@@ -48703,6 +48802,9 @@ exports[`embedded sample decks > cmd2019-facelessmenace 1`] = `
       "Sorcery": 11
     },
     "untapper": 1,
+    "venomCheap": 7,
+    "venomExpensive": 5,
+    "venomFree": 0,
     "versatilityFeatures": 13,
     "versatilityModes": 6,
     "winPathCards": {
@@ -48717,11 +48819,11 @@ exports[`embedded sample decks > cmd2019-facelessmenace 1`] = `
     "wipeWeighted": 1
   },
   "axes": {
-    "consistency": 3.6,
-    "disruption": 4.8,
-    "powerLevel": 3,
-    "speed": 4.1,
-    "versatility": 5.9
+    "consistency": 3.5,
+    "disruption": 4.9,
+    "powerLevel": 3.8,
+    "speed": 4.4,
+    "versatility": 5.4
   },
   "commanders": [
     "Kadena, Slinking Sorcerer"
@@ -50195,6 +50297,9 @@ exports[`embedded sample decks > cmd2019-mercilessrage 1`] = `
       "Sorcery": 12
     },
     "untapper": 1,
+    "venomCheap": 7,
+    "venomExpensive": 9,
+    "venomFree": 0,
     "versatilityFeatures": 15,
     "versatilityModes": 7,
     "winPathCards": {
@@ -50224,11 +50329,11 @@ exports[`embedded sample decks > cmd2019-mercilessrage 1`] = `
     "wipeWeighted": 1.5
   },
   "axes": {
-    "consistency": 4.1,
-    "disruption": 6.5,
-    "powerLevel": 2,
-    "speed": 4.2,
-    "versatility": 6.4
+    "consistency": 4,
+    "disruption": 6.2,
+    "powerLevel": 2.3,
+    "speed": 4,
+    "versatility": 6
   },
   "commanders": [
     "Anje Falkenrath"
@@ -52403,6 +52508,9 @@ exports[`embedded sample decks > cmd2019-mysticintellect 1`] = `
       "Sorcery": 15
     },
     "untapper": 1,
+    "venomCheap": 6,
+    "venomExpensive": 4,
+    "venomFree": 0,
     "versatilityFeatures": 19,
     "versatilityModes": 3,
     "winPathCards": {
@@ -52429,11 +52537,11 @@ exports[`embedded sample decks > cmd2019-mysticintellect 1`] = `
     "wipeWeighted": 2.5
   },
   "axes": {
-    "consistency": 3.8,
-    "disruption": 7.6,
-    "powerLevel": 2.9,
-    "speed": 4.3,
-    "versatility": 6.3
+    "consistency": 4,
+    "disruption": 5.9,
+    "powerLevel": 3.3,
+    "speed": 4.2,
+    "versatility": 6.4
   },
   "commanders": [
     "Sevinne, the Chronoclasm"
@@ -54740,6 +54848,9 @@ exports[`embedded sample decks > cmd2019-primalgenesis 1`] = `
       "Sorcery": 10
     },
     "untapper": 0,
+    "venomCheap": 4,
+    "venomExpensive": 6,
+    "venomFree": 0,
     "versatilityFeatures": 12,
     "versatilityModes": 4,
     "winPathCards": {
@@ -54754,11 +54865,11 @@ exports[`embedded sample decks > cmd2019-primalgenesis 1`] = `
     "wipeWeighted": 1.4
   },
   "axes": {
-    "consistency": 4.3,
-    "disruption": 5.1,
-    "powerLevel": 2.6,
-    "speed": 3.4,
-    "versatility": 5.5
+    "consistency": 4.5,
+    "disruption": 4.4,
+    "powerLevel": 3.1,
+    "speed": 3.1,
+    "versatility": 5
   },
   "commanders": [
     "Ghired, Conclave Exile"
@@ -56167,6 +56278,9 @@ exports[`embedded sample decks > cmd2020-arcanemaelstrom 1`] = `
       "Sorcery": 1
     },
     "untapper": 1,
+    "venomCheap": 4,
+    "venomExpensive": 4,
+    "venomFree": 1,
     "versatilityFeatures": 15,
     "versatilityModes": 9,
     "winPathCards": {
@@ -56191,11 +56305,11 @@ exports[`embedded sample decks > cmd2020-arcanemaelstrom 1`] = `
     "wipeWeighted": 2
   },
   "axes": {
-    "consistency": 3.8,
-    "disruption": 5.9,
-    "powerLevel": 3.2,
-    "speed": 3.6,
-    "versatility": 6.6
+    "consistency": 3.9,
+    "disruption": 5.3,
+    "powerLevel": 3.7,
+    "speed": 3.9,
+    "versatility": 6.3
   },
   "commanders": [
     "Kalamax, the Stormsire"
@@ -57048,6 +57162,9 @@ exports[`embedded sample decks > cmd2020-armforbattle 1`] = `
       "Sorcery": 5
     },
     "untapper": 2,
+    "venomCheap": 10,
+    "venomExpensive": 4,
+    "venomFree": 0,
     "versatilityFeatures": 15,
     "versatilityModes": 8,
     "winPathCards": {
@@ -57083,11 +57200,11 @@ exports[`embedded sample decks > cmd2020-armforbattle 1`] = `
     "wipeWeighted": 2.88
   },
   "axes": {
-    "consistency": 5.2,
-    "disruption": 6.3,
-    "powerLevel": 1.8,
+    "consistency": 5.5,
+    "disruption": 5.8,
+    "powerLevel": 2.1,
     "speed": 3.8,
-    "versatility": 6.2
+    "versatility": 5.9
   },
   "commanders": [
     "Wyleth, Soul of Steel"
@@ -58181,6 +58298,9 @@ exports[`embedded sample decks > cmd2020-enhancedevolution 1`] = `
       "Sorcery": 11
     },
     "untapper": 0,
+    "venomCheap": 7,
+    "venomExpensive": 6,
+    "venomFree": 1,
     "versatilityFeatures": 14,
     "versatilityModes": 6,
     "winPathCards": {
@@ -58201,11 +58321,11 @@ exports[`embedded sample decks > cmd2020-enhancedevolution 1`] = `
     "wipeWeighted": 0.76
   },
   "axes": {
-    "consistency": 2.5,
+    "consistency": 2.6,
     "disruption": 6.5,
-    "powerLevel": 2.8,
+    "powerLevel": 3.3,
     "speed": 3.6,
-    "versatility": 5.9
+    "versatility": 5.6
   },
   "commanders": [
     "Otrimi, the Ever-Playful"
@@ -61389,6 +61509,9 @@ exports[`embedded sample decks > cmd2020-landswrath 1`] = `
       "Sorcery": 10
     },
     "untapper": 0,
+    "venomCheap": 3,
+    "venomExpensive": 8,
+    "venomFree": 0,
     "versatilityFeatures": 14,
     "versatilityModes": 17,
     "winPathCards": {
@@ -61410,10 +61533,10 @@ exports[`embedded sample decks > cmd2020-landswrath 1`] = `
   },
   "axes": {
     "consistency": 2.6,
-    "disruption": 4.7,
-    "powerLevel": 2.5,
-    "speed": 3.4,
-    "versatility": 6.5
+    "disruption": 4.5,
+    "powerLevel": 2.9,
+    "speed": 3.8,
+    "versatility": 6.1
   },
   "commanders": [
     "Obuun, Mul Daya Ancestor"
@@ -62807,6 +62930,9 @@ exports[`embedded sample decks > cmd2020-reapthetides 1`] = `
       "Sorcery": 10
     },
     "untapper": 0,
+    "venomCheap": 5,
+    "venomExpensive": 5,
+    "venomFree": 0,
     "versatilityFeatures": 16,
     "versatilityModes": 10,
     "winPathCards": {
@@ -62821,11 +62947,11 @@ exports[`embedded sample decks > cmd2020-reapthetides 1`] = `
     "wipeWeighted": 0
   },
   "axes": {
-    "consistency": 4.8,
-    "disruption": 4.4,
-    "powerLevel": 2.2,
+    "consistency": 4.7,
+    "disruption": 4.3,
+    "powerLevel": 2.5,
     "speed": 3.7,
-    "versatility": 6.8
+    "versatility": 6.4
   },
   "commanders": [
     "Aesi, Tyrant of Gyre Strait"
@@ -64661,6 +64787,9 @@ exports[`embedded sample decks > cmd2020-ruthlessregiment 1`] = `
       "Sorcery": 5
     },
     "untapper": 1,
+    "venomCheap": 10,
+    "venomExpensive": 3,
+    "venomFree": 0,
     "versatilityFeatures": 16,
     "versatilityModes": 2,
     "winPathCards": {
@@ -64696,11 +64825,11 @@ exports[`embedded sample decks > cmd2020-ruthlessregiment 1`] = `
     "wipeWeighted": 2.88
   },
   "axes": {
-    "consistency": 5,
-    "disruption": 8.2,
-    "powerLevel": 3,
+    "consistency": 5.1,
+    "disruption": 6.4,
+    "powerLevel": 4,
     "speed": 4.4,
-    "versatility": 6.3
+    "versatility": 6
   },
   "commanders": [
     "Jirina Kudro"
@@ -66130,6 +66259,9 @@ exports[`embedded sample decks > cmd2020-sneakattack 1`] = `
       "Sorcery": 9
     },
     "untapper": 1,
+    "venomCheap": 3,
+    "venomExpensive": 4,
+    "venomFree": 0,
     "versatilityFeatures": 14,
     "versatilityModes": 4,
     "winPathCards": {
@@ -66160,11 +66292,11 @@ exports[`embedded sample decks > cmd2020-sneakattack 1`] = `
     "wipeWeighted": 1.1400000000000001
   },
   "axes": {
-    "consistency": 5,
-    "disruption": 4.4,
-    "powerLevel": 2.3,
-    "speed": 4.5,
-    "versatility": 5.9
+    "consistency": 4.9,
+    "disruption": 4,
+    "powerLevel": 2.8,
+    "speed": 4.3,
+    "versatility": 5.5
   },
   "commanders": [
     "Anowon, the Ruin Thief"
@@ -67720,6 +67852,9 @@ exports[`embedded sample decks > cmd2020-symbioticswarm 1`] = `
       "Sorcery": 7
     },
     "untapper": 0,
+    "venomCheap": 2,
+    "venomExpensive": 7,
+    "venomFree": 0,
     "versatilityFeatures": 13,
     "versatilityModes": 7,
     "winPathCards": {
@@ -67738,11 +67873,11 @@ exports[`embedded sample decks > cmd2020-symbioticswarm 1`] = `
     "wipeWeighted": 0.76
   },
   "axes": {
-    "consistency": 3.4,
-    "disruption": 3.7,
-    "powerLevel": 2.5,
-    "speed": 4,
-    "versatility": 5.8
+    "consistency": 3.7,
+    "disruption": 3.6,
+    "powerLevel": 2.6,
+    "speed": 3.8,
+    "versatility": 5.4
   },
   "commanders": [
     "Kathril, Aspect Warper"
@@ -69109,6 +69244,9 @@ exports[`embedded sample decks > cmd2020-timelesswisdom 1`] = `
       "Sorcery": 8
     },
     "untapper": 1,
+    "venomCheap": 8,
+    "venomExpensive": 8,
+    "venomFree": 1,
     "versatilityFeatures": 14,
     "versatilityModes": 2,
     "winPathCards": {
@@ -69136,11 +69274,11 @@ exports[`embedded sample decks > cmd2020-timelesswisdom 1`] = `
     "wipeWeighted": 4.04
   },
   "axes": {
-    "consistency": 4,
-    "disruption": 9.5,
-    "powerLevel": 4.1,
-    "speed": 4.1,
-    "versatility": 5.8
+    "consistency": 4.5,
+    "disruption": 8.1,
+    "powerLevel": 5.1,
+    "speed": 4.4,
+    "versatility": 5.7
   },
   "commanders": [
     "Gavi, Nest Warden"
@@ -70269,6 +70407,9 @@ exports[`embedded sample decks > cmd2021-auraofcourage 1`] = `
       "Sorcery": 4
     },
     "untapper": 0,
+    "venomCheap": 3,
+    "venomExpensive": 6,
+    "venomFree": 0,
     "versatilityFeatures": 14,
     "versatilityModes": 7,
     "winPathCards": {
@@ -70316,11 +70457,11 @@ exports[`embedded sample decks > cmd2021-auraofcourage 1`] = `
     "wipeWeighted": 0.88
   },
   "axes": {
-    "consistency": 5.2,
-    "disruption": 5,
-    "powerLevel": 2.7,
-    "speed": 5.7,
-    "versatility": 6.2
+    "consistency": 5.3,
+    "disruption": 4.2,
+    "powerLevel": 3.5,
+    "speed": 5.8,
+    "versatility": 5.8
   },
   "commanders": [
     "Galea, Kindler of Hope"
@@ -71442,6 +71583,9 @@ exports[`embedded sample decks > cmd2021-covencounters 1`] = `
       "Sorcery": 8
     },
     "untapper": 0,
+    "venomCheap": 2,
+    "venomExpensive": 4,
+    "venomFree": 0,
     "versatilityFeatures": 11,
     "versatilityModes": 7,
     "winPathCards": {
@@ -71459,11 +71603,11 @@ exports[`embedded sample decks > cmd2021-covencounters 1`] = `
     "wipeWeighted": 1.52
   },
   "axes": {
-    "consistency": 4.6,
-    "disruption": 4.6,
-    "powerLevel": 2.2,
-    "speed": 4.6,
-    "versatility": 5.3
+    "consistency": 4.9,
+    "disruption": 3.3,
+    "powerLevel": 2.4,
+    "speed": 4.7,
+    "versatility": 4.7
   },
   "commanders": [
     "Leinore, Autumn Sovereign"
@@ -72496,6 +72640,9 @@ exports[`embedded sample decks > cmd2021-draconicrage 1`] = `
       "Sorcery": 8
     },
     "untapper": 0,
+    "venomCheap": 6,
+    "venomExpensive": 3,
+    "venomFree": 0,
     "versatilityFeatures": 12,
     "versatilityModes": 6,
     "winPathCards": {
@@ -72527,11 +72674,11 @@ exports[`embedded sample decks > cmd2021-draconicrage 1`] = `
     "wipeWeighted": 3
   },
   "axes": {
-    "consistency": 4.4,
-    "disruption": 6.1,
-    "powerLevel": 1.9,
+    "consistency": 4.5,
+    "disruption": 5.2,
+    "powerLevel": 2.1,
     "speed": 4,
-    "versatility": 5.6
+    "versatility": 5.1
   },
   "commanders": [
     "Vrondiss, Rage of Ancients"
@@ -74582,6 +74729,9 @@ exports[`embedded sample decks > cmd2021-dungeonsofdeath 1`] = `
       "Sorcery": 5
     },
     "untapper": 0,
+    "venomCheap": 7,
+    "venomExpensive": 9,
+    "venomFree": 0,
     "versatilityFeatures": 14,
     "versatilityModes": 5,
     "winPathCards": {
@@ -74599,11 +74749,11 @@ exports[`embedded sample decks > cmd2021-dungeonsofdeath 1`] = `
     "wipeWeighted": 2.4
   },
   "axes": {
-    "consistency": 4.6,
-    "disruption": 6.8,
-    "powerLevel": 3.5,
+    "consistency": 4.5,
+    "disruption": 6.2,
+    "powerLevel": 4,
     "speed": 5.3,
-    "versatility": 5.4
+    "versatility": 5
   },
   "commanders": [
     "Sefris of the Hidden Ways"
@@ -76143,6 +76293,9 @@ exports[`embedded sample decks > cmd2021-elvenempire 1`] = `
       "Sorcery": 9
     },
     "untapper": 0,
+    "venomCheap": 3,
+    "venomExpensive": 4,
+    "venomFree": 0,
     "versatilityFeatures": 10,
     "versatilityModes": 5,
     "winPathCards": {
@@ -76164,11 +76317,11 @@ exports[`embedded sample decks > cmd2021-elvenempire 1`] = `
     "wipeWeighted": 0
   },
   "axes": {
-    "consistency": 3.8,
-    "disruption": 2.5,
-    "powerLevel": 1.6,
-    "speed": 4.2,
-    "versatility": 5.1
+    "consistency": 4,
+    "disruption": 3.2,
+    "powerLevel": 2,
+    "speed": 4.3,
+    "versatility": 4.4
   },
   "commanders": [
     "Lathril, Blade of the Elves"
@@ -77662,6 +77815,9 @@ exports[`embedded sample decks > cmd2021-loreholdlegacies 1`] = `
       "Sorcery": 9
     },
     "untapper": 1,
+    "venomCheap": 4,
+    "venomExpensive": 8,
+    "venomFree": 0,
     "versatilityFeatures": 14,
     "versatilityModes": 10,
     "winPathCards": {
@@ -77682,11 +77838,11 @@ exports[`embedded sample decks > cmd2021-loreholdlegacies 1`] = `
     "wipeWeighted": 2.76
   },
   "axes": {
-    "consistency": 5.4,
-    "disruption": 5.9,
-    "powerLevel": 1.9,
-    "speed": 4.4,
-    "versatility": 6.6
+    "consistency": 5.6,
+    "disruption": 4.8,
+    "powerLevel": 2.1,
+    "speed": 4.5,
+    "versatility": 6.2
   },
   "commanders": [
     "Osgir, the Reconstructor"
@@ -78753,6 +78909,9 @@ exports[`embedded sample decks > cmd2021-phantompremonition 1`] = `
       "Sorcery": 8
     },
     "untapper": 0,
+    "venomCheap": 8,
+    "venomExpensive": 7,
+    "venomFree": 0,
     "versatilityFeatures": 15,
     "versatilityModes": 5,
     "winPathCards": {
@@ -78768,10 +78927,10 @@ exports[`embedded sample decks > cmd2021-phantompremonition 1`] = `
   },
   "axes": {
     "consistency": 4.5,
-    "disruption": 6.5,
-    "powerLevel": 1.6,
+    "disruption": 6,
+    "powerLevel": 1.8,
     "speed": 4.2,
-    "versatility": 6.2
+    "versatility": 5.9
   },
   "commanders": [
     "Ranar the Ever-Watchful"
@@ -80229,6 +80388,9 @@ exports[`embedded sample decks > cmd2021-planarportal 1`] = `
       "Sorcery": 12
     },
     "untapper": 0,
+    "venomCheap": 10,
+    "venomExpensive": 4,
+    "venomFree": 0,
     "versatilityFeatures": 14,
     "versatilityModes": 6,
     "winPathCards": {
@@ -80257,11 +80419,11 @@ exports[`embedded sample decks > cmd2021-planarportal 1`] = `
     "wipeWeighted": 1
   },
   "axes": {
-    "consistency": 5.2,
-    "disruption": 4.7,
-    "powerLevel": 2.2,
+    "consistency": 5.1,
+    "disruption": 5.3,
+    "powerLevel": 3,
     "speed": 5.4,
-    "versatility": 6.2
+    "versatility": 5.8
   },
   "commanders": [
     "Prosper, Tome-Bound"
@@ -82298,6 +82460,9 @@ exports[`embedded sample decks > cmd2021-prismariperformance 1`] = `
       "Sorcery": 21
     },
     "untapper": 0,
+    "venomCheap": 1,
+    "venomExpensive": 5,
+    "venomFree": 0,
     "versatilityFeatures": 12,
     "versatilityModes": 2,
     "winPathCards": {
@@ -82312,11 +82477,11 @@ exports[`embedded sample decks > cmd2021-prismariperformance 1`] = `
     "wipeWeighted": 0.5
   },
   "axes": {
-    "consistency": 4.2,
-    "disruption": 2.7,
-    "powerLevel": 2.5,
-    "speed": 5.1,
-    "versatility": 5.5
+    "consistency": 4.5,
+    "disruption": 2.8,
+    "powerLevel": 2.9,
+    "speed": 5.6,
+    "versatility": 5.1
   },
   "commanders": [
     "Zaffai, Thunder Conductor"
@@ -83387,6 +83552,9 @@ exports[`embedded sample decks > cmd2021-quantumquandrix 1`] = `
       "Sorcery": 12
     },
     "untapper": 0,
+    "venomCheap": 6,
+    "venomExpensive": 3,
+    "venomFree": 0,
     "versatilityFeatures": 13,
     "versatilityModes": 5,
     "winPathCards": {
@@ -83403,11 +83571,11 @@ exports[`embedded sample decks > cmd2021-quantumquandrix 1`] = `
     "wipeWeighted": 1.76
   },
   "axes": {
-    "consistency": 5.1,
-    "disruption": 5,
-    "powerLevel": 1.9,
-    "speed": 4,
-    "versatility": 5.8
+    "consistency": 5.2,
+    "disruption": 4.5,
+    "powerLevel": 2.1,
+    "speed": 3.6,
+    "versatility": 5.4
   },
   "commanders": [
     "Adrix and Nev, Twincasters"
@@ -84440,6 +84608,9 @@ exports[`embedded sample decks > cmd2021-silverquillstatement 1`] = `
       "Sorcery": 6
     },
     "untapper": 0,
+    "venomCheap": 5,
+    "venomExpensive": 6,
+    "venomFree": 0,
     "versatilityFeatures": 13,
     "versatilityModes": 3,
     "winPathCards": {
@@ -84460,11 +84631,11 @@ exports[`embedded sample decks > cmd2021-silverquillstatement 1`] = `
     "wipeWeighted": 1.4
   },
   "axes": {
-    "consistency": 4.6,
-    "disruption": 5.2,
-    "powerLevel": 1.9,
-    "speed": 4.2,
-    "versatility": 5.6
+    "consistency": 4.5,
+    "disruption": 5,
+    "powerLevel": 2.1,
+    "speed": 4,
+    "versatility": 5.2
   },
   "commanders": [
     "Breena, the Demagogue"
@@ -85974,6 +86145,9 @@ exports[`embedded sample decks > cmd2021-spiritsquadron 1`] = `
       "Sorcery": 6
     },
     "untapper": 0,
+    "venomCheap": 5,
+    "venomExpensive": 4,
+    "venomFree": 0,
     "versatilityFeatures": 15,
     "versatilityModes": 5,
     "winPathCards": {
@@ -85990,11 +86164,11 @@ exports[`embedded sample decks > cmd2021-spiritsquadron 1`] = `
     "wipeWeighted": 1.6400000000000001
   },
   "axes": {
-    "consistency": 5.8,
-    "disruption": 5.7,
-    "powerLevel": 2.2,
-    "speed": 5,
-    "versatility": 6.2
+    "consistency": 5.7,
+    "disruption": 4.8,
+    "powerLevel": 2.8,
+    "speed": 4.9,
+    "versatility": 5.8
   },
   "commanders": [
     "Millicent, Restless Revenant"
@@ -90590,6 +90764,9 @@ exports[`embedded sample decks > cmd2021-undeadunleashed 1`] = `
       "Sorcery": 10
     },
     "untapper": 0,
+    "venomCheap": 5,
+    "venomExpensive": 4,
+    "venomFree": 0,
     "versatilityFeatures": 13,
     "versatilityModes": 4,
     "winPathCards": {
@@ -90612,11 +90789,11 @@ exports[`embedded sample decks > cmd2021-undeadunleashed 1`] = `
     "wipeWeighted": 2.64
   },
   "axes": {
-    "consistency": 5.1,
-    "disruption": 5.2,
-    "powerLevel": 2.4,
-    "speed": 4.5,
-    "versatility": 5.7
+    "consistency": 5.3,
+    "disruption": 4.4,
+    "powerLevel": 3.3,
+    "speed": 4.3,
+    "versatility": 5.3
   },
   "commanders": [
     "Wilhelt, the Rotcleaver"
@@ -92873,6 +93050,9 @@ exports[`embedded sample decks > cmd2021-vampiricbloodline 1`] = `
       "Sorcery": 12
     },
     "untapper": 0,
+    "venomCheap": 6,
+    "venomExpensive": 6,
+    "venomFree": 0,
     "versatilityFeatures": 15,
     "versatilityModes": 4,
     "winPathCards": {
@@ -92901,10 +93081,10 @@ exports[`embedded sample decks > cmd2021-vampiricbloodline 1`] = `
   },
   "axes": {
     "consistency": 5.5,
-    "disruption": 5.3,
-    "powerLevel": 2.7,
-    "speed": 5.3,
-    "versatility": 6.2
+    "disruption": 5.1,
+    "powerLevel": 3.5,
+    "speed": 5.2,
+    "versatility": 5.8
   },
   "commanders": [
     "Strefan, Maurer Progenitor"
@@ -94219,6 +94399,9 @@ exports[`embedded sample decks > cmd2021-witherbloomwitchcraft 1`] = `
       "Sorcery": 13
     },
     "untapper": 0,
+    "venomCheap": 1,
+    "venomExpensive": 5,
+    "venomFree": 0,
     "versatilityFeatures": 13,
     "versatilityModes": 4,
     "winPathCards": {
@@ -94242,11 +94425,11 @@ exports[`embedded sample decks > cmd2021-witherbloomwitchcraft 1`] = `
     "wipeWeighted": 1.76
   },
   "axes": {
-    "consistency": 4.8,
-    "disruption": 3.9,
-    "powerLevel": 2,
-    "speed": 3.8,
-    "versatility": 5.6
+    "consistency": 5.2,
+    "disruption": 3.3,
+    "powerLevel": 2.7,
+    "speed": 3.6,
+    "versatility": 5.3
   },
   "commanders": [
     "Willowdusk, Essence Seer"
@@ -95502,6 +95685,9 @@ exports[`embedded sample decks > cmd2022-bedeckedbrokers 1`] = `
       "Sorcery": 6
     },
     "untapper": 0,
+    "venomCheap": 6,
+    "venomExpensive": 5,
+    "venomFree": 0,
     "versatilityFeatures": 14,
     "versatilityModes": 4,
     "winPathCards": {
@@ -95518,11 +95704,11 @@ exports[`embedded sample decks > cmd2022-bedeckedbrokers 1`] = `
     "wipeWeighted": 1.76
   },
   "axes": {
-    "consistency": 4.8,
-    "disruption": 5.5,
-    "powerLevel": 2.2,
-    "speed": 4.8,
-    "versatility": 5.8
+    "consistency": 5.1,
+    "disruption": 5.1,
+    "powerLevel": 2.4,
+    "speed": 4.9,
+    "versatility": 5.5
   },
   "commanders": [
     "Perrie, the Pulverizer"
@@ -96489,6 +96675,9 @@ exports[`embedded sample decks > cmd2022-buckleup 1`] = `
       "Sorcery": 4
     },
     "untapper": 1,
+    "venomCheap": 5,
+    "venomExpensive": 6,
+    "venomFree": 0,
     "versatilityFeatures": 12,
     "versatilityModes": 4,
     "winPathCards": {
@@ -96505,11 +96694,11 @@ exports[`embedded sample decks > cmd2022-buckleup 1`] = `
     "wipeWeighted": 0.5
   },
   "axes": {
-    "consistency": 5.3,
-    "disruption": 4.1,
-    "powerLevel": 1.6,
+    "consistency": 5.7,
+    "disruption": 4.4,
+    "powerLevel": 2.1,
     "speed": 5.1,
-    "versatility": 5.5
+    "versatility": 5
   },
   "commanders": [
     "Kotori, Pilot Prodigy"
@@ -97541,6 +97730,9 @@ exports[`embedded sample decks > cmd2022-cabarettccacophony 1`] = `
       "Sorcery": 12
     },
     "untapper": 0,
+    "venomCheap": 7,
+    "venomExpensive": 3,
+    "venomFree": 0,
     "versatilityFeatures": 14,
     "versatilityModes": 5,
     "winPathCards": {
@@ -97566,11 +97758,11 @@ exports[`embedded sample decks > cmd2022-cabarettccacophony 1`] = `
     "wipeWeighted": 1.88
   },
   "axes": {
-    "consistency": 4.8,
-    "disruption": 5.8,
-    "powerLevel": 2.3,
+    "consistency": 4.9,
+    "disruption": 5.4,
+    "powerLevel": 3.1,
     "speed": 4.5,
-    "versatility": 5.9
+    "versatility": 5.6
   },
   "commanders": [
     "Kitt Kanto, Mayhem Diva"
@@ -99056,6 +99248,9 @@ exports[`embedded sample decks > cmd2022-chaosincarnate 1`] = `
       "Sorcery": 14
     },
     "untapper": 0,
+    "venomCheap": 8,
+    "venomExpensive": 10,
+    "venomFree": 0,
     "versatilityFeatures": 17,
     "versatilityModes": 8,
     "winPathCards": {
@@ -99098,10 +99293,10 @@ exports[`embedded sample decks > cmd2022-chaosincarnate 1`] = `
   },
   "axes": {
     "consistency": 5.4,
-    "disruption": 7.8,
-    "powerLevel": 1.5,
-    "speed": 5.3,
-    "versatility": 6.8
+    "disruption": 7.1,
+    "powerLevel": 2.1,
+    "speed": 5,
+    "versatility": 6.5
   },
   "commanders": [
     "Kardur, Doomscourge"
@@ -99994,6 +100189,9 @@ exports[`embedded sample decks > cmd2022-draconicdestruction 1`] = `
       "Sorcery": 9
     },
     "untapper": 0,
+    "venomCheap": 8,
+    "venomExpensive": 12,
+    "venomFree": 0,
     "versatilityFeatures": 13,
     "versatilityModes": 5,
     "winPathCards": {
@@ -100021,10 +100219,10 @@ exports[`embedded sample decks > cmd2022-draconicdestruction 1`] = `
   },
   "axes": {
     "consistency": 4.5,
-    "disruption": 7.7,
+    "disruption": 7.3,
     "powerLevel": 1.3,
     "speed": 3.9,
-    "versatility": 5.6
+    "versatility": 5.2
   },
   "commanders": [
     "Atarka, World Render"
@@ -101327,6 +101525,9 @@ exports[`embedded sample decks > cmd2022-draconicdissent 1`] = `
       "Sorcery": 7
     },
     "untapper": 1,
+    "venomCheap": 3,
+    "venomExpensive": 5,
+    "venomFree": 0,
     "versatilityFeatures": 14,
     "versatilityModes": 5,
     "winPathCards": {
@@ -101353,11 +101554,11 @@ exports[`embedded sample decks > cmd2022-draconicdissent 1`] = `
     "wipeWeighted": 2.9
   },
   "axes": {
-    "consistency": 5.3,
-    "disruption": 5.9,
-    "powerLevel": 1.9,
-    "speed": 4,
-    "versatility": 6
+    "consistency": 5.2,
+    "disruption": 4.6,
+    "powerLevel": 2.3,
+    "speed": 4.3,
+    "versatility": 5.6
   },
   "commanders": [
     "Firkraag, Cunning Instigator",
@@ -102787,6 +102988,9 @@ exports[`embedded sample decks > cmd2022-exitfromexile 1`] = `
       "Sorcery": 15
     },
     "untapper": 0,
+    "venomCheap": 6,
+    "venomExpensive": 4,
+    "venomFree": 0,
     "versatilityFeatures": 17,
     "versatilityModes": 6,
     "winPathCards": {
@@ -102809,11 +103013,11 @@ exports[`embedded sample decks > cmd2022-exitfromexile 1`] = `
     "wipeWeighted": 1.88
   },
   "axes": {
-    "consistency": 3.5,
-    "disruption": 5.5,
-    "powerLevel": 2.9,
-    "speed": 4.4,
-    "versatility": 6.4
+    "consistency": 3.6,
+    "disruption": 5.3,
+    "powerLevel": 3.5,
+    "speed": 4.7,
+    "versatility": 6.2
   },
   "commanders": [
     "Faldorn, Dread Wolf Herald",
@@ -103671,6 +103875,9 @@ exports[`embedded sample decks > cmd2022-firstflight 1`] = `
       "Sorcery": 5
     },
     "untapper": 1,
+    "venomCheap": 10,
+    "venomExpensive": 4,
+    "venomFree": 0,
     "versatilityFeatures": 11,
     "versatilityModes": 3,
     "winPathCards": {
@@ -103689,10 +103896,10 @@ exports[`embedded sample decks > cmd2022-firstflight 1`] = `
   },
   "axes": {
     "consistency": 5,
-    "disruption": 5.8,
+    "disruption": 5.7,
     "powerLevel": 1.3,
-    "speed": 4.1,
-    "versatility": 5.3
+    "speed": 3.8,
+    "versatility": 4.7
   },
   "commanders": [
     "Isperia, Supreme Judge"
@@ -105732,6 +105939,9 @@ exports[`embedded sample decks > cmd2022-forcesoftheimperium 1`] = `
       "Sorcery": 8
     },
     "untapper": 0,
+    "venomCheap": 4,
+    "venomExpensive": 8,
+    "venomFree": 0,
     "versatilityFeatures": 14,
     "versatilityModes": 4,
     "winPathCards": {
@@ -105758,11 +105968,11 @@ exports[`embedded sample decks > cmd2022-forcesoftheimperium 1`] = `
     "wipeWeighted": 3.16
   },
   "axes": {
-    "consistency": 5.6,
-    "disruption": 7.2,
-    "powerLevel": 1.9,
-    "speed": 4.5,
-    "versatility": 6
+    "consistency": 5.7,
+    "disruption": 5.5,
+    "powerLevel": 2.5,
+    "speed": 4.2,
+    "versatility": 5.6
   },
   "commanders": [
     "Inquisitor Greyfax"
@@ -108321,6 +108531,9 @@ exports[`embedded sample decks > cmd2022-gravedanger 1`] = `
       "Sorcery": 12
     },
     "untapper": 0,
+    "venomCheap": 8,
+    "venomExpensive": 7,
+    "venomFree": 0,
     "versatilityFeatures": 14,
     "versatilityModes": 2,
     "winPathCards": {
@@ -108351,10 +108564,10 @@ exports[`embedded sample decks > cmd2022-gravedanger 1`] = `
   },
   "axes": {
     "consistency": 5,
-    "disruption": 6.2,
-    "powerLevel": 1.3,
-    "speed": 4.8,
-    "versatility": 6.4
+    "disruption": 5.7,
+    "powerLevel": 1.5,
+    "speed": 4.6,
+    "versatility": 6.1
   },
   "commanders": [
     "Gisa and Geralf"
@@ -109634,6 +109847,9 @@ exports[`embedded sample decks > cmd2022-legendslegacy 1`] = `
       "Sorcery": 7
     },
     "untapper": 0,
+    "venomCheap": 6,
+    "venomExpensive": 1,
+    "venomFree": 0,
     "versatilityFeatures": 15,
     "versatilityModes": 1,
     "winPathCards": {
@@ -109658,11 +109874,11 @@ exports[`embedded sample decks > cmd2022-legendslegacy 1`] = `
     "wipeWeighted": 2
   },
   "axes": {
-    "consistency": 4.9,
-    "disruption": 5.2,
-    "powerLevel": 2.2,
+    "consistency": 4.8,
+    "disruption": 4.3,
+    "powerLevel": 2.8,
     "speed": 4.7,
-    "versatility": 5.9
+    "versatility": 5.5
   },
   "commanders": [
     "Dihada, Binder of Wills"
@@ -111481,6 +111697,9 @@ exports[`embedded sample decks > cmd2022-maestrosmassacre 1`] = `
       "Sorcery": 21
     },
     "untapper": 0,
+    "venomCheap": 4,
+    "venomExpensive": 8,
+    "venomFree": 0,
     "versatilityFeatures": 17,
     "versatilityModes": 7,
     "winPathCards": {
@@ -111497,11 +111716,11 @@ exports[`embedded sample decks > cmd2022-maestrosmassacre 1`] = `
     "wipeWeighted": 1.76
   },
   "axes": {
-    "consistency": 4.7,
-    "disruption": 5.2,
-    "powerLevel": 2.2,
+    "consistency": 4.6,
+    "disruption": 4.9,
+    "powerLevel": 2.4,
     "speed": 4.8,
-    "versatility": 6.6
+    "versatility": 6.3
   },
   "commanders": [
     "Anhelo, the Painter"
@@ -113017,6 +113236,9 @@ exports[`embedded sample decks > cmd2022-mindflayarrrs 1`] = `
       "Sorcery": 9
     },
     "untapper": 0,
+    "venomCheap": 4,
+    "venomExpensive": 7,
+    "venomFree": 0,
     "versatilityFeatures": 16,
     "versatilityModes": 4,
     "winPathCards": {
@@ -113041,11 +113263,11 @@ exports[`embedded sample decks > cmd2022-mindflayarrrs 1`] = `
     "wipeWeighted": 1.5
   },
   "axes": {
-    "consistency": 5.2,
-    "disruption": 5.6,
-    "powerLevel": 2.5,
-    "speed": 5.3,
-    "versatility": 6.5
+    "consistency": 5.1,
+    "disruption": 5,
+    "powerLevel": 3,
+    "speed": 5.1,
+    "versatility": 6.2
   },
   "commanders": [
     "Captain N'ghathrod",
@@ -114869,6 +115091,9 @@ exports[`embedded sample decks > cmd2022-mishrasburnishedbanner 1`] = `
       "Sorcery": 6
     },
     "untapper": 0,
+    "venomCheap": 6,
+    "venomExpensive": 4,
+    "venomFree": 0,
     "versatilityFeatures": 13,
     "versatilityModes": 3,
     "winPathCards": {
@@ -114887,11 +115112,11 @@ exports[`embedded sample decks > cmd2022-mishrasburnishedbanner 1`] = `
     "wipeWeighted": 1.5
   },
   "axes": {
-    "consistency": 5.4,
-    "disruption": 5,
-    "powerLevel": 2.5,
-    "speed": 4.5,
-    "versatility": 6.1
+    "consistency": 5.8,
+    "disruption": 4.6,
+    "powerLevel": 2.9,
+    "speed": 5.1,
+    "versatility": 5.7
   },
   "commanders": [
     "Mishra, Eminent One"
@@ -116570,6 +116795,9 @@ exports[`embedded sample decks > cmd2022-necrondynasties 1`] = `
       "Sorcery": 6
     },
     "untapper": 0,
+    "venomCheap": 4,
+    "venomExpensive": 4,
+    "venomFree": 0,
     "versatilityFeatures": 13,
     "versatilityModes": 4,
     "winPathCards": {
@@ -116593,11 +116821,11 @@ exports[`embedded sample decks > cmd2022-necrondynasties 1`] = `
     "wipeWeighted": 2.76
   },
   "axes": {
-    "consistency": 5.4,
-    "disruption": 5.7,
-    "powerLevel": 1.5,
-    "speed": 5,
-    "versatility": 5.8
+    "consistency": 5.8,
+    "disruption": 4.6,
+    "powerLevel": 1.7,
+    "speed": 4.8,
+    "versatility": 5.4
   },
   "commanders": [
     "Szarekh, the Silent King"
@@ -118263,6 +118491,9 @@ exports[`embedded sample decks > cmd2022-obscuraoperation 1`] = `
       "Sorcery": 10
     },
     "untapper": 0,
+    "venomCheap": 4,
+    "venomExpensive": 5,
+    "venomFree": 1,
     "versatilityFeatures": 14,
     "versatilityModes": 6,
     "winPathCards": {
@@ -118285,11 +118516,11 @@ exports[`embedded sample decks > cmd2022-obscuraoperation 1`] = `
     "wipeWeighted": 1.26
   },
   "axes": {
-    "consistency": 5.3,
-    "disruption": 6,
-    "powerLevel": 2.8,
-    "speed": 5.3,
-    "versatility": 6.1
+    "consistency": 5.4,
+    "disruption": 5.6,
+    "powerLevel": 3.7,
+    "speed": 5,
+    "versatility": 5.8
   },
   "commanders": [
     "Kamiz, Obscura Oculus"
@@ -119863,6 +120094,9 @@ exports[`embedded sample decks > cmd2022-painbow 1`] = `
       "Unknown": 1
     },
     "untapper": 1,
+    "venomCheap": 8,
+    "venomExpensive": 4,
+    "venomFree": 0,
     "versatilityFeatures": 12,
     "versatilityModes": 13,
     "winPathCards": {
@@ -119884,11 +120118,11 @@ exports[`embedded sample decks > cmd2022-painbow 1`] = `
     "wipeWeighted": 2.64
   },
   "axes": {
-    "consistency": 3.7,
-    "disruption": 5.7,
-    "powerLevel": 1.3,
-    "speed": 3.3,
-    "versatility": 6.3
+    "consistency": 3.8,
+    "disruption": 5.2,
+    "powerLevel": 1.4,
+    "speed": 4,
+    "versatility": 5.6
   },
   "commanders": [
     "Jared Carthalion"
@@ -121567,6 +121801,9 @@ exports[`embedded sample decks > cmd2022-partytime 1`] = `
       "Sorcery": 6
     },
     "untapper": 0,
+    "venomCheap": 6,
+    "venomExpensive": 3,
+    "venomFree": 0,
     "versatilityFeatures": 17,
     "versatilityModes": 3,
     "winPathCards": {
@@ -121587,11 +121824,11 @@ exports[`embedded sample decks > cmd2022-partytime 1`] = `
     "wipeWeighted": 1.26
   },
   "axes": {
-    "consistency": 5.1,
-    "disruption": 5.2,
-    "powerLevel": 1.6,
+    "consistency": 5.3,
+    "disruption": 4.6,
+    "powerLevel": 2.1,
     "speed": 4,
-    "versatility": 6.3
+    "versatility": 6.1
   },
   "commanders": [
     "Nalia de'Arnise",
@@ -123081,6 +123318,9 @@ exports[`embedded sample decks > cmd2022-riveteersrampage 1`] = `
       "Unknown": 1
     },
     "untapper": 0,
+    "venomCheap": 3,
+    "venomExpensive": 6,
+    "venomFree": 0,
     "versatilityFeatures": 17,
     "versatilityModes": 5,
     "winPathCards": {
@@ -123099,11 +123339,11 @@ exports[`embedded sample decks > cmd2022-riveteersrampage 1`] = `
     "wipeWeighted": 2.02
   },
   "axes": {
-    "consistency": 4.2,
-    "disruption": 4.7,
-    "powerLevel": 2.6,
-    "speed": 4.2,
-    "versatility": 6.6
+    "consistency": 4.3,
+    "disruption": 4.2,
+    "powerLevel": 2.9,
+    "speed": 4.5,
+    "versatility": 6.4
   },
   "commanders": [
     "Henzie \\"Toolbox\\" Torre"
@@ -124273,6 +124513,9 @@ exports[`embedded sample decks > cmd2022-ruinouspowers 1`] = `
       "Sorcery": 7
     },
     "untapper": 0,
+    "venomCheap": 2,
+    "venomExpensive": 10,
+    "venomFree": 0,
     "versatilityFeatures": 14,
     "versatilityModes": 3,
     "winPathCards": {
@@ -124311,11 +124554,11 @@ exports[`embedded sample decks > cmd2022-ruinouspowers 1`] = `
     "wipeWeighted": 3.6599999999999997
   },
   "axes": {
-    "consistency": 3.7,
-    "disruption": 6.4,
-    "powerLevel": 1.8,
-    "speed": 4.8,
-    "versatility": 6.2
+    "consistency": 3.8,
+    "disruption": 5.5,
+    "powerLevel": 2.1,
+    "speed": 4.5,
+    "versatility": 5.9
   },
   "commanders": [
     "Abaddon the Despoiler"
@@ -125265,6 +125508,9 @@ exports[`embedded sample decks > cmd2022-tokentriumph 1`] = `
       "Sorcery": 8
     },
     "untapper": 1,
+    "venomCheap": 6,
+    "venomExpensive": 3,
+    "venomFree": 0,
     "versatilityFeatures": 11,
     "versatilityModes": 6,
     "winPathCards": {
@@ -125284,10 +125530,10 @@ exports[`embedded sample decks > cmd2022-tokentriumph 1`] = `
   },
   "axes": {
     "consistency": 5.3,
-    "disruption": 4.6,
-    "powerLevel": 1.3,
-    "speed": 4.5,
-    "versatility": 5.4
+    "disruption": 4.3,
+    "powerLevel": 1.6,
+    "speed": 4.6,
+    "versatility": 4.8
   },
   "commanders": [
     "Emmara, Soul of the Accord"
@@ -127279,6 +127525,9 @@ exports[`embedded sample decks > cmd2022-tyranidswarm 1`] = `
       "Sorcery": 6
     },
     "untapper": 0,
+    "venomCheap": 5,
+    "venomExpensive": 2,
+    "venomFree": 0,
     "versatilityFeatures": 13,
     "versatilityModes": 7,
     "winPathCards": {
@@ -127305,11 +127554,11 @@ exports[`embedded sample decks > cmd2022-tyranidswarm 1`] = `
     "wipeWeighted": 1
   },
   "axes": {
-    "consistency": 5.3,
-    "disruption": 4.6,
-    "powerLevel": 1.9,
-    "speed": 4.7,
-    "versatility": 6
+    "consistency": 5.6,
+    "disruption": 4.3,
+    "powerLevel": 2.6,
+    "speed": 5,
+    "versatility": 5.6
   },
   "commanders": [
     "The Swarmlord"
@@ -129427,6 +129676,9 @@ exports[`embedded sample decks > cmd2022-upgradesunleashed 1`] = `
       "Sorcery": 10
     },
     "untapper": 1,
+    "venomCheap": 4,
+    "venomExpensive": 5,
+    "venomFree": 0,
     "versatilityFeatures": 13,
     "versatilityModes": 9,
     "winPathCards": {
@@ -129458,11 +129710,11 @@ exports[`embedded sample decks > cmd2022-upgradesunleashed 1`] = `
     "wipeWeighted": 2.76
   },
   "axes": {
-    "consistency": 4.9,
-    "disruption": 5.6,
-    "powerLevel": 1.9,
-    "speed": 4.4,
-    "versatility": 6
+    "consistency": 5.1,
+    "disruption": 4.4,
+    "powerLevel": 2.1,
+    "speed": 4.3,
+    "versatility": 5.5
   },
   "commanders": [
     "Chishiro, the Shattered Blade"
@@ -130654,6 +130906,9 @@ exports[`embedded sample decks > cmd2022-urzasironalliance 1`] = `
       "Sorcery": 7
     },
     "untapper": 0,
+    "venomCheap": 3,
+    "venomExpensive": 3,
+    "venomFree": 0,
     "versatilityFeatures": 12,
     "versatilityModes": 4,
     "winPathCards": {
@@ -130673,11 +130928,11 @@ exports[`embedded sample decks > cmd2022-urzasironalliance 1`] = `
     "wipeWeighted": 1.52
   },
   "axes": {
-    "consistency": 5.3,
-    "disruption": 4.7,
-    "powerLevel": 2.5,
-    "speed": 4.3,
-    "versatility": 5.6
+    "consistency": 6,
+    "disruption": 3.4,
+    "powerLevel": 2.9,
+    "speed": 4.4,
+    "versatility": 5.1
   },
   "commanders": [
     "Urza, Chief Artificer"
@@ -132169,6 +132424,9 @@ exports[`embedded sample decks > cmd2023-ahoymateys 1`] = `
       "Sorcery": 6
     },
     "untapper": 2,
+    "venomCheap": 8,
+    "venomExpensive": 3,
+    "venomFree": 0,
     "versatilityFeatures": 13,
     "versatilityModes": 6,
     "winPathCards": {
@@ -132195,9 +132453,9 @@ exports[`embedded sample decks > cmd2023-ahoymateys 1`] = `
   "axes": {
     "consistency": 5,
     "disruption": 4.9,
-    "powerLevel": 1.9,
-    "speed": 5,
-    "versatility": 5.9
+    "powerLevel": 2.6,
+    "speed": 4.8,
+    "versatility": 5.5
   },
   "commanders": [
     "Admiral Brass, Unsinkable"
@@ -133503,6 +133761,9 @@ exports[`embedded sample decks > cmd2023-blastfromthepast 1`] = `
       "Sorcery": 8
     },
     "untapper": 1,
+    "venomCheap": 5,
+    "venomExpensive": 8,
+    "venomFree": 0,
     "versatilityFeatures": 14,
     "versatilityModes": 9,
     "winPathCards": {
@@ -133523,10 +133784,10 @@ exports[`embedded sample decks > cmd2023-blastfromthepast 1`] = `
   },
   "axes": {
     "consistency": 5.6,
-    "disruption": 6.1,
-    "powerLevel": 2.5,
+    "disruption": 5.3,
+    "powerLevel": 3.3,
     "speed": 4.9,
-    "versatility": 6.6
+    "versatility": 6.2
   },
   "commanders": [
     "The Fourth Doctor",
@@ -136703,6 +136964,9 @@ exports[`embedded sample decks > cmd2023-bloodrites 1`] = `
       "Sorcery": 6
     },
     "untapper": 0,
+    "venomCheap": 2,
+    "venomExpensive": 6,
+    "venomFree": 0,
     "versatilityFeatures": 16,
     "versatilityModes": 4,
     "winPathCards": {
@@ -136727,11 +136991,11 @@ exports[`embedded sample decks > cmd2023-bloodrites 1`] = `
     "wipeWeighted": 1.76
   },
   "axes": {
-    "consistency": 6,
-    "disruption": 4.7,
-    "powerLevel": 2.4,
-    "speed": 5.9,
-    "versatility": 6.4
+    "consistency": 5.8,
+    "disruption": 3.9,
+    "powerLevel": 3.3,
+    "speed": 5.5,
+    "versatility": 6.1
   },
   "commanders": [
     "Clavileño, First of the Blessed"
@@ -138100,6 +138364,9 @@ exports[`embedded sample decks > cmd2023-callforbackup 1`] = `
       "Sorcery": 4
     },
     "untapper": 0,
+    "venomCheap": 8,
+    "venomExpensive": 1,
+    "venomFree": 0,
     "versatilityFeatures": 13,
     "versatilityModes": 8,
     "winPathCards": {
@@ -138120,11 +138387,11 @@ exports[`embedded sample decks > cmd2023-callforbackup 1`] = `
     "wipeWeighted": 1
   },
   "axes": {
-    "consistency": 3.8,
-    "disruption": 4.4,
-    "powerLevel": 2.2,
-    "speed": 5,
-    "versatility": 5.7
+    "consistency": 4.2,
+    "disruption": 4.5,
+    "powerLevel": 2.4,
+    "speed": 5.3,
+    "versatility": 5.3
   },
   "commanders": [
     "Bright-Palm, Soul Awakener"
@@ -139484,6 +139751,9 @@ exports[`embedded sample decks > cmd2023-cavalrycharge 1`] = `
       "Sorcery": 7
     },
     "untapper": 0,
+    "venomCheap": 3,
+    "venomExpensive": 7,
+    "venomFree": 0,
     "versatilityFeatures": 13,
     "versatilityModes": 1,
     "winPathCards": {
@@ -139510,10 +139780,10 @@ exports[`embedded sample decks > cmd2023-cavalrycharge 1`] = `
   },
   "axes": {
     "consistency": 5.2,
-    "disruption": 5.2,
-    "powerLevel": 2.2,
-    "speed": 4.7,
-    "versatility": 5.5
+    "disruption": 4.5,
+    "powerLevel": 3,
+    "speed": 4.4,
+    "versatility": 5.1
   },
   "commanders": [
     "Sidar Jabari of Zhalfir"
@@ -140643,6 +140913,9 @@ exports[`embedded sample decks > cmd2023-corruptinginfluence 1`] = `
       "Sorcery": 17
     },
     "untapper": 0,
+    "venomCheap": 9,
+    "venomExpensive": 5,
+    "venomFree": 0,
     "versatilityFeatures": 13,
     "versatilityModes": 6,
     "winPathCards": {
@@ -140691,11 +140964,11 @@ exports[`embedded sample decks > cmd2023-corruptinginfluence 1`] = `
     "wipeWeighted": 2.4000000000000004
   },
   "axes": {
-    "consistency": 3.8,
-    "disruption": 7.2,
-    "powerLevel": 1.6,
+    "consistency": 4,
+    "disruption": 6.6,
+    "powerLevel": 1.8,
     "speed": 5.5,
-    "versatility": 5.7
+    "versatility": 5.3
   },
   "commanders": [
     "Ixhel, Scion of Atraxa"
@@ -141996,6 +142269,9 @@ exports[`embedded sample decks > cmd2023-divineconvocation 1`] = `
       "Sorcery": 7
     },
     "untapper": 1,
+    "venomCheap": 7,
+    "venomExpensive": 7,
+    "venomFree": 0,
     "versatilityFeatures": 16,
     "versatilityModes": 5,
     "winPathCards": {
@@ -142024,11 +142300,11 @@ exports[`embedded sample decks > cmd2023-divineconvocation 1`] = `
     "wipeWeighted": 2.16
   },
   "axes": {
-    "consistency": 4.9,
-    "disruption": 6.3,
-    "powerLevel": 1.9,
-    "speed": 4.1,
-    "versatility": 6.4
+    "consistency": 4.8,
+    "disruption": 5.8,
+    "powerLevel": 2.6,
+    "speed": 3.8,
+    "versatility": 6.1
   },
   "commanders": [
     "Kasla, the Broken Halo"
@@ -143289,6 +143565,9 @@ exports[`embedded sample decks > cmd2023-eldrazi-unbound 1`] = `
       "Sorcery": 3
     },
     "untapper": 1,
+    "venomCheap": 4,
+    "venomExpensive": 6,
+    "venomFree": 0,
     "versatilityFeatures": 15,
     "versatilityModes": 4,
     "winPathCards": {
@@ -143312,11 +143591,11 @@ exports[`embedded sample decks > cmd2023-eldrazi-unbound 1`] = `
     "wipeWeighted": 0
   },
   "axes": {
-    "consistency": 5.7,
-    "disruption": 4.1,
-    "powerLevel": 3,
-    "speed": 4.3,
-    "versatility": 6.1
+    "consistency": 6,
+    "disruption": 3.9,
+    "powerLevel": 4,
+    "speed": 5,
+    "versatility": 5.8
   },
   "commanders": [
     "Zhulodok, Void Gorger"
@@ -144316,6 +144595,9 @@ exports[`embedded sample decks > cmd2023-elvencouncil 1`] = `
       "Sorcery": 13
     },
     "untapper": 0,
+    "venomCheap": 4,
+    "venomExpensive": 3,
+    "venomFree": 1,
     "versatilityFeatures": 11,
     "versatilityModes": 5,
     "winPathCards": {
@@ -144335,11 +144617,11 @@ exports[`embedded sample decks > cmd2023-elvencouncil 1`] = `
     "wipeWeighted": 0
   },
   "axes": {
-    "consistency": 5.2,
-    "disruption": 5,
-    "powerLevel": 2.2,
-    "speed": 4.6,
-    "versatility": 5.5
+    "consistency": 5.4,
+    "disruption": 4.5,
+    "powerLevel": 2.7,
+    "speed": 4.8,
+    "versatility": 4.9
   },
   "commanders": [
     "Galadriel, Elven-Queen"
@@ -146093,6 +146375,9 @@ exports[`embedded sample decks > cmd2023-enduringenchantments 1`] = `
       "Sorcery": 5
     },
     "untapper": 0,
+    "venomCheap": 1,
+    "venomExpensive": 9,
+    "venomFree": 0,
     "versatilityFeatures": 14,
     "versatilityModes": 9,
     "winPathCards": {
@@ -146109,11 +146394,11 @@ exports[`embedded sample decks > cmd2023-enduringenchantments 1`] = `
     "wipeWeighted": 1.4
   },
   "axes": {
-    "consistency": 4.9,
-    "disruption": 3.7,
-    "powerLevel": 2.7,
-    "speed": 4.5,
-    "versatility": 6.4
+    "consistency": 4.8,
+    "disruption": 3.8,
+    "powerLevel": 3.6,
+    "speed": 4.9,
+    "versatility": 5.9
   },
   "commanders": [
     "Anikthea, Hand of Erebos"
@@ -147315,6 +147600,9 @@ exports[`embedded sample decks > cmd2023-explorersofthedeep 1`] = `
       "Sorcery": 7
     },
     "untapper": 2,
+    "venomCheap": 4,
+    "venomExpensive": 1,
+    "venomFree": 0,
     "versatilityFeatures": 11,
     "versatilityModes": 4,
     "winPathCards": {
@@ -147329,11 +147617,11 @@ exports[`embedded sample decks > cmd2023-explorersofthedeep 1`] = `
     "wipeWeighted": 0
   },
   "axes": {
-    "consistency": 5.2,
-    "disruption": 3.2,
-    "powerLevel": 1.9,
-    "speed": 4.7,
-    "versatility": 5.4
+    "consistency": 5.3,
+    "disruption": 2.9,
+    "powerLevel": 2.1,
+    "speed": 4.5,
+    "versatility": 4.8
   },
   "commanders": [
     "Hakbal of the Surging Soul"
@@ -148507,6 +148795,9 @@ exports[`embedded sample decks > cmd2023-faedominion 1`] = `
       "Sorcery": 4
     },
     "untapper": 0,
+    "venomCheap": 3,
+    "venomExpensive": 5,
+    "venomFree": 0,
     "versatilityFeatures": 14,
     "versatilityModes": 9,
     "winPathCards": {
@@ -148524,10 +148815,10 @@ exports[`embedded sample decks > cmd2023-faedominion 1`] = `
   },
   "axes": {
     "consistency": 4.7,
-    "disruption": 5.8,
-    "powerLevel": 2.5,
+    "disruption": 4.7,
+    "powerLevel": 2.9,
     "speed": 5.3,
-    "versatility": 6.6
+    "versatility": 6.1
   },
   "commanders": [
     "Tegwyll, Duke of Splendor"
@@ -151371,6 +151662,9 @@ exports[`embedded sample decks > cmd2023-foodandfellowship 1`] = `
       "Sorcery": 10
     },
     "untapper": 0,
+    "venomCheap": 7,
+    "venomExpensive": 4,
+    "venomFree": 0,
     "versatilityFeatures": 14,
     "versatilityModes": 3,
     "winPathCards": {
@@ -151393,11 +151687,11 @@ exports[`embedded sample decks > cmd2023-foodandfellowship 1`] = `
     "wipeWeighted": 3.26
   },
   "axes": {
-    "consistency": 5.3,
-    "disruption": 6.2,
-    "powerLevel": 1.9,
+    "consistency": 5.4,
+    "disruption": 5.1,
+    "powerLevel": 2.6,
     "speed": 5,
-    "versatility": 6
+    "versatility": 5.6
   },
   "commanders": [
     "Frodo, Adventurous Hobbit",
@@ -153428,6 +153722,9 @@ exports[`embedded sample decks > cmd2023-growingthreat 1`] = `
       "Sorcery": 6
     },
     "untapper": 0,
+    "venomCheap": 6,
+    "venomExpensive": 6,
+    "venomFree": 0,
     "versatilityFeatures": 13,
     "versatilityModes": 5,
     "winPathCards": {
@@ -153448,11 +153745,11 @@ exports[`embedded sample decks > cmd2023-growingthreat 1`] = `
     "wipeWeighted": 1.76
   },
   "axes": {
-    "consistency": 5.2,
-    "disruption": 5,
-    "powerLevel": 1.6,
-    "speed": 4.9,
-    "versatility": 5.8
+    "consistency": 5.4,
+    "disruption": 4.7,
+    "powerLevel": 1.9,
+    "speed": 5.1,
+    "versatility": 5.4
   },
   "commanders": [
     "Brimaz, Blight of Oreskos"
@@ -155437,6 +155734,9 @@ exports[`embedded sample decks > cmd2023-hostsofmordor 1`] = `
       "Sorcery": 16
     },
     "untapper": 1,
+    "venomCheap": 4,
+    "venomExpensive": 4,
+    "venomFree": 0,
     "versatilityFeatures": 14,
     "versatilityModes": 6,
     "winPathCards": {
@@ -155464,10 +155764,10 @@ exports[`embedded sample decks > cmd2023-hostsofmordor 1`] = `
   },
   "axes": {
     "consistency": 4.2,
-    "disruption": 6,
-    "powerLevel": 1.9,
-    "speed": 5,
-    "versatility": 6.1
+    "disruption": 5,
+    "powerLevel": 2.3,
+    "speed": 4.6,
+    "versatility": 5.8
   },
   "commanders": [
     "Sauron, Lord of the Rings"
@@ -157004,6 +157304,9 @@ exports[`embedded sample decks > cmd2023-mastersofevil 1`] = `
       "Unknown": 1
     },
     "untapper": 0,
+    "venomCheap": 5,
+    "venomExpensive": 7,
+    "venomFree": 0,
     "versatilityFeatures": 14,
     "versatilityModes": 4,
     "winPathCards": {
@@ -157028,11 +157331,11 @@ exports[`embedded sample decks > cmd2023-mastersofevil 1`] = `
     "wipeWeighted": 1.26
   },
   "axes": {
-    "consistency": 5.4,
-    "disruption": 5.6,
-    "powerLevel": 2.3,
+    "consistency": 5.6,
+    "disruption": 5.2,
+    "powerLevel": 3,
     "speed": 4.2,
-    "versatility": 5.9
+    "versatility": 5.6
   },
   "commanders": [
     "Davros, Dalek Creator"
@@ -158748,6 +159051,9 @@ exports[`embedded sample decks > cmd2023-paradoxpower 1`] = `
       "Sorcery": 15
     },
     "untapper": 1,
+    "venomCheap": 4,
+    "venomExpensive": 2,
+    "venomFree": 0,
     "versatilityFeatures": 14,
     "versatilityModes": 4,
     "winPathCards": {
@@ -158778,11 +159084,11 @@ exports[`embedded sample decks > cmd2023-paradoxpower 1`] = `
     "wipeWeighted": 0
   },
   "axes": {
-    "consistency": 5,
-    "disruption": 2.7,
-    "powerLevel": 1.9,
-    "speed": 4.6,
-    "versatility": 6
+    "consistency": 5.1,
+    "disruption": 3.3,
+    "powerLevel": 2.2,
+    "speed": 4.7,
+    "versatility": 5.7
   },
   "commanders": [
     "The Thirteenth Doctor",
@@ -160026,6 +160332,9 @@ exports[`embedded sample decks > cmd2023-planeswalkerparty 1`] = `
       "Sorcery": 4
     },
     "untapper": 0,
+    "venomCheap": 4,
+    "venomExpensive": 12,
+    "venomFree": 0,
     "versatilityFeatures": 16,
     "versatilityModes": 6,
     "winPathCards": {
@@ -160049,10 +160358,10 @@ exports[`embedded sample decks > cmd2023-planeswalkerparty 1`] = `
   },
   "axes": {
     "consistency": 6.1,
-    "disruption": 7.5,
-    "powerLevel": 3.1,
-    "speed": 4.6,
-    "versatility": 6.3
+    "disruption": 6.4,
+    "powerLevel": 3.9,
+    "speed": 5.1,
+    "versatility": 6
   },
   "commanders": [
     "Commodore Guff"
@@ -160985,6 +161294,9 @@ exports[`embedded sample decks > cmd2023-rebellionrising 1`] = `
       "Sorcery": 13
     },
     "untapper": 0,
+    "venomCheap": 8,
+    "venomExpensive": 3,
+    "venomFree": 0,
     "versatilityFeatures": 14,
     "versatilityModes": 6,
     "winPathCards": {
@@ -161013,11 +161325,11 @@ exports[`embedded sample decks > cmd2023-rebellionrising 1`] = `
     "wipeWeighted": 3.52
   },
   "axes": {
-    "consistency": 5.4,
-    "disruption": 7.6,
-    "powerLevel": 2.3,
-    "speed": 4.5,
-    "versatility": 6
+    "consistency": 5.6,
+    "disruption": 5.5,
+    "powerLevel": 3.1,
+    "speed": 4.3,
+    "versatility": 5.6
   },
   "commanders": [
     "Neyali, Suns' Vanguard"
@@ -162243,6 +162555,9 @@ exports[`embedded sample decks > cmd2023-ridersofrohan 1`] = `
       "Sorcery": 8
     },
     "untapper": 2,
+    "venomCheap": 5,
+    "venomExpensive": 4,
+    "venomFree": 0,
     "versatilityFeatures": 15,
     "versatilityModes": 4,
     "winPathCards": {
@@ -162270,10 +162585,10 @@ exports[`embedded sample decks > cmd2023-ridersofrohan 1`] = `
   },
   "axes": {
     "consistency": 4.7,
-    "disruption": 6,
-    "powerLevel": 1.6,
-    "speed": 4.4,
-    "versatility": 6.2
+    "disruption": 5.1,
+    "powerLevel": 2.2,
+    "speed": 4.2,
+    "versatility": 5.9
   },
   "commanders": [
     "Éowyn, Shieldmaiden"
@@ -163482,6 +163797,9 @@ exports[`embedded sample decks > cmd2023-sliverswarm 1`] = `
       "Unknown": 1
     },
     "untapper": 0,
+    "venomCheap": 7,
+    "venomExpensive": 5,
+    "venomFree": 0,
     "versatilityFeatures": 14,
     "versatilityModes": 2,
     "winPathCards": {
@@ -163500,11 +163818,11 @@ exports[`embedded sample decks > cmd2023-sliverswarm 1`] = `
     "wipeWeighted": 1.88
   },
   "axes": {
-    "consistency": 2.7,
-    "disruption": 5.7,
+    "consistency": 2.8,
+    "disruption": 5.3,
     "powerLevel": 1.3,
-    "speed": 4.1,
-    "versatility": 5.7
+    "speed": 3.8,
+    "versatility": 5.3
   },
   "commanders": [
     "Sliver Gravemother"
@@ -164626,6 +164944,9 @@ exports[`embedded sample decks > cmd2023-timeywimey 1`] = `
       "Sorcery": 11
     },
     "untapper": 4,
+    "venomCheap": 0,
+    "venomExpensive": 6,
+    "venomFree": 0,
     "versatilityFeatures": 14,
     "versatilityModes": 6,
     "winPathCards": {
@@ -164644,11 +164965,11 @@ exports[`embedded sample decks > cmd2023-timeywimey 1`] = `
     "wipeWeighted": 1.76
   },
   "axes": {
-    "consistency": 5.7,
-    "disruption": 4.1,
-    "powerLevel": 2.7,
-    "speed": 4.2,
-    "versatility": 6.1
+    "consistency": 5.6,
+    "disruption": 3,
+    "powerLevel": 3.3,
+    "speed": 3.9,
+    "versatility": 5.7
   },
   "commanders": [
     "The Tenth Doctor",
@@ -167153,6 +167474,9 @@ exports[`embedded sample decks > cmd2023-tinkertime 1`] = `
       "Sorcery": 12
     },
     "untapper": 0,
+    "venomCheap": 5,
+    "venomExpensive": 4,
+    "venomFree": 0,
     "versatilityFeatures": 16,
     "versatilityModes": 4,
     "winPathCards": {
@@ -167184,11 +167508,11 @@ exports[`embedded sample decks > cmd2023-tinkertime 1`] = `
     "wipeWeighted": 1
   },
   "axes": {
-    "consistency": 4.9,
+    "consistency": 5.2,
     "disruption": 4.7,
-    "powerLevel": 2,
-    "speed": 4.2,
-    "versatility": 6.3
+    "powerLevel": 2.8,
+    "speed": 4.6,
+    "versatility": 6
   },
   "commanders": [
     "Gimbal, Gremlin Prodigy"
@@ -168324,6 +168648,9 @@ exports[`embedded sample decks > cmd2023-velociramptor 1`] = `
       "Sorcery": 9
     },
     "untapper": 1,
+    "venomCheap": 7,
+    "venomExpensive": 5,
+    "venomFree": 0,
     "versatilityFeatures": 12,
     "versatilityModes": 7,
     "winPathCards": {
@@ -168345,10 +168672,10 @@ exports[`embedded sample decks > cmd2023-velociramptor 1`] = `
   },
   "axes": {
     "consistency": 4.1,
-    "disruption": 5.3,
-    "powerLevel": 3,
-    "speed": 4.3,
-    "versatility": 5.1
+    "disruption": 5.2,
+    "powerLevel": 3.6,
+    "speed": 4.7,
+    "versatility": 4.6
   },
   "commanders": [
     "Pantlaza, Sun-Favored"
@@ -169436,6 +169763,9 @@ exports[`embedded sample decks > cmd2023-virtueandvalor 1`] = `
       "Sorcery": 5
     },
     "untapper": 1,
+    "venomCheap": 4,
+    "venomExpensive": 2,
+    "venomFree": 0,
     "versatilityFeatures": 12,
     "versatilityModes": 7,
     "winPathCards": {
@@ -169470,11 +169800,11 @@ exports[`embedded sample decks > cmd2023-virtueandvalor 1`] = `
     "wipeWeighted": 1.6400000000000001
   },
   "axes": {
-    "consistency": 5.6,
-    "disruption": 4.5,
-    "powerLevel": 2.5,
-    "speed": 5.6,
-    "versatility": 5.8
+    "consistency": 5.4,
+    "disruption": 3.8,
+    "powerLevel": 3.3,
+    "speed": 5.3,
+    "versatility": 5.2
   },
   "commanders": [
     "Ellivere of the Wild Court"
@@ -170795,6 +171125,9 @@ exports[`embedded sample decks > cmd2024-animatedarmy 1`] = `
       "Sorcery": 7
     },
     "untapper": 0,
+    "venomCheap": 5,
+    "venomExpensive": 5,
+    "venomFree": 0,
     "versatilityFeatures": 16,
     "versatilityModes": 5,
     "winPathCards": {
@@ -170815,11 +171148,11 @@ exports[`embedded sample decks > cmd2024-animatedarmy 1`] = `
     "wipeWeighted": 1.5
   },
   "axes": {
-    "consistency": 5.7,
-    "disruption": 4.9,
-    "powerLevel": 2.6,
-    "speed": 4.8,
-    "versatility": 6.4
+    "consistency": 5.6,
+    "disruption": 4.8,
+    "powerLevel": 3.6,
+    "speed": 5.6,
+    "versatility": 6.1
   },
   "commanders": [
     "Bello, Bard of the Brambles"
@@ -171881,6 +172214,9 @@ exports[`embedded sample decks > cmd2024-blamegame 1`] = `
       "Sorcery": 7
     },
     "untapper": 0,
+    "venomCheap": 4,
+    "venomExpensive": 6,
+    "venomFree": 0,
     "versatilityFeatures": 15,
     "versatilityModes": 5,
     "winPathCards": {
@@ -171909,10 +172245,10 @@ exports[`embedded sample decks > cmd2024-blamegame 1`] = `
   },
   "axes": {
     "consistency": 4.9,
-    "disruption": 5.4,
-    "powerLevel": 1.9,
-    "speed": 4.8,
-    "versatility": 6.2
+    "disruption": 4.8,
+    "powerLevel": 2.1,
+    "speed": 4.6,
+    "versatility": 5.8
   },
   "commanders": [
     "Nelly Borca, Impulsive Accuser"
@@ -174636,6 +174972,9 @@ exports[`embedded sample decks > cmd2024-creativeenergy 1`] = `
       "Sorcery": 6
     },
     "untapper": 1,
+    "venomCheap": 1,
+    "venomExpensive": 3,
+    "venomFree": 0,
     "versatilityFeatures": 15,
     "versatilityModes": 11,
     "winPathCards": {
@@ -174658,11 +174997,11 @@ exports[`embedded sample decks > cmd2024-creativeenergy 1`] = `
     "wipeWeighted": 2.4000000000000004
   },
   "axes": {
-    "consistency": 5.4,
-    "disruption": 4.2,
-    "powerLevel": 4.1,
-    "speed": 5.1,
-    "versatility": 7.5
+    "consistency": 5.7,
+    "disruption": 3.1,
+    "powerLevel": 5,
+    "speed": 5.5,
+    "versatility": 7.1
   },
   "commanders": [
     "Satya, Aetherflux Genius"
@@ -175865,6 +176204,9 @@ exports[`embedded sample decks > cmd2024-deadlydisguise 1`] = `
       "Sorcery": 8
     },
     "untapper": 2,
+    "venomCheap": 4,
+    "venomExpensive": 7,
+    "venomFree": 0,
     "versatilityFeatures": 13,
     "versatilityModes": 5,
     "winPathCards": {
@@ -175884,10 +176226,10 @@ exports[`embedded sample decks > cmd2024-deadlydisguise 1`] = `
   },
   "axes": {
     "consistency": 4.2,
-    "disruption": 5,
-    "powerLevel": 3.8,
-    "speed": 4.4,
-    "versatility": 5.8
+    "disruption": 4.7,
+    "powerLevel": 4.7,
+    "speed": 4.9,
+    "versatility": 5.4
   },
   "commanders": [
     "Kaust, Eyes of the Glade"
@@ -178469,6 +178811,9 @@ exports[`embedded sample decks > cmd2024-deathtoll 1`] = `
       "Sorcery": 9
     },
     "untapper": 0,
+    "venomCheap": 6,
+    "venomExpensive": 3,
+    "venomFree": 0,
     "versatilityFeatures": 16,
     "versatilityModes": 4,
     "winPathCards": {
@@ -178488,11 +178833,11 @@ exports[`embedded sample decks > cmd2024-deathtoll 1`] = `
     "wipeWeighted": 1
   },
   "axes": {
-    "consistency": 5.6,
-    "disruption": 4.3,
-    "powerLevel": 2.6,
-    "speed": 5.3,
-    "versatility": 6.3
+    "consistency": 5.5,
+    "disruption": 4.2,
+    "powerLevel": 2.8,
+    "speed": 5.7,
+    "versatility": 6
   },
   "commanders": [
     "Winter, Cynical Opportunist"
@@ -181490,6 +181835,9 @@ exports[`embedded sample decks > cmd2024-deepcluesea 1`] = `
       "Sorcery": 5
     },
     "untapper": 2,
+    "venomCheap": 2,
+    "venomExpensive": 4,
+    "venomFree": 0,
     "versatilityFeatures": 15,
     "versatilityModes": 5,
     "winPathCards": {
@@ -181509,11 +181857,11 @@ exports[`embedded sample decks > cmd2024-deepcluesea 1`] = `
     "wipeWeighted": 2.14
   },
   "axes": {
-    "consistency": 4.7,
-    "disruption": 4.2,
-    "powerLevel": 4,
-    "speed": 4.2,
-    "versatility": 6.2
+    "consistency": 5.2,
+    "disruption": 3.5,
+    "powerLevel": 5,
+    "speed": 4.5,
+    "versatility": 6.1
   },
   "commanders": [
     "Morska, Undersea Sleuth"
@@ -184761,6 +185109,9 @@ exports[`embedded sample decks > cmd2024-desertbloom 1`] = `
       "Sorcery": 16
     },
     "untapper": 0,
+    "venomCheap": 9,
+    "venomExpensive": 3,
+    "venomFree": 0,
     "versatilityFeatures": 17,
     "versatilityModes": 11,
     "winPathCards": {
@@ -184787,11 +185138,11 @@ exports[`embedded sample decks > cmd2024-desertbloom 1`] = `
     "wipeWeighted": 2.76
   },
   "axes": {
-    "consistency": 4.3,
-    "disruption": 6.1,
-    "powerLevel": 2.5,
-    "speed": 4.7,
-    "versatility": 7.2
+    "consistency": 4.4,
+    "disruption": 5.6,
+    "powerLevel": 3.1,
+    "speed": 4.4,
+    "versatility": 6.8
   },
   "commanders": [
     "Yuma, Proud Protector"
@@ -186354,6 +186705,9 @@ exports[`embedded sample decks > cmd2024-eldrazi-incursion 1`] = `
       "Sorcery": 6
     },
     "untapper": 0,
+    "venomCheap": 4,
+    "venomExpensive": 4,
+    "venomFree": 0,
     "versatilityFeatures": 14,
     "versatilityModes": 6,
     "winPathCards": {
@@ -186377,11 +186731,11 @@ exports[`embedded sample decks > cmd2024-eldrazi-incursion 1`] = `
     "wipeWeighted": 1
   },
   "axes": {
-    "consistency": 4.9,
-    "disruption": 4.8,
-    "powerLevel": 2.6,
-    "speed": 4,
-    "versatility": 6.1
+    "consistency": 4.7,
+    "disruption": 4.3,
+    "powerLevel": 3.5,
+    "speed": 4.7,
+    "versatility": 5.7
   },
   "commanders": [
     "Ulalek, Fused Atrocity"
@@ -188245,6 +188599,9 @@ exports[`embedded sample decks > cmd2024-endlesspunishment 1`] = `
       "Sorcery": 7
     },
     "untapper": 0,
+    "venomCheap": 7,
+    "venomExpensive": 8,
+    "venomFree": 0,
     "versatilityFeatures": 14,
     "versatilityModes": 4,
     "winPathCards": {
@@ -188302,11 +188659,11 @@ exports[`embedded sample decks > cmd2024-endlesspunishment 1`] = `
     "wipeWeighted": 1.02
   },
   "axes": {
-    "consistency": 6,
-    "disruption": 5.9,
-    "powerLevel": 3.5,
-    "speed": 5.5,
-    "versatility": 7.4
+    "consistency": 6.2,
+    "disruption": 6.7,
+    "powerLevel": 4.5,
+    "speed": 5.6,
+    "versatility": 7.1
   },
   "commanders": [
     "Valgavoth, Harrower of Souls"
@@ -189655,6 +190012,9 @@ exports[`embedded sample decks > cmd2024-familymatters 1`] = `
       "Sorcery": 9
     },
     "untapper": 0,
+    "venomCheap": 5,
+    "venomExpensive": 4,
+    "venomFree": 0,
     "versatilityFeatures": 15,
     "versatilityModes": 3,
     "winPathCards": {
@@ -189677,11 +190037,11 @@ exports[`embedded sample decks > cmd2024-familymatters 1`] = `
     "wipeWeighted": 3.1399999999999997
   },
   "axes": {
-    "consistency": 5.4,
-    "disruption": 6.4,
-    "powerLevel": 3.1,
-    "speed": 5.4,
-    "versatility": 6.5
+    "consistency": 5.3,
+    "disruption": 5,
+    "powerLevel": 3.9,
+    "speed": 5.5,
+    "versatility": 6.2
   },
   "commanders": [
     "Zinnia, Valley's Voice"
@@ -190645,6 +191005,9 @@ exports[`embedded sample decks > cmd2024-grandlarceny 1`] = `
       "Sorcery": 12
     },
     "untapper": 0,
+    "venomCheap": 3,
+    "venomExpensive": 6,
+    "venomFree": 0,
     "versatilityFeatures": 11,
     "versatilityModes": 2,
     "winPathCards": {
@@ -190661,11 +191024,11 @@ exports[`embedded sample decks > cmd2024-grandlarceny 1`] = `
     "wipeWeighted": 0.52
   },
   "axes": {
-    "consistency": 3.9,
-    "disruption": 3.5,
-    "powerLevel": 2.5,
-    "speed": 4.3,
-    "versatility": 5
+    "consistency": 4,
+    "disruption": 3.6,
+    "powerLevel": 3,
+    "speed": 4.7,
+    "versatility": 4.4
   },
   "commanders": [
     "Gonti, Canny Acquisitor"
@@ -193019,6 +193382,9 @@ exports[`embedded sample decks > cmd2024-graveyardoverdrive 1`] = `
       "Unknown": 1
     },
     "untapper": 0,
+    "venomCheap": 5,
+    "venomExpensive": 7,
+    "venomFree": 0,
     "versatilityFeatures": 16,
     "versatilityModes": 8,
     "winPathCards": {
@@ -193046,10 +193412,10 @@ exports[`embedded sample decks > cmd2024-graveyardoverdrive 1`] = `
   },
   "axes": {
     "consistency": 4.5,
-    "disruption": 5.8,
-    "powerLevel": 2.3,
-    "speed": 5.2,
-    "versatility": 6.6
+    "disruption": 5.4,
+    "powerLevel": 2.7,
+    "speed": 5.3,
+    "versatility": 6.3
   },
   "commanders": [
     "Disa the Restless"
@@ -196214,6 +196580,9 @@ exports[`embedded sample decks > cmd2024-hailcaesar 1`] = `
       "Sorcery": 5
     },
     "untapper": 0,
+    "venomCheap": 6,
+    "venomExpensive": 7,
+    "venomFree": 0,
     "versatilityFeatures": 16,
     "versatilityModes": 8,
     "winPathCards": {
@@ -196232,11 +196601,11 @@ exports[`embedded sample decks > cmd2024-hailcaesar 1`] = `
     "wipeWeighted": 5.28
   },
   "axes": {
-    "consistency": 5,
-    "disruption": 6.8,
-    "powerLevel": 2.6,
-    "speed": 5.1,
-    "versatility": 6.7
+    "consistency": 5.2,
+    "disruption": 5.9,
+    "powerLevel": 3.6,
+    "speed": 5,
+    "versatility": 6.3
   },
   "commanders": [
     "Caesar, Legion's Emperor"
@@ -197646,6 +198015,9 @@ exports[`embedded sample decks > cmd2024-jumpscare 1`] = `
       "Sorcery": 8
     },
     "untapper": 2,
+    "venomCheap": 4,
+    "venomExpensive": 5,
+    "venomFree": 0,
     "versatilityFeatures": 14,
     "versatilityModes": 7,
     "winPathCards": {
@@ -197662,11 +198034,11 @@ exports[`embedded sample decks > cmd2024-jumpscare 1`] = `
     "wipeWeighted": 0.88
   },
   "axes": {
-    "consistency": 4.6,
-    "disruption": 4.2,
-    "powerLevel": 4.3,
-    "speed": 3.9,
-    "versatility": 6.9
+    "consistency": 4.7,
+    "disruption": 4.1,
+    "powerLevel": 4.7,
+    "speed": 4.4,
+    "versatility": 6.5
   },
   "commanders": [
     "Zimone, Mystery Unraveler"
@@ -199231,6 +199603,9 @@ exports[`embedded sample decks > cmd2024-miracleworker 1`] = `
       "Sorcery": 9
     },
     "untapper": 0,
+    "venomCheap": 2,
+    "venomExpensive": 8,
+    "venomFree": 0,
     "versatilityFeatures": 18,
     "versatilityModes": 6,
     "winPathCards": {
@@ -199250,9 +199625,9 @@ exports[`embedded sample decks > cmd2024-miracleworker 1`] = `
   "axes": {
     "consistency": 5,
     "disruption": 4.1,
-    "powerLevel": 2.3,
-    "speed": 3.7,
-    "versatility": 6.6
+    "powerLevel": 2.6,
+    "speed": 3.5,
+    "versatility": 6.5
   },
   "commanders": [
     "Aminatou, Veil Piercer"
@@ -201959,6 +202334,9 @@ exports[`embedded sample decks > cmd2024-mostwanted 1`] = `
       "Sorcery": 8
     },
     "untapper": 1,
+    "venomCheap": 5,
+    "venomExpensive": 3,
+    "venomFree": 0,
     "versatilityFeatures": 15,
     "versatilityModes": 6,
     "winPathCards": {
@@ -201983,11 +202361,11 @@ exports[`embedded sample decks > cmd2024-mostwanted 1`] = `
     "wipeWeighted": 1
   },
   "axes": {
-    "consistency": 5.4,
+    "consistency": 5.3,
     "disruption": 4.1,
-    "powerLevel": 3,
-    "speed": 5,
-    "versatility": 6.3
+    "powerLevel": 4,
+    "speed": 5.3,
+    "versatility": 6
   },
   "commanders": [
     "Olivia, Opulent Outlaw"
@@ -203385,6 +203763,9 @@ exports[`embedded sample decks > cmd2024-mutantmenace 1`] = `
       "Sorcery": 8
     },
     "untapper": 0,
+    "venomCheap": 1,
+    "venomExpensive": 3,
+    "venomFree": 0,
     "versatilityFeatures": 14,
     "versatilityModes": 4,
     "winPathCards": {
@@ -203403,11 +203784,11 @@ exports[`embedded sample decks > cmd2024-mutantmenace 1`] = `
     "wipeWeighted": 0
   },
   "axes": {
-    "consistency": 5,
-    "disruption": 2.3,
-    "powerLevel": 2.5,
-    "speed": 4.7,
-    "versatility": 5.9
+    "consistency": 5.2,
+    "disruption": 2.2,
+    "powerLevel": 2.6,
+    "speed": 4.8,
+    "versatility": 5.6
   },
   "commanders": [
     "The Wise Mothman"
@@ -205198,6 +205579,9 @@ exports[`embedded sample decks > cmd2024-peaceoffering 1`] = `
       "Sorcery": 7
     },
     "untapper": 1,
+    "venomCheap": 5,
+    "venomExpensive": 2,
+    "venomFree": 1,
     "versatilityFeatures": 12,
     "versatilityModes": 5,
     "winPathCards": {
@@ -205219,11 +205603,11 @@ exports[`embedded sample decks > cmd2024-peaceoffering 1`] = `
     "wipeWeighted": 0
   },
   "axes": {
-    "consistency": 5.7,
-    "disruption": 5.2,
-    "powerLevel": 3.7,
-    "speed": 4.9,
-    "versatility": 5.7
+    "consistency": 5.8,
+    "disruption": 4.9,
+    "powerLevel": 4.7,
+    "speed": 5.3,
+    "versatility": 5.3
   },
   "commanders": [
     "Ms. Bumbleflower"
@@ -207425,6 +207809,9 @@ exports[`embedded sample decks > cmd2024-quickdraw 1`] = `
       "Sorcery": 21
     },
     "untapper": 0,
+    "venomCheap": 7,
+    "venomExpensive": 2,
+    "venomFree": 0,
     "versatilityFeatures": 14,
     "versatilityModes": 5,
     "winPathCards": {
@@ -207450,10 +207837,10 @@ exports[`embedded sample decks > cmd2024-quickdraw 1`] = `
   },
   "axes": {
     "consistency": 5,
-    "disruption": 5.9,
-    "powerLevel": 2.5,
-    "speed": 5.8,
-    "versatility": 6
+    "disruption": 5.5,
+    "powerLevel": 2.6,
+    "speed": 6,
+    "versatility": 5.7
   },
   "commanders": [
     "Stella Lee, Wild Card"
@@ -209415,6 +209802,9 @@ exports[`embedded sample decks > cmd2024-revenantrecon 1`] = `
       "Sorcery": 10
     },
     "untapper": 0,
+    "venomCheap": 3,
+    "venomExpensive": 7,
+    "venomFree": 0,
     "versatilityFeatures": 14,
     "versatilityModes": 2,
     "winPathCards": {
@@ -209438,10 +209828,10 @@ exports[`embedded sample decks > cmd2024-revenantrecon 1`] = `
   },
   "axes": {
     "consistency": 5,
-    "disruption": 4.3,
-    "powerLevel": 2.2,
-    "speed": 5.5,
-    "versatility": 5.8
+    "disruption": 4.5,
+    "powerLevel": 2.5,
+    "speed": 5.1,
+    "versatility": 5.4
   },
   "commanders": [
     "Mirko, Obsessive Theorist"
@@ -211483,6 +211873,9 @@ exports[`embedded sample decks > cmd2024-science 1`] = `
       "Sorcery": 4
     },
     "untapper": 0,
+    "venomCheap": 3,
+    "venomExpensive": 3,
+    "venomFree": 0,
     "versatilityFeatures": 15,
     "versatilityModes": 6,
     "winPathCards": {
@@ -211509,11 +211902,11 @@ exports[`embedded sample decks > cmd2024-science 1`] = `
     "wipeWeighted": 0.76
   },
   "axes": {
-    "consistency": 5.9,
-    "disruption": 4.5,
-    "powerLevel": 3.5,
-    "speed": 5.1,
-    "versatility": 5.9
+    "consistency": 6.3,
+    "disruption": 3.7,
+    "powerLevel": 4.5,
+    "speed": 5.6,
+    "versatility": 5.6
   },
   "commanders": [
     "Dr. Madison Li"
@@ -213396,6 +213789,9 @@ exports[`embedded sample decks > cmd2024-scrappysurvivors 1`] = `
       "Sorcery": 3
     },
     "untapper": 0,
+    "venomCheap": 4,
+    "venomExpensive": 3,
+    "venomFree": 0,
     "versatilityFeatures": 13,
     "versatilityModes": 9,
     "winPathCards": {
@@ -213436,11 +213832,11 @@ exports[`embedded sample decks > cmd2024-scrappysurvivors 1`] = `
     "wipeWeighted": 1.26
   },
   "axes": {
-    "consistency": 5.3,
-    "disruption": 4.7,
-    "powerLevel": 2.9,
+    "consistency": 5.5,
+    "disruption": 3.9,
+    "powerLevel": 4,
     "speed": 5.5,
-    "versatility": 6.2
+    "versatility": 5.8
   },
   "commanders": [
     "Dogmeat, Ever Loyal"
@@ -218162,6 +218558,9 @@ exports[`embedded sample decks > cmd2024-squirreledaway 1`] = `
       "Sorcery": 7
     },
     "untapper": 1,
+    "venomCheap": 6,
+    "venomExpensive": 8,
+    "venomFree": 0,
     "versatilityFeatures": 15,
     "versatilityModes": 2,
     "winPathCards": {
@@ -218186,11 +218585,11 @@ exports[`embedded sample decks > cmd2024-squirreledaway 1`] = `
     "wipeWeighted": 1.52
   },
   "axes": {
-    "consistency": 5.4,
-    "disruption": 5,
-    "powerLevel": 3.3,
-    "speed": 5.2,
-    "versatility": 6.2
+    "consistency": 5.6,
+    "disruption": 5.1,
+    "powerLevel": 4.3,
+    "speed": 5.3,
+    "versatility": 5.8
   },
   "commanders": [
     "Hazel of the Rootbloom"
@@ -219463,6 +219862,9 @@ exports[`embedded sample decks > cmd2024-trickyterrain 1`] = `
       "Sorcery": 10
     },
     "untapper": 0,
+    "venomCheap": 7,
+    "venomExpensive": 2,
+    "venomFree": 0,
     "versatilityFeatures": 16,
     "versatilityModes": 8,
     "winPathCards": {
@@ -219484,11 +219886,11 @@ exports[`embedded sample decks > cmd2024-trickyterrain 1`] = `
     "wipeWeighted": 0
   },
   "axes": {
-    "consistency": 4.9,
-    "disruption": 3.9,
-    "powerLevel": 2.7,
-    "speed": 4.1,
-    "versatility": 6.7
+    "consistency": 4.8,
+    "disruption": 4.2,
+    "powerLevel": 3.5,
+    "speed": 4.5,
+    "versatility": 6.4
   },
   "commanders": [
     "Omo, Queen of Vesuva"
@@ -220725,6 +221127,9 @@ exports[`embedded sample decks > cmd2025-abzanarmor 1`] = `
       "Sorcery": 6
     },
     "untapper": 1,
+    "venomCheap": 7,
+    "venomExpensive": 3,
+    "venomFree": 0,
     "versatilityFeatures": 15,
     "versatilityModes": 5,
     "winPathCards": {
@@ -220743,10 +221148,10 @@ exports[`embedded sample decks > cmd2025-abzanarmor 1`] = `
   },
   "axes": {
     "consistency": 4.4,
-    "disruption": 5.3,
-    "powerLevel": 2.3,
-    "speed": 4.9,
-    "versatility": 6
+    "disruption": 4.8,
+    "powerLevel": 2.7,
+    "speed": 5.1,
+    "versatility": 5.7
   },
   "commanders": [
     "Felothar the Steadfast"
@@ -222292,6 +222697,9 @@ exports[`embedded sample decks > cmd2025-counterblitz 1`] = `
       "Sorcery": 7
     },
     "untapper": 0,
+    "venomCheap": 5,
+    "venomExpensive": 8,
+    "venomFree": 1,
     "versatilityFeatures": 14,
     "versatilityModes": 11,
     "winPathCards": {
@@ -222310,11 +222718,11 @@ exports[`embedded sample decks > cmd2025-counterblitz 1`] = `
     "wipeWeighted": 2.4000000000000004
   },
   "axes": {
-    "consistency": 4.6,
-    "disruption": 7.6,
-    "powerLevel": 4.5,
+    "consistency": 4.9,
+    "disruption": 6.8,
+    "powerLevel": 5,
     "speed": 5.4,
-    "versatility": 6
+    "versatility": 5.5
   },
   "commanders": [
     "Tidus, Yuna's Guardian"
@@ -223699,6 +224107,9 @@ exports[`embedded sample decks > cmd2025-counterintelligence 1`] = `
       "Sorcery": 6
     },
     "untapper": 0,
+    "venomCheap": 3,
+    "venomExpensive": 4,
+    "venomFree": 1,
     "versatilityFeatures": 13,
     "versatilityModes": 4,
     "winPathCards": {
@@ -223719,11 +224130,11 @@ exports[`embedded sample decks > cmd2025-counterintelligence 1`] = `
     "wipeWeighted": 2.38
   },
   "axes": {
-    "consistency": 5.1,
-    "disruption": 6.8,
-    "powerLevel": 2.5,
+    "consistency": 5.5,
+    "disruption": 5.2,
+    "powerLevel": 2.9,
     "speed": 5.1,
-    "versatility": 5.8
+    "versatility": 5.3
   },
   "commanders": [
     "Inspirit, Flagship Vessel"
@@ -225908,6 +226319,9 @@ exports[`embedded sample decks > cmd2025-eternalmight 1`] = `
       "Sorcery": 6
     },
     "untapper": 0,
+    "venomCheap": 7,
+    "venomExpensive": 6,
+    "venomFree": 0,
     "versatilityFeatures": 14,
     "versatilityModes": 1,
     "winPathCards": {
@@ -225927,11 +226341,11 @@ exports[`embedded sample decks > cmd2025-eternalmight 1`] = `
     "wipeWeighted": 3.38
   },
   "axes": {
-    "consistency": 4.9,
-    "disruption": 7,
-    "powerLevel": 2.4,
-    "speed": 4.8,
-    "versatility": 5.7
+    "consistency": 5.2,
+    "disruption": 5.8,
+    "powerLevel": 3.3,
+    "speed": 4.4,
+    "versatility": 5.4
   },
   "commanders": [
     "Temmet, Naktamun's Will"
@@ -227459,6 +227873,9 @@ exports[`embedded sample decks > cmd2025-everyonesinvited 1`] = `
       "Sorcery": 7
     },
     "untapper": 1,
+    "venomCheap": 6,
+    "venomExpensive": 2,
+    "venomFree": 0,
     "versatilityFeatures": 14,
     "versatilityModes": 8,
     "winPathCards": {
@@ -227476,10 +227893,10 @@ exports[`embedded sample decks > cmd2025-everyonesinvited 1`] = `
   },
   "axes": {
     "consistency": 3.4,
-    "disruption": 3.9,
-    "powerLevel": 3.3,
-    "speed": 4.5,
-    "versatility": 6.5
+    "disruption": 4,
+    "powerLevel": 3.8,
+    "speed": 4.4,
+    "versatility": 6.2
   },
   "commanders": [
     "Morophon, the Boundless"
@@ -229483,6 +229900,9 @@ exports[`embedded sample decks > cmd2025-jeskaistriker 1`] = `
       "Sorcery": 15
     },
     "untapper": 0,
+    "venomCheap": 8,
+    "venomExpensive": 5,
+    "venomFree": 0,
     "versatilityFeatures": 14,
     "versatilityModes": 9,
     "winPathCards": {
@@ -229509,11 +229929,11 @@ exports[`embedded sample decks > cmd2025-jeskaistriker 1`] = `
     "wipeWeighted": 2.4
   },
   "axes": {
-    "consistency": 4.7,
-    "disruption": 6.8,
-    "powerLevel": 2.6,
-    "speed": 5.6,
-    "versatility": 6.3
+    "consistency": 4.8,
+    "disruption": 6.1,
+    "powerLevel": 3,
+    "speed": 6.1,
+    "versatility": 6
   },
   "commanders": [
     "Shiko and Narset, Unified"
@@ -230696,6 +231116,9 @@ exports[`embedded sample decks > cmd2025-limitbreak 1`] = `
       "Sorcery": 11
     },
     "untapper": 1,
+    "venomCheap": 5,
+    "venomExpensive": 4,
+    "venomFree": 0,
     "versatilityFeatures": 16,
     "versatilityModes": 7,
     "winPathCards": {
@@ -230729,11 +231152,11 @@ exports[`embedded sample decks > cmd2025-limitbreak 1`] = `
     "wipeWeighted": 4.04
   },
   "axes": {
-    "consistency": 5.3,
-    "disruption": 7,
-    "powerLevel": 2.5,
+    "consistency": 5.4,
+    "disruption": 5.4,
+    "powerLevel": 2.8,
     "speed": 5.2,
-    "versatility": 7.3
+    "versatility": 7
   },
   "commanders": [
     "Cloud, Ex-SOLDIER"
@@ -232972,6 +233395,9 @@ exports[`embedded sample decks > cmd2025-livingenergy 1`] = `
       "Sorcery": 6
     },
     "untapper": 1,
+    "venomCheap": 5,
+    "venomExpensive": 4,
+    "venomFree": 0,
     "versatilityFeatures": 16,
     "versatilityModes": 4,
     "winPathCards": {
@@ -232994,11 +233420,11 @@ exports[`embedded sample decks > cmd2025-livingenergy 1`] = `
     "wipeWeighted": 1.5
   },
   "axes": {
-    "consistency": 5.7,
-    "disruption": 5.3,
-    "powerLevel": 2.4,
-    "speed": 4.8,
-    "versatility": 6.9
+    "consistency": 5.8,
+    "disruption": 4.7,
+    "powerLevel": 3.3,
+    "speed": 5,
+    "versatility": 6.7
   },
   "commanders": [
     "Saheeli, Radiant Creator"
@@ -235795,6 +236221,9 @@ exports[`embedded sample decks > cmd2025-mardusurge 1`] = `
       "Sorcery": 6
     },
     "untapper": 0,
+    "venomCheap": 5,
+    "venomExpensive": 2,
+    "venomFree": 0,
     "versatilityFeatures": 14,
     "versatilityModes": 4,
     "winPathCards": {
@@ -235820,11 +236249,11 @@ exports[`embedded sample decks > cmd2025-mardusurge 1`] = `
     "wipeWeighted": 0.64
   },
   "axes": {
-    "consistency": 5.3,
-    "disruption": 3.9,
-    "powerLevel": 2.2,
-    "speed": 4.8,
-    "versatility": 6
+    "consistency": 5.5,
+    "disruption": 3.7,
+    "powerLevel": 3,
+    "speed": 4.5,
+    "versatility": 5.7
   },
   "commanders": [
     "Zurgo Stormrender"
@@ -238421,6 +238850,9 @@ exports[`embedded sample decks > cmd2025-revivaltrance 1`] = `
       "Sorcery": 9
     },
     "untapper": 0,
+    "venomCheap": 5,
+    "venomExpensive": 5,
+    "venomFree": 0,
     "versatilityFeatures": 14,
     "versatilityModes": 8,
     "winPathCards": {
@@ -238446,11 +238878,11 @@ exports[`embedded sample decks > cmd2025-revivaltrance 1`] = `
     "wipeWeighted": 0.64
   },
   "axes": {
-    "consistency": 5.1,
+    "consistency": 5.2,
     "disruption": 4.6,
-    "powerLevel": 2.5,
-    "speed": 5.5,
-    "versatility": 6.3
+    "powerLevel": 3,
+    "speed": 6,
+    "versatility": 5.9
   },
   "commanders": [
     "Terra, Herald of Hope"
@@ -241607,6 +242039,9 @@ exports[`embedded sample decks > cmd2025-scionsandspellcraft 1`] = `
       "Sorcery": 10
     },
     "untapper": 0,
+    "venomCheap": 5,
+    "venomExpensive": 8,
+    "venomFree": 0,
     "versatilityFeatures": 17,
     "versatilityModes": 5,
     "winPathCards": {
@@ -241640,11 +242075,11 @@ exports[`embedded sample decks > cmd2025-scionsandspellcraft 1`] = `
     "wipeWeighted": 2.52
   },
   "axes": {
-    "consistency": 5.3,
-    "disruption": 6.7,
-    "powerLevel": 2.8,
-    "speed": 4.8,
-    "versatility": 6.7
+    "consistency": 5.2,
+    "disruption": 6.1,
+    "powerLevel": 3.9,
+    "speed": 5.1,
+    "versatility": 6.4
   },
   "commanders": [
     "Y'shtola, Night's Blessed"
@@ -246068,6 +246503,9 @@ exports[`embedded sample decks > cmd2025-sultaiarisen 1`] = `
       "Sorcery": 12
     },
     "untapper": 0,
+    "venomCheap": 2,
+    "venomExpensive": 4,
+    "venomFree": 0,
     "versatilityFeatures": 16,
     "versatilityModes": 12,
     "winPathCards": {
@@ -246090,11 +246528,11 @@ exports[`embedded sample decks > cmd2025-sultaiarisen 1`] = `
     "wipeWeighted": 0.64
   },
   "axes": {
-    "consistency": 3.7,
-    "disruption": 2.9,
-    "powerLevel": 2.4,
-    "speed": 5.1,
-    "versatility": 7
+    "consistency": 4,
+    "disruption": 3.1,
+    "powerLevel": 2.8,
+    "speed": 5.2,
+    "versatility": 6.5
   },
   "commanders": [
     "Teval, the Balanced Scale"
@@ -247168,6 +247606,9 @@ exports[`embedded sample decks > cmd2025-temurroar 1`] = `
       "Sorcery": 9
     },
     "untapper": 0,
+    "venomCheap": 5,
+    "venomExpensive": 7,
+    "venomFree": 0,
     "versatilityFeatures": 13,
     "versatilityModes": 8,
     "winPathCards": {
@@ -247186,11 +247627,11 @@ exports[`embedded sample decks > cmd2025-temurroar 1`] = `
     "wipeWeighted": 2.38
   },
   "axes": {
-    "consistency": 4,
-    "disruption": 5.4,
-    "powerLevel": 1.9,
-    "speed": 3.6,
-    "versatility": 6
+    "consistency": 4.1,
+    "disruption": 5,
+    "powerLevel": 2.1,
+    "speed": 3.7,
+    "versatility": 5.5
   },
   "commanders": [
     "Ureni of the Unwritten"
@@ -249715,6 +250156,9 @@ exports[`embedded sample decks > cmd2025-worldshaper 1`] = `
       "Sorcery": 13
     },
     "untapper": 2,
+    "venomCheap": 5,
+    "venomExpensive": 6,
+    "venomFree": 0,
     "versatilityFeatures": 16,
     "versatilityModes": 10,
     "winPathCards": {
@@ -249736,11 +250180,11 @@ exports[`embedded sample decks > cmd2025-worldshaper 1`] = `
     "wipeWeighted": 1.38
   },
   "axes": {
-    "consistency": 4.3,
+    "consistency": 4.2,
     "disruption": 4.8,
-    "powerLevel": 3.5,
-    "speed": 4.3,
-    "versatility": 7.9
+    "powerLevel": 4.2,
+    "speed": 4.8,
+    "versatility": 7.5
   },
   "commanders": [
     "Hearthhull, the Worldseed"
@@ -251106,6 +251550,9 @@ exports[`embedded sample decks > cmd2026-avengersassemble 1`] = `
       "Sorcery": 6
     },
     "untapper": 0,
+    "venomCheap": 6,
+    "venomExpensive": 3,
+    "venomFree": 0,
     "versatilityFeatures": 15,
     "versatilityModes": 10,
     "winPathCards": {
@@ -251128,11 +251575,11 @@ exports[`embedded sample decks > cmd2026-avengersassemble 1`] = `
     "wipeWeighted": 2.52
   },
   "axes": {
-    "consistency": 6,
-    "disruption": 6,
-    "powerLevel": 1.4,
-    "speed": 4.4,
-    "versatility": 6.6
+    "consistency": 6.2,
+    "disruption": 4.8,
+    "powerLevel": 2,
+    "speed": 4.2,
+    "versatility": 6.3
   },
   "commanders": [
     "Captain America, Team Leader"
@@ -258182,6 +258629,9 @@ exports[`embedded sample decks > cmd2026-blightcurse 1`] = `
       "Unknown": 1
     },
     "untapper": 0,
+    "venomCheap": 7,
+    "venomExpensive": 6,
+    "venomFree": 0,
     "versatilityFeatures": 16,
     "versatilityModes": 5,
     "winPathCards": {
@@ -258204,11 +258654,11 @@ exports[`embedded sample decks > cmd2026-blightcurse 1`] = `
     "wipeWeighted": 1.88
   },
   "axes": {
-    "consistency": 4.5,
-    "disruption": 6.6,
-    "powerLevel": 3.6,
-    "speed": 5.4,
-    "versatility": 5.8
+    "consistency": 5,
+    "disruption": 6.8,
+    "powerLevel": 4.6,
+    "speed": 5.3,
+    "versatility": 5.6
   },
   "commanders": [
     "Auntie Ool, Cursewretch"
@@ -259155,6 +259605,9 @@ exports[`embedded sample decks > cmd2026-callingallangels 1`] = `
       "Sorcery": 7
     },
     "untapper": 0,
+    "venomCheap": 6,
+    "venomExpensive": 6,
+    "venomFree": 0,
     "versatilityFeatures": 13,
     "versatilityModes": 6,
     "winPathCards": {
@@ -259171,11 +259624,11 @@ exports[`embedded sample decks > cmd2026-callingallangels 1`] = `
     "wipeWeighted": 3.4000000000000004
   },
   "axes": {
-    "consistency": 5.9,
-    "disruption": 6.9,
-    "powerLevel": 1.6,
-    "speed": 5.4,
-    "versatility": 5.9
+    "consistency": 5.8,
+    "disruption": 5.4,
+    "powerLevel": 1.9,
+    "speed": 5.1,
+    "versatility": 5.5
   },
   "commanders": [
     "Giada, Font of Hope"
@@ -260894,6 +261347,9 @@ exports[`embedded sample decks > cmd2026-danceoftheelements 1`] = `
       "Unknown": 1
     },
     "untapper": 0,
+    "venomCheap": 3,
+    "venomExpensive": 9,
+    "venomFree": 0,
     "versatilityFeatures": 11,
     "versatilityModes": 7,
     "winPathCards": {
@@ -260915,11 +261371,11 @@ exports[`embedded sample decks > cmd2026-danceoftheelements 1`] = `
     "wipeWeighted": 2.26
   },
   "axes": {
-    "consistency": 4.1,
-    "disruption": 4.8,
-    "powerLevel": 2.2,
-    "speed": 3.9,
-    "versatility": 5.6
+    "consistency": 4,
+    "disruption": 4.6,
+    "powerLevel": 3,
+    "speed": 4,
+    "versatility": 4.9
   },
   "commanders": [
     "Ashling, the Limitless"
@@ -262452,6 +262908,9 @@ exports[`embedded sample decks > cmd2026-doomprevails 1`] = `
       "Sorcery": 8
     },
     "untapper": 1,
+    "venomCheap": 7,
+    "venomExpensive": 6,
+    "venomFree": 0,
     "versatilityFeatures": 16,
     "versatilityModes": 6,
     "winPathCards": {
@@ -262474,11 +262933,11 @@ exports[`embedded sample decks > cmd2026-doomprevails 1`] = `
     "wipeWeighted": 3.14
   },
   "axes": {
-    "consistency": 5.3,
-    "disruption": 7.1,
-    "powerLevel": 1.9,
-    "speed": 3.5,
-    "versatility": 6.5
+    "consistency": 5.4,
+    "disruption": 5.9,
+    "powerLevel": 2.6,
+    "speed": 3.4,
+    "versatility": 6.3
   },
   "commanders": [
     "Doctor Doom, King of Latveria"
@@ -263723,6 +264182,9 @@ exports[`embedded sample decks > cmd2026-fantasticfour 1`] = `
       "Sorcery": 23
     },
     "untapper": 2,
+    "venomCheap": 6,
+    "venomExpensive": 7,
+    "venomFree": 0,
     "versatilityFeatures": 12,
     "versatilityModes": 8,
     "winPathCards": {
@@ -263739,11 +264201,11 @@ exports[`embedded sample decks > cmd2026-fantasticfour 1`] = `
     "wipeWeighted": 1.76
   },
   "axes": {
-    "consistency": 5,
-    "disruption": 5.5,
-    "powerLevel": 1.4,
-    "speed": 4.4,
-    "versatility": 5.9
+    "consistency": 4.9,
+    "disruption": 5.1,
+    "powerLevel": 1.5,
+    "speed": 4.2,
+    "versatility": 5.3
   },
   "commanders": [
     "Mister Fantastic"
@@ -265179,6 +265641,9 @@ exports[`embedded sample decks > cmd2026-federationfleet 1`] = `
       "Sorcery": 5
     },
     "untapper": 1,
+    "venomCheap": 6,
+    "venomExpensive": 8,
+    "venomFree": 0,
     "versatilityFeatures": 14,
     "versatilityModes": 11,
     "winPathCards": {
@@ -265199,11 +265664,11 @@ exports[`embedded sample decks > cmd2026-federationfleet 1`] = `
     "wipeWeighted": 2.88
   },
   "axes": {
-    "consistency": 5.6,
-    "disruption": 7.3,
-    "powerLevel": 1.9,
-    "speed": 4.7,
-    "versatility": 6.5
+    "consistency": 6,
+    "disruption": 6.3,
+    "powerLevel": 2.7,
+    "speed": 4.3,
+    "versatility": 6.2
   },
   "commanders": [
     "Jean-Luc Picard, Luminary"
@@ -267535,6 +268000,9 @@ exports[`embedded sample decks > cmd2026-goblinstorm 1`] = `
       "Sorcery": 17
     },
     "untapper": 2,
+    "venomCheap": 5,
+    "venomExpensive": 2,
+    "venomFree": 0,
     "versatilityFeatures": 14,
     "versatilityModes": 3,
     "winPathCards": {
@@ -267570,11 +268038,11 @@ exports[`embedded sample decks > cmd2026-goblinstorm 1`] = `
     "wipeWeighted": 1.5
   },
   "axes": {
-    "consistency": 5.8,
-    "disruption": 4.6,
-    "powerLevel": 2.9,
-    "speed": 7.5,
-    "versatility": 6.4
+    "consistency": 6.1,
+    "disruption": 4.7,
+    "powerLevel": 3.4,
+    "speed": 7.4,
+    "versatility": 6.1
   },
   "commanders": [
     "Zada, Hedron Grinder"
@@ -268567,6 +269035,9 @@ exports[`embedded sample decks > cmd2026-keenengineering 1`] = `
       "Sorcery": 2
     },
     "untapper": 0,
+    "venomCheap": 6,
+    "venomExpensive": 4,
+    "venomFree": 0,
     "versatilityFeatures": 13,
     "versatilityModes": 0,
     "winPathCards": {
@@ -268587,11 +269058,11 @@ exports[`embedded sample decks > cmd2026-keenengineering 1`] = `
     "wipeWeighted": 1
   },
   "axes": {
-    "consistency": 6,
-    "disruption": 5.4,
-    "powerLevel": 1.5,
+    "consistency": 6.5,
+    "disruption": 4.9,
+    "powerLevel": 2.1,
     "speed": 4.7,
-    "versatility": 5.4
+    "versatility": 5.1
   },
   "commanders": [
     "Sai, Master Thopterist"
@@ -269779,6 +270250,9 @@ exports[`embedded sample decks > cmd2026-klingonfury 1`] = `
       "Sorcery": 11
     },
     "untapper": 3,
+    "venomCheap": 6,
+    "venomExpensive": 4,
+    "venomFree": 0,
     "versatilityFeatures": 13,
     "versatilityModes": 6,
     "winPathCards": {
@@ -269805,11 +270279,11 @@ exports[`embedded sample decks > cmd2026-klingonfury 1`] = `
     "wipeWeighted": 2.16
   },
   "axes": {
-    "consistency": 5.6,
-    "disruption": 5.9,
-    "powerLevel": 1.3,
-    "speed": 4.3,
-    "versatility": 5.9
+    "consistency": 5.3,
+    "disruption": 5.1,
+    "powerLevel": 1.6,
+    "speed": 4.1,
+    "versatility": 5.4
   },
   "commanders": [
     "Worf, Defiant Commander"
@@ -271409,6 +271883,9 @@ exports[`embedded sample decks > cmd2026-landingparty 1`] = `
       "Sorcery": 9
     },
     "untapper": 2,
+    "venomCheap": 3,
+    "venomExpensive": 4,
+    "venomFree": 0,
     "versatilityFeatures": 13,
     "versatilityModes": 8,
     "winPathCards": {
@@ -271425,11 +271902,11 @@ exports[`embedded sample decks > cmd2026-landingparty 1`] = `
     "wipeWeighted": 1.76
   },
   "axes": {
-    "consistency": 4.5,
-    "disruption": 4.1,
-    "powerLevel": 1.6,
-    "speed": 4.1,
-    "versatility": 6.1
+    "consistency": 4.6,
+    "disruption": 3.7,
+    "powerLevel": 2,
+    "speed": 3.8,
+    "versatility": 5.7
   },
   "commanders": [
     "Commander Spock"
@@ -273670,6 +274147,9 @@ exports[`embedded sample decks > cmd2026-loreholdspirit 1`] = `
       "Sorcery": 9
     },
     "untapper": 2,
+    "venomCheap": 5,
+    "venomExpensive": 3,
+    "venomFree": 0,
     "versatilityFeatures": 14,
     "versatilityModes": 8,
     "winPathCards": {
@@ -273694,9 +274174,9 @@ exports[`embedded sample decks > cmd2026-loreholdspirit 1`] = `
   "axes": {
     "consistency": 5.4,
     "disruption": 4,
-    "powerLevel": 1.9,
-    "speed": 5.6,
-    "versatility": 6.3
+    "powerLevel": 2.3,
+    "speed": 5.4,
+    "versatility": 5.8
   },
   "commanders": [
     "Quintorius, History Chaser"
@@ -275099,6 +275579,9 @@ exports[`embedded sample decks > cmd2026-multiversereforged 1`] = `
       "Sorcery": 5
     },
     "untapper": 1,
+    "venomCheap": 6,
+    "venomExpensive": 7,
+    "venomFree": 0,
     "versatilityFeatures": 16,
     "versatilityModes": 3,
     "winPathCards": {
@@ -275123,10 +275606,10 @@ exports[`embedded sample decks > cmd2026-multiversereforged 1`] = `
   },
   "axes": {
     "consistency": 5.5,
-    "disruption": 7.9,
-    "powerLevel": 3.5,
-    "speed": 4.4,
-    "versatility": 6.2
+    "disruption": 5.7,
+    "powerLevel": 4.6,
+    "speed": 4.7,
+    "versatility": 5.9
   },
   "commanders": [
     "Jace, Multiverse Architect"
@@ -276326,6 +276809,9 @@ exports[`embedded sample decks > cmd2026-oddsandends 1`] = `
       "Sorcery": 8
     },
     "untapper": 1,
+    "venomCheap": 4,
+    "venomExpensive": 5,
+    "venomFree": 0,
     "versatilityFeatures": 13,
     "versatilityModes": 6,
     "winPathCards": {
@@ -276343,11 +276829,11 @@ exports[`embedded sample decks > cmd2026-oddsandends 1`] = `
     "wipeWeighted": 1
   },
   "axes": {
-    "consistency": 4.7,
-    "disruption": 5.2,
-    "powerLevel": 1.6,
-    "speed": 4.2,
-    "versatility": 5.9
+    "consistency": 4.8,
+    "disruption": 4.8,
+    "powerLevel": 2,
+    "speed": 3.9,
+    "versatility": 5.5
   },
   "commanders": [
     "Yennett, Cryptic Sovereign"
@@ -278167,6 +278653,9 @@ exports[`embedded sample decks > cmd2026-prismariartistry 1`] = `
       "Sorcery": 19
     },
     "untapper": 1,
+    "venomCheap": 6,
+    "venomExpensive": 4,
+    "venomFree": 0,
     "versatilityFeatures": 13,
     "versatilityModes": 9,
     "winPathCards": {
@@ -278187,11 +278676,11 @@ exports[`embedded sample decks > cmd2026-prismariartistry 1`] = `
     "wipeWeighted": 2.38
   },
   "axes": {
-    "consistency": 5.1,
-    "disruption": 5.4,
-    "powerLevel": 2.3,
-    "speed": 5.3,
-    "versatility": 6.1
+    "consistency": 5,
+    "disruption": 4.8,
+    "powerLevel": 2.7,
+    "speed": 5.7,
+    "versatility": 5.6
   },
   "commanders": [
     "Rootha, Mastering the Moment"
@@ -279858,6 +280347,9 @@ exports[`embedded sample decks > cmd2026-quandrixunlimited 1`] = `
       "Sorcery": 9
     },
     "untapper": 1,
+    "venomCheap": 7,
+    "venomExpensive": 1,
+    "venomFree": 0,
     "versatilityFeatures": 12,
     "versatilityModes": 8,
     "winPathCards": {
@@ -279875,10 +280367,10 @@ exports[`embedded sample decks > cmd2026-quandrixunlimited 1`] = `
   },
   "axes": {
     "consistency": 5.7,
-    "disruption": 4.5,
-    "powerLevel": 2.2,
+    "disruption": 4.4,
+    "powerLevel": 2.4,
     "speed": 5.4,
-    "versatility": 5.9
+    "versatility": 5.3
   },
   "commanders": [
     "Zimone, Infinite Analyst"
@@ -280837,6 +281329,9 @@ exports[`embedded sample decks > cmd2026-reignofdragons 1`] = `
       "Sorcery": 5
     },
     "untapper": 0,
+    "venomCheap": 4,
+    "venomExpensive": 5,
+    "venomFree": 0,
     "versatilityFeatures": 13,
     "versatilityModes": 5,
     "winPathCards": {
@@ -280867,11 +281362,11 @@ exports[`embedded sample decks > cmd2026-reignofdragons 1`] = `
     "wipeWeighted": 3.5
   },
   "axes": {
-    "consistency": 5.3,
-    "disruption": 6.3,
-    "powerLevel": 1.8,
-    "speed": 5.1,
-    "versatility": 5.8
+    "consistency": 5.4,
+    "disruption": 5.2,
+    "powerLevel": 2.6,
+    "speed": 5.2,
+    "versatility": 5.4
   },
   "commanders": [
     "Lathliss, Dragon Queen"
@@ -281968,6 +282463,9 @@ exports[`embedded sample decks > cmd2026-silverquillinfluence 1`] = `
       "Sorcery": 3
     },
     "untapper": 1,
+    "venomCheap": 6,
+    "venomExpensive": 3,
+    "venomFree": 0,
     "versatilityFeatures": 14,
     "versatilityModes": 6,
     "winPathCards": {
@@ -282001,11 +282499,11 @@ exports[`embedded sample decks > cmd2026-silverquillinfluence 1`] = `
     "wipeWeighted": 0.88
   },
   "axes": {
-    "consistency": 5.2,
-    "disruption": 4.7,
-    "powerLevel": 1.9,
-    "speed": 4.4,
-    "versatility": 6.1
+    "consistency": 5.4,
+    "disruption": 4.5,
+    "powerLevel": 2.5,
+    "speed": 4.3,
+    "versatility": 5.8
   },
   "commanders": [
     "Killian, Decisive Mentor"
@@ -282834,6 +283332,9 @@ exports[`embedded sample decks > cmd2026-tramplesaurusrex 1`] = `
       "Sorcery": 6
     },
     "untapper": 0,
+    "venomCheap": 5,
+    "venomExpensive": 2,
+    "venomFree": 0,
     "versatilityFeatures": 11,
     "versatilityModes": 3,
     "winPathCards": {
@@ -282851,11 +283352,11 @@ exports[`embedded sample decks > cmd2026-tramplesaurusrex 1`] = `
     "wipeWeighted": 0.76
   },
   "axes": {
-    "consistency": 5.8,
-    "disruption": 3.8,
-    "powerLevel": 1.6,
-    "speed": 4.7,
-    "versatility": 5.4
+    "consistency": 6,
+    "disruption": 3.5,
+    "powerLevel": 2.2,
+    "speed": 4.8,
+    "versatility": 4.8
   },
   "commanders": [
     "Ghalta, Primal Hunger"
@@ -285214,6 +285715,9 @@ exports[`embedded sample decks > cmd2026-turtlepower 1`] = `
       "Sorcery": 10
     },
     "untapper": 1,
+    "venomCheap": 7,
+    "venomExpensive": 5,
+    "venomFree": 0,
     "versatilityFeatures": 12,
     "versatilityModes": 11,
     "winPathCards": {
@@ -285238,11 +285742,11 @@ exports[`embedded sample decks > cmd2026-turtlepower 1`] = `
     "wipeWeighted": 1.9
   },
   "axes": {
-    "consistency": 4.2,
-    "disruption": 5.5,
-    "powerLevel": 1.8,
-    "speed": 4.2,
-    "versatility": 6.2
+    "consistency": 4.4,
+    "disruption": 5.3,
+    "powerLevel": 2.5,
+    "speed": 4,
+    "versatility": 5.5
   },
   "commanders": [
     "Leonardo, the Balance"
@@ -287021,6 +287525,9 @@ exports[`embedded sample decks > cmd2026-wakandaforever 1`] = `
       "Sorcery": 7
     },
     "untapper": 0,
+    "venomCheap": 5,
+    "venomExpensive": 7,
+    "venomFree": 0,
     "versatilityFeatures": 16,
     "versatilityModes": 5,
     "winPathCards": {
@@ -287043,11 +287550,11 @@ exports[`embedded sample decks > cmd2026-wakandaforever 1`] = `
     "wipeWeighted": 2.4
   },
   "axes": {
-    "consistency": 5.7,
-    "disruption": 6.3,
-    "powerLevel": 1.6,
-    "speed": 4.8,
-    "versatility": 6.5
+    "consistency": 6.1,
+    "disruption": 5.2,
+    "powerLevel": 2,
+    "speed": 4.7,
+    "versatility": 6.2
   },
   "commanders": [
     "T'Challa, the Black Panther"
@@ -288389,6 +288896,9 @@ exports[`embedded sample decks > cmd2026-wearetheborg 1`] = `
       "Sorcery": 5
     },
     "untapper": 1,
+    "venomCheap": 6,
+    "venomExpensive": 5,
+    "venomFree": 0,
     "versatilityFeatures": 14,
     "versatilityModes": 6,
     "winPathCards": {
@@ -288407,11 +288917,11 @@ exports[`embedded sample decks > cmd2026-wearetheborg 1`] = `
     "wipeWeighted": 1.6400000000000001
   },
   "axes": {
-    "consistency": 6,
-    "disruption": 5.3,
-    "powerLevel": 1.8,
-    "speed": 5.3,
-    "versatility": 6.1
+    "consistency": 6.2,
+    "disruption": 4.9,
+    "powerLevel": 2.5,
+    "speed": 5.5,
+    "versatility": 5.7
   },
   "commanders": [
     "The Borg Queen"
@@ -292469,6 +292979,9 @@ exports[`embedded sample decks > cmd2026-witherbloompestilence 1`] = `
       "Sorcery": 11
     },
     "untapper": 2,
+    "venomCheap": 8,
+    "venomExpensive": 4,
+    "venomFree": 0,
     "versatilityFeatures": 14,
     "versatilityModes": 8,
     "winPathCards": {
@@ -292490,11 +293003,11 @@ exports[`embedded sample decks > cmd2026-witherbloompestilence 1`] = `
     "wipeWeighted": 3.76
   },
   "axes": {
-    "consistency": 5.5,
-    "disruption": 6.4,
-    "powerLevel": 2.2,
-    "speed": 5.4,
-    "versatility": 6.6
+    "consistency": 5.6,
+    "disruption": 5.4,
+    "powerLevel": 3,
+    "speed": 5.5,
+    "versatility": 6.2
   },
   "commanders": [
     "Dina, Essence Brewer"
@@ -294596,6 +295109,9 @@ exports[`embedded sample decks > cmd2026-wretchedranks 1`] = `
       "Sorcery": 9
     },
     "untapper": 0,
+    "venomCheap": 5,
+    "venomExpensive": 4,
+    "venomFree": 0,
     "versatilityFeatures": 12,
     "versatilityModes": 0,
     "winPathCards": {
@@ -294614,11 +295130,11 @@ exports[`embedded sample decks > cmd2026-wretchedranks 1`] = `
     "wipeWeighted": 2
   },
   "axes": {
-    "consistency": 5.1,
-    "disruption": 4.7,
-    "powerLevel": 1.3,
-    "speed": 4.7,
-    "versatility": 5.4
+    "consistency": 5.2,
+    "disruption": 4.6,
+    "powerLevel": 1.8,
+    "speed": 4.5,
+    "versatility": 4.9
   },
   "commanders": [
     "Ghoulcaller Gisa"
@@ -295876,6 +296392,9 @@ exports[`embedded sample decks > grandarbiter 1`] = `
       "Sorcery": 6
     },
     "untapper": 0,
+    "venomCheap": 33,
+    "venomExpensive": 11,
+    "venomFree": 2,
     "versatilityFeatures": 15,
     "versatilityModes": 2,
     "winPathCards": {
@@ -295893,11 +296412,11 @@ exports[`embedded sample decks > grandarbiter 1`] = `
     "wipeWeighted": 3.6399999999999997
   },
   "axes": {
-    "consistency": 6,
-    "disruption": 10,
-    "powerLevel": 9.5,
-    "speed": 5.6,
-    "versatility": 6.1
+    "consistency": 6.3,
+    "disruption": 9.8,
+    "powerLevel": 8.3,
+    "speed": 5.5,
+    "versatility": 5.9
   },
   "commanders": [
     "Grand Arbiter Augustin IV"
@@ -297652,6 +298171,9 @@ exports[`embedded sample decks > kess 1`] = `
       "Sorcery": 16
     },
     "untapper": 0,
+    "venomCheap": 16,
+    "venomExpensive": 2,
+    "venomFree": 2,
     "versatilityFeatures": 17,
     "versatilityModes": 4,
     "winPathCards": {
@@ -297679,11 +298201,11 @@ exports[`embedded sample decks > kess 1`] = `
     "wipeWeighted": 3.5
   },
   "axes": {
-    "consistency": 7.2,
-    "disruption": 10,
-    "powerLevel": 8.7,
-    "speed": 9.8,
-    "versatility": 6.7
+    "consistency": 7.1,
+    "disruption": 9.2,
+    "powerLevel": 8,
+    "speed": 9,
+    "versatility": 6.6
   },
   "commanders": [
     "Kess, Dissident Mage"
@@ -301565,6 +302087,9 @@ exports[`embedded sample decks > korvold 1`] = `
       "Unknown": 1
     },
     "untapper": 1,
+    "venomCheap": 3,
+    "venomExpensive": 1,
+    "venomFree": 1,
     "versatilityFeatures": 16,
     "versatilityModes": 4,
     "winPathCards": {
@@ -301590,11 +302115,11 @@ exports[`embedded sample decks > korvold 1`] = `
     "wipeWeighted": 0.5
   },
   "axes": {
-    "consistency": 7.7,
-    "disruption": 4.4,
-    "powerLevel": 9.2,
-    "speed": 8.2,
-    "versatility": 6.7
+    "consistency": 7.5,
+    "disruption": 4,
+    "powerLevel": 8.4,
+    "speed": 8.6,
+    "versatility": 6.5
   },
   "commanders": [
     "Korvold, Fae-Cursed King"
@@ -303958,6 +304483,9 @@ exports[`embedded sample decks > lumra 1`] = `
       "Sorcery": 13
     },
     "untapper": 2,
+    "venomCheap": 4,
+    "venomExpensive": 2,
+    "venomFree": 0,
     "versatilityFeatures": 16,
     "versatilityModes": 13,
     "winPathCards": {
@@ -303972,11 +304500,11 @@ exports[`embedded sample decks > lumra 1`] = `
     "wipeWeighted": 0
   },
   "axes": {
-    "consistency": 6.6,
-    "disruption": 4.7,
-    "powerLevel": 10,
-    "speed": 8.7,
-    "versatility": 7.7
+    "consistency": 6.5,
+    "disruption": 3.4,
+    "powerLevel": 8.8,
+    "speed": 8.9,
+    "versatility": 7.2
   },
   "commanders": [
     "Lumra, Bellow of the Woods"
@@ -305741,6 +306269,9 @@ exports[`embedded sample decks > purphoros 1`] = `
       "Sorcery": 12
     },
     "untapper": 0,
+    "venomCheap": 4,
+    "venomExpensive": 3,
+    "venomFree": 1,
     "versatilityFeatures": 16,
     "versatilityModes": 2,
     "winPathCards": {
@@ -305783,11 +306314,11 @@ exports[`embedded sample decks > purphoros 1`] = `
     "wipeWeighted": 2.38
   },
   "axes": {
-    "consistency": 6,
-    "disruption": 8.5,
-    "powerLevel": 3.7,
+    "consistency": 6.2,
+    "disruption": 8.1,
+    "powerLevel": 4.7,
     "speed": 8.4,
-    "versatility": 6.2
+    "versatility": 5.9
   },
   "commanders": [
     "Purphoros, God of the Forge"
@@ -307736,6 +308267,9 @@ exports[`embedded sample decks > showcase-kenrith-combo-reference 1`] = `
       "Sorcery": 9
     },
     "untapper": 4,
+    "venomCheap": 9,
+    "venomExpensive": 0,
+    "venomFree": 9,
     "versatilityFeatures": 16,
     "versatilityModes": 7,
     "winPathCards": {
@@ -307770,11 +308304,11 @@ exports[`embedded sample decks > showcase-kenrith-combo-reference 1`] = `
     "wipeWeighted": 0
   },
   "axes": {
-    "consistency": 7.6,
-    "disruption": 10,
-    "powerLevel": 10,
-    "speed": 9.5,
-    "versatility": 7.5
+    "consistency": 8.3,
+    "disruption": 9.3,
+    "powerLevel": 9.8,
+    "speed": 8.9,
+    "versatility": 7.1
   },
   "commanders": [
     "Kenrith, the Returned King"
@@ -309194,6 +309728,9 @@ exports[`embedded sample decks > showcase-kinnan-siege-2026 1`] = `
       "Sorcery": 5
     },
     "untapper": 2,
+    "venomCheap": 5,
+    "venomExpensive": 0,
+    "venomFree": 10,
     "versatilityFeatures": 13,
     "versatilityModes": 5,
     "winPathCards": {
@@ -309208,11 +309745,11 @@ exports[`embedded sample decks > showcase-kinnan-siege-2026 1`] = `
     "wipeWeighted": 0
   },
   "axes": {
-    "consistency": 8.2,
-    "disruption": 9,
-    "powerLevel": 10,
-    "speed": 9.3,
-    "versatility": 6.8
+    "consistency": 8,
+    "disruption": 8.7,
+    "powerLevel": 9.3,
+    "speed": 9,
+    "versatility": 6.3
   },
   "commanders": [
     "Kinnan, Bonder Prodigy"
@@ -310570,6 +311107,9 @@ exports[`embedded sample decks > uril 1`] = `
       "Sorcery": 7
     },
     "untapper": 1,
+    "venomCheap": 4,
+    "venomExpensive": 1,
+    "venomFree": 0,
     "versatilityFeatures": 12,
     "versatilityModes": 3,
     "winPathCards": {
@@ -310615,11 +311155,11 @@ exports[`embedded sample decks > uril 1`] = `
     "wipeWeighted": 0.88
   },
   "axes": {
-    "consistency": 7,
-    "disruption": 3.8,
-    "powerLevel": 3.4,
-    "speed": 6.2,
-    "versatility": 5.5
+    "consistency": 6.9,
+    "disruption": 3.2,
+    "powerLevel": 4,
+    "speed": 6,
+    "versatility": 5
   },
   "commanders": [
     "Uril, the Miststalker"

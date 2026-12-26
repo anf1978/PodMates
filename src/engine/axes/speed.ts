@@ -1,12 +1,12 @@
 import type { DeckAnalysis } from "../analyze-tallies.ts";
-import { clamp, computeManaCurve } from "./shared.ts";
+import { axisScore, computeManaCurve, softCap } from "./shared.ts";
 
 /** Mean mana spent on turns 1-4 by a typical precon in the opening-hand simulation (057). */
 export const SPEED_SPENT_BASELINE = 8.5;
 
 export function scoreSpeed(agg: DeckAnalysis, hasSpecificWinCon: boolean): number {
   // Ramp + fast mana define speed; early creatures alone do not (avoids tribal inflation).
-  const rampPts = Math.min((agg.rampWeighted || agg.ramp) * 0.22, 2.2);
+  const rampPts = softCap(agg.rampWeighted || agg.ramp, 0.26, 3.6);
 
   // Fast mana's value isn't just "how many fast mana cards" — it depends on
   // the curated tier (extended counts at half weight — those cards are
@@ -107,5 +107,5 @@ export function scoreSpeed(agg: DeckAnalysis, hasSpecificWinCon: boolean): numbe
     earlyPts +
     Math.min((agg.reanimateWeighted || agg.reanimate) * 0.25, 0.8) -
     curvePen;
-  return clamp(Math.round(raw * 10) / 10);
+  return axisScore(raw);
 }

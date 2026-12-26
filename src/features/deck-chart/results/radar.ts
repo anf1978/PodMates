@@ -16,7 +16,7 @@ export const AXES = [
   { key: "speed", label: "Speed", short: "Speed" },
   { key: "consistency", label: "Consistency", short: "Consist." },
   { key: "versatility", label: "Versatility", short: "Versat." },
-  { key: "disruption", label: "Disruption", short: "Disrupt." },
+  { key: "disruption", label: "Venom", short: "Venom" },
   { key: "powerLevel", label: "Power Level", short: "Power" },
 ] as const;
 

@@ -11,7 +11,7 @@ async function expectAnalysis(page: Page) {
     /Speed/,
     /Consistency/,
     /Versatility/,
-    /Disruption/,
+    /Venom/,
     /Power Level/,
   ]);
 

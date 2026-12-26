@@ -1,10 +1,6 @@
 // Lit rendering for the Impact modal and chart caption; mounting is explicit.
 import { html, nothing, render } from "../../ui/html";
-import {
-  IMPACT_PTS_CAP,
-  IMPACT_PTS_PER_CARD,
-  impactCardsInDeck,
-} from "../../engine/axes/power-level";
+import { impactCardsInDeck } from "../../engine/axes/power-level";
 import { DEFAULT_IMPACT_CARDS } from "../../data/impact-defaults";
 import { listView } from "./list-view";
 import { ideasView } from "./ideas-view";
@@ -49,7 +45,7 @@ export function renderBody(
   render(
     html`
       <div class="impact-description">
-        ${`Impact cards are cards that show up constantly in competitive (cEDH) lists but almost never in precons or ordinary tuned decks. Each one in a deck adds ${IMPACT_PTS_PER_CARD} to Power (up to ${IMPACT_PTS_CAP}). The default list is fitted from the PodMates reference decks (cards in at least 7 of the 20 cEDH lists, at most 2 of the 30 tuned decks and at most 1 precon) and is what the radar always uses.`}
+        ${`Impact cards are cards that show up constantly in competitive (cEDH) lists but almost never in precons or ordinary tuned decks. Each one in a deck adds a little to Power, up to a limit, and less the closer the deck already is to 10. The default list is fitted from the PodMates reference decks (cards in at least 7 of the 20 cEDH lists, at most 2 of the 30 tuned decks and at most 1 precon) and is what the radar always uses.`}
       </div>
       ${
         !uid

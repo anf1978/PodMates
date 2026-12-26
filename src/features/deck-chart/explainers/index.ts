@@ -48,7 +48,7 @@ function sparkTable(
   const line =
     Math.abs(diff) < 0.05
       ? `For this deck, a plain average of the five axes (${plain.toFixed(1)}) lands in the same place, because its axes are fairly even.`
-      : `A plain average of the five axes would read ${plain.toFixed(1)}. The extra weight on Power Level and Disruption moves it ${diff > 0 ? "up" : "down"} by ${Math.abs(diff).toFixed(1)} for this deck.`;
+      : `A plain average of the five axes would read ${plain.toFixed(1)}. The extra weight on Power Level and Venom moves it ${diff > 0 ? "up" : "down"} by ${Math.abs(diff).toFixed(1)} for this deck.`;
   // prettier-ignore
   return html`<table class="ex-table"><tbody>${headRow(["Axis", "This deck", "Weight", "Adds"])}${rows}<tr class="ex-total"><td class="ex-tot-first">Spark</td><td></td><td></td><td class="ex-tot-last">${spark.toFixed(1)}</td></tr></tbody></table><div class="ex-plain">${line}</div>`;
 }

@@ -107,7 +107,7 @@ export function rankView(state: TableState, open: (index: number) => void): Temp
       </tbody>
     </table>
     <p class="comparison-caption comparison-rank-caption">
-      Spark is a weighted average of all five axes — Power Level and Disruption count for more,
+      Spark is a weighted average of all five axes — Power Level and Venom count for more,
       since they're what most directly predicts whether a deck will dominate a table. Cmdr Tier is
       real win-rate data from Playgroup.gg (S=35%+, A=30-35%, B=23-30%, C=18-23%, D=below 18%),
       shown only when the commander has enough tracked games — a different kind of evidence than
@@ -138,7 +138,7 @@ export function axisView(decks: ComparisonDeck[]): TemplateResult {
     </div>
     <p class="comparison-caption">
       Values notably above average are highlighted. Use this to see *why* one deck sits higher (e.g.
-      much more disruption or speed).
+      much more Venom or Speed).
     </p>`;
 }
 /** The strongest deck at the table: the one Mana Maelstrom's Boons measure against. */

@@ -28,7 +28,7 @@ const AXES = [
   ["speed", "Speed"],
   ["consistency", "Consistency"],
   ["versatility", "Versatility"],
-  ["disruption", "Disruption"],
+  ["disruption", "Venom"],
   ["powerLevel", "Power Level"],
 ] as const;
 

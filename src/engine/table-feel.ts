@@ -118,6 +118,9 @@ export interface TableFeel {
   why: string;
 }
 
+/** Re-fitted for the stretched low end of Power Level (127): the same 152 of 172 precons sit at or under it as did under 3. */
+const BLORBO_MAX_POWER = 3.9;
+
 export function detectTableFeel(
   agg: DeckAnalysis,
   powerLevel: number,
@@ -135,7 +138,7 @@ export function detectTableFeel(
       label: "Timmy (the griefer subtype)",
       you: "Your dominant play isn't a creature — it's everyone else's turn not happening.",
       pod: "The most legitimately divisive experience in Commander. Ask first.",
-      why: `${agg.stax} stax effects detected (${cards}), pushing Disruption to ${disruption.toFixed(1)}.`,
+      why: `${agg.stax} stax effects detected (${cards}), pushing Venom to ${disruption.toFixed(1)}.`,
     };
   }
 
@@ -149,7 +152,7 @@ export function detectTableFeel(
   // is the "here for the vibes" deck, not a goodstuff pile that just
   // happens to lack a flashy finish.
   const engineDensity = agg.synergyEngineCount || 0;
-  if (powerLevel <= 3 && engineDensity <= 4) {
+  if (powerLevel <= BLORBO_MAX_POWER && engineDensity <= 4) {
     return {
       label: "Blorbo",
       you: "You're not here to win, you're here because you like your little guy.",

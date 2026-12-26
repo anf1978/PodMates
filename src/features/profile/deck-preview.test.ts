@@ -86,7 +86,7 @@ it("shows the deck's stats, then charts it on request", async () => {
     ["Speed", "5.3"],
     ["Consistency", "6.0"],
     ["Versatility", "7.5"],
-    ["Disruption", "4.0"],
+    ["Venom", "4.0"],
     ["Power Level", "6.8"],
   ]);
   modal.querySelector<HTMLButtonElement>("#deckPreviewChartBtn")!.click();
