@@ -88,4 +88,4 @@ or XMage, which are large Java programs) cannot run in PodMates' static site. Th
 
 `056` and `057` (opening-hand simulation), `023` (Pod Comparison), `016` (MyPods).
 
-Later changes: 060
+Later changes: 060, 126

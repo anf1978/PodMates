@@ -26,6 +26,10 @@ export {
   createMatchupRun,
   simulateMatchup,
 } from "./matchup/index.ts";
+export { measureCommanderReliance } from "./matchup/commander-reliance.ts";
+export type { CommanderReliance } from "./matchup/commander-reliance.ts";
+export { PRECON_TYPICAL_ANSWERS, readAnswers } from "./answers.ts";
+export type { AnswerCoverage, AnswerKind } from "./answers.ts";
 export type { MatchDeck, MatchupResult, MatchupRun, SideSummary } from "./matchup/index.ts";
 export {
   computeAxisPercentile,

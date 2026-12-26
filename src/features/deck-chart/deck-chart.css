@@ -362,3 +362,84 @@
   font-weight: 700;
   color: #e0a030;
 }
+
+/* ---- Stress Test ---- */
+
+.dc-st-title {
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin: 0 0 6px;
+}
+.dc-st-rows {
+  margin-bottom: 18px;
+}
+.dc-st-note {
+  font-size: 13px;
+  color: var(--text-soft);
+  line-height: 1.5;
+  margin: 0 0 10px;
+}
+.dc-st-row {
+  border-bottom: 1px solid var(--line);
+}
+.dc-st-head {
+  display: grid;
+  grid-template-columns: 150px 56px 1fr;
+  gap: 4px 12px;
+  align-items: center;
+  padding: 9px 0;
+  font-size: 13.5px;
+}
+summary.dc-st-head {
+  cursor: pointer;
+}
+.dc-st-kind {
+  color: var(--text-primary);
+}
+.dc-st-chip {
+  font-size: 12px;
+  font-weight: 600;
+  text-align: center;
+  padding: 3px 0;
+  border-radius: 3px;
+}
+.dc-st-covered {
+  background: var(--success-bg);
+  color: var(--success-text);
+}
+.dc-st-thin {
+  background: var(--medium-bg);
+  color: var(--gold-bright);
+}
+.dc-st-none {
+  border: 1px solid var(--danger);
+  color: var(--danger);
+}
+.dc-st-detail {
+  font-size: 12.5px;
+  color: var(--text-soft);
+}
+.dc-st-cards {
+  font-size: 12.5px;
+  line-height: 1.7;
+  padding: 0 0 10px;
+}
+.dc-st-verdict {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  align-items: baseline;
+  font-size: 14px;
+  margin: 0 0 6px;
+}
+@media (max-width: 560px) {
+  .dc-st-head {
+    grid-template-columns: 1fr 56px;
+  }
+  .dc-st-detail {
+    grid-column: 1 / -1;
+  }
+}

@@ -39,6 +39,7 @@ import {
   renderManaCurveChart,
   renderTypeTable,
 } from "./panels/render.ts";
+import { renderStressTest } from "./panels/stress-test.ts";
 import * as report from "./report.ts";
 import { showLegalityPopup } from "./results/notices.ts";
 import {
@@ -196,6 +197,7 @@ export async function runAnalysis(ports: ChartPorts, panels: ReportPorts): Promi
   renderBracket(bracket, agg);
   renderTypeTable(agg.typeFrequency, agg.totalCards, agg.avgCmc, agg.manaCurve);
   renderManaBase(agg, benchmark);
+  renderStressTest(matched, commanderCardsForBenchmark, agg.detectedComboDetails);
   report.renderKeyPieces(panels.keyPieces, agg);
   report.renderCommanderCentrality(ctx, agg, matched, commanders, winCons, archetypeMatch);
   const legalityReport = chartLegality(ctx, matched, commanders, notFound);

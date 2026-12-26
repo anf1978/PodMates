@@ -21,6 +21,7 @@ async function expectAnalysis(page: Page) {
     ["Win Condition & Table Vibe", "#winConCallout"],
     ["Official Bracket Signals", "#bracketArea"],
     ["Card Type Frequency & Curve", "#typeTableArea"],
+    ["Stress Test", "#stressTestArea"],
     ["Mana Base: Cost vs. Production", "#manaBaseArea"],
     ["Synergy Profile", "#synergyArea"],
     ["Commander Centrality", "#centralityArea"],

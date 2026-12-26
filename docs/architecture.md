@@ -298,7 +298,7 @@ imported from TypeScript (an import builds a second, unlinked copy into `main.cs
 string templates with each rendered text run as a **single interpolation**: `` html`${pct}%` `` makes two text
 nodes, which Chrome lays out differently from the original one-string markup.
 
-Moved so far: `deck-chart` (prefix `dc-`) — Structure & Legality, Mana Curve, Mana Base and Card Type
+Moved so far: `deck-chart` (prefix `dc-`) — Structure & Legality, Mana Curve, Mana Base, Stress Test (126) and Card Type
 Frequency & Curve, plus `deck-chart/interactions/` (prefix `ix-`): the Synergy panel's interaction reading
 (trigger/rule packages, deck and theme plans, Super Friends, the stat-axis rule, conditional and idle cards),
 its package markup and the "Cards you could add" sheet (repeaters/multipliers, plan helpers, thin spots,

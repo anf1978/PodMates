@@ -55,6 +55,8 @@ These describe current behaviour, not promises about the refactored architecture
 | Opening-hand simulation | 1,000 seeded goldfish games of turns 1-6 per deck (standard keep rule, free first mulligan, London mulligan).                         |
 | Working start           | A simulated game that kept seven cards, made 3+ mana on turn 3 and could make every colour by turn 3.                                 |
 | Matchup Lab             | MyPods panel that plays a saved deck against a precon or podmate's deck 400 times in the matchup simulator.                           |
+| Blind spot              | A kind of problem no card in the deck can answer, in the Deck Chart's Stress Test panel (126).                                        |
+| Commander reliance      | How many turns later a deck wins in the simulator when its commander never arrives (126).                                             |
 | Commander Spellbook     | The external combo source whose offline snapshot supplements hand-curated combos.                                                     |
 | Fill-in piece           | A combo piece Spellbook describes by kind ("Persist Creature") instead of naming a card; any card that fits fills it (097).           |
 | Setup need              | Something a combo also needs the deck to do, from Spellbook's "You have a way to gain life."; met by another card of the deck (099).  |

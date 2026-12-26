@@ -62,9 +62,10 @@ Fallback Refresh** (manual) copies the published card database into the committe
   the card data and its loading bar and mounts the deck form and mode tabs; one module per feature supplies that
   feature's ports. `battle.ts` (current battle + compared decks), `mode.ts` (Deck Chart / MyPods tabs),
   `active-pod.ts` and `analysis.ts` are the shared cross-feature pieces. Import order is behaviour (listener order).
-- `src/engine/` — pure scoring/analysis (`combo-payoffs.ts` and `combo-mana-sinks.ts` turn an infinite creature loop or infinite mana plus a payoff in the deck into a win line; `combo-fold.ts` folds variants of one combo into one line; `combos.ts` fills Spellbook "fill-in" pieces such as "any Persist creature" with the deck's cards, 097; `combo-setup-needs.ts` checks "You have a way to gain life" needs, 099; `extra-turns.ts` decides whether extra turns can chain for the bracket, 116; `extra-turn-text.ts` says which cards give their controller an extra turn, 118). No DOM, network or globals. Read [src/engine/CLAUDE.md](src/engine/CLAUDE.md).
+- `src/engine/` — pure scoring/analysis (`combo-payoffs.ts` and `combo-mana-sinks.ts` turn an infinite creature loop or infinite mana plus a payoff in the deck into a win line; `combo-fold.ts` folds variants of one combo into one line; `combos.ts` fills Spellbook "fill-in" pieces such as "any Persist creature" with the deck's cards, 097; `combo-setup-needs.ts` checks "You have a way to gain life" needs, 099; `extra-turns.ts` decides whether extra turns can chain for the bracket, 116; `extra-turn-text.ts` says which cards give their controller an extra turn, 118; `partner-pair.ts` finds the second commander of a list that names one, 125; `answers.ts` reads what a card can answer for the Stress Test panel, 126). No DOM, network or globals. Read [src/engine/CLAUDE.md](src/engine/CLAUDE.md).
   `opening-hand/` simulates 1,000 seeded opening hands and first turns per deck (Speed and Consistency use it);
-  `matchup/` plays two decks against each other for Matchup Lab.
+  `matchup/` plays two decks against each other for Matchup Lab, and one deck with and without its commander
+  (`commander-reliance.ts`, Stress Test).
 - `src/shared/` — code run by **both** the app and the pipelines: PriceScry name key/shard hash/day numbers/
   consensus (`pricescry.ts`), the trade plan (`trade-plan.ts`) and mana production (`mana-production.ts`). Node
   runs these files directly (built-in type stripping, Node 22.18+), so only erasable TypeScript, `.ts` on
