@@ -11,9 +11,19 @@ import { axisScore, softCap } from "./shared.ts";
  * castability; the free / cheap / expensive buckets already sort by cost, so weighting them again would
  * count cost twice.
  */
+/**
+ * One shared pool for every kind of card in venom.ts (128), so a wider reach cannot stack its way to 10. The
+ * base came down from 1.2 by what a typical precon earns from the pool (two such cards, about 0.5): only a
+ * deck with more of them than usual gains.
+ */
+const BASE = 0.7;
+const REACH_PER_CARD = 0.3;
+const REACH_CAP = 1.6;
+
 export function scoreDisruption(agg: DeckAnalysis): number {
   return axisScore(
-    1.2 +
+    BASE +
+      softCap(agg.venomReach, REACH_PER_CARD, REACH_CAP) +
       softCap(agg.venomFree, 1.1, 5) +
       softCap(agg.venomCheap, 0.26, 3) +
       softCap(agg.venomExpensive, 0.1, 1) +

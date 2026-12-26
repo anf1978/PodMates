@@ -36,6 +36,11 @@ describe("Venom", () => {
       scoreDisruption(deck({ venomFree: 5 })),
     );
   });
+  it("gives the wider reach one limited pool (128)", () => {
+    const at = (venomReach: number) => scoreDisruption(deck({ venomReach, venomFree: 2 }));
+    expect(at(2)).toBeGreaterThan(at(0));
+    expect(at(40) - at(0)).toBeLessThanOrEqual(1.7);
+  });
   it("ignores interaction that only protects", () => {
     expect(scoreDisruption(deck({ freeInteraction: 3, cheapInteraction: 9 }))).toBe(
       scoreDisruption(deck({})),

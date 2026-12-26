@@ -2323,6 +2323,12 @@ exports[`embedded sample decks > cmd2011-counterpunch 1`] = `
     "venomCheap": 9,
     "venomExpensive": 7,
     "venomFree": 0,
+    "venomReach": 2.88,
+    "venomReachCards": [
+      "Tribute to the Wild",
+      "Syphon Flesh",
+      "Acorn Catapult"
+    ],
     "versatilityFeatures": 13,
     "versatilityModes": 2,
     "winPathCards": {
@@ -2348,7 +2354,7 @@ exports[`embedded sample decks > cmd2011-counterpunch 1`] = `
   },
   "axes": {
     "consistency": 3.3,
-    "disruption": 5.6,
+    "disruption": 5.7,
     "powerLevel": 3.3,
     "speed": 4.5,
     "versatility": 5.2
@@ -3705,6 +3711,15 @@ exports[`embedded sample decks > cmd2011-devourforpower 1`] = `
     "venomCheap": 4,
     "venomExpensive": 8,
     "venomFree": 0,
+    "venomReach": 4.6,
+    "venomReachCards": [
+      "The Mimeoplasm",
+      "Butcher of Malakir",
+      "Triskelavus",
+      "Tribute to the Wild",
+      "Syphon Flesh",
+      "Grave Pact"
+    ],
     "versatilityFeatures": 16,
     "versatilityModes": 5,
     "winPathCards": {
@@ -3729,7 +3744,7 @@ exports[`embedded sample decks > cmd2011-devourforpower 1`] = `
   },
   "axes": {
     "consistency": 3.8,
-    "disruption": 5,
+    "disruption": 5.4,
     "powerLevel": 2.8,
     "speed": 4,
     "versatility": 6
@@ -4725,6 +4740,11 @@ exports[`embedded sample decks > cmd2011-heavenlyinferno 1`] = `
     "venomCheap": 7,
     "venomExpensive": 15,
     "venomFree": 0,
+    "venomReach": 1.38,
+    "venomReachCards": [
+      "Syphon Flesh",
+      "Bojuka Bog"
+    ],
     "versatilityFeatures": 17,
     "versatilityModes": 3,
     "winPathCards": {
@@ -4744,7 +4764,7 @@ exports[`embedded sample decks > cmd2011-heavenlyinferno 1`] = `
   },
   "axes": {
     "consistency": 3.3,
-    "disruption": 7.6,
+    "disruption": 7.5,
     "powerLevel": 2.6,
     "speed": 3,
     "versatility": 5.9
@@ -5911,6 +5931,14 @@ exports[`embedded sample decks > cmd2011-mirrormastery 1`] = `
     "venomCheap": 4,
     "venomExpensive": 5,
     "venomFree": 0,
+    "venomReach": 3.692,
+    "venomReachCards": [
+      "Aethersnipe",
+      "Magmatic Force",
+      "Tribute to the Wild",
+      "Prophetic Bolt",
+      "Vengeful Rebirth"
+    ],
     "versatilityFeatures": 18,
     "versatilityModes": 7,
     "winPathCards": {
@@ -5936,7 +5964,7 @@ exports[`embedded sample decks > cmd2011-mirrormastery 1`] = `
   },
   "axes": {
     "consistency": 4.1,
-    "disruption": 6.5,
+    "disruption": 6.8,
     "powerLevel": 2.9,
     "speed": 4.2,
     "versatility": 6.4
@@ -6896,6 +6924,14 @@ exports[`embedded sample decks > cmd2011-politicalpuppets 1`] = `
     "venomCheap": 11,
     "venomExpensive": 5,
     "venomFree": 1,
+    "venomReach": 3.716,
+    "venomReachCards": [
+      "Dominus of Fealty",
+      "Punishing Fire",
+      "Whirlpool Whelm",
+      "Repulse",
+      "Reins of Power"
+    ],
     "versatilityFeatures": 15,
     "versatilityModes": 3,
     "winPathCards": {
@@ -6921,7 +6957,7 @@ exports[`embedded sample decks > cmd2011-politicalpuppets 1`] = `
   },
   "axes": {
     "consistency": 3.7,
-    "disruption": 8,
+    "disruption": 8.2,
     "powerLevel": 3.3,
     "speed": 4.1,
     "versatility": 5.7
@@ -8692,6 +8728,10 @@ exports[`embedded sample decks > cmd2013-eternalbargain 1`] = `
     "venomCheap": 6,
     "venomExpensive": 3,
     "venomFree": 0,
+    "venomReach": 1,
+    "venomReachCards": [
+      "Death Grasp"
+    ],
     "versatilityFeatures": 15,
     "versatilityModes": 1,
     "winPathCards": {
@@ -8715,7 +8755,7 @@ exports[`embedded sample decks > cmd2013-eternalbargain 1`] = `
   },
   "axes": {
     "consistency": 3.6,
-    "disruption": 5.1,
+    "disruption": 4.8,
     "powerLevel": 4.1,
     "speed": 3.3,
     "versatility": 5.1
@@ -9773,6 +9813,11 @@ exports[`embedded sample decks > cmd2013-evasivemaneuvers 1`] = `
     "venomCheap": 5,
     "venomExpensive": 5,
     "venomFree": 0,
+    "venomReach": 1.7,
+    "venomReachCards": [
+      "Thornwind Faeries",
+      "Wash Out"
+    ],
     "versatilityFeatures": 14,
     "versatilityModes": 4,
     "winPathCards": {
@@ -9801,7 +9846,7 @@ exports[`embedded sample decks > cmd2013-evasivemaneuvers 1`] = `
   },
   "axes": {
     "consistency": 3.9,
-    "disruption": 4.6,
+    "disruption": 4.5,
     "powerLevel": 2.7,
     "speed": 4.8,
     "versatility": 5.4
@@ -10843,6 +10888,11 @@ exports[`embedded sample decks > cmd2013-mindseize 1`] = `
     "venomCheap": 9,
     "venomExpensive": 7,
     "venomFree": 0,
+    "venomReach": 1.1400000000000001,
+    "venomReachCards": [
+      "Thraximundar",
+      "Bojuka Bog"
+    ],
     "versatilityFeatures": 15,
     "versatilityModes": 6,
     "winPathCards": {
@@ -10873,7 +10923,7 @@ exports[`embedded sample decks > cmd2013-mindseize 1`] = `
   },
   "axes": {
     "consistency": 3.7,
-    "disruption": 7.5,
+    "disruption": 7.4,
     "powerLevel": 2.4,
     "speed": 3,
     "versatility": 6
@@ -12136,6 +12186,14 @@ exports[`embedded sample decks > cmd2013-natureofthebeast 1`] = `
     "venomCheap": 7,
     "venomExpensive": 9,
     "venomFree": 0,
+    "venomReach": 4.64,
+    "venomReachCards": [
+      "Marath, Will of the Wild",
+      "Fireball",
+      "Fiery Justice",
+      "Where Ancients Tread",
+      "Warstorm Surge"
+    ],
     "versatilityFeatures": 15,
     "versatilityModes": 7,
     "winPathCards": {
@@ -12167,7 +12225,7 @@ exports[`embedded sample decks > cmd2013-natureofthebeast 1`] = `
   },
   "axes": {
     "consistency": 2.7,
-    "disruption": 6.6,
+    "disruption": 7,
     "powerLevel": 2.4,
     "speed": 2.7,
     "versatility": 6
@@ -15726,6 +15784,18 @@ exports[`embedded sample decks > cmd2013-powerhungry 1`] = `
     "venomCheap": 7,
     "venomExpensive": 5,
     "venomFree": 0,
+    "venomReach": 7.515999999999999,
+    "venomReachCards": [
+      "Goblin Sharpshooter",
+      "Shattergang Brothers",
+      "Deathbringer Thoctar",
+      "Inferno Titan",
+      "Mass Mutiny",
+      "Goblin Bombardment",
+      "Night Soil",
+      "Furnace Celebration",
+      "Blood Rites"
+    ],
     "versatilityFeatures": 14,
     "versatilityModes": 5,
     "winPathCards": {
@@ -15757,7 +15827,7 @@ exports[`embedded sample decks > cmd2013-powerhungry 1`] = `
   },
   "axes": {
     "consistency": 3,
-    "disruption": 6.3,
+    "disruption": 7,
     "powerLevel": 2.1,
     "speed": 3.3,
     "versatility": 5.9
@@ -16933,6 +17003,12 @@ exports[`embedded sample decks > cmd2014-builtfromscratch 1`] = `
     "venomCheap": 4,
     "venomExpensive": 8,
     "venomFree": 0,
+    "venomReach": 2.04,
+    "venomReachCards": [
+      "Bogardan Hellkite",
+      "Bosh, Iron Golem",
+      "Impact Resonance"
+    ],
     "versatilityFeatures": 13,
     "versatilityModes": 2,
     "winPathCards": {
@@ -18208,6 +18284,10 @@ exports[`embedded sample decks > cmd2014-forgedinstone 1`] = `
     "venomCheap": 7,
     "venomExpensive": 5,
     "venomFree": 0,
+    "venomReach": 1,
+    "venomReachCards": [
+      "Wing Shards"
+    ],
     "versatilityFeatures": 16,
     "versatilityModes": 3,
     "winPathCards": {
@@ -18234,7 +18314,7 @@ exports[`embedded sample decks > cmd2014-forgedinstone 1`] = `
   },
   "axes": {
     "consistency": 4.8,
-    "disruption": 5.7,
+    "disruption": 5.5,
     "powerLevel": 2.1,
     "speed": 3.9,
     "versatility": 5.8
@@ -19433,6 +19513,10 @@ exports[`embedded sample decks > cmd2014-guidedbynature 1`] = `
     "venomCheap": 2,
     "venomExpensive": 6,
     "venomFree": 0,
+    "venomReach": 0.64,
+    "venomReachCards": [
+      "Wave of Vitriol"
+    ],
     "versatilityFeatures": 13,
     "versatilityModes": 2,
     "winPathCards": {
@@ -19452,7 +19536,7 @@ exports[`embedded sample decks > cmd2014-guidedbynature 1`] = `
   },
   "axes": {
     "consistency": 5.2,
-    "disruption": 3.9,
+    "disruption": 3.5,
     "powerLevel": 3,
     "speed": 5.3,
     "versatility": 5.2
@@ -20385,6 +20469,13 @@ exports[`embedded sample decks > cmd2014-peerthroughtime 1`] = `
     "venomCheap": 6,
     "venomExpensive": 4,
     "venomFree": 0,
+    "venomReach": 2.464,
+    "venomReachCards": [
+      "Hoverguard Sweepers",
+      "Into the Roil",
+      "Domineering Will",
+      "Distorting Wake"
+    ],
     "versatilityFeatures": 12,
     "versatilityModes": 5,
     "winPathCards": {
@@ -20404,7 +20495,7 @@ exports[`embedded sample decks > cmd2014-peerthroughtime 1`] = `
   },
   "axes": {
     "consistency": 5.5,
-    "disruption": 4.9,
+    "disruption": 5,
     "powerLevel": 2.4,
     "speed": 3.8,
     "versatility": 5.2
@@ -22048,6 +22139,13 @@ exports[`embedded sample decks > cmd2014-sworntodarkness 1`] = `
     "venomCheap": 3,
     "venomExpensive": 12,
     "venomFree": 0,
+    "venomReach": 2.9,
+    "venomReachCards": [
+      "Demon of Wailing Agonies",
+      "Butcher of Malakir",
+      "Infernal Offering",
+      "Bojuka Bog"
+    ],
     "versatilityFeatures": 15,
     "versatilityModes": 4,
     "winPathCards": {
@@ -22070,7 +22168,7 @@ exports[`embedded sample decks > cmd2014-sworntodarkness 1`] = `
   },
   "axes": {
     "consistency": 4.7,
-    "disruption": 5.2,
+    "disruption": 5.3,
     "powerLevel": 2.6,
     "speed": 5,
     "versatility": 5.9
@@ -23230,6 +23328,11 @@ exports[`embedded sample decks > cmd2015-callthespirits 1`] = `
     "venomCheap": 7,
     "venomExpensive": 6,
     "venomFree": 0,
+    "venomReach": 1.38,
+    "venomReachCards": [
+      "Necromancer's Covenant",
+      "Death Grasp"
+    ],
     "versatilityFeatures": 15,
     "versatilityModes": 5,
     "winPathCards": {
@@ -23258,7 +23361,7 @@ exports[`embedded sample decks > cmd2015-callthespirits 1`] = `
   },
   "axes": {
     "consistency": 4.4,
-    "disruption": 5.3,
+    "disruption": 5.1,
     "powerLevel": 2.1,
     "speed": 4.1,
     "versatility": 5.8
@@ -25845,6 +25948,12 @@ exports[`embedded sample decks > cmd2015-plunderthegraves 1`] = `
     "venomCheap": 3,
     "venomExpensive": 9,
     "venomFree": 0,
+    "venomReach": 2.64,
+    "venomReachCards": [
+      "Butcher of Malakir",
+      "Tribute to the Wild",
+      "Barter in Blood"
+    ],
     "versatilityFeatures": 14,
     "versatilityModes": 4,
     "winPathCards": {
@@ -25865,7 +25974,7 @@ exports[`embedded sample decks > cmd2015-plunderthegraves 1`] = `
   },
   "axes": {
     "consistency": 4.2,
-    "disruption": 4.5,
+    "disruption": 4.7,
     "powerLevel": 1.8,
     "speed": 4.4,
     "versatility": 5.7
@@ -26926,6 +27035,19 @@ exports[`embedded sample decks > cmd2015-seizecontrol 1`] = `
     "venomCheap": 6,
     "venomExpensive": 4,
     "venomFree": 0,
+    "venomReach": 7.696,
+    "venomReachCards": [
+      "Echoing Truth",
+      "Urza's Rage",
+      "Aetherize",
+      "Reins of Power",
+      "Act of Aggression",
+      "Prophetic Bolt",
+      "Aethersnatch",
+      "Repeal",
+      "Dominate",
+      "Blatant Thievery"
+    ],
     "versatilityFeatures": 16,
     "versatilityModes": 2,
     "winPathCards": {
@@ -26948,7 +27070,7 @@ exports[`embedded sample decks > cmd2015-seizecontrol 1`] = `
   },
   "axes": {
     "consistency": 4.7,
-    "disruption": 5.6,
+    "disruption": 6.4,
     "powerLevel": 2.2,
     "speed": 3.4,
     "versatility": 5.9
@@ -27906,6 +28028,8 @@ exports[`embedded sample decks > cmd2015-swellthehost 1`] = `
     "venomCheap": 4,
     "venomExpensive": 8,
     "venomFree": 0,
+    "venomReach": 0,
+    "venomReachCards": [],
     "versatilityFeatures": 12,
     "versatilityModes": 1,
     "winPathCards": {
@@ -27924,7 +28048,7 @@ exports[`embedded sample decks > cmd2015-swellthehost 1`] = `
   },
   "axes": {
     "consistency": 5.1,
-    "disruption": 4.7,
+    "disruption": 4.2,
     "powerLevel": 1.8,
     "speed": 3.6,
     "versatility": 4.8
@@ -28975,6 +29099,14 @@ exports[`embedded sample decks > cmd2015-wadeintobattle 1`] = `
     "venomCheap": 6,
     "venomExpensive": 6,
     "venomFree": 0,
+    "venomReach": 3.6,
+    "venomReachCards": [
+      "Inferno Titan",
+      "Angel of Serenity",
+      "Staff of Nin",
+      "Warstorm Surge",
+      "Fall of the Hammer"
+    ],
     "versatilityFeatures": 14,
     "versatilityModes": 2,
     "winPathCards": {
@@ -29001,7 +29133,7 @@ exports[`embedded sample decks > cmd2015-wadeintobattle 1`] = `
   },
   "axes": {
     "consistency": 4.9,
-    "disruption": 5.8,
+    "disruption": 6.1,
     "powerLevel": 2.1,
     "speed": 4.5,
     "versatility": 5.3
@@ -30221,6 +30353,10 @@ exports[`embedded sample decks > cmd2016-breedlethality 1`] = `
     "venomCheap": 5,
     "venomExpensive": 4,
     "venomFree": 0,
+    "venomReach": 1,
+    "venomReachCards": [
+      "Grip of Phyresis"
+    ],
     "versatilityFeatures": 13,
     "versatilityModes": 6,
     "winPathCards": {
@@ -30236,7 +30372,7 @@ exports[`embedded sample decks > cmd2016-breedlethality 1`] = `
   },
   "axes": {
     "consistency": 4.2,
-    "disruption": 4.9,
+    "disruption": 4.7,
     "powerLevel": 2.8,
     "speed": 4.5,
     "versatility": 5.4
@@ -31384,6 +31520,15 @@ exports[`embedded sample decks > cmd2016-entropicuprising 1`] = `
     "venomCheap": 5,
     "venomExpensive": 10,
     "venomFree": 0,
+    "venomReach": 3.652,
+    "venomReachCards": [
+      "Chain of Vapor",
+      "Evacuation",
+      "Devastation Tide",
+      "Whims of the Fates",
+      "Ghastly Conscription",
+      "Volcanic Vision"
+    ],
     "versatilityFeatures": 12,
     "versatilityModes": 2,
     "winPathCards": {
@@ -31403,7 +31548,7 @@ exports[`embedded sample decks > cmd2016-entropicuprising 1`] = `
   },
   "axes": {
     "consistency": 3,
-    "disruption": 5.4,
+    "disruption": 5.7,
     "powerLevel": 3.1,
     "speed": 3.9,
     "versatility": 4.9
@@ -33164,6 +33309,13 @@ exports[`embedded sample decks > cmd2016-inventsuperiority 1`] = `
     "venomCheap": 4,
     "venomExpensive": 4,
     "venomFree": 0,
+    "venomReach": 2.908,
+    "venomReachCards": [
+      "Hellkite Tyrant",
+      "Grip of Phyresis",
+      "Trial // Error",
+      "Coastal Breach"
+    ],
     "versatilityFeatures": 15,
     "versatilityModes": 2,
     "winPathCards": {
@@ -33189,7 +33341,7 @@ exports[`embedded sample decks > cmd2016-inventsuperiority 1`] = `
   },
   "axes": {
     "consistency": 5.7,
-    "disruption": 4.1,
+    "disruption": 4.3,
     "powerLevel": 3.2,
     "speed": 5.3,
     "versatility": 5.8
@@ -34507,6 +34659,11 @@ exports[`embedded sample decks > cmd2016-openhostility 1`] = `
     "venomCheap": 12,
     "venomExpensive": 3,
     "venomFree": 0,
+    "venomReach": 1.7,
+    "venomReachCards": [
+      "Crackling Doom",
+      "Grab the Reins"
+    ],
     "versatilityFeatures": 14,
     "versatilityModes": 6,
     "winPathCards": {
@@ -34539,7 +34696,7 @@ exports[`embedded sample decks > cmd2016-openhostility 1`] = `
   },
   "axes": {
     "consistency": 4.2,
-    "disruption": 5.7,
+    "disruption": 5.6,
     "powerLevel": 2.3,
     "speed": 4.7,
     "versatility": 5.5
@@ -35651,6 +35808,11 @@ exports[`embedded sample decks > cmd2016-stalwartunity 1`] = `
     "venomCheap": 6,
     "venomExpensive": 5,
     "venomFree": 1,
+    "venomReach": 1.7,
+    "venomReachCards": [
+      "Entrapment Maneuver",
+      "Reins of Power"
+    ],
     "versatilityFeatures": 14,
     "versatilityModes": 7,
     "winPathCards": {
@@ -37336,6 +37498,14 @@ exports[`embedded sample decks > cmd2017-arcanewizardry 1`] = `
     "venomCheap": 9,
     "venomExpensive": 10,
     "venomFree": 0,
+    "venomReach": 3.1079999999999997,
+    "venomReachCards": [
+      "Harbinger of the Tides",
+      "Mairsil, the Pretender",
+      "Niv-Mizzet, the Firemind",
+      "Galecaster Colossus",
+      "Into the Roil"
+    ],
     "versatilityFeatures": 17,
     "versatilityModes": 5,
     "winPathCards": {
@@ -37363,7 +37533,7 @@ exports[`embedded sample decks > cmd2017-arcanewizardry 1`] = `
   },
   "axes": {
     "consistency": 3.1,
-    "disruption": 6.9,
+    "disruption": 7.1,
     "powerLevel": 2.6,
     "speed": 4,
     "versatility": 6.2
@@ -38588,6 +38758,13 @@ exports[`embedded sample decks > cmd2017-draconicdomination 1`] = `
     "venomCheap": 2,
     "venomExpensive": 12,
     "venomFree": 0,
+    "venomReach": 3.52,
+    "venomReachCards": [
+      "Scourge of Valkas",
+      "Wasitora, Nekoru Queen",
+      "Niv-Mizzet, Dracogenius",
+      "Dragon Tempest"
+    ],
     "versatilityFeatures": 16,
     "versatilityModes": 5,
     "winPathCards": {
@@ -38612,7 +38789,7 @@ exports[`embedded sample decks > cmd2017-draconicdomination 1`] = `
   },
   "axes": {
     "consistency": 3.6,
-    "disruption": 5.1,
+    "disruption": 5.4,
     "powerLevel": 1.5,
     "speed": 3.4,
     "versatility": 6
@@ -39797,6 +39974,11 @@ exports[`embedded sample decks > cmd2017-felineferocity 1`] = `
     "venomCheap": 6,
     "venomExpensive": 4,
     "venomFree": 0,
+    "venomReach": 1.76,
+    "venomReachCards": [
+      "Wing Shards",
+      "Staff of Nin"
+    ],
     "versatilityFeatures": 14,
     "versatilityModes": 6,
     "winPathCards": {
@@ -39831,7 +40013,7 @@ exports[`embedded sample decks > cmd2017-felineferocity 1`] = `
   },
   "axes": {
     "consistency": 5.3,
-    "disruption": 4.8,
+    "disruption": 4.7,
     "powerLevel": 2.8,
     "speed": 3.3,
     "versatility": 5.7
@@ -42109,6 +42291,19 @@ exports[`embedded sample decks > cmd2017-vampiricbloodlust 1`] = `
     "venomCheap": 6,
     "venomExpensive": 6,
     "venomFree": 0,
+    "venomReach": 8.280000000000001,
+    "venomReachCards": [
+      "Anowon, the Ruin Sage",
+      "Butcher of Malakir",
+      "Captivating Vampire",
+      "Vein Drinker",
+      "New Blood",
+      "Disrupt Decorum",
+      "Consuming Vapors",
+      "Crackling Doom",
+      "Outpost Siege",
+      "Bojuka Bog"
+    ],
     "versatilityFeatures": 15,
     "versatilityModes": 2,
     "winPathCards": {
@@ -42145,7 +42340,7 @@ exports[`embedded sample decks > cmd2017-vampiricbloodlust 1`] = `
   },
   "axes": {
     "consistency": 3.9,
-    "disruption": 5.7,
+    "disruption": 6.4,
     "powerLevel": 4.9,
     "speed": 3.7,
     "versatility": 7.3
@@ -43273,6 +43468,10 @@ exports[`embedded sample decks > cmd2018-adaptiveenchantment 1`] = `
     "venomCheap": 5,
     "venomExpensive": 2,
     "venomFree": 0,
+    "venomReach": 0.5,
+    "venomReachCards": [
+      "Ground Seal"
+    ],
     "versatilityFeatures": 12,
     "versatilityModes": 2,
     "winPathCards": {
@@ -43304,7 +43503,7 @@ exports[`embedded sample decks > cmd2018-adaptiveenchantment 1`] = `
   },
   "axes": {
     "consistency": 2.9,
-    "disruption": 4.4,
+    "disruption": 4,
     "powerLevel": 3.1,
     "speed": 3.2,
     "versatility": 4.8
@@ -44713,6 +44912,12 @@ exports[`embedded sample decks > cmd2018-exquisiteinvention 1`] = `
     "venomCheap": 4,
     "venomExpensive": 3,
     "venomFree": 0,
+    "venomReach": 2.2199999999999998,
+    "venomReachCards": [
+      "Treasure Nabber",
+      "Bosh, Iron Golem",
+      "Into the Roil"
+    ],
     "versatilityFeatures": 12,
     "versatilityModes": 1,
     "winPathCards": {
@@ -46513,6 +46718,11 @@ exports[`embedded sample decks > cmd2018-naturesvengeance 1`] = `
     "venomCheap": 6,
     "venomExpensive": 5,
     "venomFree": 0,
+    "venomReach": 1.26,
+    "venomReachCards": [
+      "Flameblast Dragon",
+      "Bojuka Bog"
+    ],
     "versatilityFeatures": 15,
     "versatilityModes": 10,
     "winPathCards": {
@@ -46531,7 +46741,7 @@ exports[`embedded sample decks > cmd2018-naturesvengeance 1`] = `
   },
   "axes": {
     "consistency": 2.3,
-    "disruption": 5.1,
+    "disruption": 4.9,
     "powerLevel": 3.2,
     "speed": 3.6,
     "versatility": 6.1
@@ -47566,6 +47776,11 @@ exports[`embedded sample decks > cmd2018-subjectivereality 1`] = `
     "venomCheap": 4,
     "venomExpensive": 6,
     "venomFree": 0,
+    "venomReach": 1.616,
+    "venomReachCards": [
+      "Aminatou, the Fateshifter",
+      "Devastation Tide"
+    ],
     "versatilityFeatures": 16,
     "versatilityModes": 5,
     "winPathCards": {
@@ -47588,7 +47803,7 @@ exports[`embedded sample decks > cmd2018-subjectivereality 1`] = `
   },
   "axes": {
     "consistency": 3.4,
-    "disruption": 4.6,
+    "disruption": 4.5,
     "powerLevel": 2.4,
     "speed": 3.5,
     "versatility": 6.2
@@ -48805,6 +49020,15 @@ exports[`embedded sample decks > cmd2019-facelessmenace 1`] = `
     "venomCheap": 7,
     "venomExpensive": 5,
     "venomFree": 0,
+    "venomReach": 3.752,
+    "venomReachCards": [
+      "Thousand Winds",
+      "Icefeather Aven",
+      "Ghastly Conscription",
+      "Mire in Misery",
+      "Echoing Truth",
+      "Bojuka Bog"
+    ],
     "versatilityFeatures": 13,
     "versatilityModes": 6,
     "winPathCards": {
@@ -48820,7 +49044,7 @@ exports[`embedded sample decks > cmd2019-facelessmenace 1`] = `
   },
   "axes": {
     "consistency": 3.5,
-    "disruption": 4.9,
+    "disruption": 5.2,
     "powerLevel": 3.8,
     "speed": 4.4,
     "versatility": 5.4
@@ -50300,6 +50524,20 @@ exports[`embedded sample decks > cmd2019-mercilessrage 1`] = `
     "venomCheap": 7,
     "venomExpensive": 9,
     "venomFree": 0,
+    "venomReach": 8.540000000000001,
+    "venomReachCards": [
+      "Bloodhall Priest",
+      "Wildfire Devils",
+      "Flayer of the Hatebound",
+      "Fiery Temper",
+      "Violent Eruption",
+      "Avacyn's Judgment",
+      "Mire in Misery",
+      "Malevolent Whispers",
+      "Boneyard Parley",
+      "Bloodthirsty Blade",
+      "Warstorm Surge"
+    ],
     "versatilityFeatures": 15,
     "versatilityModes": 7,
     "winPathCards": {
@@ -50330,7 +50568,7 @@ exports[`embedded sample decks > cmd2019-mercilessrage 1`] = `
   },
   "axes": {
     "consistency": 4,
-    "disruption": 6.2,
+    "disruption": 7,
     "powerLevel": 2.3,
     "speed": 4,
     "versatility": 6
@@ -52511,6 +52749,13 @@ exports[`embedded sample decks > cmd2019-mysticintellect 1`] = `
     "venomCheap": 6,
     "venomExpensive": 4,
     "venomFree": 0,
+    "venomReach": 3.5,
+    "venomReachCards": [
+      "Ral Zarek",
+      "Devil's Play",
+      "Bloodthirsty Blade",
+      "Burning Vengeance"
+    ],
     "versatilityFeatures": 19,
     "versatilityModes": 3,
     "winPathCards": {
@@ -52538,7 +52783,7 @@ exports[`embedded sample decks > cmd2019-mysticintellect 1`] = `
   },
   "axes": {
     "consistency": 4,
-    "disruption": 5.9,
+    "disruption": 6.2,
     "powerLevel": 3.3,
     "speed": 4.2,
     "versatility": 6.4
@@ -54851,6 +55096,11 @@ exports[`embedded sample decks > cmd2019-primalgenesis 1`] = `
     "venomCheap": 4,
     "venomExpensive": 6,
     "venomFree": 0,
+    "venomReach": 2,
+    "venomReachCards": [
+      "Heart-Piercer Manticore",
+      "Ghired's Belligerence"
+    ],
     "versatilityFeatures": 12,
     "versatilityModes": 4,
     "winPathCards": {
@@ -56281,6 +56531,17 @@ exports[`embedded sample decks > cmd2020-arcanemaelstrom 1`] = `
     "venomCheap": 4,
     "venomExpensive": 4,
     "venomFree": 1,
+    "venomReach": 5.46,
+    "venomReachCards": [
+      "Ravenous Gigantotherium",
+      "Tribute to the Wild",
+      "Channeled Force",
+      "Prophetic Bolt",
+      "Psychic Impetus",
+      "Shiny Impetus",
+      "Predatory Impetus",
+      "Scavenger Grounds"
+    ],
     "versatilityFeatures": 15,
     "versatilityModes": 9,
     "winPathCards": {
@@ -56306,7 +56567,7 @@ exports[`embedded sample decks > cmd2020-arcanemaelstrom 1`] = `
   },
   "axes": {
     "consistency": 3.9,
-    "disruption": 5.3,
+    "disruption": 5.8,
     "powerLevel": 3.7,
     "speed": 3.9,
     "versatility": 6.3
@@ -57165,6 +57426,10 @@ exports[`embedded sample decks > cmd2020-armforbattle 1`] = `
     "venomCheap": 10,
     "venomExpensive": 4,
     "venomFree": 0,
+    "venomReach": 1,
+    "venomReachCards": [
+      "Blazing Sunsteel"
+    ],
     "versatilityFeatures": 15,
     "versatilityModes": 8,
     "winPathCards": {
@@ -57201,7 +57466,7 @@ exports[`embedded sample decks > cmd2020-armforbattle 1`] = `
   },
   "axes": {
     "consistency": 5.5,
-    "disruption": 5.8,
+    "disruption": 5.5,
     "powerLevel": 2.1,
     "speed": 3.8,
     "versatility": 5.9
@@ -58301,6 +58566,15 @@ exports[`embedded sample decks > cmd2020-enhancedevolution 1`] = `
     "venomCheap": 7,
     "venomExpensive": 6,
     "venomFree": 1,
+    "venomReach": 3.696,
+    "venomReachCards": [
+      "Pouncing Shoreshark",
+      "Souvenir Snatcher",
+      "Chittering Harvester",
+      "Parasitic Impetus",
+      "Psychic Impetus",
+      "Predatory Impetus"
+    ],
     "versatilityFeatures": 14,
     "versatilityModes": 6,
     "winPathCards": {
@@ -58322,7 +58596,7 @@ exports[`embedded sample decks > cmd2020-enhancedevolution 1`] = `
   },
   "axes": {
     "consistency": 2.6,
-    "disruption": 6.5,
+    "disruption": 6.8,
     "powerLevel": 3.3,
     "speed": 3.6,
     "versatility": 5.6
@@ -61512,6 +61786,12 @@ exports[`embedded sample decks > cmd2020-landswrath 1`] = `
     "venomCheap": 3,
     "venomExpensive": 8,
     "venomFree": 0,
+    "venomReach": 2.02,
+    "venomReachCards": [
+      "Geode Rager",
+      "Living Twister",
+      "Omnath, Locus of Rage"
+    ],
     "versatilityFeatures": 14,
     "versatilityModes": 17,
     "winPathCards": {
@@ -62933,6 +63213,14 @@ exports[`embedded sample decks > cmd2020-reapthetides 1`] = `
     "venomCheap": 5,
     "venomExpensive": 5,
     "venomFree": 0,
+    "venomReach": 2.912,
+    "venomReachCards": [
+      "Scourge of Fleets",
+      "Slinn Voda, the Rising Deep",
+      "Whelming Wave",
+      "Into the Roil",
+      "Simic Charm"
+    ],
     "versatilityFeatures": 16,
     "versatilityModes": 10,
     "winPathCards": {
@@ -62948,7 +63236,7 @@ exports[`embedded sample decks > cmd2020-reapthetides 1`] = `
   },
   "axes": {
     "consistency": 4.7,
-    "disruption": 4.3,
+    "disruption": 4.5,
     "powerLevel": 2.5,
     "speed": 3.7,
     "versatility": 6.4
@@ -64790,6 +65078,18 @@ exports[`embedded sample decks > cmd2020-ruthlessregiment 1`] = `
     "venomCheap": 10,
     "venomExpensive": 3,
     "venomFree": 0,
+    "venomReach": 6.46,
+    "venomReachCards": [
+      "Captivating Crew",
+      "Titan of Eternal Fire",
+      "Crackling Doom",
+      "Martial Impetus",
+      "Parasitic Impetus",
+      "Shiny Impetus",
+      "Outpost Siege",
+      "Vigilante Justice",
+      "Bojuka Bog"
+    ],
     "versatilityFeatures": 16,
     "versatilityModes": 2,
     "winPathCards": {
@@ -64826,7 +65126,7 @@ exports[`embedded sample decks > cmd2020-ruthlessregiment 1`] = `
   },
   "axes": {
     "consistency": 5.1,
-    "disruption": 6.4,
+    "disruption": 7,
     "powerLevel": 4,
     "speed": 4.4,
     "versatility": 6
@@ -66262,6 +66562,12 @@ exports[`embedded sample decks > cmd2020-sneakattack 1`] = `
     "venomCheap": 3,
     "venomExpensive": 4,
     "venomFree": 0,
+    "venomReach": 1.5959999999999999,
+    "venomReachCards": [
+      "Enigma Thief",
+      "Scourge of Fleets",
+      "Aetherize"
+    ],
     "versatilityFeatures": 14,
     "versatilityModes": 4,
     "winPathCards": {
@@ -66293,7 +66599,7 @@ exports[`embedded sample decks > cmd2020-sneakattack 1`] = `
   },
   "axes": {
     "consistency": 4.9,
-    "disruption": 4,
+    "disruption": 3.9,
     "powerLevel": 2.8,
     "speed": 4.3,
     "versatility": 5.5
@@ -67855,6 +68161,12 @@ exports[`embedded sample decks > cmd2020-symbioticswarm 1`] = `
     "venomCheap": 2,
     "venomExpensive": 7,
     "venomFree": 0,
+    "venomReach": 1.44,
+    "venomReachCards": [
+      "Martial Impetus",
+      "Parasitic Impetus",
+      "Predatory Impetus"
+    ],
     "versatilityFeatures": 13,
     "versatilityModes": 7,
     "winPathCards": {
@@ -67874,7 +68186,7 @@ exports[`embedded sample decks > cmd2020-symbioticswarm 1`] = `
   },
   "axes": {
     "consistency": 3.7,
-    "disruption": 3.6,
+    "disruption": 3.5,
     "powerLevel": 2.6,
     "speed": 3.8,
     "versatility": 5.4
@@ -69247,6 +69559,16 @@ exports[`embedded sample decks > cmd2020-timelesswisdom 1`] = `
     "venomCheap": 8,
     "venomExpensive": 8,
     "venomFree": 1,
+    "venomReach": 4.76,
+    "venomReachCards": [
+      "Agitator Ant",
+      "Niv-Mizzet, the Firemind",
+      "Zenith Flare",
+      "Lightning Rift",
+      "Martial Impetus",
+      "Psychic Impetus",
+      "Shiny Impetus"
+    ],
     "versatilityFeatures": 14,
     "versatilityModes": 2,
     "winPathCards": {
@@ -69275,7 +69597,7 @@ exports[`embedded sample decks > cmd2020-timelesswisdom 1`] = `
   },
   "axes": {
     "consistency": 4.5,
-    "disruption": 8.1,
+    "disruption": 8.4,
     "powerLevel": 5.1,
     "speed": 4.4,
     "versatility": 5.7
@@ -70410,6 +70732,12 @@ exports[`embedded sample decks > cmd2021-auraofcourage 1`] = `
     "venomCheap": 3,
     "venomExpensive": 6,
     "venomFree": 0,
+    "venomReach": 2.5,
+    "venomReachCards": [
+      "Catti-brie of Mithral Hall",
+      "Viridian Longbow",
+      "Psychic Impetus"
+    ],
     "versatilityFeatures": 14,
     "versatilityModes": 7,
     "winPathCards": {
@@ -70458,7 +70786,7 @@ exports[`embedded sample decks > cmd2021-auraofcourage 1`] = `
   },
   "axes": {
     "consistency": 5.3,
-    "disruption": 4.2,
+    "disruption": 4.3,
     "powerLevel": 3.5,
     "speed": 5.8,
     "versatility": 5.8
@@ -71586,6 +71914,10 @@ exports[`embedded sample decks > cmd2021-covencounters 1`] = `
     "venomCheap": 2,
     "venomExpensive": 4,
     "venomFree": 0,
+    "venomReach": 1,
+    "venomReachCards": [
+      "Kurbis, Harvest Celebrant"
+    ],
     "versatilityFeatures": 11,
     "versatilityModes": 7,
     "winPathCards": {
@@ -71604,7 +71936,7 @@ exports[`embedded sample decks > cmd2021-covencounters 1`] = `
   },
   "axes": {
     "consistency": 4.9,
-    "disruption": 3.3,
+    "disruption": 3.1,
     "powerLevel": 2.4,
     "speed": 4.7,
     "versatility": 4.7
@@ -72643,6 +72975,18 @@ exports[`embedded sample decks > cmd2021-draconicrage 1`] = `
     "venomCheap": 6,
     "venomExpensive": 3,
     "venomFree": 0,
+    "venomReach": 7.06,
+    "venomReachCards": [
+      "Vengeful Ancestor",
+      "Bogardan Hellkite",
+      "Opportunistic Dragon",
+      "Scourge of Valkas",
+      "Shivan Hellkite",
+      "Earth-Cult Elemental",
+      "Outpost Siege",
+      "Warstorm Surge",
+      "Desert"
+    ],
     "versatilityFeatures": 12,
     "versatilityModes": 6,
     "winPathCards": {
@@ -72675,7 +73019,7 @@ exports[`embedded sample decks > cmd2021-draconicrage 1`] = `
   },
   "axes": {
     "consistency": 4.5,
-    "disruption": 5.2,
+    "disruption": 5.9,
     "powerLevel": 2.1,
     "speed": 4,
     "versatility": 5.1
@@ -74732,6 +75076,8 @@ exports[`embedded sample decks > cmd2021-dungeonsofdeath 1`] = `
     "venomCheap": 7,
     "venomExpensive": 9,
     "venomFree": 0,
+    "venomReach": 0,
+    "venomReachCards": [],
     "versatilityFeatures": 14,
     "versatilityModes": 5,
     "winPathCards": {
@@ -74750,7 +75096,7 @@ exports[`embedded sample decks > cmd2021-dungeonsofdeath 1`] = `
   },
   "axes": {
     "consistency": 4.5,
-    "disruption": 6.2,
+    "disruption": 5.7,
     "powerLevel": 4,
     "speed": 5.3,
     "versatility": 5
@@ -76296,6 +76642,12 @@ exports[`embedded sample decks > cmd2021-elvenempire 1`] = `
     "venomCheap": 3,
     "venomExpensive": 4,
     "venomFree": 0,
+    "venomReach": 2.76,
+    "venomReachCards": [
+      "Ruthless Winnower",
+      "Jagged-Scar Archers",
+      "Tergrid's Shadow"
+    ],
     "versatilityFeatures": 10,
     "versatilityModes": 5,
     "winPathCards": {
@@ -76318,7 +76670,7 @@ exports[`embedded sample decks > cmd2021-elvenempire 1`] = `
   },
   "axes": {
     "consistency": 4,
-    "disruption": 3.2,
+    "disruption": 3.3,
     "powerLevel": 2,
     "speed": 4.3,
     "versatility": 4.4
@@ -77818,6 +78170,12 @@ exports[`embedded sample decks > cmd2021-loreholdlegacies 1`] = `
     "venomCheap": 4,
     "venomExpensive": 8,
     "venomFree": 0,
+    "venomReach": 2.16,
+    "venomReachCards": [
+      "Alibou, Ancient Witness",
+      "Hellkite Tyrant",
+      "Bosh, Iron Golem"
+    ],
     "versatilityFeatures": 14,
     "versatilityModes": 10,
     "winPathCards": {
@@ -78912,6 +79270,12 @@ exports[`embedded sample decks > cmd2021-phantompremonition 1`] = `
     "venomCheap": 8,
     "venomExpensive": 7,
     "venomFree": 0,
+    "venomReach": 1.552,
+    "venomReachCards": [
+      "Angel of Serenity",
+      "Mist Raven",
+      "Spectral Deluge"
+    ],
     "versatilityFeatures": 15,
     "versatilityModes": 5,
     "winPathCards": {
@@ -78927,7 +79291,7 @@ exports[`embedded sample decks > cmd2021-phantompremonition 1`] = `
   },
   "axes": {
     "consistency": 4.5,
-    "disruption": 6,
+    "disruption": 5.9,
     "powerLevel": 1.8,
     "speed": 4.2,
     "versatility": 5.9
@@ -80391,6 +80755,17 @@ exports[`embedded sample decks > cmd2021-planarportal 1`] = `
     "venomCheap": 10,
     "venomExpensive": 4,
     "venomFree": 0,
+    "venomReach": 5.46,
+    "venomReachCards": [
+      "Piper of the Swarm",
+      "Karazikar, the Eye Tyrant",
+      "Consuming Vapors",
+      "Disrupt Decorum",
+      "Danse Macabre",
+      "Reckless Endeavor",
+      "Shiny Impetus",
+      "Bojuka Bog"
+    ],
     "versatilityFeatures": 14,
     "versatilityModes": 6,
     "winPathCards": {
@@ -80420,7 +80795,7 @@ exports[`embedded sample decks > cmd2021-planarportal 1`] = `
   },
   "axes": {
     "consistency": 5.1,
-    "disruption": 5.3,
+    "disruption": 5.8,
     "powerLevel": 3,
     "speed": 5.4,
     "versatility": 5.8
@@ -82463,6 +82838,15 @@ exports[`embedded sample decks > cmd2021-prismariperformance 1`] = `
     "venomCheap": 1,
     "venomExpensive": 5,
     "venomFree": 0,
+    "venomReach": 3.3400000000000003,
+    "venomReachCards": [
+      "Sly Instigator",
+      "Diluvian Primordial",
+      "Wildfire Devils",
+      "Fiery Encore",
+      "Volcanic Vision",
+      "Scavenger Grounds"
+    ],
     "versatilityFeatures": 12,
     "versatilityModes": 2,
     "winPathCards": {
@@ -82478,7 +82862,7 @@ exports[`embedded sample decks > cmd2021-prismariperformance 1`] = `
   },
   "axes": {
     "consistency": 4.5,
-    "disruption": 2.8,
+    "disruption": 3.1,
     "powerLevel": 2.9,
     "speed": 5.6,
     "versatility": 5.1
@@ -83555,6 +83939,10 @@ exports[`embedded sample decks > cmd2021-quantumquandrix 1`] = `
     "venomCheap": 6,
     "venomExpensive": 3,
     "venomFree": 0,
+    "venomReach": 0.616,
+    "venomReachCards": [
+      "Perplexing Test"
+    ],
     "versatilityFeatures": 13,
     "versatilityModes": 5,
     "winPathCards": {
@@ -83572,7 +83960,7 @@ exports[`embedded sample decks > cmd2021-quantumquandrix 1`] = `
   },
   "axes": {
     "consistency": 5.2,
-    "disruption": 4.5,
+    "disruption": 4.2,
     "powerLevel": 2.1,
     "speed": 3.6,
     "versatility": 5.4
@@ -84611,6 +84999,17 @@ exports[`embedded sample decks > cmd2021-silverquillstatement 1`] = `
     "venomCheap": 5,
     "venomExpensive": 6,
     "venomFree": 0,
+    "venomReach": 4.52,
+    "venomReachCards": [
+      "Author of Shadows",
+      "Angel of Serenity",
+      "Tragic Arrogance",
+      "Infernal Offering",
+      "Bloodthirsty Blade",
+      "Martial Impetus",
+      "Parasitic Impetus",
+      "Bojuka Bog"
+    ],
     "versatilityFeatures": 13,
     "versatilityModes": 3,
     "winPathCards": {
@@ -84632,7 +85031,7 @@ exports[`embedded sample decks > cmd2021-silverquillstatement 1`] = `
   },
   "axes": {
     "consistency": 4.5,
-    "disruption": 5,
+    "disruption": 5.4,
     "powerLevel": 2.1,
     "speed": 4,
     "versatility": 5.2
@@ -86148,6 +86547,10 @@ exports[`embedded sample decks > cmd2021-spiritsquadron 1`] = `
     "venomCheap": 5,
     "venomExpensive": 4,
     "venomFree": 0,
+    "venomReach": 0.5319999999999999,
+    "venomReachCards": [
+      "Flood of Tears"
+    ],
     "versatilityFeatures": 15,
     "versatilityModes": 5,
     "winPathCards": {
@@ -86165,7 +86568,7 @@ exports[`embedded sample decks > cmd2021-spiritsquadron 1`] = `
   },
   "axes": {
     "consistency": 5.7,
-    "disruption": 4.8,
+    "disruption": 4.4,
     "powerLevel": 2.8,
     "speed": 4.9,
     "versatility": 5.8
@@ -90767,6 +91170,14 @@ exports[`embedded sample decks > cmd2021-undeadunleashed 1`] = `
     "venomCheap": 5,
     "venomExpensive": 4,
     "venomFree": 0,
+    "venomReach": 3.66,
+    "venomReachCards": [
+      "Ravenous Rotbelly",
+      "Butcher of Malakir",
+      "Syphon Flesh",
+      "Ruthless Deathfang",
+      "Bojuka Bog"
+    ],
     "versatilityFeatures": 13,
     "versatilityModes": 4,
     "winPathCards": {
@@ -90790,7 +91201,7 @@ exports[`embedded sample decks > cmd2021-undeadunleashed 1`] = `
   },
   "axes": {
     "consistency": 5.3,
-    "disruption": 4.4,
+    "disruption": 4.7,
     "powerLevel": 3.3,
     "speed": 4.3,
     "versatility": 5.3
@@ -93053,6 +93464,15 @@ exports[`embedded sample decks > cmd2021-vampiricbloodline 1`] = `
     "venomCheap": 6,
     "venomExpensive": 6,
     "venomFree": 0,
+    "venomReach": 4.192,
+    "venomReachCards": [
+      "Shadowgrange Archfiend",
+      "Laurine, the Diversion",
+      "Anowon, the Ruin Sage",
+      "Butcher of Malakir",
+      "Avacyn's Judgment",
+      "Mob Rule"
+    ],
     "versatilityFeatures": 15,
     "versatilityModes": 4,
     "winPathCards": {
@@ -93081,7 +93501,7 @@ exports[`embedded sample decks > cmd2021-vampiricbloodline 1`] = `
   },
   "axes": {
     "consistency": 5.5,
-    "disruption": 5.1,
+    "disruption": 5.4,
     "powerLevel": 3.5,
     "speed": 5.2,
     "versatility": 5.8
@@ -94402,6 +94822,11 @@ exports[`embedded sample decks > cmd2021-witherbloomwitchcraft 1`] = `
     "venomCheap": 1,
     "venomExpensive": 5,
     "venomFree": 0,
+    "venomReach": 1.26,
+    "venomReachCards": [
+      "Taste of Death",
+      "Suffer the Past"
+    ],
     "versatilityFeatures": 13,
     "versatilityModes": 4,
     "winPathCards": {
@@ -94426,7 +94851,7 @@ exports[`embedded sample decks > cmd2021-witherbloomwitchcraft 1`] = `
   },
   "axes": {
     "consistency": 5.2,
-    "disruption": 3.3,
+    "disruption": 3.2,
     "powerLevel": 2.7,
     "speed": 3.6,
     "versatility": 5.3
@@ -95688,6 +96113,12 @@ exports[`embedded sample decks > cmd2022-bedeckedbrokers 1`] = `
     "venomCheap": 6,
     "venomExpensive": 5,
     "venomFree": 0,
+    "venomReach": 2.08,
+    "venomReachCards": [
+      "Kros, Defense Contractor",
+      "Shield Broker",
+      "Storm of Forms"
+    ],
     "versatilityFeatures": 14,
     "versatilityModes": 4,
     "winPathCards": {
@@ -96678,6 +97109,10 @@ exports[`embedded sample decks > cmd2022-buckleup 1`] = `
     "venomCheap": 5,
     "venomExpensive": 6,
     "venomFree": 0,
+    "venomReach": 1,
+    "venomReachCards": [
+      "Surgehacker Mech"
+    ],
     "versatilityFeatures": 12,
     "versatilityModes": 4,
     "winPathCards": {
@@ -96695,7 +97130,7 @@ exports[`embedded sample decks > cmd2022-buckleup 1`] = `
   },
   "axes": {
     "consistency": 5.7,
-    "disruption": 4.4,
+    "disruption": 4.2,
     "powerLevel": 2.1,
     "speed": 5.1,
     "versatility": 5
@@ -97733,6 +98168,17 @@ exports[`embedded sample decks > cmd2022-cabarettccacophony 1`] = `
     "venomCheap": 7,
     "venomExpensive": 3,
     "venomFree": 0,
+    "venomReach": 6,
+    "venomReachCards": [
+      "Kitt Kanto, Mayhem Diva",
+      "Life of the Party",
+      "Rose Room Treasurer",
+      "Agitator Ant",
+      "Outpost Siege",
+      "Zurzoth, Chaos Rider",
+      "Cabaretti Charm",
+      "Bloodthirsty Blade"
+    ],
     "versatilityFeatures": 14,
     "versatilityModes": 5,
     "winPathCards": {
@@ -97759,7 +98205,7 @@ exports[`embedded sample decks > cmd2022-cabarettccacophony 1`] = `
   },
   "axes": {
     "consistency": 4.9,
-    "disruption": 5.4,
+    "disruption": 5.9,
     "powerLevel": 3.1,
     "speed": 4.5,
     "versatility": 5.6
@@ -99251,6 +99697,15 @@ exports[`embedded sample decks > cmd2022-chaosincarnate 1`] = `
     "venomCheap": 8,
     "venomExpensive": 10,
     "venomFree": 0,
+    "venomReach": 3.92,
+    "venomReachCards": [
+      "Soul Shatter",
+      "Geode Rager",
+      "Magmatic Force",
+      "Wildfire Devils",
+      "Kaervek the Merciless",
+      "Indulgent Tormentor"
+    ],
     "versatilityFeatures": 17,
     "versatilityModes": 8,
     "winPathCards": {
@@ -99293,7 +99748,7 @@ exports[`embedded sample decks > cmd2022-chaosincarnate 1`] = `
   },
   "axes": {
     "consistency": 5.4,
-    "disruption": 7.1,
+    "disruption": 7.5,
     "powerLevel": 2.1,
     "speed": 5,
     "versatility": 6.5
@@ -100192,6 +100647,15 @@ exports[`embedded sample decks > cmd2022-draconicdestruction 1`] = `
     "venomCheap": 8,
     "venomExpensive": 12,
     "venomFree": 0,
+    "venomReach": 5.04,
+    "venomReachCards": [
+      "Akoum Hellkite",
+      "Drakuseth, Maw of Flames",
+      "Flameblast Dragon",
+      "Scourge of Valkas",
+      "Dragon Tempest",
+      "Provoke the Trolls"
+    ],
     "versatilityFeatures": 13,
     "versatilityModes": 5,
     "winPathCards": {
@@ -100219,7 +100683,7 @@ exports[`embedded sample decks > cmd2022-draconicdestruction 1`] = `
   },
   "axes": {
     "consistency": 4.5,
-    "disruption": 7.3,
+    "disruption": 7.8,
     "powerLevel": 1.3,
     "speed": 3.9,
     "versatility": 5.2
@@ -101528,6 +101992,30 @@ exports[`embedded sample decks > cmd2022-draconicdissent 1`] = `
     "venomCheap": 3,
     "venomExpensive": 5,
     "venomFree": 0,
+    "venomReach": 11.96,
+    "venomReachCards": [
+      "Firkraag, Cunning Instigator",
+      "Baeloth Barrityl, Entertainer",
+      "Mocking Doppelganger",
+      "Bothersome Quasit",
+      "Death Kiss",
+      "Spectacular Showdown",
+      "Domineering Will",
+      "Keiga, the Tide Star",
+      "Reins of Power",
+      "Sly Instigator",
+      "Agitator Ant",
+      "The Akroan War",
+      "Disrupt Decorum",
+      "Drakuseth, Maw of Flames",
+      "Geode Rager",
+      "Rowan Kenrith",
+      "Vengeful Ancestor",
+      "Niv-Mizzet, Parun",
+      "Psychic Impetus",
+      "Shiny Impetus",
+      "Bloodthirsty Blade"
+    ],
     "versatilityFeatures": 14,
     "versatilityModes": 5,
     "winPathCards": {
@@ -101555,7 +102043,7 @@ exports[`embedded sample decks > cmd2022-draconicdissent 1`] = `
   },
   "axes": {
     "consistency": 5.2,
-    "disruption": 4.6,
+    "disruption": 5.6,
     "powerLevel": 2.3,
     "speed": 4.3,
     "versatility": 5.6
@@ -102991,6 +103479,11 @@ exports[`embedded sample decks > cmd2022-exitfromexile 1`] = `
     "venomCheap": 6,
     "venomExpensive": 4,
     "venomFree": 0,
+    "venomReach": 1.76,
+    "venomReachCards": [
+      "Outpost Siege",
+      "Warstorm Surge"
+    ],
     "versatilityFeatures": 17,
     "versatilityModes": 6,
     "winPathCards": {
@@ -103014,7 +103507,7 @@ exports[`embedded sample decks > cmd2022-exitfromexile 1`] = `
   },
   "axes": {
     "consistency": 3.6,
-    "disruption": 5.3,
+    "disruption": 5.2,
     "powerLevel": 3.5,
     "speed": 4.7,
     "versatility": 6.2
@@ -103878,6 +104371,11 @@ exports[`embedded sample decks > cmd2022-firstflight 1`] = `
     "venomCheap": 10,
     "venomExpensive": 4,
     "venomFree": 0,
+    "venomReach": 1.02,
+    "venomReachCards": [
+      "Diluvian Primordial",
+      "Aetherize"
+    ],
     "versatilityFeatures": 11,
     "versatilityModes": 3,
     "winPathCards": {
@@ -103896,7 +104394,7 @@ exports[`embedded sample decks > cmd2022-firstflight 1`] = `
   },
   "axes": {
     "consistency": 5,
-    "disruption": 5.7,
+    "disruption": 5.5,
     "powerLevel": 1.3,
     "speed": 3.8,
     "versatility": 4.7
@@ -105942,6 +106440,12 @@ exports[`embedded sample decks > cmd2022-forcesoftheimperium 1`] = `
     "venomCheap": 4,
     "venomExpensive": 8,
     "venomFree": 0,
+    "venomReach": 2.88,
+    "venomReachCards": [
+      "Sanguinary Priest",
+      "Entrapment Maneuver",
+      "Birth of the Imperium"
+    ],
     "versatilityFeatures": 14,
     "versatilityModes": 4,
     "winPathCards": {
@@ -105969,7 +106473,7 @@ exports[`embedded sample decks > cmd2022-forcesoftheimperium 1`] = `
   },
   "axes": {
     "consistency": 5.7,
-    "disruption": 5.5,
+    "disruption": 5.6,
     "powerLevel": 2.5,
     "speed": 4.2,
     "versatility": 5.6
@@ -108534,6 +109038,11 @@ exports[`embedded sample decks > cmd2022-gravedanger 1`] = `
     "venomCheap": 8,
     "venomExpensive": 7,
     "venomFree": 0,
+    "venomReach": 1.52,
+    "venomReachCards": [
+      "Necrotic Hex",
+      "Syphon Flesh"
+    ],
     "versatilityFeatures": 14,
     "versatilityModes": 2,
     "winPathCards": {
@@ -108564,7 +109073,7 @@ exports[`embedded sample decks > cmd2022-gravedanger 1`] = `
   },
   "axes": {
     "consistency": 5,
-    "disruption": 5.7,
+    "disruption": 5.6,
     "powerLevel": 1.5,
     "speed": 4.6,
     "versatility": 6.1
@@ -109850,6 +110359,11 @@ exports[`embedded sample decks > cmd2022-legendslegacy 1`] = `
     "venomCheap": 6,
     "venomExpensive": 1,
     "venomFree": 0,
+    "venomReach": 1.2,
+    "venomReachCards": [
+      "Dihada, Binder of Wills",
+      "Bojuka Bog"
+    ],
     "versatilityFeatures": 15,
     "versatilityModes": 1,
     "winPathCards": {
@@ -109875,7 +110389,7 @@ exports[`embedded sample decks > cmd2022-legendslegacy 1`] = `
   },
   "axes": {
     "consistency": 4.8,
-    "disruption": 4.3,
+    "disruption": 4.1,
     "powerLevel": 2.8,
     "speed": 4.7,
     "versatility": 5.5
@@ -111700,6 +112214,12 @@ exports[`embedded sample decks > cmd2022-maestrosmassacre 1`] = `
     "venomCheap": 4,
     "venomExpensive": 8,
     "venomFree": 0,
+    "venomReach": 2.532,
+    "venomReachCards": [
+      "Make an Example",
+      "Syrix, Carrier of the Flame",
+      "River's Rebuke"
+    ],
     "versatilityFeatures": 17,
     "versatilityModes": 7,
     "winPathCards": {
@@ -111717,7 +112237,7 @@ exports[`embedded sample decks > cmd2022-maestrosmassacre 1`] = `
   },
   "axes": {
     "consistency": 4.6,
-    "disruption": 4.9,
+    "disruption": 5.1,
     "powerLevel": 2.4,
     "speed": 4.8,
     "versatility": 6.3
@@ -113239,6 +113759,11 @@ exports[`embedded sample decks > cmd2022-mindflayarrrs 1`] = `
     "venomCheap": 4,
     "venomExpensive": 7,
     "venomFree": 0,
+    "venomReach": 0.948,
+    "venomReachCards": [
+      "Uchuulon",
+      "Hullbreaker Horror"
+    ],
     "versatilityFeatures": 16,
     "versatilityModes": 4,
     "winPathCards": {
@@ -113264,7 +113789,7 @@ exports[`embedded sample decks > cmd2022-mindflayarrrs 1`] = `
   },
   "axes": {
     "consistency": 5.1,
-    "disruption": 5,
+    "disruption": 4.7,
     "powerLevel": 3,
     "speed": 5.1,
     "versatility": 6.2
@@ -115094,6 +115619,10 @@ exports[`embedded sample decks > cmd2022-mishrasburnishedbanner 1`] = `
     "venomCheap": 6,
     "venomExpensive": 4,
     "venomFree": 0,
+    "venomReach": 0.5,
+    "venomReachCards": [
+      "Farid, Enterprising Salvager"
+    ],
     "versatilityFeatures": 13,
     "versatilityModes": 3,
     "winPathCards": {
@@ -115113,7 +115642,7 @@ exports[`embedded sample decks > cmd2022-mishrasburnishedbanner 1`] = `
   },
   "axes": {
     "consistency": 5.8,
-    "disruption": 4.6,
+    "disruption": 4.3,
     "powerLevel": 2.9,
     "speed": 5.1,
     "versatility": 5.7
@@ -116798,6 +117327,11 @@ exports[`embedded sample decks > cmd2022-necrondynasties 1`] = `
     "venomCheap": 4,
     "venomExpensive": 4,
     "venomFree": 0,
+    "venomReach": 1.4,
+    "venomReachCards": [
+      "Shard of the Void Dragon",
+      "Tomb Blade"
+    ],
     "versatilityFeatures": 13,
     "versatilityModes": 4,
     "winPathCards": {
@@ -116822,7 +117356,7 @@ exports[`embedded sample decks > cmd2022-necrondynasties 1`] = `
   },
   "axes": {
     "consistency": 5.8,
-    "disruption": 4.6,
+    "disruption": 4.5,
     "powerLevel": 1.7,
     "speed": 4.8,
     "versatility": 5.4
@@ -118494,6 +119028,11 @@ exports[`embedded sample decks > cmd2022-obscuraoperation 1`] = `
     "venomCheap": 4,
     "venomExpensive": 5,
     "venomFree": 1,
+    "venomReach": 1.76,
+    "venomReachCards": [
+      "Aerial Extortionist",
+      "Custodi Lich"
+    ],
     "versatilityFeatures": 14,
     "versatilityModes": 6,
     "winPathCards": {
@@ -118517,7 +119056,7 @@ exports[`embedded sample decks > cmd2022-obscuraoperation 1`] = `
   },
   "axes": {
     "consistency": 5.4,
-    "disruption": 5.6,
+    "disruption": 5.5,
     "powerLevel": 3.7,
     "speed": 5,
     "versatility": 5.8
@@ -120097,6 +120636,12 @@ exports[`embedded sample decks > cmd2022-painbow 1`] = `
     "venomCheap": 8,
     "venomExpensive": 4,
     "venomFree": 0,
+    "venomReach": 2.7,
+    "venomReachCards": [
+      "Echoing Truth",
+      "Mana Cannons",
+      "Path to the World Tree"
+    ],
     "versatilityFeatures": 12,
     "versatilityModes": 13,
     "winPathCards": {
@@ -120119,7 +120664,7 @@ exports[`embedded sample decks > cmd2022-painbow 1`] = `
   },
   "axes": {
     "consistency": 3.8,
-    "disruption": 5.2,
+    "disruption": 5.3,
     "powerLevel": 1.4,
     "speed": 4,
     "versatility": 5.6
@@ -121804,6 +122349,11 @@ exports[`embedded sample decks > cmd2022-partytime 1`] = `
     "venomCheap": 6,
     "venomExpensive": 3,
     "venomFree": 0,
+    "venomReach": 1.1400000000000001,
+    "venomReachCards": [
+      "Butcher of Malakir",
+      "Bojuka Bog"
+    ],
     "versatilityFeatures": 17,
     "versatilityModes": 3,
     "winPathCards": {
@@ -121825,7 +122375,7 @@ exports[`embedded sample decks > cmd2022-partytime 1`] = `
   },
   "axes": {
     "consistency": 5.3,
-    "disruption": 4.6,
+    "disruption": 4.4,
     "powerLevel": 2.1,
     "speed": 4,
     "versatility": 6.1
@@ -123321,6 +123871,14 @@ exports[`embedded sample decks > cmd2022-riveteersrampage 1`] = `
     "venomCheap": 3,
     "venomExpensive": 6,
     "venomFree": 0,
+    "venomReach": 3.3999999999999995,
+    "venomReachCards": [
+      "The Beamtown Bullies",
+      "Bellowing Mauler",
+      "Grime Gorger",
+      "Inferno Titan",
+      "Warstorm Surge"
+    ],
     "versatilityFeatures": 17,
     "versatilityModes": 5,
     "winPathCards": {
@@ -123340,7 +123898,7 @@ exports[`embedded sample decks > cmd2022-riveteersrampage 1`] = `
   },
   "axes": {
     "consistency": 4.3,
-    "disruption": 4.2,
+    "disruption": 4.4,
     "powerLevel": 2.9,
     "speed": 4.5,
     "versatility": 6.4
@@ -124516,6 +125074,15 @@ exports[`embedded sample decks > cmd2022-ruinouspowers 1`] = `
     "venomCheap": 2,
     "venomExpensive": 10,
     "venomFree": 0,
+    "venomReach": 4.656,
+    "venomReachCards": [
+      "Be'lakor, the Dark Master",
+      "Pink Horror",
+      "Noise Marine",
+      "Deny Reality",
+      "The Horus Heresy",
+      "Warstorm Surge"
+    ],
     "versatilityFeatures": 14,
     "versatilityModes": 3,
     "winPathCards": {
@@ -124555,7 +125122,7 @@ exports[`embedded sample decks > cmd2022-ruinouspowers 1`] = `
   },
   "axes": {
     "consistency": 3.8,
-    "disruption": 5.5,
+    "disruption": 6,
     "powerLevel": 2.1,
     "speed": 4.5,
     "versatility": 5.9
@@ -125511,6 +126078,8 @@ exports[`embedded sample decks > cmd2022-tokentriumph 1`] = `
     "venomCheap": 6,
     "venomExpensive": 3,
     "venomFree": 0,
+    "venomReach": 0,
+    "venomReachCards": [],
     "versatilityFeatures": 11,
     "versatilityModes": 6,
     "winPathCards": {
@@ -125530,7 +126099,7 @@ exports[`embedded sample decks > cmd2022-tokentriumph 1`] = `
   },
   "axes": {
     "consistency": 5.3,
-    "disruption": 4.3,
+    "disruption": 3.8,
     "powerLevel": 1.6,
     "speed": 4.6,
     "versatility": 4.8
@@ -127528,6 +128097,12 @@ exports[`embedded sample decks > cmd2022-tyranidswarm 1`] = `
     "venomCheap": 5,
     "venomExpensive": 2,
     "venomFree": 0,
+    "venomReach": 2.58,
+    "venomReachCards": [
+      "Screamer-Killer",
+      "Zoanthrope",
+      "Aetherize"
+    ],
     "versatilityFeatures": 13,
     "versatilityModes": 7,
     "winPathCards": {
@@ -127555,7 +128130,7 @@ exports[`embedded sample decks > cmd2022-tyranidswarm 1`] = `
   },
   "axes": {
     "consistency": 5.6,
-    "disruption": 4.3,
+    "disruption": 4.4,
     "powerLevel": 2.6,
     "speed": 5,
     "versatility": 5.6
@@ -129679,6 +130254,12 @@ exports[`embedded sample decks > cmd2022-upgradesunleashed 1`] = `
     "venomCheap": 4,
     "venomExpensive": 5,
     "venomFree": 0,
+    "venomReach": 1.5,
+    "venomReachCards": [
+      "Kaima, the Fractured Calm",
+      "Komainu Battle Armor",
+      "Agitator Ant"
+    ],
     "versatilityFeatures": 13,
     "versatilityModes": 9,
     "winPathCards": {
@@ -129711,7 +130292,7 @@ exports[`embedded sample decks > cmd2022-upgradesunleashed 1`] = `
   },
   "axes": {
     "consistency": 5.1,
-    "disruption": 4.4,
+    "disruption": 4.3,
     "powerLevel": 2.1,
     "speed": 4.3,
     "versatility": 5.5
@@ -130909,6 +131490,11 @@ exports[`embedded sample decks > cmd2022-urzasironalliance 1`] = `
     "venomCheap": 3,
     "venomExpensive": 3,
     "venomFree": 0,
+    "venomReach": 1,
+    "venomReachCards": [
+      "Relic of Progenitus",
+      "Bojuka Bog"
+    ],
     "versatilityFeatures": 12,
     "versatilityModes": 4,
     "winPathCards": {
@@ -130929,7 +131515,7 @@ exports[`embedded sample decks > cmd2022-urzasironalliance 1`] = `
   },
   "axes": {
     "consistency": 6,
-    "disruption": 3.4,
+    "disruption": 3.2,
     "powerLevel": 2.9,
     "speed": 4.4,
     "versatility": 5.1
@@ -132427,6 +133013,15 @@ exports[`embedded sample decks > cmd2023-ahoymateys 1`] = `
     "venomCheap": 8,
     "venomExpensive": 3,
     "venomFree": 0,
+    "venomReach": 4.432,
+    "venomReachCards": [
+      "Broadside Bombardiers",
+      "Evacuation",
+      "Captivating Crew",
+      "Coercive Recruiter",
+      "Admiral Beckett Brass",
+      "King Narfi's Betrayal"
+    ],
     "versatilityFeatures": 13,
     "versatilityModes": 6,
     "winPathCards": {
@@ -132452,7 +133047,7 @@ exports[`embedded sample decks > cmd2023-ahoymateys 1`] = `
   },
   "axes": {
     "consistency": 5,
-    "disruption": 4.9,
+    "disruption": 5.3,
     "powerLevel": 2.6,
     "speed": 4.8,
     "versatility": 5.5
@@ -133764,6 +134359,11 @@ exports[`embedded sample decks > cmd2023-blastfromthepast 1`] = `
     "venomCheap": 5,
     "venomExpensive": 8,
     "venomFree": 0,
+    "venomReach": 1.5,
+    "venomReachCards": [
+      "The War Games",
+      "Duggan, Private Detective"
+    ],
     "versatilityFeatures": 14,
     "versatilityModes": 9,
     "winPathCards": {
@@ -133784,7 +134384,7 @@ exports[`embedded sample decks > cmd2023-blastfromthepast 1`] = `
   },
   "axes": {
     "consistency": 5.6,
-    "disruption": 5.3,
+    "disruption": 5.2,
     "powerLevel": 3.3,
     "speed": 4.9,
     "versatility": 6.2
@@ -136967,6 +137567,12 @@ exports[`embedded sample decks > cmd2023-bloodrites 1`] = `
     "venomCheap": 2,
     "venomExpensive": 6,
     "venomFree": 0,
+    "venomReach": 2.14,
+    "venomReachCards": [
+      "Butcher of Malakir",
+      "New Blood",
+      "Bojuka Bog"
+    ],
     "versatilityFeatures": 16,
     "versatilityModes": 4,
     "winPathCards": {
@@ -136992,7 +137598,7 @@ exports[`embedded sample decks > cmd2023-bloodrites 1`] = `
   },
   "axes": {
     "consistency": 5.8,
-    "disruption": 3.9,
+    "disruption": 4,
     "powerLevel": 3.3,
     "speed": 5.5,
     "versatility": 6.1
@@ -138367,6 +138973,11 @@ exports[`embedded sample decks > cmd2023-callforbackup 1`] = `
     "venomCheap": 8,
     "venomExpensive": 1,
     "venomFree": 0,
+    "venomReach": 1.76,
+    "venomReachCards": [
+      "Ion Storm",
+      "Triskelion"
+    ],
     "versatilityFeatures": 13,
     "versatilityModes": 8,
     "winPathCards": {
@@ -139754,6 +140365,10 @@ exports[`embedded sample decks > cmd2023-cavalrycharge 1`] = `
     "venomCheap": 3,
     "venomExpensive": 7,
     "venomFree": 0,
+    "venomReach": 0.5,
+    "venomReachCards": [
+      "Bojuka Bog"
+    ],
     "versatilityFeatures": 13,
     "versatilityModes": 1,
     "winPathCards": {
@@ -139780,7 +140395,7 @@ exports[`embedded sample decks > cmd2023-cavalrycharge 1`] = `
   },
   "axes": {
     "consistency": 5.2,
-    "disruption": 4.5,
+    "disruption": 4.2,
     "powerLevel": 3,
     "speed": 4.4,
     "versatility": 5.1
@@ -140916,6 +141531,11 @@ exports[`embedded sample decks > cmd2023-corruptinginfluence 1`] = `
     "venomCheap": 9,
     "venomExpensive": 5,
     "venomFree": 0,
+    "venomReach": 1.5,
+    "venomReachCards": [
+      "Vraska's Fall",
+      "Bojuka Bog"
+    ],
     "versatilityFeatures": 13,
     "versatilityModes": 6,
     "winPathCards": {
@@ -140965,7 +141585,7 @@ exports[`embedded sample decks > cmd2023-corruptinginfluence 1`] = `
   },
   "axes": {
     "consistency": 4,
-    "disruption": 6.6,
+    "disruption": 6.5,
     "powerLevel": 1.8,
     "speed": 5.5,
     "versatility": 5.3
@@ -142272,6 +142892,11 @@ exports[`embedded sample decks > cmd2023-divineconvocation 1`] = `
     "venomCheap": 7,
     "venomExpensive": 7,
     "venomFree": 0,
+    "venomReach": 2,
+    "venomReachCards": [
+      "Goblin Medics",
+      "Stoke the Flames"
+    ],
     "versatilityFeatures": 16,
     "versatilityModes": 5,
     "winPathCards": {
@@ -143568,6 +144193,13 @@ exports[`embedded sample decks > cmd2023-eldrazi-unbound 1`] = `
     "venomCheap": 4,
     "venomExpensive": 6,
     "venomFree": 0,
+    "venomReach": 2.25,
+    "venomReachCards": [
+      "Flayer of Loyalties",
+      "All Is Dust",
+      "Endbringer",
+      "Scavenger Grounds"
+    ],
     "versatilityFeatures": 15,
     "versatilityModes": 4,
     "winPathCards": {
@@ -144598,6 +145230,15 @@ exports[`embedded sample decks > cmd2023-elvencouncil 1`] = `
     "venomCheap": 4,
     "venomExpensive": 3,
     "venomFree": 1,
+    "venomReach": 4.612,
+    "venomReachCards": [
+      "Raise the Palisade",
+      "Windswift Slice",
+      "Elrond of the White Council",
+      "Lothlórien Blade",
+      "Devastation Tide",
+      "Learn from the Past"
+    ],
     "versatilityFeatures": 11,
     "versatilityModes": 5,
     "winPathCards": {
@@ -144618,7 +145259,7 @@ exports[`embedded sample decks > cmd2023-elvencouncil 1`] = `
   },
   "axes": {
     "consistency": 5.4,
-    "disruption": 4.5,
+    "disruption": 4.9,
     "powerLevel": 2.7,
     "speed": 4.8,
     "versatility": 4.9
@@ -146378,6 +147019,11 @@ exports[`embedded sample decks > cmd2023-enduringenchantments 1`] = `
     "venomCheap": 1,
     "venomExpensive": 9,
     "venomFree": 0,
+    "venomReach": 1,
+    "venomReachCards": [
+      "Ghoulish Impetus",
+      "The Binding of the Titans"
+    ],
     "versatilityFeatures": 14,
     "versatilityModes": 9,
     "winPathCards": {
@@ -146395,7 +147041,7 @@ exports[`embedded sample decks > cmd2023-enduringenchantments 1`] = `
   },
   "axes": {
     "consistency": 4.8,
-    "disruption": 3.8,
+    "disruption": 3.5,
     "powerLevel": 3.6,
     "speed": 4.9,
     "versatility": 5.9
@@ -147603,6 +148249,13 @@ exports[`embedded sample decks > cmd2023-explorersofthedeep 1`] = `
     "venomCheap": 4,
     "venomExpensive": 1,
     "venomFree": 0,
+    "venomReach": 3.0999999999999996,
+    "venomReachCards": [
+      "Wave Goodbye",
+      "Surgespanner",
+      "Thieving Skydiver",
+      "Aetherize"
+    ],
     "versatilityFeatures": 11,
     "versatilityModes": 4,
     "winPathCards": {
@@ -147618,7 +148271,7 @@ exports[`embedded sample decks > cmd2023-explorersofthedeep 1`] = `
   },
   "axes": {
     "consistency": 5.3,
-    "disruption": 2.9,
+    "disruption": 3.1,
     "powerLevel": 2.1,
     "speed": 4.5,
     "versatility": 4.8
@@ -148798,6 +149451,17 @@ exports[`embedded sample decks > cmd2023-faedominion 1`] = `
     "venomCheap": 3,
     "venomExpensive": 5,
     "venomFree": 0,
+    "venomReach": 4.964,
+    "venomReachCards": [
+      "Alela, Cunning Conqueror",
+      "Nettling Nuisance",
+      "Hullbreaker Horror",
+      "Perplexing Test",
+      "Sower of Temptation",
+      "Repulse",
+      "Snap",
+      "Bojuka Bog"
+    ],
     "versatilityFeatures": 14,
     "versatilityModes": 9,
     "winPathCards": {
@@ -148815,7 +149479,7 @@ exports[`embedded sample decks > cmd2023-faedominion 1`] = `
   },
   "axes": {
     "consistency": 4.7,
-    "disruption": 4.7,
+    "disruption": 5.1,
     "powerLevel": 2.9,
     "speed": 5.3,
     "versatility": 6.1
@@ -151665,6 +152329,10 @@ exports[`embedded sample decks > cmd2023-foodandfellowship 1`] = `
     "venomCheap": 7,
     "venomExpensive": 4,
     "venomFree": 0,
+    "venomReach": 0.5,
+    "venomReachCards": [
+      "Crypt Incursion"
+    ],
     "versatilityFeatures": 14,
     "versatilityModes": 3,
     "winPathCards": {
@@ -151688,7 +152356,7 @@ exports[`embedded sample decks > cmd2023-foodandfellowship 1`] = `
   },
   "axes": {
     "consistency": 5.4,
-    "disruption": 5.1,
+    "disruption": 4.7,
     "powerLevel": 2.6,
     "speed": 5,
     "versatility": 5.6
@@ -153725,6 +154393,10 @@ exports[`embedded sample decks > cmd2023-growingthreat 1`] = `
     "venomCheap": 6,
     "venomExpensive": 6,
     "venomFree": 0,
+    "venomReach": 0.5,
+    "venomReachCards": [
+      "Bojuka Bog"
+    ],
     "versatilityFeatures": 13,
     "versatilityModes": 5,
     "winPathCards": {
@@ -153746,7 +154418,7 @@ exports[`embedded sample decks > cmd2023-growingthreat 1`] = `
   },
   "axes": {
     "consistency": 5.4,
-    "disruption": 4.7,
+    "disruption": 4.4,
     "powerLevel": 1.9,
     "speed": 5.1,
     "versatility": 5.4
@@ -155737,6 +156409,18 @@ exports[`embedded sample decks > cmd2023-hostsofmordor 1`] = `
     "venomCheap": 4,
     "venomExpensive": 4,
     "venomFree": 0,
+    "venomReach": 6.616,
+    "venomReachCards": [
+      "Subjugate the Hobbits",
+      "In the Darkness Bind Them",
+      "Wake the Dragon",
+      "Inferno Titan",
+      "Siege-Gang Commander",
+      "Treasure Nabber",
+      "Voracious Fell Beast",
+      "Grishnákh, Brash Instigator",
+      "Shiny Impetus"
+    ],
     "versatilityFeatures": 14,
     "versatilityModes": 6,
     "winPathCards": {
@@ -155764,7 +156448,7 @@ exports[`embedded sample decks > cmd2023-hostsofmordor 1`] = `
   },
   "axes": {
     "consistency": 4.2,
-    "disruption": 5,
+    "disruption": 5.6,
     "powerLevel": 2.3,
     "speed": 4.6,
     "versatility": 5.8
@@ -157307,6 +157991,20 @@ exports[`embedded sample decks > cmd2023-mastersofevil 1`] = `
     "venomCheap": 5,
     "venomExpensive": 7,
     "venomFree": 0,
+    "venomReach": 6.28,
+    "venomReachCards": [
+      "Vislor Turlough",
+      "Day of the Moon",
+      "The Master, Mesmerist",
+      "The Beast, Deathless Prince",
+      "The Rani",
+      "The Dalek Emperor",
+      "The Sound of Drums",
+      "Renegade Silent",
+      "Sontaran General",
+      "Midnight Crusader Shuttle",
+      "Laser Screwdriver"
+    ],
     "versatilityFeatures": 14,
     "versatilityModes": 4,
     "winPathCards": {
@@ -157332,7 +158030,7 @@ exports[`embedded sample decks > cmd2023-mastersofevil 1`] = `
   },
   "axes": {
     "consistency": 5.6,
-    "disruption": 5.2,
+    "disruption": 5.8,
     "powerLevel": 3,
     "speed": 4.2,
     "versatility": 5.6
@@ -159054,6 +159752,10 @@ exports[`embedded sample decks > cmd2023-paradoxpower 1`] = `
     "venomCheap": 4,
     "venomExpensive": 2,
     "venomFree": 0,
+    "venomReach": 0.64,
+    "venomReachCards": [
+      "Flaming Tyrannosaurus"
+    ],
     "versatilityFeatures": 14,
     "versatilityModes": 4,
     "winPathCards": {
@@ -159085,7 +159787,7 @@ exports[`embedded sample decks > cmd2023-paradoxpower 1`] = `
   },
   "axes": {
     "consistency": 5.1,
-    "disruption": 3.3,
+    "disruption": 2.9,
     "powerLevel": 2.2,
     "speed": 4.7,
     "versatility": 5.7
@@ -160335,6 +161037,11 @@ exports[`embedded sample decks > cmd2023-planeswalkerparty 1`] = `
     "venomCheap": 4,
     "venomExpensive": 12,
     "venomFree": 0,
+    "venomReach": 1.616,
+    "venomReachCards": [
+      "Vronos, Masked Inquisitor",
+      "Narset of the Ancient Way"
+    ],
     "versatilityFeatures": 16,
     "versatilityModes": 6,
     "winPathCards": {
@@ -160358,7 +161065,7 @@ exports[`embedded sample decks > cmd2023-planeswalkerparty 1`] = `
   },
   "axes": {
     "consistency": 6.1,
-    "disruption": 6.4,
+    "disruption": 6.3,
     "powerLevel": 3.9,
     "speed": 5.1,
     "versatility": 6
@@ -161297,6 +162004,10 @@ exports[`embedded sample decks > cmd2023-rebellionrising 1`] = `
     "venomCheap": 8,
     "venomExpensive": 3,
     "venomFree": 0,
+    "venomReach": 0.88,
+    "venomReachCards": [
+      "Siege-Gang Commander"
+    ],
     "versatilityFeatures": 14,
     "versatilityModes": 6,
     "winPathCards": {
@@ -161326,7 +162037,7 @@ exports[`embedded sample decks > cmd2023-rebellionrising 1`] = `
   },
   "axes": {
     "consistency": 5.6,
-    "disruption": 5.5,
+    "disruption": 5.3,
     "powerLevel": 3.1,
     "speed": 4.3,
     "versatility": 5.6
@@ -162558,6 +163269,15 @@ exports[`embedded sample decks > cmd2023-ridersofrohan 1`] = `
     "venomCheap": 5,
     "venomExpensive": 4,
     "venomFree": 0,
+    "venomReach": 4.4319999999999995,
+    "venomReachCards": [
+      "Denethor, Stone Seer",
+      "Call for Aid",
+      "Éomer, King of Rohan",
+      "Taunt from the Rampart",
+      "Court of Ire",
+      "Zealous Conscripts"
+    ],
     "versatilityFeatures": 15,
     "versatilityModes": 4,
     "winPathCards": {
@@ -162585,7 +163305,7 @@ exports[`embedded sample decks > cmd2023-ridersofrohan 1`] = `
   },
   "axes": {
     "consistency": 4.7,
-    "disruption": 5.1,
+    "disruption": 5.5,
     "powerLevel": 2.2,
     "speed": 4.2,
     "versatility": 5.9
@@ -163800,6 +164520,10 @@ exports[`embedded sample decks > cmd2023-sliverswarm 1`] = `
     "venomCheap": 7,
     "venomExpensive": 5,
     "venomFree": 0,
+    "venomReach": 0.5,
+    "venomReachCards": [
+      "Taunting Sliver"
+    ],
     "versatilityFeatures": 14,
     "versatilityModes": 2,
     "winPathCards": {
@@ -163819,7 +164543,7 @@ exports[`embedded sample decks > cmd2023-sliverswarm 1`] = `
   },
   "axes": {
     "consistency": 2.8,
-    "disruption": 5.3,
+    "disruption": 4.9,
     "powerLevel": 1.3,
     "speed": 3.8,
     "versatility": 5.3
@@ -164947,6 +165671,10 @@ exports[`embedded sample decks > cmd2023-timeywimey 1`] = `
     "venomCheap": 0,
     "venomExpensive": 6,
     "venomFree": 0,
+    "venomReach": 1,
+    "venomReachCards": [
+      "The War Doctor"
+    ],
     "versatilityFeatures": 14,
     "versatilityModes": 6,
     "winPathCards": {
@@ -164966,7 +165694,7 @@ exports[`embedded sample decks > cmd2023-timeywimey 1`] = `
   },
   "axes": {
     "consistency": 5.6,
-    "disruption": 3,
+    "disruption": 2.8,
     "powerLevel": 3.3,
     "speed": 3.9,
     "versatility": 5.7
@@ -167477,6 +168205,12 @@ exports[`embedded sample decks > cmd2023-tinkertime 1`] = `
     "venomCheap": 5,
     "venomExpensive": 4,
     "venomFree": 0,
+    "venomReach": 2.616,
+    "venomReachCards": [
+      "Pia and Kiran Nalaar",
+      "Perplexing Test",
+      "Ghirapur Aether Grid"
+    ],
     "versatilityFeatures": 16,
     "versatilityModes": 4,
     "winPathCards": {
@@ -167509,7 +168243,7 @@ exports[`embedded sample decks > cmd2023-tinkertime 1`] = `
   },
   "axes": {
     "consistency": 5.2,
-    "disruption": 4.7,
+    "disruption": 4.8,
     "powerLevel": 2.8,
     "speed": 4.6,
     "versatility": 6
@@ -168651,6 +169385,12 @@ exports[`embedded sample decks > cmd2023-velociramptor 1`] = `
     "venomCheap": 7,
     "venomExpensive": 5,
     "venomFree": 0,
+    "venomReach": 2.88,
+    "venomReachCards": [
+      "Wrathful Raptors",
+      "Itzquinth, Firstborn of Gishath",
+      "Raging Regisaur"
+    ],
     "versatilityFeatures": 12,
     "versatilityModes": 7,
     "winPathCards": {
@@ -168672,7 +169412,7 @@ exports[`embedded sample decks > cmd2023-velociramptor 1`] = `
   },
   "axes": {
     "consistency": 4.1,
-    "disruption": 5.2,
+    "disruption": 5.4,
     "powerLevel": 3.6,
     "speed": 4.7,
     "versatility": 4.6
@@ -169766,6 +170506,8 @@ exports[`embedded sample decks > cmd2023-virtueandvalor 1`] = `
     "venomCheap": 4,
     "venomExpensive": 2,
     "venomFree": 0,
+    "venomReach": 0,
+    "venomReachCards": [],
     "versatilityFeatures": 12,
     "versatilityModes": 7,
     "winPathCards": {
@@ -169801,7 +170543,7 @@ exports[`embedded sample decks > cmd2023-virtueandvalor 1`] = `
   },
   "axes": {
     "consistency": 5.4,
-    "disruption": 3.8,
+    "disruption": 3.3,
     "powerLevel": 3.3,
     "speed": 5.3,
     "versatility": 5.2
@@ -171128,6 +171870,12 @@ exports[`embedded sample decks > cmd2024-animatedarmy 1`] = `
     "venomCheap": 5,
     "venomExpensive": 5,
     "venomFree": 0,
+    "venomReach": 2.4,
+    "venomReachCards": [
+      "Outpost Siege",
+      "Warstorm Surge",
+      "Rolling Hamsphere"
+    ],
     "versatilityFeatures": 16,
     "versatilityModes": 5,
     "winPathCards": {
@@ -172217,6 +172965,25 @@ exports[`embedded sample decks > cmd2024-blamegame 1`] = `
     "venomCheap": 4,
     "venomExpensive": 6,
     "venomFree": 0,
+    "venomReach": 8.52,
+    "venomReachCards": [
+      "Nelly Borca, Impulsive Accuser",
+      "Immortal Obligation",
+      "Redemption Arc",
+      "Havoc Eater",
+      "Hot Pursuit",
+      "Take the Bait",
+      "Ransom Note",
+      "Agitator Ant",
+      "Disrupt Decorum",
+      "Spectacular Showdown",
+      "Vengeful Ancestor",
+      "Boros Reckoner",
+      "Scavenger Grounds",
+      "Martial Impetus",
+      "Shiny Impetus",
+      "Bloodthirsty Blade"
+    ],
     "versatilityFeatures": 15,
     "versatilityModes": 5,
     "winPathCards": {
@@ -172245,7 +173012,7 @@ exports[`embedded sample decks > cmd2024-blamegame 1`] = `
   },
   "axes": {
     "consistency": 4.9,
-    "disruption": 4.8,
+    "disruption": 5.6,
     "powerLevel": 2.1,
     "speed": 4.6,
     "versatility": 5.8
@@ -174975,6 +175742,12 @@ exports[`embedded sample decks > cmd2024-creativeenergy 1`] = `
     "venomCheap": 1,
     "venomExpensive": 3,
     "venomFree": 0,
+    "venomReach": 1.468,
+    "venomReachCards": [
+      "Blaster Hulk",
+      "Grenzo, Havoc Raiser",
+      "Aethersquall Ancient"
+    ],
     "versatilityFeatures": 15,
     "versatilityModes": 11,
     "winPathCards": {
@@ -174998,7 +175771,7 @@ exports[`embedded sample decks > cmd2024-creativeenergy 1`] = `
   },
   "axes": {
     "consistency": 5.7,
-    "disruption": 3.1,
+    "disruption": 3,
     "powerLevel": 5,
     "speed": 5.5,
     "versatility": 7.1
@@ -176207,6 +176980,10 @@ exports[`embedded sample decks > cmd2024-deadlydisguise 1`] = `
     "venomCheap": 4,
     "venomExpensive": 7,
     "venomFree": 0,
+    "venomReach": 0.5,
+    "venomReachCards": [
+      "Ransom Note"
+    ],
     "versatilityFeatures": 13,
     "versatilityModes": 5,
     "winPathCards": {
@@ -176226,7 +177003,7 @@ exports[`embedded sample decks > cmd2024-deadlydisguise 1`] = `
   },
   "axes": {
     "consistency": 4.2,
-    "disruption": 4.7,
+    "disruption": 4.3,
     "powerLevel": 4.7,
     "speed": 4.9,
     "versatility": 5.4
@@ -178814,6 +179591,12 @@ exports[`embedded sample decks > cmd2024-deathtoll 1`] = `
     "venomCheap": 6,
     "venomExpensive": 3,
     "venomFree": 0,
+    "venomReach": 1.58,
+    "venomReachCards": [
+      "Rendmaw, Creaking Nest",
+      "Vile Mutilator",
+      "Bojuka Bog"
+    ],
     "versatilityFeatures": 16,
     "versatilityModes": 4,
     "winPathCards": {
@@ -178834,7 +179617,7 @@ exports[`embedded sample decks > cmd2024-deathtoll 1`] = `
   },
   "axes": {
     "consistency": 5.5,
-    "disruption": 4.2,
+    "disruption": 4.1,
     "powerLevel": 2.8,
     "speed": 5.7,
     "versatility": 6
@@ -181838,6 +182621,12 @@ exports[`embedded sample decks > cmd2024-deepcluesea 1`] = `
     "venomCheap": 2,
     "venomExpensive": 4,
     "venomFree": 0,
+    "venomReach": 1.88,
+    "venomReachCards": [
+      "Serene Sleuth",
+      "Ransom Note",
+      "Aerial Extortionist"
+    ],
     "versatilityFeatures": 15,
     "versatilityModes": 5,
     "winPathCards": {
@@ -185112,6 +185901,11 @@ exports[`embedded sample decks > cmd2024-desertbloom 1`] = `
     "venomCheap": 9,
     "venomExpensive": 3,
     "venomFree": 0,
+    "venomReach": 1.1400000000000001,
+    "venomReachCards": [
+      "Scavenger Grounds",
+      "Omnath, Locus of Rage"
+    ],
     "versatilityFeatures": 17,
     "versatilityModes": 11,
     "winPathCards": {
@@ -185139,7 +185933,7 @@ exports[`embedded sample decks > cmd2024-desertbloom 1`] = `
   },
   "axes": {
     "consistency": 4.4,
-    "disruption": 5.6,
+    "disruption": 5.4,
     "powerLevel": 3.1,
     "speed": 4.4,
     "versatility": 6.8
@@ -186708,6 +187502,13 @@ exports[`embedded sample decks > cmd2024-eldrazi-incursion 1`] = `
     "venomCheap": 4,
     "venomExpensive": 4,
     "venomFree": 0,
+    "venomReach": 2.348,
+    "venomReachCards": [
+      "Hideous Taskmaster",
+      "Endbringer",
+      "All Is Dust",
+      "Suffer the Past"
+    ],
     "versatilityFeatures": 14,
     "versatilityModes": 6,
     "winPathCards": {
@@ -186732,7 +187533,7 @@ exports[`embedded sample decks > cmd2024-eldrazi-incursion 1`] = `
   },
   "axes": {
     "consistency": 4.7,
-    "disruption": 4.3,
+    "disruption": 4.4,
     "powerLevel": 3.5,
     "speed": 4.7,
     "versatility": 5.7
@@ -188602,6 +189403,13 @@ exports[`embedded sample decks > cmd2024-endlesspunishment 1`] = `
     "venomCheap": 7,
     "venomExpensive": 8,
     "venomFree": 0,
+    "venomReach": 3.16,
+    "venomReachCards": [
+      "Spiked Corridor // Torture Pit",
+      "Mogis, God of Slaughter",
+      "Kaervek the Merciless",
+      "Mayhem Devil"
+    ],
     "versatilityFeatures": 14,
     "versatilityModes": 4,
     "winPathCards": {
@@ -188660,7 +189468,7 @@ exports[`embedded sample decks > cmd2024-endlesspunishment 1`] = `
   },
   "axes": {
     "consistency": 6.2,
-    "disruption": 6.7,
+    "disruption": 6.9,
     "powerLevel": 4.5,
     "speed": 5.6,
     "versatility": 7.1
@@ -190015,6 +190823,16 @@ exports[`embedded sample decks > cmd2024-familymatters 1`] = `
     "venomCheap": 5,
     "venomExpensive": 4,
     "venomFree": 0,
+    "venomReach": 5.62,
+    "venomReachCards": [
+      "Aether Channeler",
+      "Shield Broker",
+      "Stolen by the Fae",
+      "Siege-Gang Commander",
+      "Rose Room Treasurer",
+      "Inferno Titan",
+      "Aetherize"
+    ],
     "versatilityFeatures": 15,
     "versatilityModes": 3,
     "winPathCards": {
@@ -190038,7 +190856,7 @@ exports[`embedded sample decks > cmd2024-familymatters 1`] = `
   },
   "axes": {
     "consistency": 5.3,
-    "disruption": 5,
+    "disruption": 5.6,
     "powerLevel": 3.9,
     "speed": 5.5,
     "versatility": 6.2
@@ -191008,6 +191826,12 @@ exports[`embedded sample decks > cmd2024-grandlarceny 1`] = `
     "venomCheap": 3,
     "venomExpensive": 6,
     "venomFree": 0,
+    "venomReach": 1.76,
+    "venomReachCards": [
+      "Thieving Skydiver",
+      "Diluvian Primordial",
+      "The Mimeoplasm"
+    ],
     "versatilityFeatures": 11,
     "versatilityModes": 2,
     "winPathCards": {
@@ -193385,6 +194209,14 @@ exports[`embedded sample decks > cmd2024-graveyardoverdrive 1`] = `
     "venomCheap": 5,
     "venomExpensive": 7,
     "venomFree": 0,
+    "venomReach": 4.76,
+    "venomReachCards": [
+      "Gluttonous Hellkite",
+      "Pyrogoyf",
+      "Siege-Gang Lieutenant",
+      "Ziatora, the Incinerator",
+      "Accursed Marauder"
+    ],
     "versatilityFeatures": 16,
     "versatilityModes": 8,
     "winPathCards": {
@@ -193412,7 +194244,7 @@ exports[`embedded sample decks > cmd2024-graveyardoverdrive 1`] = `
   },
   "axes": {
     "consistency": 4.5,
-    "disruption": 5.4,
+    "disruption": 5.8,
     "powerLevel": 2.7,
     "speed": 5.3,
     "versatility": 6.3
@@ -196583,6 +197415,12 @@ exports[`embedded sample decks > cmd2024-hailcaesar 1`] = `
     "venomCheap": 6,
     "venomExpensive": 7,
     "venomFree": 0,
+    "venomReach": 3,
+    "venomReachCards": [
+      "Entrapment Maneuver",
+      "Craig Boone, Novac Guard",
+      "Legate Lanius, Caesar's Ace"
+    ],
     "versatilityFeatures": 16,
     "versatilityModes": 8,
     "winPathCards": {
@@ -196602,7 +197440,7 @@ exports[`embedded sample decks > cmd2024-hailcaesar 1`] = `
   },
   "axes": {
     "consistency": 5.2,
-    "disruption": 5.9,
+    "disruption": 6.1,
     "powerLevel": 3.6,
     "speed": 5,
     "versatility": 6.3
@@ -198018,6 +198856,10 @@ exports[`embedded sample decks > cmd2024-jumpscare 1`] = `
     "venomCheap": 4,
     "venomExpensive": 5,
     "venomFree": 0,
+    "venomReach": 0.616,
+    "venomReachCards": [
+      "Zimone's Hypothesis"
+    ],
     "versatilityFeatures": 14,
     "versatilityModes": 7,
     "winPathCards": {
@@ -198035,7 +198877,7 @@ exports[`embedded sample decks > cmd2024-jumpscare 1`] = `
   },
   "axes": {
     "consistency": 4.7,
-    "disruption": 4.1,
+    "disruption": 3.8,
     "powerLevel": 4.7,
     "speed": 4.4,
     "versatility": 6.5
@@ -199606,6 +200448,12 @@ exports[`embedded sample decks > cmd2024-miracleworker 1`] = `
     "venomCheap": 2,
     "venomExpensive": 8,
     "venomFree": 0,
+    "venomReach": 1.5639999999999998,
+    "venomReachCards": [
+      "Dream Eater",
+      "Bottomless Pool // Locker Room",
+      "Bojuka Bog"
+    ],
     "versatilityFeatures": 18,
     "versatilityModes": 6,
     "winPathCards": {
@@ -199624,7 +200472,7 @@ exports[`embedded sample decks > cmd2024-miracleworker 1`] = `
   },
   "axes": {
     "consistency": 5,
-    "disruption": 4.1,
+    "disruption": 4,
     "powerLevel": 2.6,
     "speed": 3.5,
     "versatility": 6.5
@@ -202337,6 +203185,16 @@ exports[`embedded sample decks > cmd2024-mostwanted 1`] = `
     "venomCheap": 5,
     "venomExpensive": 3,
     "venomFree": 0,
+    "venomReach": 4.316,
+    "venomReachCards": [
+      "Grenzo, Havoc Raiser",
+      "Captivating Crew",
+      "Laurine, the Diversion",
+      "Mass Mutiny",
+      "Dead Before Sunrise",
+      "Shiny Impetus",
+      "Bojuka Bog"
+    ],
     "versatilityFeatures": 15,
     "versatilityModes": 6,
     "winPathCards": {
@@ -202362,7 +203220,7 @@ exports[`embedded sample decks > cmd2024-mostwanted 1`] = `
   },
   "axes": {
     "consistency": 5.3,
-    "disruption": 4.1,
+    "disruption": 4.5,
     "powerLevel": 4,
     "speed": 5.3,
     "versatility": 6
@@ -203766,6 +204624,8 @@ exports[`embedded sample decks > cmd2024-mutantmenace 1`] = `
     "venomCheap": 1,
     "venomExpensive": 3,
     "venomFree": 0,
+    "venomReach": 0,
+    "venomReachCards": [],
     "versatilityFeatures": 14,
     "versatilityModes": 4,
     "winPathCards": {
@@ -203785,7 +204645,7 @@ exports[`embedded sample decks > cmd2024-mutantmenace 1`] = `
   },
   "axes": {
     "consistency": 5.2,
-    "disruption": 2.2,
+    "disruption": 1.7,
     "powerLevel": 2.6,
     "speed": 4.8,
     "versatility": 5.6
@@ -205582,6 +206442,11 @@ exports[`embedded sample decks > cmd2024-peaceoffering 1`] = `
     "venomCheap": 5,
     "venomExpensive": 2,
     "venomFree": 1,
+    "venomReach": 1.116,
+    "venomReachCards": [
+      "Perplexing Test",
+      "Martial Impetus"
+    ],
     "versatilityFeatures": 12,
     "versatilityModes": 5,
     "winPathCards": {
@@ -205604,7 +206469,7 @@ exports[`embedded sample decks > cmd2024-peaceoffering 1`] = `
   },
   "axes": {
     "consistency": 5.8,
-    "disruption": 4.9,
+    "disruption": 4.7,
     "powerLevel": 4.7,
     "speed": 5.3,
     "versatility": 5.3
@@ -207812,6 +208677,11 @@ exports[`embedded sample decks > cmd2024-quickdraw 1`] = `
     "venomCheap": 7,
     "venomExpensive": 2,
     "venomFree": 0,
+    "venomReach": 1.376,
+    "venomReachCards": [
+      "Baral's Expertise",
+      "Niv-Mizzet, Parun"
+    ],
     "versatilityFeatures": 14,
     "versatilityModes": 5,
     "winPathCards": {
@@ -207837,7 +208707,7 @@ exports[`embedded sample decks > cmd2024-quickdraw 1`] = `
   },
   "axes": {
     "consistency": 5,
-    "disruption": 5.5,
+    "disruption": 5.4,
     "powerLevel": 2.6,
     "speed": 6,
     "versatility": 5.7
@@ -209805,6 +210675,14 @@ exports[`embedded sample decks > cmd2024-revenantrecon 1`] = `
     "venomCheap": 3,
     "venomExpensive": 7,
     "venomFree": 0,
+    "venomReach": 2.732,
+    "venomReachCards": [
+      "Ransom Note",
+      "Dream Eater",
+      "Connive // Concoct",
+      "Ephara's Dispersal",
+      "Bojuka Bog"
+    ],
     "versatilityFeatures": 14,
     "versatilityModes": 2,
     "winPathCards": {
@@ -209828,7 +210706,7 @@ exports[`embedded sample decks > cmd2024-revenantrecon 1`] = `
   },
   "axes": {
     "consistency": 5,
-    "disruption": 4.5,
+    "disruption": 4.6,
     "powerLevel": 2.5,
     "speed": 5.1,
     "versatility": 5.4
@@ -211876,6 +212754,12 @@ exports[`embedded sample decks > cmd2024-science 1`] = `
     "venomCheap": 3,
     "venomExpensive": 3,
     "venomFree": 0,
+    "venomReach": 2.38,
+    "venomReachCards": [
+      "Synth Eradicator",
+      "Red Death, Shipwrecker",
+      "Bottle-Cap Blast"
+    ],
     "versatilityFeatures": 15,
     "versatilityModes": 6,
     "winPathCards": {
@@ -211903,7 +212787,7 @@ exports[`embedded sample decks > cmd2024-science 1`] = `
   },
   "axes": {
     "consistency": 6.3,
-    "disruption": 3.7,
+    "disruption": 3.8,
     "powerLevel": 4.5,
     "speed": 5.6,
     "versatility": 5.6
@@ -213792,6 +214676,11 @@ exports[`embedded sample decks > cmd2024-scrappysurvivors 1`] = `
     "venomCheap": 4,
     "venomExpensive": 3,
     "venomFree": 0,
+    "venomReach": 1,
+    "venomReachCards": [
+      "Scavenger Grounds",
+      "Acquired Mutation"
+    ],
     "versatilityFeatures": 13,
     "versatilityModes": 9,
     "winPathCards": {
@@ -213833,7 +214722,7 @@ exports[`embedded sample decks > cmd2024-scrappysurvivors 1`] = `
   },
   "axes": {
     "consistency": 5.5,
-    "disruption": 3.9,
+    "disruption": 3.7,
     "powerLevel": 4,
     "speed": 5.5,
     "versatility": 5.8
@@ -218561,6 +219450,12 @@ exports[`embedded sample decks > cmd2024-squirreledaway 1`] = `
     "venomCheap": 6,
     "venomExpensive": 8,
     "venomFree": 0,
+    "venomReach": 2,
+    "venomReachCards": [
+      "Hazel's Brewmaster",
+      "Rootcast Apprenticeship",
+      "Bojuka Bog"
+    ],
     "versatilityFeatures": 15,
     "versatilityModes": 2,
     "winPathCards": {
@@ -219865,6 +220760,10 @@ exports[`embedded sample decks > cmd2024-trickyterrain 1`] = `
     "venomCheap": 7,
     "venomExpensive": 2,
     "venomFree": 0,
+    "venomReach": 0.616,
+    "venomReachCards": [
+      "Evacuation"
+    ],
     "versatilityFeatures": 16,
     "versatilityModes": 8,
     "winPathCards": {
@@ -219887,7 +220786,7 @@ exports[`embedded sample decks > cmd2024-trickyterrain 1`] = `
   },
   "axes": {
     "consistency": 4.8,
-    "disruption": 4.2,
+    "disruption": 3.9,
     "powerLevel": 3.5,
     "speed": 4.5,
     "versatility": 6.4
@@ -221130,6 +222029,11 @@ exports[`embedded sample decks > cmd2025-abzanarmor 1`] = `
     "venomCheap": 7,
     "venomExpensive": 3,
     "venomFree": 0,
+    "venomReach": 1.5,
+    "venomReachCards": [
+      "Will of the Abzan",
+      "Bojuka Bog"
+    ],
     "versatilityFeatures": 15,
     "versatilityModes": 5,
     "winPathCards": {
@@ -221148,7 +222052,7 @@ exports[`embedded sample decks > cmd2025-abzanarmor 1`] = `
   },
   "axes": {
     "consistency": 4.4,
-    "disruption": 4.8,
+    "disruption": 4.7,
     "powerLevel": 2.7,
     "speed": 5.1,
     "versatility": 5.7
@@ -222700,6 +223604,10 @@ exports[`embedded sample decks > cmd2025-counterblitz 1`] = `
     "venomCheap": 5,
     "venomExpensive": 8,
     "venomFree": 1,
+    "venomReach": 1,
+    "venomReachCards": [
+      "Walking Ballista"
+    ],
     "versatilityFeatures": 14,
     "versatilityModes": 11,
     "winPathCards": {
@@ -222719,7 +223627,7 @@ exports[`embedded sample decks > cmd2025-counterblitz 1`] = `
   },
   "axes": {
     "consistency": 4.9,
-    "disruption": 6.8,
+    "disruption": 6.6,
     "powerLevel": 5,
     "speed": 5.4,
     "versatility": 5.5
@@ -224110,6 +225018,10 @@ exports[`embedded sample decks > cmd2025-counterintelligence 1`] = `
     "venomCheap": 3,
     "venomExpensive": 4,
     "venomFree": 1,
+    "venomReach": 0.88,
+    "venomReachCards": [
+      "Alibou, Ancient Witness"
+    ],
     "versatilityFeatures": 13,
     "versatilityModes": 4,
     "winPathCards": {
@@ -224131,7 +225043,7 @@ exports[`embedded sample decks > cmd2025-counterintelligence 1`] = `
   },
   "axes": {
     "consistency": 5.5,
-    "disruption": 5.2,
+    "disruption": 5,
     "powerLevel": 2.9,
     "speed": 5.1,
     "versatility": 5.3
@@ -226322,6 +227234,8 @@ exports[`embedded sample decks > cmd2025-eternalmight 1`] = `
     "venomCheap": 7,
     "venomExpensive": 6,
     "venomFree": 0,
+    "venomReach": 0,
+    "venomReachCards": [],
     "versatilityFeatures": 14,
     "versatilityModes": 1,
     "winPathCards": {
@@ -226342,7 +227256,7 @@ exports[`embedded sample decks > cmd2025-eternalmight 1`] = `
   },
   "axes": {
     "consistency": 5.2,
-    "disruption": 5.8,
+    "disruption": 5.3,
     "powerLevel": 3.3,
     "speed": 4.4,
     "versatility": 5.4
@@ -227876,6 +228790,10 @@ exports[`embedded sample decks > cmd2025-everyonesinvited 1`] = `
     "venomCheap": 6,
     "venomExpensive": 2,
     "venomFree": 0,
+    "venomReach": 0.616,
+    "venomReachCards": [
+      "Raise the Palisade"
+    ],
     "versatilityFeatures": 14,
     "versatilityModes": 8,
     "winPathCards": {
@@ -227893,7 +228811,7 @@ exports[`embedded sample decks > cmd2025-everyonesinvited 1`] = `
   },
   "axes": {
     "consistency": 3.4,
-    "disruption": 4,
+    "disruption": 3.7,
     "powerLevel": 3.8,
     "speed": 4.4,
     "versatility": 6.2
@@ -229903,6 +230821,13 @@ exports[`embedded sample decks > cmd2025-jeskaistriker 1`] = `
     "venomCheap": 8,
     "venomExpensive": 5,
     "venomFree": 0,
+    "venomReach": 2.636,
+    "venomReachCards": [
+      "Baral's Expertise",
+      "Electrodominance",
+      "Magma Opus",
+      "Shiny Impetus"
+    ],
     "versatilityFeatures": 14,
     "versatilityModes": 9,
     "winPathCards": {
@@ -229930,7 +230855,7 @@ exports[`embedded sample decks > cmd2025-jeskaistriker 1`] = `
   },
   "axes": {
     "consistency": 4.8,
-    "disruption": 6.1,
+    "disruption": 6.2,
     "powerLevel": 3,
     "speed": 6.1,
     "versatility": 6
@@ -231119,6 +232044,12 @@ exports[`embedded sample decks > cmd2025-limitbreak 1`] = `
     "venomCheap": 5,
     "venomExpensive": 4,
     "venomFree": 0,
+    "venomReach": 2.02,
+    "venomReachCards": [
+      "Summon: Kujata",
+      "Hellkite Tyrant",
+      "Scavenger Grounds"
+    ],
     "versatilityFeatures": 16,
     "versatilityModes": 7,
     "winPathCards": {
@@ -233398,6 +234329,11 @@ exports[`embedded sample decks > cmd2025-livingenergy 1`] = `
     "venomCheap": 5,
     "venomExpensive": 4,
     "venomFree": 0,
+    "venomReach": 1.448,
+    "venomReachCards": [
+      "Aethersquall Ancient",
+      "Pia and Kiran Nalaar"
+    ],
     "versatilityFeatures": 16,
     "versatilityModes": 4,
     "winPathCards": {
@@ -233421,7 +234357,7 @@ exports[`embedded sample decks > cmd2025-livingenergy 1`] = `
   },
   "axes": {
     "consistency": 5.8,
-    "disruption": 4.7,
+    "disruption": 4.6,
     "powerLevel": 3.3,
     "speed": 5,
     "versatility": 6.7
@@ -236224,6 +237160,13 @@ exports[`embedded sample decks > cmd2025-mardusurge 1`] = `
     "venomCheap": 5,
     "venomExpensive": 2,
     "venomFree": 0,
+    "venomReach": 2.38,
+    "venomReachCards": [
+      "Grenzo, Havoc Raiser",
+      "Siege-Gang Commander",
+      "Kaya, Geist Hunter",
+      "Bojuka Bog"
+    ],
     "versatilityFeatures": 14,
     "versatilityModes": 4,
     "winPathCards": {
@@ -236250,7 +237193,7 @@ exports[`embedded sample decks > cmd2025-mardusurge 1`] = `
   },
   "axes": {
     "consistency": 5.5,
-    "disruption": 3.7,
+    "disruption": 3.8,
     "powerLevel": 3,
     "speed": 4.5,
     "versatility": 5.7
@@ -238853,6 +239796,16 @@ exports[`embedded sample decks > cmd2025-revivaltrance 1`] = `
     "venomCheap": 5,
     "venomExpensive": 5,
     "venomFree": 0,
+    "venomReach": 4.72,
+    "venomReachCards": [
+      "Espers to Magicite",
+      "Summon: Esper Valigarmanda",
+      "Umaro, Raging Yeti",
+      "Kefka, Dancing Mad",
+      "Tragic Arrogance",
+      "Flayer of the Hatebound",
+      "Crackling Doom"
+    ],
     "versatilityFeatures": 14,
     "versatilityModes": 8,
     "winPathCards": {
@@ -238879,7 +239832,7 @@ exports[`embedded sample decks > cmd2025-revivaltrance 1`] = `
   },
   "axes": {
     "consistency": 5.2,
-    "disruption": 4.6,
+    "disruption": 5,
     "powerLevel": 3,
     "speed": 6,
     "versatility": 5.9
@@ -242042,6 +242995,14 @@ exports[`embedded sample decks > cmd2025-scionsandspellcraft 1`] = `
     "venomCheap": 5,
     "venomExpensive": 8,
     "venomFree": 0,
+    "venomReach": 3.38,
+    "venomReachCards": [
+      "Blue Mage's Cane",
+      "Eye of Nidhogg",
+      "Fandaniel, Telophoroi Ascian",
+      "Papalymo Totolymo",
+      "Scavenger Grounds"
+    ],
     "versatilityFeatures": 17,
     "versatilityModes": 5,
     "winPathCards": {
@@ -242076,7 +243037,7 @@ exports[`embedded sample decks > cmd2025-scionsandspellcraft 1`] = `
   },
   "axes": {
     "consistency": 5.2,
-    "disruption": 6.1,
+    "disruption": 6.3,
     "powerLevel": 3.9,
     "speed": 5.1,
     "versatility": 6.4
@@ -246506,6 +247467,10 @@ exports[`embedded sample decks > cmd2025-sultaiarisen 1`] = `
     "venomCheap": 2,
     "venomExpensive": 4,
     "venomFree": 0,
+    "venomReach": 0.5,
+    "venomReachCards": [
+      "Dauthi Voidwalker"
+    ],
     "versatilityFeatures": 16,
     "versatilityModes": 12,
     "winPathCards": {
@@ -246529,7 +247494,7 @@ exports[`embedded sample decks > cmd2025-sultaiarisen 1`] = `
   },
   "axes": {
     "consistency": 4,
-    "disruption": 3.1,
+    "disruption": 2.8,
     "powerLevel": 2.8,
     "speed": 5.2,
     "versatility": 6.5
@@ -247609,6 +248574,16 @@ exports[`embedded sample decks > cmd2025-temurroar 1`] = `
     "venomCheap": 5,
     "venomExpensive": 7,
     "venomFree": 0,
+    "venomReach": 5.4319999999999995,
+    "venomReachCards": [
+      "Hammerhead Tyrant",
+      "Keiga, the Tide Star",
+      "Leyline Tyrant",
+      "Opportunistic Dragon",
+      "Vengeful Ancestor",
+      "Dragonlord Atarka",
+      "Dragon Tempest"
+    ],
     "versatilityFeatures": 13,
     "versatilityModes": 8,
     "winPathCards": {
@@ -247628,7 +248603,7 @@ exports[`embedded sample decks > cmd2025-temurroar 1`] = `
   },
   "axes": {
     "consistency": 4.1,
-    "disruption": 5,
+    "disruption": 5.5,
     "powerLevel": 2.1,
     "speed": 3.7,
     "versatility": 5.5
@@ -250159,6 +251134,14 @@ exports[`embedded sample decks > cmd2025-worldshaper 1`] = `
     "venomCheap": 5,
     "venomExpensive": 6,
     "venomFree": 0,
+    "venomReach": 4.140000000000001,
+    "venomReachCards": [
+      "Omnath, Locus of Rage",
+      "Worldsoul's Rage",
+      "Juri, Master of the Revue",
+      "Mayhem Devil",
+      "Bojuka Bog"
+    ],
     "versatilityFeatures": 16,
     "versatilityModes": 10,
     "winPathCards": {
@@ -250181,7 +251164,7 @@ exports[`embedded sample decks > cmd2025-worldshaper 1`] = `
   },
   "axes": {
     "consistency": 4.2,
-    "disruption": 4.8,
+    "disruption": 5.2,
     "powerLevel": 4.2,
     "speed": 4.8,
     "versatility": 7.5
@@ -251553,6 +252536,12 @@ exports[`embedded sample decks > cmd2026-avengersassemble 1`] = `
     "venomCheap": 6,
     "venomExpensive": 3,
     "venomFree": 0,
+    "venomReach": 2.116,
+    "venomReachCards": [
+      "Hawkeye, Avenging Archer",
+      "Scavenger Grounds",
+      "Raise the Palisade"
+    ],
     "versatilityFeatures": 15,
     "versatilityModes": 10,
     "winPathCards": {
@@ -251576,7 +252565,7 @@ exports[`embedded sample decks > cmd2026-avengersassemble 1`] = `
   },
   "axes": {
     "consistency": 6.2,
-    "disruption": 4.8,
+    "disruption": 4.9,
     "powerLevel": 2,
     "speed": 4.2,
     "versatility": 6.3
@@ -258632,6 +259621,10 @@ exports[`embedded sample decks > cmd2026-blightcurse 1`] = `
     "venomCheap": 7,
     "venomExpensive": 6,
     "venomFree": 0,
+    "venomReach": 1,
+    "venomReachCards": [
+      "Fire Covenant"
+    ],
     "versatilityFeatures": 16,
     "versatilityModes": 5,
     "winPathCards": {
@@ -258655,7 +259648,7 @@ exports[`embedded sample decks > cmd2026-blightcurse 1`] = `
   },
   "axes": {
     "consistency": 5,
-    "disruption": 6.8,
+    "disruption": 6.6,
     "powerLevel": 4.6,
     "speed": 5.3,
     "versatility": 5.6
@@ -259608,6 +260601,8 @@ exports[`embedded sample decks > cmd2026-callingallangels 1`] = `
     "venomCheap": 6,
     "venomExpensive": 6,
     "venomFree": 0,
+    "venomReach": 0,
+    "venomReachCards": [],
     "versatilityFeatures": 13,
     "versatilityModes": 6,
     "winPathCards": {
@@ -259625,7 +260620,7 @@ exports[`embedded sample decks > cmd2026-callingallangels 1`] = `
   },
   "axes": {
     "consistency": 5.8,
-    "disruption": 5.4,
+    "disruption": 4.9,
     "powerLevel": 1.9,
     "speed": 5.1,
     "versatility": 5.5
@@ -261350,6 +262345,11 @@ exports[`embedded sample decks > cmd2026-danceoftheelements 1`] = `
     "venomCheap": 3,
     "venomExpensive": 9,
     "venomFree": 0,
+    "venomReach": 1.52,
+    "venomReachCards": [
+      "Fury",
+      "Omnath, Locus of Rage"
+    ],
     "versatilityFeatures": 11,
     "versatilityModes": 7,
     "winPathCards": {
@@ -261372,7 +262372,7 @@ exports[`embedded sample decks > cmd2026-danceoftheelements 1`] = `
   },
   "axes": {
     "consistency": 4,
-    "disruption": 4.6,
+    "disruption": 4.5,
     "powerLevel": 3,
     "speed": 4,
     "versatility": 4.9
@@ -262911,6 +263911,16 @@ exports[`embedded sample decks > cmd2026-doomprevails 1`] = `
     "venomCheap": 7,
     "venomExpensive": 6,
     "venomFree": 0,
+    "venomReach": 4.84,
+    "venomReachCards": [
+      "Kang Dynasty",
+      "Killmonger, Ruthless Usurper",
+      "Loki's Scepter",
+      "Puppet Master, String Puller",
+      "Stilt-Man, Towering Terror",
+      "Tri-Sentinel, Act of Vengeance",
+      "Scavenger Grounds"
+    ],
     "versatilityFeatures": 16,
     "versatilityModes": 6,
     "winPathCards": {
@@ -262934,7 +263944,7 @@ exports[`embedded sample decks > cmd2026-doomprevails 1`] = `
   },
   "axes": {
     "consistency": 5.4,
-    "disruption": 5.9,
+    "disruption": 6.4,
     "powerLevel": 2.6,
     "speed": 3.4,
     "versatility": 6.3
@@ -264185,6 +265195,12 @@ exports[`embedded sample decks > cmd2026-fantasticfour 1`] = `
     "venomCheap": 6,
     "venomExpensive": 7,
     "venomFree": 0,
+    "venomReach": 2.02,
+    "venomReachCards": [
+      "Fantastic Elasticity",
+      "Tragic Arrogance",
+      "Taunt from the Rampart"
+    ],
     "versatilityFeatures": 12,
     "versatilityModes": 8,
     "winPathCards": {
@@ -265644,6 +266660,8 @@ exports[`embedded sample decks > cmd2026-federationfleet 1`] = `
     "venomCheap": 6,
     "venomExpensive": 8,
     "venomFree": 0,
+    "venomReach": 0,
+    "venomReachCards": [],
     "versatilityFeatures": 14,
     "versatilityModes": 11,
     "winPathCards": {
@@ -265665,7 +266683,7 @@ exports[`embedded sample decks > cmd2026-federationfleet 1`] = `
   },
   "axes": {
     "consistency": 6,
-    "disruption": 6.3,
+    "disruption": 5.8,
     "powerLevel": 2.7,
     "speed": 4.3,
     "versatility": 6.2
@@ -268003,6 +269021,17 @@ exports[`embedded sample decks > cmd2026-goblinstorm 1`] = `
     "venomCheap": 5,
     "venomExpensive": 2,
     "venomFree": 0,
+    "venomReach": 6.9959999999999996,
+    "venomReachCards": [
+      "Pashalik Mons",
+      "Broadside Bombardiers",
+      "Grapeshot",
+      "Goblin Bombardment",
+      "Grenzo, Havoc Raiser",
+      "Siege-Gang Commander",
+      "Siege-Gang Lieutenant",
+      "Spreading Insurrection"
+    ],
     "versatilityFeatures": 14,
     "versatilityModes": 3,
     "winPathCards": {
@@ -268039,7 +269068,7 @@ exports[`embedded sample decks > cmd2026-goblinstorm 1`] = `
   },
   "axes": {
     "consistency": 6.1,
-    "disruption": 4.7,
+    "disruption": 5.4,
     "powerLevel": 3.4,
     "speed": 7.4,
     "versatility": 6.1
@@ -269038,6 +270067,12 @@ exports[`embedded sample decks > cmd2026-keenengineering 1`] = `
     "venomCheap": 6,
     "venomExpensive": 4,
     "venomFree": 0,
+    "venomReach": 2.04,
+    "venomReachCards": [
+      "All Is Dust",
+      "Aetherize",
+      "Aether Spellbomb"
+    ],
     "versatilityFeatures": 13,
     "versatilityModes": 0,
     "winPathCards": {
@@ -270253,6 +271288,14 @@ exports[`embedded sample decks > cmd2026-klingonfury 1`] = `
     "venomCheap": 6,
     "venomExpensive": 4,
     "venomFree": 0,
+    "venomReach": 2.532,
+    "venomReachCards": [
+      "Galvanizing Tenor",
+      "Grilka, Widowed Warrior",
+      "Kang, Suspicious Captain",
+      "Koloth, Tribble Hunter",
+      "Disrupt Decorum"
+    ],
     "versatilityFeatures": 13,
     "versatilityModes": 6,
     "winPathCards": {
@@ -270280,7 +271323,7 @@ exports[`embedded sample decks > cmd2026-klingonfury 1`] = `
   },
   "axes": {
     "consistency": 5.3,
-    "disruption": 5.1,
+    "disruption": 5.2,
     "powerLevel": 1.6,
     "speed": 4.1,
     "versatility": 5.4
@@ -271886,6 +272929,10 @@ exports[`embedded sample decks > cmd2026-landingparty 1`] = `
     "venomCheap": 3,
     "venomExpensive": 4,
     "venomFree": 0,
+    "venomReach": 0.5,
+    "venomReachCards": [
+      "S.S. Botany Bay"
+    ],
     "versatilityFeatures": 13,
     "versatilityModes": 8,
     "winPathCards": {
@@ -271903,7 +272950,7 @@ exports[`embedded sample decks > cmd2026-landingparty 1`] = `
   },
   "axes": {
     "consistency": 4.6,
-    "disruption": 3.7,
+    "disruption": 3.3,
     "powerLevel": 2,
     "speed": 3.8,
     "versatility": 5.7
@@ -274150,6 +275197,12 @@ exports[`embedded sample decks > cmd2026-loreholdspirit 1`] = `
     "venomCheap": 5,
     "venomExpensive": 3,
     "venomFree": 0,
+    "venomReach": 2.38,
+    "venomReachCards": [
+      "Augusta, Order Returned",
+      "Tragic Arrogance",
+      "Lorehold Charm"
+    ],
     "versatilityFeatures": 14,
     "versatilityModes": 8,
     "winPathCards": {
@@ -274173,7 +275226,7 @@ exports[`embedded sample decks > cmd2026-loreholdspirit 1`] = `
   },
   "axes": {
     "consistency": 5.4,
-    "disruption": 4,
+    "disruption": 4.1,
     "powerLevel": 2.3,
     "speed": 5.4,
     "versatility": 5.8
@@ -275582,6 +276635,11 @@ exports[`embedded sample decks > cmd2026-multiversereforged 1`] = `
     "venomCheap": 6,
     "venomExpensive": 7,
     "venomFree": 0,
+    "venomReach": 1.08,
+    "venomReachCards": [
+      "Dack Fayden, Helping Hand",
+      "Fatehold Charm"
+    ],
     "versatilityFeatures": 16,
     "versatilityModes": 3,
     "winPathCards": {
@@ -275606,7 +276664,7 @@ exports[`embedded sample decks > cmd2026-multiversereforged 1`] = `
   },
   "axes": {
     "consistency": 5.5,
-    "disruption": 5.7,
+    "disruption": 5.5,
     "powerLevel": 4.6,
     "speed": 4.7,
     "versatility": 5.9
@@ -276812,6 +277870,11 @@ exports[`embedded sample decks > cmd2026-oddsandends 1`] = `
     "venomCheap": 4,
     "venomExpensive": 5,
     "venomFree": 0,
+    "venomReach": 1.88,
+    "venomReachCards": [
+      "Aerial Extortionist",
+      "Aminatou, the Fateshifter"
+    ],
     "versatilityFeatures": 13,
     "versatilityModes": 6,
     "winPathCards": {
@@ -278656,6 +279719,12 @@ exports[`embedded sample decks > cmd2026-prismariartistry 1`] = `
     "venomCheap": 6,
     "venomExpensive": 4,
     "venomFree": 0,
+    "venomReach": 2.02,
+    "venomReachCards": [
+      "Volcanic Salvo",
+      "Magma Opus",
+      "Prismari Charm"
+    ],
     "versatilityFeatures": 13,
     "versatilityModes": 9,
     "winPathCards": {
@@ -280350,6 +281419,12 @@ exports[`embedded sample decks > cmd2026-quandrixunlimited 1`] = `
     "venomCheap": 7,
     "venomExpensive": 1,
     "venomFree": 0,
+    "venomReach": 2.232,
+    "venomReachCards": [
+      "Entrancing Melody",
+      "Perplexing Test",
+      "Zimone's Hypothesis"
+    ],
     "versatilityFeatures": 12,
     "versatilityModes": 8,
     "winPathCards": {
@@ -280367,7 +281442,7 @@ exports[`embedded sample decks > cmd2026-quandrixunlimited 1`] = `
   },
   "axes": {
     "consistency": 5.7,
-    "disruption": 4.4,
+    "disruption": 4.5,
     "powerLevel": 2.4,
     "speed": 5.4,
     "versatility": 5.3
@@ -281332,6 +282407,16 @@ exports[`embedded sample decks > cmd2026-reignofdragons 1`] = `
     "venomCheap": 4,
     "venomExpensive": 5,
     "venomFree": 0,
+    "venomReach": 6.28,
+    "venomReachCards": [
+      "Dragon Tempest",
+      "Drakuseth, Maw of Flames",
+      "Leyline Tyrant",
+      "Outpost Siege",
+      "Scourge of Valkas",
+      "Warstorm Surge",
+      "Lightning Bolt"
+    ],
     "versatilityFeatures": 13,
     "versatilityModes": 5,
     "winPathCards": {
@@ -281363,7 +282448,7 @@ exports[`embedded sample decks > cmd2026-reignofdragons 1`] = `
   },
   "axes": {
     "consistency": 5.4,
-    "disruption": 5.2,
+    "disruption": 5.8,
     "powerLevel": 2.6,
     "speed": 5.2,
     "versatility": 5.4
@@ -282466,6 +283551,16 @@ exports[`embedded sample decks > cmd2026-silverquillinfluence 1`] = `
     "venomCheap": 6,
     "venomExpensive": 3,
     "venomFree": 0,
+    "venomReach": 3.5,
+    "venomReachCards": [
+      "Killian, Decisive Mentor",
+      "Coercive Impetus",
+      "Redemption Arc",
+      "Ghoulish Impetus",
+      "Martial Impetus",
+      "Parasitic Impetus",
+      "Bojuka Bog"
+    ],
     "versatilityFeatures": 14,
     "versatilityModes": 6,
     "winPathCards": {
@@ -282500,7 +283595,7 @@ exports[`embedded sample decks > cmd2026-silverquillinfluence 1`] = `
   },
   "axes": {
     "consistency": 5.4,
-    "disruption": 4.5,
+    "disruption": 4.7,
     "powerLevel": 2.5,
     "speed": 4.3,
     "versatility": 5.8
@@ -283335,6 +284430,13 @@ exports[`embedded sample decks > cmd2026-tramplesaurusrex 1`] = `
     "venomCheap": 5,
     "venomExpensive": 2,
     "venomFree": 0,
+    "venomReach": 3.38,
+    "venomReachCards": [
+      "Scavenger Grounds",
+      "Bite Down",
+      "Monstrous Onslaught",
+      "Ram Through"
+    ],
     "versatilityFeatures": 11,
     "versatilityModes": 3,
     "winPathCards": {
@@ -283353,7 +284455,7 @@ exports[`embedded sample decks > cmd2026-tramplesaurusrex 1`] = `
   },
   "axes": {
     "consistency": 6,
-    "disruption": 3.5,
+    "disruption": 3.8,
     "powerLevel": 2.2,
     "speed": 4.8,
     "versatility": 4.8
@@ -285718,6 +286820,13 @@ exports[`embedded sample decks > cmd2026-turtlepower 1`] = `
     "venomCheap": 7,
     "venomExpensive": 5,
     "venomFree": 0,
+    "venomReach": 3.1399999999999997,
+    "venomReachCards": [
+      "Electric Seaweed",
+      "Fast Forward",
+      "Super Combo",
+      "Wave Goodbye"
+    ],
     "versatilityFeatures": 12,
     "versatilityModes": 11,
     "winPathCards": {
@@ -285743,7 +286852,7 @@ exports[`embedded sample decks > cmd2026-turtlepower 1`] = `
   },
   "axes": {
     "consistency": 4.4,
-    "disruption": 5.3,
+    "disruption": 5.5,
     "powerLevel": 2.5,
     "speed": 4,
     "versatility": 5.5
@@ -287528,6 +288637,10 @@ exports[`embedded sample decks > cmd2026-wakandaforever 1`] = `
     "venomCheap": 5,
     "venomExpensive": 7,
     "venomFree": 0,
+    "venomReach": 0.5,
+    "venomReachCards": [
+      "Scavenger Grounds"
+    ],
     "versatilityFeatures": 16,
     "versatilityModes": 5,
     "winPathCards": {
@@ -287551,7 +288664,7 @@ exports[`embedded sample decks > cmd2026-wakandaforever 1`] = `
   },
   "axes": {
     "consistency": 6.1,
-    "disruption": 5.2,
+    "disruption": 4.8,
     "powerLevel": 2,
     "speed": 4.7,
     "versatility": 6.2
@@ -288899,6 +290012,8 @@ exports[`embedded sample decks > cmd2026-wearetheborg 1`] = `
     "venomCheap": 6,
     "venomExpensive": 5,
     "venomFree": 0,
+    "venomReach": 0,
+    "venomReachCards": [],
     "versatilityFeatures": 14,
     "versatilityModes": 6,
     "winPathCards": {
@@ -288918,7 +290033,7 @@ exports[`embedded sample decks > cmd2026-wearetheborg 1`] = `
   },
   "axes": {
     "consistency": 6.2,
-    "disruption": 4.9,
+    "disruption": 4.4,
     "powerLevel": 2.5,
     "speed": 5.5,
     "versatility": 5.7
@@ -292982,6 +294097,10 @@ exports[`embedded sample decks > cmd2026-witherbloompestilence 1`] = `
     "venomCheap": 8,
     "venomExpensive": 4,
     "venomFree": 0,
+    "venomReach": 0.5,
+    "venomReachCards": [
+      "Bojuka Bog"
+    ],
     "versatilityFeatures": 14,
     "versatilityModes": 8,
     "winPathCards": {
@@ -293004,7 +294123,7 @@ exports[`embedded sample decks > cmd2026-witherbloompestilence 1`] = `
   },
   "axes": {
     "consistency": 5.6,
-    "disruption": 5.4,
+    "disruption": 5.1,
     "powerLevel": 3,
     "speed": 5.5,
     "versatility": 6.2
@@ -295112,6 +296231,13 @@ exports[`embedded sample decks > cmd2026-wretchedranks 1`] = `
     "venomCheap": 5,
     "venomExpensive": 4,
     "venomFree": 0,
+    "venomReach": 3.02,
+    "venomReachCards": [
+      "Necrotic Hex",
+      "Consumed by Greed",
+      "Syphon Flesh",
+      "Bojuka Bog"
+    ],
     "versatilityFeatures": 12,
     "versatilityModes": 0,
     "winPathCards": {
@@ -295131,7 +296257,7 @@ exports[`embedded sample decks > cmd2026-wretchedranks 1`] = `
   },
   "axes": {
     "consistency": 5.2,
-    "disruption": 4.6,
+    "disruption": 4.8,
     "powerLevel": 1.8,
     "speed": 4.5,
     "versatility": 4.9
@@ -296395,6 +297521,10 @@ exports[`embedded sample decks > grandarbiter 1`] = `
     "venomCheap": 33,
     "venomExpensive": 11,
     "venomFree": 2,
+    "venomReach": 0.5,
+    "venomReachCards": [
+      "Rest in Peace"
+    ],
     "versatilityFeatures": 15,
     "versatilityModes": 2,
     "winPathCards": {
@@ -298174,6 +299304,11 @@ exports[`embedded sample decks > kess 1`] = `
     "venomCheap": 16,
     "venomExpensive": 2,
     "venomFree": 2,
+    "venomReach": 2,
+    "venomReachCards": [
+      "Orcish Bowmasters",
+      "Lightning Bolt"
+    ],
     "versatilityFeatures": 17,
     "versatilityModes": 4,
     "winPathCards": {
@@ -302090,6 +303225,13 @@ exports[`embedded sample decks > korvold 1`] = `
     "venomCheap": 3,
     "venomExpensive": 1,
     "venomFree": 1,
+    "venomReach": 3.76,
+    "venomReachCards": [
+      "Juri, Master of the Revue",
+      "Mayhem Devil",
+      "Ziatora, the Incinerator",
+      "Goblin Bombardment"
+    ],
     "versatilityFeatures": 16,
     "versatilityModes": 4,
     "winPathCards": {
@@ -302116,7 +303258,7 @@ exports[`embedded sample decks > korvold 1`] = `
   },
   "axes": {
     "consistency": 7.5,
-    "disruption": 4,
+    "disruption": 4.3,
     "powerLevel": 8.4,
     "speed": 8.6,
     "versatility": 6.5
@@ -304486,6 +305628,8 @@ exports[`embedded sample decks > lumra 1`] = `
     "venomCheap": 4,
     "venomExpensive": 2,
     "venomFree": 0,
+    "venomReach": 0,
+    "venomReachCards": [],
     "versatilityFeatures": 16,
     "versatilityModes": 13,
     "winPathCards": {
@@ -304501,7 +305645,7 @@ exports[`embedded sample decks > lumra 1`] = `
   },
   "axes": {
     "consistency": 6.5,
-    "disruption": 3.4,
+    "disruption": 2.9,
     "powerLevel": 8.8,
     "speed": 8.9,
     "versatility": 7.2
@@ -306272,6 +307416,14 @@ exports[`embedded sample decks > purphoros 1`] = `
     "venomCheap": 4,
     "venomExpensive": 3,
     "venomFree": 1,
+    "venomReach": 4.88,
+    "venomReachCards": [
+      "Valakut, the Molten Pinnacle",
+      "Pashalik Mons",
+      "Siege-Gang Commander",
+      "Siege-Gang Lieutenant",
+      "Goblin Bombardment"
+    ],
     "versatilityFeatures": 16,
     "versatilityModes": 2,
     "winPathCards": {
@@ -306315,7 +307467,7 @@ exports[`embedded sample decks > purphoros 1`] = `
   },
   "axes": {
     "consistency": 6.2,
-    "disruption": 8.1,
+    "disruption": 8.4,
     "powerLevel": 4.7,
     "speed": 8.4,
     "versatility": 5.9
@@ -308270,6 +309422,13 @@ exports[`embedded sample decks > showcase-kenrith-combo-reference 1`] = `
     "venomCheap": 9,
     "venomExpensive": 0,
     "venomFree": 9,
+    "venomReach": 3.136,
+    "venomReachCards": [
+      "Zealous Conscripts",
+      "Walking Ballista",
+      "Triskelion",
+      "Niv-Mizzet, Parun"
+    ],
     "versatilityFeatures": 16,
     "versatilityModes": 7,
     "winPathCards": {
@@ -309731,6 +310890,16 @@ exports[`embedded sample decks > showcase-kinnan-siege-2026 1`] = `
     "venomCheap": 5,
     "venomExpensive": 0,
     "venomFree": 10,
+    "venomReach": 4.336,
+    "venomReachCards": [
+      "Colossal Skyturtle",
+      "Hullbreaker Horror",
+      "Chain of Vapor",
+      "Commandeer",
+      "Sink into Stupor // Soporific Springs",
+      "Snapback",
+      "Otawara, Soaring City"
+    ],
     "versatilityFeatures": 13,
     "versatilityModes": 5,
     "winPathCards": {
@@ -309746,7 +310915,7 @@ exports[`embedded sample decks > showcase-kinnan-siege-2026 1`] = `
   },
   "axes": {
     "consistency": 8,
-    "disruption": 8.7,
+    "disruption": 8.8,
     "powerLevel": 9.3,
     "speed": 9,
     "versatility": 6.3
@@ -311110,6 +312279,10 @@ exports[`embedded sample decks > uril 1`] = `
     "venomCheap": 4,
     "venomExpensive": 1,
     "venomFree": 0,
+    "venomReach": 1,
+    "venomReachCards": [
+      "Pain for All"
+    ],
     "versatilityFeatures": 12,
     "versatilityModes": 3,
     "winPathCards": {
@@ -311156,7 +312329,7 @@ exports[`embedded sample decks > uril 1`] = `
   },
   "axes": {
     "consistency": 6.9,
-    "disruption": 3.2,
+    "disruption": 2.9,
     "powerLevel": 4,
     "speed": 6,
     "versatility": 5

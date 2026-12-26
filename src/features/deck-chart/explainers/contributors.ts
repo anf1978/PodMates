@@ -16,6 +16,7 @@ export interface ContribAgg {
   counterCards: string[];
   discardCards: string[];
   mldCards: string[];
+  venomReachCards?: string[];
   gameChangers: string[];
   detectedCombos: string[];
   versatilityFeatures?: number;
@@ -57,6 +58,7 @@ export function contributorsFor(
       line("Counters", agg.counterCards, 6),
       line("Discard", agg.discardCards),
       line("MLD", agg.mldCards),
+      line("Damage, bounce, theft, goad and more", agg.venomReachCards ?? [], 8),
     ],
     powerLevel: [
       agg.gameChangers.length

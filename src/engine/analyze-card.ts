@@ -4,6 +4,7 @@ import { deriveManaProduction } from "./mana.ts";
 import { REAL_CARD_TYPES, VERSATILITY_FEATURE_KEYS } from "./synergy.ts";
 import type { DeckAnalysis } from "./analyze-tallies.ts";
 import type { CardTraits, DeckEntry } from "./types.ts";
+import { REACH_WEIGHTS, reachKind } from "./venom.ts";
 
 /** A power/toughness boost ("+2/+0", "+X/+X"): the piece adds to a threat, not only protects it. */
 const GRANTS_STATS = /[+-](\d+|X)\/[+-](\d+|X)/i;
@@ -289,6 +290,12 @@ export function tallyCard(
     if (c.freeInteraction) agg.venomFree += qty;
     if (c.cheapInteraction) agg.venomCheap += qty;
     if (c.expensiveInteraction) agg.venomExpensive += qty;
+  } else {
+    const reach = reachKind(card);
+    if (reach) {
+      agg.venomReach += qty * REACH_WEIGHTS[reach] * castabilityWeight(card.m || 0);
+      agg.venomReachCards.push(card.n);
+    }
   }
 
   // Versatility inputs: distinct functional capabilities plus meaningful modes.

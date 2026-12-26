@@ -68,3 +68,5 @@ Numbers people remember for their decks change, tuned decks most. `git revert` r
 ## Related
 
 `055` (reference set), `057` (opening hands), `058` (impact cards), `076` (Versatility), `126` (Stress Test).
+
+Later changes: 128

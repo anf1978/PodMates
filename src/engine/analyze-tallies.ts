@@ -138,6 +138,9 @@ export function createDeckTallies() {
     venomFree: 0,
     venomCheap: 0,
     venomExpensive: 0,
+    // Cards those tags miss that still hurt opponents (128): weighted count and names.
+    venomReach: 0,
+    venomReachCards: [] as string[],
     // Pairwise synergy graph (from buildSynergyModel)
     synergyEdges: [] as SynergyEdge[],
     synergyEngineCards: [] as string[],
