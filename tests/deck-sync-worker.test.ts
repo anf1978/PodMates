@@ -70,6 +70,37 @@ describe("deck-sync request boundary", () => {
     );
   });
 
+  it("leaves out Archidekt cards whose first category is not in the deck", async () => {
+    const card = (name: string, categories: string[] | null, quantity = 1) => ({
+      quantity,
+      categories,
+      card: { oracleCard: { name } },
+    });
+    const data = {
+      categories: [
+        { name: "Commander", includedInDeck: true },
+        { name: "Ramp", includedInDeck: true },
+        { name: "Maybeboard", includedInDeck: false },
+        { name: "Wishlist", includedInDeck: false },
+      ],
+      cards: [
+        card("Atraxa", ["Commander"]),
+        card("Sol Ring", ["Ramp", "Wishlist"]),
+        card("Mana Crypt", ["Maybeboard", "Ramp"]),
+        card("Opt", ["Wishlist"]),
+        card("Forest", [], 97),
+        card("Island", null),
+      ],
+    };
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(Response.json(data)));
+    const response = await worker.fetch(request("https://archidekt.com/decks/123"));
+    expect(await response.json()).toMatchObject({
+      commander: "Atraxa",
+      decklistText: "1 Atraxa\n1 Sol Ring\n97 Forest\n1 Island",
+      cardCount: 4,
+    });
+  });
+
   it.each([true, false])("bounds upstream responses (declared length: %s)", async (declared) => {
     const response = new Response("x".repeat(2 * 1024 * 1024 + 1), {
       headers: declared ? { "content-length": String(2 * 1024 * 1024 + 1) } : {},

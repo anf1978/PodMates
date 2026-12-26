@@ -113,6 +113,8 @@ deployed Worker matches this file. Deploying that Worker remains separate from t
 in Cloudflare); after changing the file, paste it into the Cloudflare editor or the two drift apart.
 For Moxfield decks the Worker returns the commander only in `commander`, not in `decklistText`;
 `fetchDeckByLink` (`src/services/cloud/linked-decks.ts`) adds any commander missing from the list (`121`).
+For Archidekt decks the Worker skips cards whose first category is not part of the deck, such as the Maybeboard
+(`123`, 2026-12-26; live only once the owner has pasted that version into Cloudflare).
 
 ## Layers
 

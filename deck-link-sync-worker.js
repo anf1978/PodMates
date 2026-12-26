@@ -171,9 +171,18 @@ async function fetchArchidektDeck(id, originalUrl) {
     );
   }
 
+  // Categories the site leaves out of the deck (Maybeboard, tokens, a wishlist...). A card belongs
+  // to its first category; matching on that gives the same deck size as Archidekt's own page.
+  const excluded = new Set(
+    (Array.isArray(data.categories) ? data.categories : [])
+      .filter((category) => category.includedInDeck === false)
+      .map((category) => category.name),
+  );
+
   const lines = [];
   const commanders = [];
   for (const c of cards) {
+    if (excluded.has(c.categories?.[0])) continue;
     const name = c.card?.oracleCard?.name || c.card?.name || c.name;
     if (!name) continue;
     const qty = c.quantity || 1;
