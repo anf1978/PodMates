@@ -7,6 +7,7 @@ import {
   setChartedDeck,
   setSampleInForm,
 } from "../../services/deck-form";
+import { fetchDeckByLink } from "../../services/cloud/linked-decks";
 import { mount } from "./index";
 
 vi.mock("../../services/cloud/linked-decks", () => ({ fetchDeckByLink: vi.fn() }));
@@ -20,7 +21,8 @@ beforeEach(() => {
     <textarea id="decklistInput"></textarea>
     <input id="commanderInput" /><input id="playerInput" /><input id="deckNameInput" />
     <button id="clearBtn"></button>
-    <div id="deckLinkSyncOption"></div><div id="status"></div><div id="deckMgmtStatus"></div>
+    <input id="deckLinkInput" /><button id="deckLinkLoadBtn"></button><div id="deckLinkStatus"></div>
+    <div id="deckLinkSyncOption"><input id="deckLinkSyncCheckbox" type="checkbox" /><b id="deckLinkSyncPlatform"></b></div><div id="status"></div><div id="deckMgmtStatus"></div>
     <div id="notFoundBox"></div><div id="resultsSection"></div>`;
   fillDeckForm({ decklist: "" });
   mount();
@@ -69,5 +71,30 @@ describe("Clear", () => {
     list().dispatchEvent(new Event("input"));
     clear();
     expect(dialog()).not.toBeNull();
+  });
+});
+
+describe("Import Deck", () => {
+  it("reports every copy, not the number of different cards", async () => {
+    vi.mocked(fetchDeckByLink).mockResolvedValue({
+      ok: true,
+      deck: {
+        platform: "moxfield",
+        deckId: "abc",
+        url: "https://moxfield.com/decks/abc",
+        name: "Elves",
+        commander: "Marwyn, the Nurturer",
+        decklistText: "1 Marwyn, the Nurturer\n1 Sol Ring\n98 Forest",
+        cardCount: 3,
+      },
+    });
+    document.querySelector<HTMLInputElement>("#deckLinkInput")!.value =
+      "https://moxfield.com/decks/abc";
+    document.getElementById("deckLinkLoadBtn")!.click();
+    await vi.waitFor(() =>
+      expect(document.getElementById("deckLinkStatus")!.textContent).toBe(
+        "Loaded “Elves” — 100 cards, commander: Marwyn, the Nurturer.",
+      ),
+    );
   });
 });

@@ -1,5 +1,6 @@
 // The Deck Chart form's own controls: Clear (with a warning before losing an unsaved deck), Deck Name auto-naming and the Archidekt/Moxfield
 // deck-link import. Shared form state (chosen name, imported link) is src/services/deck-form.ts.
+import { parseDecklist } from "../../cards/parse-decklist";
 import { fetchDeckByLink } from "../../services/cloud/linked-decks";
 import {
   autoFillDeckName,
@@ -90,7 +91,9 @@ async function importDeckLink(button: HTMLButtonElement): Promise<void> {
     name.value = d.name as string;
     setDeckNameChosen(true);
   }
-  status.textContent = `Loaded “${d.name}” — ${d.cardCount} cards${d.commander ? `, commander: ${d.commander}` : " (commander not auto-detected — enter it above if needed)"}.`;
+  // Every copy, as the chart counts them (`cardCount` counts different card names).
+  const copies = parseDecklist(d.decklistText || "").entries.reduce((sum, e) => sum + e.qty, 0);
+  status.textContent = `Loaded “${d.name}” — ${copies} cards${d.commander ? `, commander: ${d.commander}` : " (commander not auto-detected — enter it above if needed)"}.`;
   status.className = "status";
 
   setImportedDeckUrl(url);
