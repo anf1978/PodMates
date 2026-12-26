@@ -50,9 +50,9 @@ export const TIPS: readonly Tip[] = [
   },
   {
     id: "tip-stress-test",
-    when: ".dc-st-title",
+    when: ".dc-st-cards",
     title: "Stress Test",
-    text: "See which problems your deck can't answer, and how much slower it wins without its commander. Tap a row to see the cards.",
+    text: "These are your deck's answers to one kind of problem. The percentage is your chance of having drawn one by turn 8. Few or None marks a blind spot.",
   },
   {
     id: "tip-setup-need",

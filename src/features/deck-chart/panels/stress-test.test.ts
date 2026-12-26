@@ -32,6 +32,10 @@ describe("Stress Test panel", () => {
     renderStressTest(deck, [boss], []);
     expect(document.getElementById("stressTestPanel")!.hidden).toBe(false);
     expect(area.textContent).toContain("Playing 200 games");
+    expect(area.querySelector(".dc-st-cards")).toBeNull();
+    const row = area.querySelector<HTMLDetailsElement>("details.dc-st-row")!;
+    row.open = true;
+    row.dispatchEvent(new Event("toggle"));
     expect(area.querySelector("[data-card-name='Kill <i>']")?.textContent).toBe("Kill <i>");
     vi.runAllTimers();
     expect(area.textContent).toContain("this deck wins around turn");

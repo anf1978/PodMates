@@ -17,7 +17,7 @@ import type {
 } from "../../../engine/index.ts";
 import type { DeckEntry } from "../../../engine/types.ts";
 import { cardNameLinkHtml } from "../../../ui/card-name.ts";
-import { html, render, trustedHtml } from "../../../ui/html.ts";
+import { html, nothing, render, trustedHtml } from "../../../ui/html.ts";
 import type { TemplateResult } from "../../../ui/html.ts";
 import { howBuilt } from "../view.ts";
 
@@ -45,6 +45,12 @@ const RELIANCE_LABELS: Record<CommanderReliance["level"], string> = {
   extreme: "Built around its commander",
 };
 
+/** Which rows are open. A row's cards are drawn when it opens, which is also what triggers the first-use tip. */
+export interface RowView {
+  open: ReadonlySet<AnswerKind>;
+  toggle(kind: AnswerKind, open: boolean): void;
+}
+
 /** "waiting" while the simulation has yet to run; null when it has nothing to measure. */
 export type RelianceState = CommanderReliance | "waiting" | null;
 
@@ -59,7 +65,7 @@ export function blindSpotSummary(rows: readonly AnswerCoverage[]): string {
   return "No blind spots: this deck can answer every kind of problem here.";
 }
 
-function answerRow(row: AnswerCoverage): TemplateResult {
+function answerRow(row: AnswerCoverage, view: RowView): TemplateResult {
   const cards = row.count === 1 ? "1 card" : `${row.count} cards`;
   const odds = row.commander
     ? "your commander does this"
@@ -72,14 +78,21 @@ function answerRow(row: AnswerCoverage): TemplateResult {
     ><span class=${`dc-st-chip dc-st-${row.level}`}>${LEVEL_LABELS[row.level]}</span
     ><span class="dc-st-detail">${detail}</span>`;
   if (!names.length) return html`<div class="dc-st-row dc-st-head">${head}</div>`;
-  return html`<details class="dc-st-row">
+  return html`<details
+    class="dc-st-row"
+    @toggle=${(event: Event) => view.toggle(row.kind, (event.target as HTMLDetailsElement).open)}
+  >
     <summary class="dc-st-head">${head}</summary>
-    <div class="dc-st-cards">
-      ${
-        // Trusted: every name is escaped by cardNameLinkHtml; the separator is constant.
-        trustedHtml(names.map(cardNameLinkHtml).join(", "))
-      }
-    </div>
+    ${
+      view.open.has(row.kind)
+        ? html`<div class="dc-st-cards">
+            ${
+              // Trusted: every name is escaped by cardNameLinkHtml; the separator is constant.
+              trustedHtml(names.map(cardNameLinkHtml).join(", "))
+            }
+          </div>`
+        : nothing
+    }
   </details>`;
 }
 
@@ -104,16 +117,18 @@ function relianceTemplate(state: RelianceState): TemplateResult {
 export function stressTestTemplate(
   rows: readonly AnswerCoverage[],
   reliance: RelianceState,
+  view: RowView,
 ): TemplateResult {
   return html`<h3 class="dc-st-title">Blind spots</h3>
     <p class="dc-st-note">${blindSpotSummary(rows)}</p>
-    <div class="dc-st-rows">${rows.map(answerRow)}</div>
+    <div class="dc-st-rows">${rows.map((row) => answerRow(row, view))}</div>
     <h3 class="dc-st-title">Commander reliance</h3>
     <div aria-live="polite">${relianceTemplate(reliance)}</div>
     ${howBuilt("How did we build this?", HOW_BUILT)}`;
 }
 
 let latest = 0;
+const open = new Set<AnswerKind>();
 
 /** Draws the panel, then runs the commander simulation once the chart is on screen. */
 export function renderStressTest(
@@ -127,7 +142,17 @@ export function renderStressTest(
   if (!panel || !area) return;
   const names = commanders.map((c) => c.n);
   const rows = readAnswers(matched, names);
-  render(stressTestTemplate(rows, names.length ? "waiting" : null), area);
+  let reliance: RelianceState = names.length ? "waiting" : null;
+  const view: RowView = {
+    open,
+    toggle(kind, isOpen) {
+      if (isOpen) open.add(kind);
+      else open.delete(kind);
+      draw();
+    },
+  };
+  const draw = () => render(stressTestTemplate(rows, reliance, view), area);
+  draw();
   panel.hidden = false;
   if (!names.length) return;
   setTimeout(() => {
@@ -135,6 +160,7 @@ export function renderStressTest(
     const identity = [...new Set(commanders.flatMap((c) => [...(c.ci || "")]))].join("");
     const playable = matched.filter((m) => !m.card.b);
     const deck = buildMatchDeck("", playable, names, identity, combos);
-    render(stressTestTemplate(rows, measureCommanderReliance(deck)), area);
+    reliance = measureCommanderReliance(deck);
+    draw();
   }, 60);
 }

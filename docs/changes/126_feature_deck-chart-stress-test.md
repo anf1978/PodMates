@@ -17,7 +17,8 @@ A **Stress Test** panel, open, above Mana Base:
   having drawn one by turn 8. Tap a row for the cards.
 - **Commander reliance**: "3.9 turns slower without it", with the average winning turn both ways. It says "Not
   measured" when the simulator can't play the commander (a planeswalker commander, for one) or the deck's plan.
-- A first-use tip.
+- A first-use tip, the first time a row is opened (not when the panel appears, which would interrupt the end of the
+  first-visit tour).
 
 ## How it works
 
