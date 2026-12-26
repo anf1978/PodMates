@@ -111,6 +111,8 @@ known app/development origins, and bounded HTTPS deck paths. Fixed upstream endp
 time out after ten seconds and cap streamed responses at 2 MiB. The owner confirmed on 2026-11-13 that the
 deployed Worker matches this file. Deploying that Worker remains separate from the Pages deployment (by hand,
 in Cloudflare); after changing the file, paste it into the Cloudflare editor or the two drift apart.
+For Moxfield decks the Worker returns the commander only in `commander`, not in `decklistText`;
+`fetchDeckByLink` (`src/services/cloud/linked-decks.ts`) adds any commander missing from the list (`121`).
 
 ## Layers
 

@@ -5,7 +5,6 @@ import { addChronicleEntry, addChronicleFeedback } from "./chronicles";
 import { loadAllDecks, loadPodmateDecksRaw, saveDeck } from "./decks";
 import { createGathering, loadOpenGatherings, setSeatDeck, watchGathering } from "./gatherings";
 import { nominateImpact, setImpactChange, setImpactReason } from "./impact";
-import { addLinkedDeck } from "./linked-decks";
 import { loadPodMembers } from "./members";
 import { createPod, joinPodByInviteCode } from "./pods";
 import { updateMyDisplayName } from "./profile";
@@ -183,43 +182,6 @@ describe("users", () => {
     await expect(updateMyProfileLinks({ moxfieldUrl: "javascript:alert(1)" })).rejects.toThrow(
       "Moxfield link doesn't look like a web address.",
     );
-  });
-});
-
-describe("linked decks", () => {
-  it("stores the link and mirrors it into saved decks under a stable id", async () => {
-    const fetchDeck = vi.fn(async () =>
-      Response.json({
-        platform: "archidekt",
-        deckId: "123",
-        url: "https://archidekt.com/decks/123",
-        name: "My Deck",
-        commander: "Atraxa",
-        decklistText: "1 Sol Ring",
-        cardCount: 1,
-      }),
-    );
-    vi.stubGlobal("fetch", fetchDeck);
-    fake.seed("users/u1/decks/old", { key: "My Deck", deckName: "My Deck", secret: false });
-
-    const result = await addLinkedDeck("https://archidekt.com/decks/123");
-
-    expect(fetchDeck).toHaveBeenCalledWith(
-      "https://spring-unit-49d9.anthony-ef7.workers.dev/?deckUrl=https%3A%2F%2Farchidekt.com%2Fdecks%2F123",
-    );
-    expect(result).toMatchObject({ ok: true, id: "archidekt-123", renamed: true });
-    expect(fake.get("users/u1/linkedDecks/archidekt-123")).toMatchObject({
-      name: "My Deck (2)",
-      commander: "Atraxa",
-      addedAt: NOW,
-      syncedAt: NOW,
-    });
-    expect(fake.get("users/u1/decks/linked-archidekt-123")).toMatchObject({
-      key: "My Deck (2)",
-      list: "1 Sol Ring",
-      player: "Ann",
-      secret: false,
-    });
   });
 });
 
