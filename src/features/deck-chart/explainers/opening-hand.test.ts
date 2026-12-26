@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { OpeningHandStats } from "../../../engine/index.ts";
-import { openingHandLine } from "./opening-hand.ts";
+import { openingHandLine, winSpeedLine } from "./opening-hand.ts";
 
 const spread = (mean: number) => ({ p25: mean, median: mean, p75: mean, mean });
 const stats = {
@@ -31,5 +31,18 @@ describe("opening-hand explainer line", () => {
     );
     expect(openingHandLine(stats, "power")).toBeNull();
     expect(openingHandLine(null, "speed")).toBeNull();
+  });
+});
+
+describe("winSpeedLine", () => {
+  const win = { games: 200, turn: 6.5, unfinished: 0, method: "combo" } as const;
+  it("says when the deck wins, how, and what that does to Speed", () => {
+    expect(winSpeedLine({ winSpeed: win }, "speed")).toBe(
+      "In 200 simulated games against an opponent who does nothing, this deck won around turn 6.5 on average, mostly by a combo (a typical precon: turn 8.5), adding 1.0 Speed before rounding.",
+    );
+    expect(winSpeedLine({ winSpeed: { ...win, turn: 9.5 } }, "speed")).toContain("costing 0.5");
+    expect(winSpeedLine({ winSpeed: { ...win, turn: 8.5 } }, "speed")).toContain("unchanged");
+    expect(winSpeedLine({ winSpeed: null }, "speed")).toContain("could not simulate");
+    expect(winSpeedLine({ winSpeed: win }, "consistency")).toBeNull();
   });
 });

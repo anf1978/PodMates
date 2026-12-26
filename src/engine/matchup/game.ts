@@ -1,36 +1,36 @@
 // Matchup simulator: one heads-up game of two decks, 40 life each, up to ROUNDS rounds. Each turn:
-// untap, draw (the starting player skips their first draw), play a land (a missing colour first), cast a
-// tutor for a land if there is none and fewer than four in play, try to assemble a winning combo, cast
-// mana pieces, tutor for a missing piece of the nearest combo (it arrives in hand), recast the commander (+2 mana each time it has died), cast other spells dearest first
-// (a combo deck holds its tutors and instant or sorcery pieces; removal on the biggest enemy creature, a wipe only when behind on board, burn, token makers,
-// creatures; counterspells are held), then attack. Mana left unspent stays open for counterspells on the
-// opponent's turn. One-shot mana (rituals, Lotus Petal, Spirit Guides) is spent only on a combo turn,
-// the commander and mana pieces. See cards.ts for card roles and combat.ts for attacking and blocking.
-import { pay, unitsOf, drawOpeningHand } from "../opening-hand/game.ts";
+// untap, permanents do what they do every turn, draw (the starting player skips their first draw), play a
+// land (a missing colour first), cast a tutor for a land if there is none and fewer than four in play, try to
+// assemble a winning combo, cast mana pieces, tutor for a missing piece of the nearest combo (it arrives in
+// hand), recast the commander (+2 mana each time it has died), cast other spells dearest first (a combo deck
+// holds its tutors and instant or sorcery pieces; removal on the biggest enemy creature it can target, a wipe
+// only when behind on board; Auras go on the best creature; team pumps wait until they win; counterspells are
+// held), pay equip costs, then attack. Mana left unspent stays open for counterspells on the opponent's turn.
+// One-shot mana (rituals, Lotus Petal, Spirit Guides) is spent only on a combo turn, the commander and mana
+// pieces. See cards.ts and powers.ts for what cards do and combat.ts for attacking and blocking.
+import { pay, unitsOf } from "../opening-hand/game.ts";
 import type { SimCard } from "../opening-hand/cards.ts";
 import type { MatchCard, MatchDeck } from "./cards.ts";
 import { chooseAttackers, resolveCombat } from "./combat.ts";
 import type { Creature } from "./combat.ts";
+import {
+  addInPlay,
+  applyEffects,
+  arrive,
+  connect,
+  cost,
+  draw,
+  kill,
+  newPlayer,
+  payWithOneShots,
+  power,
+  rememberTax,
+  ROUNDS,
+} from "./player.ts";
+import type { Player, PlayerStats, WinMethod } from "./player.ts";
 
-export const ROUNDS = 15;
-export const STARTING_LIFE = 40;
-const BURN_DAMAGE = 3;
-
-/** "points": nobody won within ROUNDS; the side clearly ahead (life + 3 x board power, by more than
- * 10%) is credited, and the summary keeps these apart from outright wins. */
-export type WinMethod = "combat" | "combo" | "burn" | "points";
-
-export interface PlayerStats {
-  removal: number;
-  wipes: number;
-  counters: number;
-  comboAttempts: number;
-  /** Total power on the battlefield at the end of the player's round-6 turn. */
-  boardRound6: number;
-  /** Turn the commander was first cast (0 = never). */
-  commanderTurn: number;
-  mulligans: number;
-}
+export { ROUNDS, STARTING_LIFE } from "./player.ts";
+export type { PlayerStats, WinMethod } from "./player.ts";
 
 export interface MatchGame {
   /** 0 or 1 (the deck's index), or -1 when nobody won within ROUNDS. */
@@ -39,113 +39,6 @@ export interface MatchGame {
   method: WinMethod | null;
   first: number;
   players: [PlayerStats, PlayerStats];
-}
-
-interface Player {
-  deck: MatchDeck;
-  life: number;
-  hand: MatchCard[];
-  lib: MatchCard[];
-  lands: SimCard[];
-  sources: { card: SimCard; since: number }[];
-  board: Creature[];
-  /** Names of permanents in play, for combo pieces. */
-  inPlay: Map<string, number>;
-  cmdZone: { card: MatchCard; tax: number }[];
-  /** Token-making permanents in play: each makes a 1/1 at the start of the turn. */
-  tokenMakers: number;
-  /** Draw permanents in play: each draws one more card at the start of the turn. */
-  drawEngines: number;
-  openMana: number;
-  stats: PlayerStats;
-}
-
-const cost = (c: SimCard) => c.cost;
-const power = (list: readonly Creature[]) => list.reduce((s, c) => s + c.power, 0);
-
-function newPlayer(deck: MatchDeck, rng: () => number): Player {
-  const opening = drawOpeningHand(deck.library, rng, 7 + ROUNDS + 10);
-  return {
-    deck,
-    life: STARTING_LIFE,
-    hand: opening.hand,
-    lib: opening.library,
-    lands: [],
-    sources: [],
-    board: [],
-    inPlay: new Map(),
-    cmdZone: deck.commanders.map((card) => ({ card, tax: 0 })),
-    tokenMakers: 0,
-    drawEngines: 0,
-    openMana: 0,
-    stats: {
-      removal: 0,
-      wipes: 0,
-      counters: 0,
-      comboAttempts: 0,
-      boardRound6: 0,
-      commanderTurn: 0,
-      mulligans: opening.mulligans,
-    },
-  };
-}
-
-const TOKEN: MatchCard = {
-  name: "Token",
-  kind: "spell",
-  generic: 0,
-  pips: [],
-  produces: "",
-  output: 0,
-  tapped: false,
-  creature: true,
-  tutor: false,
-  isCommander: false,
-  cost: 0,
-  prodMask: 0,
-  pipMasks: [],
-  power: 1,
-  toughness: 1,
-  isCreature: true,
-  permanent: true,
-  evasive: false,
-  haste: false,
-  role: "none",
-  free: false,
-};
-const token = (size: number, sick: boolean): Creature => ({
-  card: TOKEN,
-  power: size,
-  toughness: size,
-  evasive: false,
-  sick,
-  tapped: false,
-  isCommander: false,
-});
-
-function draw(p: Player, n: number): void {
-  for (let i = 0; i < n; i++) {
-    const card = p.lib.shift();
-    if (card) p.hand.push(card);
-  }
-}
-
-const addInPlay = (p: Player, name: string) => p.inPlay.set(name, (p.inPlay.get(name) || 0) + 1);
-function removeInPlay(p: Player, name: string): void {
-  const n = (p.inPlay.get(name) || 0) - 1;
-  if (n > 0) p.inPlay.set(name, n);
-  else p.inPlay.delete(name);
-}
-
-/** A creature leaves play: commanders go back to the command zone with 2 more tax. */
-function kill(p: Player, c: Creature): void {
-  p.board.splice(p.board.indexOf(c), 1);
-  removeInPlay(p, c.card.name);
-  if (c.isCommander) {
-    const zone = p.cmdZone.find((z) => z.card === c.card);
-    if (zone) zone.tax += 2;
-    else p.cmdZone.push({ card: c.card, tax: 2 });
-  }
 }
 
 /** The opponent counters `target` if it holds a counterspell it can pay for with its open mana. */
@@ -162,44 +55,6 @@ function tryCounter(o: Player): boolean {
 
 const isThreat = (c: MatchCard, isCommander: boolean) =>
   isCommander || c.role === "wipe" || (c.isCreature && c.power >= 4);
-
-function enter(p: Player, card: MatchCard, isCommander: boolean, turn: number): void {
-  if (card.permanent) addInPlay(p, card.name);
-  if (card.kind === "source") p.sources.push({ card, since: turn });
-  if (card.isCreature) {
-    p.board.push({
-      card,
-      power: card.power,
-      toughness: card.toughness,
-      evasive: card.evasive,
-      sick: !card.haste,
-      tapped: false,
-      isCommander,
-    });
-  }
-}
-
-/** Pays `card` (or `amount` generic) from the pool, adding one-shot mana from the hand only when the
- * pool alone is short; the one-shot cards used are spent. Never uses `keep` (combo pieces). */
-function payWithOneShots(
-  p: Player,
-  pool: number[],
-  card: Pick<SimCard, "generic" | "pipMasks">,
-  keep: ReadonlySet<MatchCard> = new Set(),
-): boolean {
-  if (pay(pool, card)) return true;
-  const extra = p.hand.filter((c) => c.kind === "oneShot" && !keep.has(c));
-  for (let n = 1; n <= extra.length; n++) {
-    const trial = pool.concat(extra.slice(0, n).flatMap(unitsOf));
-    if (pay(trial, card)) {
-      for (const c of extra.slice(0, n)) p.hand.splice(p.hand.indexOf(c), 1);
-      pool.length = 0;
-      pool.push(...trial);
-      return true;
-    }
-  }
-  return false;
-}
 
 /** Tries each win combo: every piece in play, in hand or in the command zone (tutors fetch missing
  * pieces), cast together this turn. Returns true when it resolves. */
@@ -264,15 +119,108 @@ function tutorTowardCombo(p: Player, pool: number[]): void {
   p.hand.push(piece as MatchCard);
 }
 
+/** The creature that carries Auras and Equipment: the commander first, then an evasive one, then the biggest. */
+function bestCarrier(p: Player): Creature | null {
+  const score = (c: Creature) =>
+    (c.isCommander ? 100 : 0) + (c.evasive ? 10 : 0) + c.power + c.card.powers.perAttachment * 20;
+  return p.board.reduce<Creature | null>((b, c) => (!b || score(c) > score(b) ? c : b), null);
+}
+
+function attachTo(c: Creature, card: MatchCard): void {
+  const { attach } = card.powers;
+  if (!attach) return;
+  c.attached++;
+  c.power += attach.power + c.card.powers.perAttachment;
+  c.toughness += attach.power + c.card.powers.perAttachment;
+  c.evasive ||= attach.evasive;
+  c.doubleStrike ||= attach.doubles;
+}
+
+/** Everything in play that acts every turn. */
+function upkeep(p: Player, o: Player): WinMethod | null {
+  for (const card of p.ongoing.slice()) {
+    const { eachTurn, grow, teamGrow } = card.powers;
+    const won = applyEffects(p, o, eachTurn);
+    if (won) return won;
+    // Counters go on the card itself, or on the best creature when it isn't one.
+    const target = grow ? p.board.find((c) => c.card === card) || bestCarrier(p) : null;
+    if (target) {
+      target.power += grow;
+      target.toughness += grow;
+    }
+    if (teamGrow)
+      for (const c of p.board) {
+        c.power += teamGrow;
+        c.toughness += teamGrow;
+      }
+  }
+  return null;
+}
+
+/** A one-turn team pump, for as long as `during` runs. */
+function pumped<T>(p: Player, card: MatchCard, during: () => T): T {
+  const { surge, surgeEvasive } = card.powers;
+  const n = surge === "count" ? p.board.length : surge;
+  const before = p.board.map((c) => [c, c.evasive] as const);
+  for (const [c] of before) {
+    c.power += n;
+    c.toughness += n;
+    c.evasive ||= surgeEvasive;
+  }
+  const result = during();
+  for (const [c, evasive] of before) {
+    c.power -= n;
+    c.toughness -= n;
+    c.evasive = evasive;
+  }
+  return result;
+}
+
+const wouldKill = (p: Player, o: Player) =>
+  resolveCombat(chooseAttackers(p.board, o.board), o.board, o.life).damage >= o.life;
+
+function attack(p: Player, o: Player): boolean {
+  const attackers = chooseAttackers(p.board, o.board);
+  if (!attackers.length) return false;
+  const result = resolveCombat(attackers, o.board, o.life);
+  for (const a of attackers) a.tapped = true;
+  for (const c of result.attackerLosses) kill(p, c);
+  for (const c of result.defenderLosses) kill(o, c);
+  return connect(o, result.unblocked);
+}
+
+/** Puts the biggest creature from the hand or graveyard into play, if it beats casting the spell for tempo. */
+function reanimationTarget(p: Player, spell: MatchCard): MatchCard | null {
+  return [...p.hand, ...p.grave]
+    .filter((c) => c.isCreature && c !== spell && cost(c) >= Math.max(5, cost(spell) + 1))
+    .reduce<MatchCard | null>((b, c) => (!b || c.power > b.power ? c : b), null);
+}
+
+/** Whether there is any point in casting it now. */
+function worthCasting(p: Player, o: Player, card: MatchCard): boolean {
+  const { powers } = card;
+  if (card.role === "removal")
+    return o.board.some((c) => !c.card.powers.shielded) || powers.arrive.damage >= o.life;
+  if (card.role === "wipe") return power(o.board) >= power(p.board) + 3;
+  if (powers.attach?.aura) return p.board.length > 0;
+  if (powers.reanimates && !card.permanent) return !!reanimationTarget(p, card);
+  if (powers.extraCombat && !card.permanent) return p.board.some((c) => !c.sick);
+  if (powers.surge && !card.permanent) return false; // finish() casts these.
+  return true;
+}
+
 /** One player's turn. Returns how the game was won this turn, or null. */
 function takeTurn(p: Player, o: Player, turn: number, skipDraw: boolean): WinMethod | null {
   const entered = new Set<SimCard>();
+  p.extraCombat = false;
+  p.surging = null;
   for (const c of p.board) {
     c.sick = false;
     c.tapped = false;
   }
-  for (let t = 0; t < p.tokenMakers; t++) p.board.push(token(1, true));
-  draw(p, (skipDraw ? 0 : 1) + p.drawEngines);
+  const early = upkeep(p, o);
+  if (early) return early;
+  draw(p, skipDraw ? 0 : 1);
   const playLand = (land: SimCard) => {
     p.lands.push(land);
     addInPlay(p, land.name); // lands can be combo pieces (Gaea's Cradle)
@@ -306,6 +254,14 @@ function takeTurn(p: Player, o: Player, turn: number, skipDraw: boolean): WinMet
   }
   if (p.deck.combos.length && tryCombo(p, o, pool)) return "combo";
 
+  const resolve = (card: MatchCard, isCommander = false) => {
+    let extra = 0;
+    if (card.hasX && (card.powers.counters === "x" || card.powers.arrive.damage)) {
+      extra = pool.length;
+      pool.length = 0;
+    }
+    return arrive(p, o, card, isCommander, turn, extra);
+  };
   // Mana pieces, cheapest first.
   for (;;) {
     const ramp = p.hand
@@ -316,7 +272,8 @@ function takeTurn(p: Player, o: Player, turn: number, skipDraw: boolean): WinMet
     p.hand.splice(p.hand.indexOf(ramp), 1);
     if (ramp.kind === "landRamp") playLand({ ...ramp, kind: "land", tapped: true });
     else {
-      enter(p, ramp, false, turn);
+      const won = resolve(ramp);
+      if (won) return won;
       if (!ramp.creature) pool.push(...unitsOf(ramp));
     }
   }
@@ -331,7 +288,12 @@ function takeTurn(p: Player, o: Player, turn: number, skipDraw: boolean): WinMet
       p.cmdZone.push({ card: zone.card, tax: zone.tax + 2 });
       continue;
     }
-    enter(p, zone.card, true, turn);
+    const won = resolve(zone.card, true);
+    rememberTax(
+      p.board.find((c) => c.card === zone.card),
+      zone.tax,
+    );
+    if (won) return won;
   }
   // Everything else, dearest first. A combo deck holds its tutors and its instant and sorcery combo
   // pieces for the combo turn.
@@ -342,42 +304,83 @@ function takeTurn(p: Player, o: Player, turn: number, skipDraw: boolean): WinMet
     .filter((c) => c.kind === "spell" && c.role !== "counter" && !hold(c))
     .sort((a, b) => cost(b) - cost(a));
   for (const card of spells) {
-    if (card.role === "removal" && !o.board.length) continue;
-    if (card.role === "wipe" && power(o.board) < power(p.board) + 3) continue;
-    if (!pay(pool, card)) continue;
+    if (!p.hand.includes(card) || !worthCasting(p, o, card) || !pay(pool, card)) continue;
     p.hand.splice(p.hand.indexOf(card), 1);
     if (isThreat(card, false) && tryCounter(o)) continue;
+    let resolving = card;
     if (card.role === "removal") {
-      const target = o.board.slice().sort((a, b) => b.power - a.power)[0];
-      if (target) kill(o, target);
+      const target = o.board
+        .filter((c) => !c.card.powers.shielded)
+        .sort((a, b) => b.power - a.power)[0];
+      if (target) {
+        kill(o, target);
+        // Its damage went to the creature, not the player.
+        const { powers } = card;
+        resolving = { ...card, powers: { ...powers, arrive: { ...powers.arrive, damage: 0 } } };
+      }
       p.stats.removal++;
     } else if (card.role === "wipe") {
-      for (const c of o.board.slice()) kill(o, c);
-      for (const c of p.board.slice()) kill(p, c);
+      for (const c of o.board.slice()) if (!c.card.powers.indestructible) kill(o, c);
+      for (const c of p.board.slice()) if (!c.card.powers.indestructible) kill(p, c);
       p.stats.wipes++;
-    } else if (card.role === "burn") {
-      o.life -= BURN_DAMAGE;
-      if (o.life <= 0) return "burn";
-    } else if (card.role === "draw") {
-      if (card.permanent) p.drawEngines++;
-      else draw(p, 2);
-    } else if (card.role === "tokens") {
-      if (card.permanent) p.tokenMakers++;
-      else p.board.push(token(2, true));
     }
-    enter(p, card, false, turn);
+    const target = card.powers.reanimates ? reanimationTarget(p, card) : null;
+    if (target) {
+      const from = p.hand.includes(target) ? p.hand : p.grave;
+      from.splice(from.indexOf(target), 1);
+      const won = arrive(p, o, target, false, turn);
+      if (won) return won;
+    }
+    const carrier = card.powers.attach?.aura ? bestCarrier(p) : null;
+    if (carrier) {
+      attachTo(carrier, card);
+      const more = p.ongoing.some((c) => c.powers.fetchesAura)
+        ? p.lib.findIndex((c) => c.powers.attach?.aura && cost(c) <= cost(card))
+        : -1;
+      if (more >= 0) attachTo(carrier, p.lib.splice(more, 1)[0] as MatchCard);
+    }
+    const won = resolve(resolving);
+    if (won) return won;
   }
-  // Combat.
-  const attackers = chooseAttackers(p.board, o.board);
-  if (attackers.length) {
-    const result = resolveCombat(attackers, o.board, o.life);
-    for (const a of attackers) a.tapped = true;
-    for (const c of result.attackerLosses) kill(p, c);
-    for (const c of result.defenderLosses) kill(o, c);
-    o.life -= result.damage;
-    if (o.life <= 0) return "combat";
+  // Equipment: it stays with its carrier until that creature leaves.
+  if (p.gear.length) {
+    p.carrier ||= bestCarrier(p);
+    for (const g of p.gear) {
+      const equip = { generic: g.card.powers.attach?.equip ?? 0, pipMasks: [] };
+      if (!p.carrier || g.on || !pay(pool, equip)) continue;
+      g.on = true;
+      attachTo(p.carrier, g.card);
+    }
+  }
+  // Combat, with a held team pump when that wins on the spot.
+  const finisher = p.hand.find(
+    (c) =>
+      c.powers.surge && !c.permanent && pay(pool.slice(), c) && pumped(p, c, () => wouldKill(p, o)),
+  );
+  if (finisher && !wouldKill(p, o)) {
+    pay(pool, finisher);
+    p.hand.splice(p.hand.indexOf(finisher), 1);
+    if (!tryCounter(o) && pumped(p, finisher, () => attack(p, o))) return "combat";
+  } else {
+    const swing = () => attack(p, o);
+    if (p.surging ? pumped(p, p.surging, swing) : swing()) return "combat";
+    if (p.extraCombat || p.ongoing.some((c) => c.powers.extraCombat)) {
+      for (const c of p.board) c.tapped = false;
+      if (attack(p, o)) return "combat";
+    }
   }
   p.openMana = pool.length;
+  // Down to seven cards: the creatures go where reanimation can reach them, dearest first.
+  if (p.hand.length > 7) {
+    const extra = p.hand
+      .slice()
+      .sort((a, b) => cost(b) - cost(a))
+      .slice(0, p.hand.length - 7);
+    for (const c of extra) {
+      p.hand.splice(p.hand.indexOf(c), 1);
+      if (c.isCreature) p.grave.push(c);
+    }
+  }
   return null;
 }
 
@@ -393,7 +396,13 @@ export function playMatch(
     for (const i of order) {
       const p = players[i] as Player;
       const o = players[1 - i] as Player;
-      const method = takeTurn(p, o, round, round === 1 && i === first);
+      let method = takeTurn(p, o, round, round === 1 && i === first);
+      // Extra turns, at most two in a row.
+      for (let n = 0; !method && p.extraTurns > 0 && n < 2; n++) {
+        p.extraTurns--;
+        method = takeTurn(p, o, round, false);
+      }
+      p.extraTurns = 0;
       if (round === 6) p.stats.boardRound6 = power(p.board);
       if (method) {
         return { winner: i, round, method, first, players: [players[0].stats, players[1].stats] };

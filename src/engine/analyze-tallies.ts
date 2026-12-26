@@ -1,3 +1,4 @@
+import type { WinSpeed } from "./matchup/win-speed.ts";
 import type {
   ComboDetail,
   ManaCurveContributor,
@@ -63,6 +64,8 @@ export function createDeckTallies() {
     /** Monte Carlo opening hands (opening-hand/): feeds Speed and Consistency; null when the deck is
      * too small to simulate. */
     openingHand: null as OpeningHandStats | null,
+    /** How fast the deck reaches its win (129); null when the simulator can't follow its plan. */
+    winSpeed: null as WinSpeed | null,
     counterMagic: 0,
     stax: 0,
     discard: 0,

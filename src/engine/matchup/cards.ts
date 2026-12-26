@@ -2,23 +2,21 @@
 // (lands, mana, costs). Deliberately small and the same for every deck:
 //   creature  - power and toughness (printed; "*" counts 2), evasion (flying, menace, trample, shadow,
 //               "can't be blocked" and the like) and haste;
-//   removal   - destroys or exiles the opponent's biggest creature;
+//   removal   - destroys or exiles the opponent's biggest creature it can target;
 //   wipe      - destroys every creature, cast only when the opponent's board is clearly bigger;
 //   counter   - held up; stops the opponent's biggest threat, wipe or combo piece;
-//   burn      - 3 damage to the opponent (burn and drain text);
-//   tokens    - a token-making instant or sorcery makes 2 power of tokens once; a token-making
-//               permanent makes a 1/1 every turn it stays in play;
-//   draw      - a draw instant or sorcery draws 2 cards once; a draw permanent draws 1 more each turn;
-//   tutor     - finds a missing combo piece, or a land when the hand has none.
-// A card with several roles takes the first in that order (counter, wipe, removal, burn, tokens, draw).
+//   tutor     - finds a missing combo piece, or a land when the hand has none;
+//   powers    - everything else its text does to the race (powers.ts, 129).
 // Win combos come from the engine's combo detection: lines that win by themselves, and infinite lines
 // (infinite mana, storm engines), since a deck running one also runs a way to use it.
 import { classifyCard } from "../classify.ts";
 import { buildSimDeck } from "../opening-hand/cards.ts";
 import type { SimCard } from "../opening-hand/cards.ts";
 import type { ComboDetail, DeckEntry } from "../types.ts";
+import { NO_POWERS, readPowers } from "./powers.ts";
+import type { CardPowers } from "./powers.ts";
 
-export type MatchRole = "removal" | "wipe" | "counter" | "burn" | "tokens" | "draw" | "none";
+export type MatchRole = "removal" | "wipe" | "counter" | "none";
 
 export interface MatchCard extends SimCard {
   power: number;
@@ -31,6 +29,9 @@ export interface MatchCard extends SimCard {
   role: MatchRole;
   /** Castable for nothing (Force of Will, Fierce Guardianship, Deflecting Swat…). */
   free: boolean;
+  powers: CardPowers;
+  /** {X} in the cost: a creature or damage spell spends the mana left over on it. */
+  hasX: boolean;
 }
 
 export interface MatchDeck {
@@ -89,9 +90,6 @@ export function buildMatchDeck(
       if (traits.counterMagic) role = "counter";
       else if (traits.wipe) role = "wipe";
       else if (traits.removal && !isCreature) role = "removal";
-      else if ((traits.burnFace || traits.drain) && !isCreature) role = "burn";
-      else if (traits.tokens) role = "tokens";
-      else if (traits.draw) role = "draw";
     }
     return {
       ...c,
@@ -103,6 +101,8 @@ export function buildMatchDeck(
       haste: isCreature && /\bhaste\b/i.test(oracle),
       role,
       free: FREE.test(oracle),
+      powers: card && traits ? readPowers(card, traits) : NO_POWERS,
+      hasX: /\{x\}/i.test(card?.c || ""),
     };
   };
   return {

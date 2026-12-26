@@ -104,10 +104,10 @@ export function paceView(decks: ComparisonDeck[]): TemplateResult {
         a completely different relationship to time. Pace blends Speed with how SUDDENLY a deck's
         win condition resolves once it's online (an infinite combo can end the game in one turn with
         no warning; a mill or slow-drain plan telegraphs over many turns) — it's a different
-        question from Speed alone, which only measures how fast a deck gets its engine running.
-        Interaction reuses the Venom score directly. The callouts above flag three specific
-        shapes of mismatch: one deck ending the game suddenly while others are still developing, two
-        or more decks both running heavy interaction (a long, low-agency night for whoever's caught
+        question from Speed alone, which measures how fast a deck gets going and reaches its win.
+        Interaction reuses the Venom score directly. The callouts above flag three specific shapes
+        of mismatch: one deck ending the game suddenly while others are still developing, two or
+        more decks both running heavy interaction (a long, low-agency night for whoever's caught
         between them), and a specific low-interaction deck sharing a table with another deck's heavy
         disruption with no way to respond.
       </div>

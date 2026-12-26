@@ -4,8 +4,19 @@ import { axisScore, computeManaCurve, softCap } from "./shared.ts";
 /** Mean mana spent on turns 1-4 by a typical precon in the opening-hand simulation (057). */
 export const SPEED_SPENT_BASELINE = 8.5;
 
+/**
+ * How fast the deck gets to its win (129), from the win-speed simulation: half a point for each turn it wins before
+ * or after a typical precon (turn 8.5), from -1.2 to +1.5. Nothing when the simulator can't follow the deck's plan.
+ */
+export const SPEED_WIN_TURN_BASELINE = 8.5;
+const WIN_POINTS_PER_TURN = 0.5;
+export function winSpeedPoints(turn: number | null | undefined): number {
+  if (turn == null) return 0;
+  return Math.min(Math.max((SPEED_WIN_TURN_BASELINE - turn) * WIN_POINTS_PER_TURN, -1.2), 1.5);
+}
+
 export function scoreSpeed(agg: DeckAnalysis, hasSpecificWinCon: boolean): number {
-  // Ramp + fast mana define speed; early creatures alone do not (avoids tribal inflation).
+  // Ramp + fast mana get a deck going, and win speed (129) says how soon that ends the game; early creatures alone do not (avoids tribal inflation).
   const rampPts = softCap(agg.rampWeighted || agg.ramp, 0.26, 3.6);
 
   // Fast mana's value isn't just "how many fast mana cards" — it depends on
@@ -97,8 +108,10 @@ export function scoreSpeed(agg: DeckAnalysis, hasSpecificWinCon: boolean): numbe
     Math.max((agg.avgCmcLibrary != null ? agg.avgCmcLibrary : agg.avgCmc) - 2.8, 0) * 0.45,
     1.5,
   );
+  // The base was 1.4 before the win-speed term, which adds a little to the median deck of every tier.
   const raw =
-    1.4 +
+    1.2 +
+    winSpeedPoints(agg.winSpeed?.turn) +
     rampPts +
     fastPts +
     triggerSynergyPts +

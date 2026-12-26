@@ -44,7 +44,7 @@ const side = (name: string, winRate: number, over: Partial<SideSummary> = {}): S
   winRateFirst: winRate,
   winRateSecond: winRate,
   medianWinRound: 9,
-  methods: { combat: 0.7, combo: 0.3, burn: 0.01, points: 0 },
+  methods: { combat: 0.7, combo: 0.3, burn: 0.01, mill: 0, points: 0 },
   removal: 1,
   wipes: 0.2,
   counters: 0,

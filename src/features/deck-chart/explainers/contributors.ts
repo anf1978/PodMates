@@ -1,7 +1,7 @@
 // "Contributing cards in this deck" under an axis explainer. Returns escaped markup: card names
 // are links, every other piece of text goes through escapeHtml.
 
-import type { OpeningHandStats } from "../../../engine/index.ts";
+import type { OpeningHandStats, WinSpeed } from "../../../engine/index.ts";
 import { cardNameLinkHtml, escapeHtml } from "../../../ui/card-name.ts";
 import { gameChangerChipsHtml } from "./card-text.ts";
 
@@ -23,6 +23,7 @@ export interface ContribAgg {
   versatilityModes?: number;
   drawCards?: string[];
   openingHand?: OpeningHandStats | null;
+  winSpeed?: WinSpeed | null;
 }
 
 /** A line already rendered as markup, or plain text still to escape. */

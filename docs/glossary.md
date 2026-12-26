@@ -30,7 +30,8 @@ These describe current behaviour, not promises about the refactored architecture
 | PriceScry               | Card price history and speculation tool with yen prices and separate data pipelines; its password is only a soft gate.                |
 | Deck Chart              | The single-deck analysis workflow, from pasted/imported decklist to result panels.                                                    |
 | Deck Profile            | The radar profile showing the five axes and their reference-corpus percentile/tier placements.                                        |
-| Speed                   | Profile axis describing how quickly a deck develops and threatens its game plan.                                                      |
+| Speed                   | Profile axis: how fast a deck gets going (ramp, fast mana, early turns) and how fast it reaches its win (129).                        |
+| Win speed               | The average turn a deck wins in 200 simulated games against an idle opponent at 40 life; part of Speed (129).                         |
 | Consistency             | Profile axis describing how reliably a deck accesses and executes its plan.                                                           |
 | Versatility             | Profile axis describing the range of situations a deck can handle.                                                                    |
 | Win path                | One separate way a deck can win, as Versatility counts it: each card counts toward one path, an alternate win is half (076).          |

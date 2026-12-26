@@ -73,6 +73,7 @@ function summarise(games: MatchGame[], i: number, name: string): SideSummary {
       combat: methodShare("combat"),
       combo: methodShare("combo"),
       burn: methodShare("burn"),
+      mill: methodShare("mill"),
       points: methodShare("points"),
     },
     removal: mean((g) => stats(g).removal),

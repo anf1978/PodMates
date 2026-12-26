@@ -2349,6 +2349,12 @@ exports[`embedded sample decks > cmd2011-counterpunch 1`] = `
         "Vow of Wildness"
       ]
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 8,
+      "unfinished": 0
+    },
     "wipe": 2,
     "wipeWeighted": 1.6400000000000001
   },
@@ -2356,7 +2362,7 @@ exports[`embedded sample decks > cmd2011-counterpunch 1`] = `
     "consistency": 3.3,
     "disruption": 5.7,
     "powerLevel": 3.3,
-    "speed": 4.5,
+    "speed": 4.6,
     "versatility": 5.2
   },
   "commanders": [
@@ -3739,6 +3745,12 @@ exports[`embedded sample decks > cmd2011-devourforpower 1`] = `
         "Vow of Wildness"
       ]
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 10.5,
+      "unfinished": 0.01
+    },
     "wipe": 1,
     "wipeWeighted": 1
   },
@@ -3746,7 +3758,7 @@ exports[`embedded sample decks > cmd2011-devourforpower 1`] = `
     "consistency": 3.8,
     "disruption": 5.4,
     "powerLevel": 2.8,
-    "speed": 4,
+    "speed": 2.8,
     "versatility": 6
   },
   "commanders": [
@@ -4759,6 +4771,12 @@ exports[`embedded sample decks > cmd2011-heavenlyinferno 1`] = `
         "Vow of Malice"
       ]
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 10.3,
+      "unfinished": 0.01
+    },
     "wipe": 7,
     "wipeWeighted": 5.779999999999999
   },
@@ -4766,7 +4784,7 @@ exports[`embedded sample decks > cmd2011-heavenlyinferno 1`] = `
     "consistency": 3.3,
     "disruption": 7.5,
     "powerLevel": 2.6,
-    "speed": 3,
+    "speed": 1.9,
     "versatility": 5.9
   },
   "commanders": [
@@ -5959,6 +5977,12 @@ exports[`embedded sample decks > cmd2011-mirrormastery 1`] = `
         "Vow of Wildness"
       ]
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 10.4,
+      "unfinished": 0.01
+    },
     "wipe": 5,
     "wipeWeighted": 4.64
   },
@@ -5966,7 +5990,7 @@ exports[`embedded sample decks > cmd2011-mirrormastery 1`] = `
     "consistency": 4.1,
     "disruption": 6.8,
     "powerLevel": 2.9,
-    "speed": 4.2,
+    "speed": 3.1,
     "versatility": 6.4
   },
   "commanders": [
@@ -6952,6 +6976,12 @@ exports[`embedded sample decks > cmd2011-politicalpuppets 1`] = `
         "Vow of Lightning"
       ]
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 9.7,
+      "unfinished": 0.015
+    },
     "wipe": 3,
     "wipeWeighted": 2.76
   },
@@ -6959,7 +6989,7 @@ exports[`embedded sample decks > cmd2011-politicalpuppets 1`] = `
     "consistency": 3.7,
     "disruption": 8.2,
     "powerLevel": 3.3,
-    "speed": 4.1,
+    "speed": 3.3,
     "versatility": 5.7
   },
   "commanders": [
@@ -8750,6 +8780,12 @@ exports[`embedded sample decks > cmd2013-eternalbargain 1`] = `
         "Curse of the Forsaken"
       ]
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 9.7,
+      "unfinished": 0.005
+    },
     "wipe": 3,
     "wipeWeighted": 2.88
   },
@@ -8757,7 +8793,7 @@ exports[`embedded sample decks > cmd2013-eternalbargain 1`] = `
     "consistency": 3.6,
     "disruption": 4.8,
     "powerLevel": 4.1,
-    "speed": 3.3,
+    "speed": 2.5,
     "versatility": 5.1
   },
   "commanders": [
@@ -9841,6 +9877,12 @@ exports[`embedded sample decks > cmd2013-evasivemaneuvers 1`] = `
         "Leafdrake Roost"
       ]
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 10.3,
+      "unfinished": 0.03
+    },
     "wipe": 2,
     "wipeWeighted": 1.52
   },
@@ -9848,7 +9890,7 @@ exports[`embedded sample decks > cmd2013-evasivemaneuvers 1`] = `
     "consistency": 3.9,
     "disruption": 4.5,
     "powerLevel": 2.7,
-    "speed": 4.8,
+    "speed": 3.7,
     "versatility": 5.4
   },
   "commanders": [
@@ -10918,6 +10960,12 @@ exports[`embedded sample decks > cmd2013-mindseize 1`] = `
         "Curse of Shallow Graves"
       ]
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 11.2,
+      "unfinished": 0.035
+    },
     "wipe": 5,
     "wipeWeighted": 4.4
   },
@@ -10925,7 +10973,7 @@ exports[`embedded sample decks > cmd2013-mindseize 1`] = `
     "consistency": 3.7,
     "disruption": 7.4,
     "powerLevel": 2.4,
-    "speed": 3,
+    "speed": 1.6,
     "versatility": 6
   },
   "commanders": [
@@ -12220,6 +12268,12 @@ exports[`embedded sample decks > cmd2013-natureofthebeast 1`] = `
         "Spawning Grounds"
       ]
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 10.8,
+      "unfinished": 0.025
+    },
     "wipe": 4,
     "wipeWeighted": 3.76
   },
@@ -12227,7 +12281,7 @@ exports[`embedded sample decks > cmd2013-natureofthebeast 1`] = `
     "consistency": 2.7,
     "disruption": 7,
     "powerLevel": 2.4,
-    "speed": 2.7,
+    "speed": 1.3,
     "versatility": 6
   },
   "commanders": [
@@ -15822,6 +15876,12 @@ exports[`embedded sample decks > cmd2013-powerhungry 1`] = `
         "Curse of Shallow Graves"
       ]
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 9.1,
+      "unfinished": 0.005
+    },
     "wipe": 5,
     "wipeWeighted": 4.4
   },
@@ -15829,7 +15889,7 @@ exports[`embedded sample decks > cmd2013-powerhungry 1`] = `
     "consistency": 3,
     "disruption": 7,
     "powerLevel": 2.1,
-    "speed": 3.3,
+    "speed": 2.8,
     "versatility": 5.9
   },
   "commanders": [
@@ -17023,6 +17083,12 @@ exports[`embedded sample decks > cmd2014-builtfromscratch 1`] = `
       "millOpponent": [],
       "voltron": []
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 9.4,
+      "unfinished": 0
+    },
     "wipe": 3,
     "wipeWeighted": 2.5
   },
@@ -17030,7 +17096,7 @@ exports[`embedded sample decks > cmd2014-builtfromscratch 1`] = `
     "consistency": 5.7,
     "disruption": 4.6,
     "powerLevel": 2.3,
-    "speed": 5,
+    "speed": 4.3,
     "versatility": 5.3
   },
   "commanders": [
@@ -18309,6 +18375,12 @@ exports[`embedded sample decks > cmd2014-forgedinstone 1`] = `
         "Argentum Armor"
       ]
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 8.8,
+      "unfinished": 0
+    },
     "wipe": 3,
     "wipeWeighted": 2.64
   },
@@ -18316,7 +18388,7 @@ exports[`embedded sample decks > cmd2014-forgedinstone 1`] = `
     "consistency": 4.8,
     "disruption": 5.5,
     "powerLevel": 2.1,
-    "speed": 3.9,
+    "speed": 3.6,
     "versatility": 5.8
   },
   "commanders": [
@@ -19531,6 +19603,12 @@ exports[`embedded sample decks > cmd2014-guidedbynature 1`] = `
         "Song of the Dryads"
       ]
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 7.9,
+      "unfinished": 0
+    },
     "wipe": 3,
     "wipeWeighted": 2.52
   },
@@ -19538,7 +19616,7 @@ exports[`embedded sample decks > cmd2014-guidedbynature 1`] = `
     "consistency": 5.2,
     "disruption": 3.5,
     "powerLevel": 3,
-    "speed": 5.3,
+    "speed": 5.4,
     "versatility": 5.2
   },
   "commanders": [
@@ -20490,6 +20568,12 @@ exports[`embedded sample decks > cmd2014-peerthroughtime 1`] = `
         "Infinite Reflection"
       ]
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 10.9,
+      "unfinished": 0.015
+    },
     "wipe": 2,
     "wipeWeighted": 2
   },
@@ -20497,7 +20581,7 @@ exports[`embedded sample decks > cmd2014-peerthroughtime 1`] = `
     "consistency": 5.5,
     "disruption": 5,
     "powerLevel": 2.4,
-    "speed": 3.8,
+    "speed": 2.4,
     "versatility": 5.2
   },
   "commanders": [
@@ -22163,6 +22247,12 @@ exports[`embedded sample decks > cmd2014-sworntodarkness 1`] = `
         "Lashwrithe"
       ]
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 8.8,
+      "unfinished": 0
+    },
     "wipe": 3,
     "wipeWeighted": 2.16
   },
@@ -22170,7 +22260,7 @@ exports[`embedded sample decks > cmd2014-sworntodarkness 1`] = `
     "consistency": 4.7,
     "disruption": 5.3,
     "powerLevel": 2.6,
-    "speed": 5,
+    "speed": 4.6,
     "versatility": 5.9
   },
   "commanders": [
@@ -23356,6 +23446,12 @@ exports[`embedded sample decks > cmd2015-callthespirits 1`] = `
         "Underworld Connections"
       ]
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 8.8,
+      "unfinished": 0
+    },
     "wipe": 1,
     "wipeWeighted": 0.76
   },
@@ -23363,7 +23459,7 @@ exports[`embedded sample decks > cmd2015-callthespirits 1`] = `
     "consistency": 4.4,
     "disruption": 5.1,
     "powerLevel": 2.1,
-    "speed": 4.1,
+    "speed": 3.7,
     "versatility": 5.8
   },
   "commanders": [
@@ -25969,6 +26065,12 @@ exports[`embedded sample decks > cmd2015-plunderthegraves 1`] = `
         "Bonehoard"
       ]
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 8.7,
+      "unfinished": 0
+    },
     "wipe": 2,
     "wipeWeighted": 1.76
   },
@@ -25976,7 +26078,7 @@ exports[`embedded sample decks > cmd2015-plunderthegraves 1`] = `
     "consistency": 4.2,
     "disruption": 4.7,
     "powerLevel": 1.8,
-    "speed": 4.4,
+    "speed": 4.1,
     "versatility": 5.7
   },
   "commanders": [
@@ -27065,6 +27167,12 @@ exports[`embedded sample decks > cmd2015-seizecontrol 1`] = `
       "millOpponent": [],
       "voltron": []
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 11.2,
+      "unfinished": 0.005
+    },
     "wipe": 4,
     "wipeWeighted": 4
   },
@@ -27072,7 +27180,7 @@ exports[`embedded sample decks > cmd2015-seizecontrol 1`] = `
     "consistency": 4.7,
     "disruption": 6.4,
     "powerLevel": 2.2,
-    "speed": 3.4,
+    "speed": 2,
     "versatility": 5.9
   },
   "commanders": [
@@ -28043,6 +28151,12 @@ exports[`embedded sample decks > cmd2015-swellthehost 1`] = `
         "Scytheclaw"
       ]
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 7.1,
+      "unfinished": 0
+    },
     "wipe": 3,
     "wipeWeighted": 2.16
   },
@@ -28050,7 +28164,7 @@ exports[`embedded sample decks > cmd2015-swellthehost 1`] = `
     "consistency": 5.1,
     "disruption": 4.2,
     "powerLevel": 1.8,
-    "speed": 3.6,
+    "speed": 4.1,
     "versatility": 4.8
   },
   "commanders": [
@@ -29128,6 +29242,12 @@ exports[`embedded sample decks > cmd2015-wadeintobattle 1`] = `
         "Faith's Fetters"
       ]
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 7.9,
+      "unfinished": 0
+    },
     "wipe": 7,
     "wipeWeighted": 6.04
   },
@@ -29135,7 +29255,7 @@ exports[`embedded sample decks > cmd2015-wadeintobattle 1`] = `
     "consistency": 4.9,
     "disruption": 6.1,
     "powerLevel": 2.1,
-    "speed": 4.5,
+    "speed": 4.6,
     "versatility": 5.3
   },
   "commanders": [
@@ -30367,6 +30487,12 @@ exports[`embedded sample decks > cmd2016-breedlethality 1`] = `
       "millOpponent": [],
       "voltron": []
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 9,
+      "unfinished": 0.005
+    },
     "wipe": 4,
     "wipeWeighted": 3.4
   },
@@ -30374,7 +30500,7 @@ exports[`embedded sample decks > cmd2016-breedlethality 1`] = `
     "consistency": 4.2,
     "disruption": 4.7,
     "powerLevel": 2.8,
-    "speed": 4.5,
+    "speed": 4,
     "versatility": 5.4
   },
   "commanders": [
@@ -31543,6 +31669,12 @@ exports[`embedded sample decks > cmd2016-entropicuprising 1`] = `
         "Frenzied Fugue"
       ]
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 9.8,
+      "unfinished": 0.005
+    },
     "wipe": 2,
     "wipeWeighted": 1.5
   },
@@ -31550,7 +31682,7 @@ exports[`embedded sample decks > cmd2016-entropicuprising 1`] = `
     "consistency": 3,
     "disruption": 5.7,
     "powerLevel": 3.1,
-    "speed": 3.9,
+    "speed": 3,
     "versatility": 4.9
   },
   "commanders": [
@@ -33336,6 +33468,12 @@ exports[`embedded sample decks > cmd2016-inventsuperiority 1`] = `
         "Curse of Vengeance"
       ]
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 8.6,
+      "unfinished": 0
+    },
     "wipe": 2,
     "wipeWeighted": 1.76
   },
@@ -33343,7 +33481,7 @@ exports[`embedded sample decks > cmd2016-inventsuperiority 1`] = `
     "consistency": 5.7,
     "disruption": 4.3,
     "powerLevel": 3.2,
-    "speed": 5.3,
+    "speed": 5,
     "versatility": 5.8
   },
   "commanders": [
@@ -34691,6 +34829,12 @@ exports[`embedded sample decks > cmd2016-openhostility 1`] = `
         "Breath of Fury"
       ]
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 8.4,
+      "unfinished": 0
+    },
     "wipe": 0,
     "wipeWeighted": 0
   },
@@ -34698,7 +34842,7 @@ exports[`embedded sample decks > cmd2016-openhostility 1`] = `
     "consistency": 4.2,
     "disruption": 5.6,
     "powerLevel": 2.3,
-    "speed": 4.7,
+    "speed": 4.5,
     "versatility": 5.5
   },
   "commanders": [
@@ -35830,6 +35974,12 @@ exports[`embedded sample decks > cmd2016-stalwartunity 1`] = `
         "Assault Suit"
       ]
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 10.8,
+      "unfinished": 0.015
+    },
     "wipe": 1,
     "wipeWeighted": 0.5
   },
@@ -35837,7 +35987,7 @@ exports[`embedded sample decks > cmd2016-stalwartunity 1`] = `
     "consistency": 3.3,
     "disruption": 6.2,
     "powerLevel": 3.5,
-    "speed": 3.6,
+    "speed": 2.2,
     "versatility": 5.9
   },
   "commanders": [
@@ -37528,6 +37678,12 @@ exports[`embedded sample decks > cmd2017-arcanewizardry 1`] = `
         "Shifting Shadow"
       ]
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 9.3,
+      "unfinished": 0.005
+    },
     "wipe": 4,
     "wipeWeighted": 2.8
   },
@@ -37535,7 +37691,7 @@ exports[`embedded sample decks > cmd2017-arcanewizardry 1`] = `
     "consistency": 3.1,
     "disruption": 7.1,
     "powerLevel": 2.6,
-    "speed": 4,
+    "speed": 3.4,
     "versatility": 6.2
   },
   "commanders": [
@@ -38784,6 +38940,12 @@ exports[`embedded sample decks > cmd2017-draconicdomination 1`] = `
         "Curse of Verbosity"
       ]
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 9.8,
+      "unfinished": 0.005
+    },
     "wipe": 5,
     "wipeWeighted": 4.16
   },
@@ -38791,7 +38953,7 @@ exports[`embedded sample decks > cmd2017-draconicdomination 1`] = `
     "consistency": 3.6,
     "disruption": 5.4,
     "powerLevel": 1.5,
-    "speed": 3.4,
+    "speed": 2.5,
     "versatility": 6
   },
   "commanders": [
@@ -40008,6 +40170,12 @@ exports[`embedded sample decks > cmd2017-felineferocity 1`] = `
         "Curse of Bounty"
       ]
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 9.2,
+      "unfinished": 0.005
+    },
     "wipe": 1,
     "wipeWeighted": 0.88
   },
@@ -40015,7 +40183,7 @@ exports[`embedded sample decks > cmd2017-felineferocity 1`] = `
     "consistency": 5.3,
     "disruption": 4.7,
     "powerLevel": 2.8,
-    "speed": 3.3,
+    "speed": 2.7,
     "versatility": 5.7
   },
   "commanders": [
@@ -42335,6 +42503,12 @@ exports[`embedded sample decks > cmd2017-vampiricbloodlust 1`] = `
         "Curse of Disturbance"
       ]
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 8.5,
+      "unfinished": 0
+    },
     "wipe": 2,
     "wipeWeighted": 1.6400000000000001
   },
@@ -42342,7 +42516,7 @@ exports[`embedded sample decks > cmd2017-vampiricbloodlust 1`] = `
     "consistency": 3.9,
     "disruption": 6.4,
     "powerLevel": 4.9,
-    "speed": 3.7,
+    "speed": 3.5,
     "versatility": 7.3
   },
   "commanders": [
@@ -43498,6 +43672,12 @@ exports[`embedded sample decks > cmd2018-adaptiveenchantment 1`] = `
         "Spawning Grounds"
       ]
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 10,
+      "unfinished": 0.015
+    },
     "wipe": 3,
     "wipeWeighted": 2.6399999999999997
   },
@@ -43505,7 +43685,7 @@ exports[`embedded sample decks > cmd2018-adaptiveenchantment 1`] = `
     "consistency": 2.9,
     "disruption": 4,
     "powerLevel": 3.1,
-    "speed": 3.2,
+    "speed": 2.2,
     "versatility": 4.8
   },
   "commanders": [
@@ -44934,6 +45114,12 @@ exports[`embedded sample decks > cmd2018-exquisiteinvention 1`] = `
       "millOpponent": [],
       "voltron": []
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 8.8,
+      "unfinished": 0
+    },
     "wipe": 2,
     "wipeWeighted": 1.5
   },
@@ -44941,7 +45127,7 @@ exports[`embedded sample decks > cmd2018-exquisiteinvention 1`] = `
     "consistency": 5.9,
     "disruption": 3.9,
     "powerLevel": 2.7,
-    "speed": 4.3,
+    "speed": 4,
     "versatility": 4.8
   },
   "commanders": [
@@ -46736,6 +46922,12 @@ exports[`embedded sample decks > cmd2018-naturesvengeance 1`] = `
       "millOpponent": [],
       "voltron": []
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 10.4,
+      "unfinished": 0.03
+    },
     "wipe": 3,
     "wipeWeighted": 2.76
   },
@@ -46743,7 +46935,7 @@ exports[`embedded sample decks > cmd2018-naturesvengeance 1`] = `
     "consistency": 2.3,
     "disruption": 4.9,
     "powerLevel": 3.2,
-    "speed": 3.6,
+    "speed": 2.4,
     "versatility": 6.1
   },
   "commanders": [
@@ -47798,6 +47990,12 @@ exports[`embedded sample decks > cmd2018-subjectivereality 1`] = `
       ],
       "voltron": []
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 10.3,
+      "unfinished": 0
+    },
     "wipe": 2,
     "wipeWeighted": 1.6400000000000001
   },
@@ -47805,7 +48003,7 @@ exports[`embedded sample decks > cmd2018-subjectivereality 1`] = `
     "consistency": 3.4,
     "disruption": 4.5,
     "powerLevel": 2.4,
-    "speed": 3.5,
+    "speed": 2.4,
     "versatility": 6.2
   },
   "commanders": [
@@ -49039,6 +49237,12 @@ exports[`embedded sample decks > cmd2019-facelessmenace 1`] = `
       "millOpponent": [],
       "voltron": []
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 10,
+      "unfinished": 0.02
+    },
     "wipe": 1,
     "wipeWeighted": 1
   },
@@ -49046,7 +49250,7 @@ exports[`embedded sample decks > cmd2019-facelessmenace 1`] = `
     "consistency": 3.5,
     "disruption": 5.2,
     "powerLevel": 3.8,
-    "speed": 4.4,
+    "speed": 3.5,
     "versatility": 5.4
   },
   "commanders": [
@@ -50563,6 +50767,12 @@ exports[`embedded sample decks > cmd2019-mercilessrage 1`] = `
         "Curse of Fool's Wisdom"
       ]
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 9.3,
+      "unfinished": 0
+    },
     "wipe": 2,
     "wipeWeighted": 1.5
   },
@@ -50570,7 +50780,7 @@ exports[`embedded sample decks > cmd2019-mercilessrage 1`] = `
     "consistency": 4,
     "disruption": 7,
     "powerLevel": 2.3,
-    "speed": 4,
+    "speed": 3.4,
     "versatility": 6
   },
   "commanders": [
@@ -52778,6 +52988,12 @@ exports[`embedded sample decks > cmd2019-mysticintellect 1`] = `
         "Bloodthirsty Blade"
       ]
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 10.8,
+      "unfinished": 0.02
+    },
     "wipe": 3,
     "wipeWeighted": 2.5
   },
@@ -52785,7 +53001,7 @@ exports[`embedded sample decks > cmd2019-mysticintellect 1`] = `
     "consistency": 4,
     "disruption": 6.2,
     "powerLevel": 3.3,
-    "speed": 4.2,
+    "speed": 2.8,
     "versatility": 6.4
   },
   "commanders": [
@@ -55111,6 +55327,12 @@ exports[`embedded sample decks > cmd2019-primalgenesis 1`] = `
       "millOpponent": [],
       "voltron": []
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 8.8,
+      "unfinished": 0.005
+    },
     "wipe": 2,
     "wipeWeighted": 1.4
   },
@@ -55118,7 +55340,7 @@ exports[`embedded sample decks > cmd2019-primalgenesis 1`] = `
     "consistency": 4.5,
     "disruption": 4.4,
     "powerLevel": 3.1,
-    "speed": 3.1,
+    "speed": 2.8,
     "versatility": 5
   },
   "commanders": [
@@ -56562,6 +56784,12 @@ exports[`embedded sample decks > cmd2020-arcanemaelstrom 1`] = `
         "Predatory Impetus"
       ]
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 8.6,
+      "unfinished": 0.005
+    },
     "wipe": 2,
     "wipeWeighted": 2
   },
@@ -56569,7 +56797,7 @@ exports[`embedded sample decks > cmd2020-arcanemaelstrom 1`] = `
     "consistency": 3.9,
     "disruption": 5.8,
     "powerLevel": 3.7,
-    "speed": 3.9,
+    "speed": 3.6,
     "versatility": 6.3
   },
   "commanders": [
@@ -57461,6 +57689,12 @@ exports[`embedded sample decks > cmd2020-armforbattle 1`] = `
         "Spirit Mantle"
       ]
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 8.9,
+      "unfinished": 0
+    },
     "wipe": 3,
     "wipeWeighted": 2.88
   },
@@ -57468,7 +57702,7 @@ exports[`embedded sample decks > cmd2020-armforbattle 1`] = `
     "consistency": 5.5,
     "disruption": 5.5,
     "powerLevel": 2.1,
-    "speed": 3.8,
+    "speed": 3.4,
     "versatility": 5.9
   },
   "commanders": [
@@ -58591,6 +58825,12 @@ exports[`embedded sample decks > cmd2020-enhancedevolution 1`] = `
         "Predatory Impetus"
       ]
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 8.9,
+      "unfinished": 0
+    },
     "wipe": 1,
     "wipeWeighted": 0.76
   },
@@ -58598,7 +58838,7 @@ exports[`embedded sample decks > cmd2020-enhancedevolution 1`] = `
     "consistency": 2.6,
     "disruption": 6.8,
     "powerLevel": 3.3,
-    "speed": 3.6,
+    "speed": 3.2,
     "versatility": 5.6
   },
   "commanders": [
@@ -61808,6 +62048,12 @@ exports[`embedded sample decks > cmd2020-landswrath 1`] = `
       "millOpponent": [],
       "voltron": []
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 9,
+      "unfinished": 0.02
+    },
     "wipe": 2,
     "wipeWeighted": 1.6400000000000001
   },
@@ -61815,7 +62061,7 @@ exports[`embedded sample decks > cmd2020-landswrath 1`] = `
     "consistency": 2.6,
     "disruption": 4.5,
     "powerLevel": 2.9,
-    "speed": 3.8,
+    "speed": 3.3,
     "versatility": 6.1
   },
   "commanders": [
@@ -63231,6 +63477,12 @@ exports[`embedded sample decks > cmd2020-reapthetides 1`] = `
       "millOpponent": [],
       "voltron": []
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 9.3,
+      "unfinished": 0
+    },
     "wipe": 0,
     "wipeWeighted": 0
   },
@@ -63238,7 +63490,7 @@ exports[`embedded sample decks > cmd2020-reapthetides 1`] = `
     "consistency": 4.7,
     "disruption": 4.5,
     "powerLevel": 2.5,
-    "speed": 3.7,
+    "speed": 3.1,
     "versatility": 6.4
   },
   "commanders": [
@@ -65121,6 +65373,12 @@ exports[`embedded sample decks > cmd2020-ruthlessregiment 1`] = `
         "Shiny Impetus"
       ]
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 7.3,
+      "unfinished": 0
+    },
     "wipe": 3,
     "wipeWeighted": 2.88
   },
@@ -65128,7 +65386,7 @@ exports[`embedded sample decks > cmd2020-ruthlessregiment 1`] = `
     "consistency": 5.1,
     "disruption": 7,
     "powerLevel": 4,
-    "speed": 4.4,
+    "speed": 4.8,
     "versatility": 6
   },
   "commanders": [
@@ -66594,6 +66852,12 @@ exports[`embedded sample decks > cmd2020-sneakattack 1`] = `
         "Heirloom Blade"
       ]
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 7.7,
+      "unfinished": 0
+    },
     "wipe": 2,
     "wipeWeighted": 1.1400000000000001
   },
@@ -66601,7 +66865,7 @@ exports[`embedded sample decks > cmd2020-sneakattack 1`] = `
     "consistency": 4.9,
     "disruption": 3.9,
     "powerLevel": 2.8,
-    "speed": 4.3,
+    "speed": 4.5,
     "versatility": 5.5
   },
   "commanders": [
@@ -68181,6 +68445,12 @@ exports[`embedded sample decks > cmd2020-symbioticswarm 1`] = `
         "Predatory Impetus"
       ]
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 9.6,
+      "unfinished": 0.015
+    },
     "wipe": 1,
     "wipeWeighted": 0.76
   },
@@ -68188,7 +68458,7 @@ exports[`embedded sample decks > cmd2020-symbioticswarm 1`] = `
     "consistency": 3.7,
     "disruption": 3.5,
     "powerLevel": 2.6,
-    "speed": 3.8,
+    "speed": 3.1,
     "versatility": 5.4
   },
   "commanders": [
@@ -69592,6 +69862,12 @@ exports[`embedded sample decks > cmd2020-timelesswisdom 1`] = `
         "Shiny Impetus"
       ]
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 8.6,
+      "unfinished": 0.005
+    },
     "wipe": 5,
     "wipeWeighted": 4.04
   },
@@ -69599,7 +69875,7 @@ exports[`embedded sample decks > cmd2020-timelesswisdom 1`] = `
     "consistency": 4.5,
     "disruption": 8.4,
     "powerLevel": 5.1,
-    "speed": 4.4,
+    "speed": 4.2,
     "versatility": 5.7
   },
   "commanders": [
@@ -70781,6 +71057,12 @@ exports[`embedded sample decks > cmd2021-auraofcourage 1`] = `
         "Wild Growth"
       ]
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 8.7,
+      "unfinished": 0
+    },
     "wipe": 1,
     "wipeWeighted": 0.88
   },
@@ -70788,7 +71070,7 @@ exports[`embedded sample decks > cmd2021-auraofcourage 1`] = `
     "consistency": 5.3,
     "disruption": 4.3,
     "powerLevel": 3.5,
-    "speed": 5.8,
+    "speed": 5.5,
     "versatility": 5.8
   },
   "commanders": [
@@ -71931,6 +72213,12 @@ exports[`embedded sample decks > cmd2021-covencounters 1`] = `
         "Curse of Clinging Webs"
       ]
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 8.4,
+      "unfinished": 0
+    },
     "wipe": 2,
     "wipeWeighted": 1.52
   },
@@ -71938,7 +72226,7 @@ exports[`embedded sample decks > cmd2021-covencounters 1`] = `
     "consistency": 4.9,
     "disruption": 3.1,
     "powerLevel": 2.4,
-    "speed": 4.7,
+    "speed": 4.5,
     "versatility": 4.7
   },
   "commanders": [
@@ -73014,6 +73302,12 @@ exports[`embedded sample decks > cmd2021-draconicrage 1`] = `
         "Indomitable Might"
       ]
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 7.9,
+      "unfinished": 0
+    },
     "wipe": 3,
     "wipeWeighted": 3
   },
@@ -73021,7 +73315,7 @@ exports[`embedded sample decks > cmd2021-draconicrage 1`] = `
     "consistency": 4.5,
     "disruption": 5.9,
     "powerLevel": 2.1,
-    "speed": 4,
+    "speed": 4.1,
     "versatility": 5.1
   },
   "commanders": [
@@ -75091,6 +75385,12 @@ exports[`embedded sample decks > cmd2021-dungeonsofdeath 1`] = `
         "Minimus Containment"
       ]
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 9.6,
+      "unfinished": 0
+    },
     "wipe": 3,
     "wipeWeighted": 2.4
   },
@@ -75098,7 +75398,7 @@ exports[`embedded sample decks > cmd2021-dungeonsofdeath 1`] = `
     "consistency": 4.5,
     "disruption": 5.7,
     "powerLevel": 4,
-    "speed": 5.3,
+    "speed": 4.6,
     "versatility": 5
   },
   "commanders": [
@@ -76665,6 +76965,12 @@ exports[`embedded sample decks > cmd2021-elvenempire 1`] = `
         "Crown of Skemfar"
       ]
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 7.4,
+      "unfinished": 0.005
+    },
     "wipe": 0,
     "wipeWeighted": 0
   },
@@ -76672,7 +76978,7 @@ exports[`embedded sample decks > cmd2021-elvenempire 1`] = `
     "consistency": 4,
     "disruption": 3.3,
     "powerLevel": 2,
-    "speed": 4.3,
+    "speed": 4.6,
     "versatility": 4.4
   },
   "commanders": [
@@ -78192,6 +78498,12 @@ exports[`embedded sample decks > cmd2021-loreholdlegacies 1`] = `
         "Battlemage's Bracers"
       ]
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 8.4,
+      "unfinished": 0
+    },
     "wipe": 3,
     "wipeWeighted": 2.76
   },
@@ -78199,7 +78511,7 @@ exports[`embedded sample decks > cmd2021-loreholdlegacies 1`] = `
     "consistency": 5.6,
     "disruption": 4.8,
     "powerLevel": 2.1,
-    "speed": 4.5,
+    "speed": 4.4,
     "versatility": 6.2
   },
   "commanders": [
@@ -79286,6 +79598,12 @@ exports[`embedded sample decks > cmd2021-phantompremonition 1`] = `
       "millOpponent": [],
       "voltron": []
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 8.9,
+      "unfinished": 0
+    },
     "wipe": 3,
     "wipeWeighted": 2.2800000000000002
   },
@@ -79293,7 +79611,7 @@ exports[`embedded sample decks > cmd2021-phantompremonition 1`] = `
     "consistency": 4.5,
     "disruption": 5.9,
     "powerLevel": 1.8,
-    "speed": 4.2,
+    "speed": 3.8,
     "versatility": 5.9
   },
   "commanders": [
@@ -80790,6 +81108,12 @@ exports[`embedded sample decks > cmd2021-planarportal 1`] = `
         "Shiny Impetus"
       ]
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 9.3,
+      "unfinished": 0
+    },
     "wipe": 1,
     "wipeWeighted": 1
   },
@@ -80797,7 +81121,7 @@ exports[`embedded sample decks > cmd2021-planarportal 1`] = `
     "consistency": 5.1,
     "disruption": 5.8,
     "powerLevel": 3,
-    "speed": 5.4,
+    "speed": 4.8,
     "versatility": 5.8
   },
   "commanders": [
@@ -82857,6 +83181,12 @@ exports[`embedded sample decks > cmd2021-prismariperformance 1`] = `
       "millOpponent": [],
       "voltron": []
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 8.6,
+      "unfinished": 0
+    },
     "wipe": 1,
     "wipeWeighted": 0.5
   },
@@ -82864,7 +83194,7 @@ exports[`embedded sample decks > cmd2021-prismariperformance 1`] = `
     "consistency": 4.5,
     "disruption": 3.1,
     "powerLevel": 2.9,
-    "speed": 5.6,
+    "speed": 5.4,
     "versatility": 5.1
   },
   "commanders": [
@@ -83955,6 +84285,12 @@ exports[`embedded sample decks > cmd2021-quantumquandrix 1`] = `
         "Fractal Harness"
       ]
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 8.5,
+      "unfinished": 0
+    },
     "wipe": 2,
     "wipeWeighted": 1.76
   },
@@ -83962,7 +84298,7 @@ exports[`embedded sample decks > cmd2021-quantumquandrix 1`] = `
     "consistency": 5.2,
     "disruption": 4.2,
     "powerLevel": 2.1,
-    "speed": 3.6,
+    "speed": 3.4,
     "versatility": 5.4
   },
   "commanders": [
@@ -85026,6 +85362,12 @@ exports[`embedded sample decks > cmd2021-silverquillstatement 1`] = `
         "Parasitic Impetus"
       ]
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 7.1,
+      "unfinished": 0
+    },
     "wipe": 2,
     "wipeWeighted": 1.4
   },
@@ -85033,7 +85375,7 @@ exports[`embedded sample decks > cmd2021-silverquillstatement 1`] = `
     "consistency": 4.5,
     "disruption": 5.4,
     "powerLevel": 2.1,
-    "speed": 4,
+    "speed": 4.5,
     "versatility": 5.2
   },
   "commanders": [
@@ -86563,6 +86905,12 @@ exports[`embedded sample decks > cmd2021-spiritsquadron 1`] = `
         "Imprisoned in the Moon"
       ]
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 8.8,
+      "unfinished": 0.005
+    },
     "wipe": 2,
     "wipeWeighted": 1.6400000000000001
   },
@@ -86570,7 +86918,7 @@ exports[`embedded sample decks > cmd2021-spiritsquadron 1`] = `
     "consistency": 5.7,
     "disruption": 4.4,
     "powerLevel": 2.8,
-    "speed": 4.9,
+    "speed": 4.6,
     "versatility": 5.8
   },
   "commanders": [
@@ -91196,6 +91544,12 @@ exports[`embedded sample decks > cmd2021-undeadunleashed 1`] = `
         "Curse of the Restless Dead"
       ]
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 7.9,
+      "unfinished": 0
+    },
     "wipe": 3,
     "wipeWeighted": 2.64
   },
@@ -91203,7 +91557,7 @@ exports[`embedded sample decks > cmd2021-undeadunleashed 1`] = `
     "consistency": 5.3,
     "disruption": 4.7,
     "powerLevel": 3.3,
-    "speed": 4.3,
+    "speed": 4.4,
     "versatility": 5.3
   },
   "commanders": [
@@ -93496,6 +93850,12 @@ exports[`embedded sample decks > cmd2021-vampiricbloodline 1`] = `
         "Underworld Connections"
       ]
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 8,
+      "unfinished": 0
+    },
     "wipe": 2,
     "wipeWeighted": 1.5
   },
@@ -94846,6 +95206,12 @@ exports[`embedded sample decks > cmd2021-witherbloomwitchcraft 1`] = `
         "Gift of Paradise"
       ]
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 8.9,
+      "unfinished": 0
+    },
     "wipe": 2,
     "wipeWeighted": 1.76
   },
@@ -94853,7 +95219,7 @@ exports[`embedded sample decks > cmd2021-witherbloomwitchcraft 1`] = `
     "consistency": 5.2,
     "disruption": 3.2,
     "powerLevel": 2.7,
-    "speed": 3.6,
+    "speed": 3.2,
     "versatility": 5.3
   },
   "commanders": [
@@ -96131,6 +96497,12 @@ exports[`embedded sample decks > cmd2022-bedeckedbrokers 1`] = `
         "Gavel of the Righteous"
       ]
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 8.8,
+      "unfinished": 0
+    },
     "wipe": 2,
     "wipeWeighted": 1.76
   },
@@ -96138,7 +96510,7 @@ exports[`embedded sample decks > cmd2022-bedeckedbrokers 1`] = `
     "consistency": 5.1,
     "disruption": 5.1,
     "powerLevel": 2.4,
-    "speed": 4.9,
+    "speed": 4.6,
     "versatility": 5.5
   },
   "commanders": [
@@ -97125,6 +97497,12 @@ exports[`embedded sample decks > cmd2022-buckleup 1`] = `
         "Swift Reconfiguration"
       ]
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 9,
+      "unfinished": 0
+    },
     "wipe": 1,
     "wipeWeighted": 0.5
   },
@@ -97132,7 +97510,7 @@ exports[`embedded sample decks > cmd2022-buckleup 1`] = `
     "consistency": 5.7,
     "disruption": 4.2,
     "powerLevel": 2.1,
-    "speed": 5.1,
+    "speed": 4.6,
     "versatility": 5
   },
   "commanders": [
@@ -98200,6 +98578,12 @@ exports[`embedded sample decks > cmd2022-cabarettccacophony 1`] = `
         "Bloodthirsty Blade"
       ]
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 7.8,
+      "unfinished": 0
+    },
     "wipe": 2,
     "wipeWeighted": 1.88
   },
@@ -98207,7 +98591,7 @@ exports[`embedded sample decks > cmd2022-cabarettccacophony 1`] = `
     "consistency": 4.9,
     "disruption": 5.9,
     "powerLevel": 3.1,
-    "speed": 4.5,
+    "speed": 4.6,
     "versatility": 5.6
   },
   "commanders": [
@@ -99743,6 +100127,12 @@ exports[`embedded sample decks > cmd2022-chaosincarnate 1`] = `
       "millOpponent": [],
       "voltron": []
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 8.5,
+      "unfinished": 0.005
+    },
     "wipe": 4,
     "wipeWeighted": 3.02
   },
@@ -99750,7 +100140,7 @@ exports[`embedded sample decks > cmd2022-chaosincarnate 1`] = `
     "consistency": 5.4,
     "disruption": 7.5,
     "powerLevel": 2.1,
-    "speed": 5,
+    "speed": 4.8,
     "versatility": 6.5
   },
   "commanders": [
@@ -100678,6 +101068,12 @@ exports[`embedded sample decks > cmd2022-draconicdestruction 1`] = `
       "millOpponent": [],
       "voltron": []
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 8.4,
+      "unfinished": 0.005
+    },
     "wipe": 6,
     "wipeWeighted": 5.76
   },
@@ -100685,7 +101081,7 @@ exports[`embedded sample decks > cmd2022-draconicdestruction 1`] = `
     "consistency": 4.5,
     "disruption": 7.8,
     "powerLevel": 1.3,
-    "speed": 3.9,
+    "speed": 3.7,
     "versatility": 5.2
   },
   "commanders": [
@@ -102038,6 +102434,12 @@ exports[`embedded sample decks > cmd2022-draconicdissent 1`] = `
         "Bloodthirsty Blade"
       ]
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 8.4,
+      "unfinished": 0
+    },
     "wipe": 4,
     "wipeWeighted": 2.9
   },
@@ -102045,7 +102447,7 @@ exports[`embedded sample decks > cmd2022-draconicdissent 1`] = `
     "consistency": 5.2,
     "disruption": 5.6,
     "powerLevel": 2.3,
-    "speed": 4.3,
+    "speed": 4.2,
     "versatility": 5.6
   },
   "commanders": [
@@ -103502,6 +103904,12 @@ exports[`embedded sample decks > cmd2022-exitfromexile 1`] = `
       "millOpponent": [],
       "voltron": []
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 7.7,
+      "unfinished": 0
+    },
     "wipe": 2,
     "wipeWeighted": 1.88
   },
@@ -103509,7 +103917,7 @@ exports[`embedded sample decks > cmd2022-exitfromexile 1`] = `
     "consistency": 3.6,
     "disruption": 5.2,
     "powerLevel": 3.5,
-    "speed": 4.7,
+    "speed": 4.9,
     "versatility": 6.2
   },
   "commanders": [
@@ -104389,6 +104797,12 @@ exports[`embedded sample decks > cmd2022-firstflight 1`] = `
         "Staggering Insight"
       ]
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 9,
+      "unfinished": 0
+    },
     "wipe": 2,
     "wipeWeighted": 1.76
   },
@@ -104396,7 +104810,7 @@ exports[`embedded sample decks > cmd2022-firstflight 1`] = `
     "consistency": 5,
     "disruption": 5.5,
     "powerLevel": 1.3,
-    "speed": 3.8,
+    "speed": 3.3,
     "versatility": 4.7
   },
   "commanders": [
@@ -106468,6 +106882,12 @@ exports[`embedded sample decks > cmd2022-forcesoftheimperium 1`] = `
         "Inquisitorial Rosette"
       ]
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 7.8,
+      "unfinished": 0.005
+    },
     "wipe": 4,
     "wipeWeighted": 3.16
   },
@@ -106475,7 +106895,7 @@ exports[`embedded sample decks > cmd2022-forcesoftheimperium 1`] = `
     "consistency": 5.7,
     "disruption": 5.6,
     "powerLevel": 2.5,
-    "speed": 4.2,
+    "speed": 4.4,
     "versatility": 5.6
   },
   "commanders": [
@@ -109068,6 +109488,12 @@ exports[`embedded sample decks > cmd2022-gravedanger 1`] = `
         "Curse of Disturbance"
       ]
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 7.9,
+      "unfinished": 0
+    },
     "wipe": 3,
     "wipeWeighted": 2.4
   },
@@ -109075,7 +109501,7 @@ exports[`embedded sample decks > cmd2022-gravedanger 1`] = `
     "consistency": 5,
     "disruption": 5.6,
     "powerLevel": 1.5,
-    "speed": 4.6,
+    "speed": 4.7,
     "versatility": 6.1
   },
   "commanders": [
@@ -110384,6 +110810,12 @@ exports[`embedded sample decks > cmd2022-legendslegacy 1`] = `
         "Tenza, Godo's Maul"
       ]
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 9.2,
+      "unfinished": 0
+    },
     "wipe": 2,
     "wipeWeighted": 2
   },
@@ -110391,7 +110823,7 @@ exports[`embedded sample decks > cmd2022-legendslegacy 1`] = `
     "consistency": 4.8,
     "disruption": 4.1,
     "powerLevel": 2.8,
-    "speed": 4.7,
+    "speed": 4.1,
     "versatility": 5.5
   },
   "commanders": [
@@ -112232,6 +112664,12 @@ exports[`embedded sample decks > cmd2022-maestrosmassacre 1`] = `
       "millOpponent": [],
       "voltron": []
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 10.9,
+      "unfinished": 0.075
+    },
     "wipe": 2,
     "wipeWeighted": 1.76
   },
@@ -112239,7 +112677,7 @@ exports[`embedded sample decks > cmd2022-maestrosmassacre 1`] = `
     "consistency": 4.6,
     "disruption": 5.1,
     "powerLevel": 2.4,
-    "speed": 4.8,
+    "speed": 3.4,
     "versatility": 6.3
   },
   "commanders": [
@@ -113784,6 +114222,12 @@ exports[`embedded sample decks > cmd2022-mindflayarrrs 1`] = `
         "Endless Evil"
       ]
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 7.9,
+      "unfinished": 0
+    },
     "wipe": 2,
     "wipeWeighted": 1.5
   },
@@ -113791,7 +114235,7 @@ exports[`embedded sample decks > cmd2022-mindflayarrrs 1`] = `
     "consistency": 5.1,
     "disruption": 4.7,
     "powerLevel": 3,
-    "speed": 5.1,
+    "speed": 5.2,
     "versatility": 6.2
   },
   "commanders": [
@@ -115637,6 +116081,12 @@ exports[`embedded sample decks > cmd2022-mishrasburnishedbanner 1`] = `
       "millOpponent": [],
       "voltron": []
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 8.5,
+      "unfinished": 0
+    },
     "wipe": 2,
     "wipeWeighted": 1.5
   },
@@ -115644,7 +116094,7 @@ exports[`embedded sample decks > cmd2022-mishrasburnishedbanner 1`] = `
     "consistency": 5.8,
     "disruption": 4.3,
     "powerLevel": 2.9,
-    "speed": 5.1,
+    "speed": 4.9,
     "versatility": 5.7
   },
   "commanders": [
@@ -117351,6 +117801,12 @@ exports[`embedded sample decks > cmd2022-necrondynasties 1`] = `
         "Mask of Memory"
       ]
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 8.4,
+      "unfinished": 0
+    },
     "wipe": 3,
     "wipeWeighted": 2.76
   },
@@ -117358,7 +117814,7 @@ exports[`embedded sample decks > cmd2022-necrondynasties 1`] = `
     "consistency": 5.8,
     "disruption": 4.5,
     "powerLevel": 1.7,
-    "speed": 4.8,
+    "speed": 4.6,
     "versatility": 5.4
   },
   "commanders": [
@@ -119051,6 +119507,12 @@ exports[`embedded sample decks > cmd2022-obscuraoperation 1`] = `
         "Mask of Riddles"
       ]
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 8.5,
+      "unfinished": 0
+    },
     "wipe": 2,
     "wipeWeighted": 1.26
   },
@@ -119058,7 +119520,7 @@ exports[`embedded sample decks > cmd2022-obscuraoperation 1`] = `
     "consistency": 5.4,
     "disruption": 5.5,
     "powerLevel": 3.7,
-    "speed": 5,
+    "speed": 4.8,
     "versatility": 5.8
   },
   "commanders": [
@@ -120659,6 +121121,12 @@ exports[`embedded sample decks > cmd2022-painbow 1`] = `
         "Abundant Growth"
       ]
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 9.4,
+      "unfinished": 0
+    },
     "wipe": 3,
     "wipeWeighted": 2.64
   },
@@ -120666,7 +121134,7 @@ exports[`embedded sample decks > cmd2022-painbow 1`] = `
     "consistency": 3.8,
     "disruption": 5.3,
     "powerLevel": 1.4,
-    "speed": 4,
+    "speed": 3.3,
     "versatility": 5.6
   },
   "commanders": [
@@ -122370,6 +122838,12 @@ exports[`embedded sample decks > cmd2022-partytime 1`] = `
         "Skullclamp"
       ]
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 7,
+      "unfinished": 0
+    },
     "wipe": 2,
     "wipeWeighted": 1.26
   },
@@ -122377,7 +122851,7 @@ exports[`embedded sample decks > cmd2022-partytime 1`] = `
     "consistency": 5.3,
     "disruption": 4.4,
     "powerLevel": 2.1,
-    "speed": 4,
+    "speed": 4.6,
     "versatility": 6.1
   },
   "commanders": [
@@ -123893,6 +124367,12 @@ exports[`embedded sample decks > cmd2022-riveteersrampage 1`] = `
         "Next of Kin"
       ]
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 8.8,
+      "unfinished": 0.01
+    },
     "wipe": 3,
     "wipeWeighted": 2.02
   },
@@ -123900,7 +124380,7 @@ exports[`embedded sample decks > cmd2022-riveteersrampage 1`] = `
     "consistency": 4.3,
     "disruption": 4.4,
     "powerLevel": 2.9,
-    "speed": 4.5,
+    "speed": 4.1,
     "versatility": 6.4
   },
   "commanders": [
@@ -125117,6 +125597,12 @@ exports[`embedded sample decks > cmd2022-ruinouspowers 1`] = `
         "Nurgle's Rot"
       ]
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 8.4,
+      "unfinished": 0
+    },
     "wipe": 5,
     "wipeWeighted": 3.6599999999999997
   },
@@ -125124,7 +125610,7 @@ exports[`embedded sample decks > cmd2022-ruinouspowers 1`] = `
     "consistency": 3.8,
     "disruption": 6,
     "powerLevel": 2.1,
-    "speed": 4.5,
+    "speed": 4.4,
     "versatility": 5.9
   },
   "commanders": [
@@ -126094,6 +126580,12 @@ exports[`embedded sample decks > cmd2022-tokentriumph 1`] = `
         "Presence of Gond"
       ]
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 7.3,
+      "unfinished": 0
+    },
     "wipe": 2,
     "wipeWeighted": 1.6400000000000001
   },
@@ -126101,7 +126593,7 @@ exports[`embedded sample decks > cmd2022-tokentriumph 1`] = `
     "consistency": 5.3,
     "disruption": 3.8,
     "powerLevel": 1.6,
-    "speed": 4.6,
+    "speed": 5,
     "versatility": 4.8
   },
   "commanders": [
@@ -128124,6 +128616,12 @@ exports[`embedded sample decks > cmd2022-tyranidswarm 1`] = `
         "New Horizons",
         "Overgrowth"
       ]
+    },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 8.1,
+      "unfinished": 0.005
     },
     "wipe": 1,
     "wipeWeighted": 1
@@ -130287,6 +130785,12 @@ exports[`embedded sample decks > cmd2022-upgradesunleashed 1`] = `
         "Sword of Vengeance"
       ]
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 7.3,
+      "unfinished": 0
+    },
     "wipe": 3,
     "wipeWeighted": 2.76
   },
@@ -130294,7 +130798,7 @@ exports[`embedded sample decks > cmd2022-upgradesunleashed 1`] = `
     "consistency": 5.1,
     "disruption": 4.3,
     "powerLevel": 2.1,
-    "speed": 4.3,
+    "speed": 4.7,
     "versatility": 5.5
   },
   "commanders": [
@@ -131510,6 +132014,12 @@ exports[`embedded sample decks > cmd2022-urzasironalliance 1`] = `
         "Skullclamp"
       ]
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 8.7,
+      "unfinished": 0
+    },
     "wipe": 2,
     "wipeWeighted": 1.52
   },
@@ -131517,7 +132027,7 @@ exports[`embedded sample decks > cmd2022-urzasironalliance 1`] = `
     "consistency": 6,
     "disruption": 3.2,
     "powerLevel": 2.9,
-    "speed": 4.4,
+    "speed": 4.1,
     "versatility": 5.1
   },
   "commanders": [
@@ -133042,6 +133552,12 @@ exports[`embedded sample decks > cmd2023-ahoymateys 1`] = `
         "Arm-Mounted Anchor"
       ]
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 8.3,
+      "unfinished": 0
+    },
     "wipe": 2,
     "wipeWeighted": 1.1400000000000001
   },
@@ -133049,7 +133565,7 @@ exports[`embedded sample decks > cmd2023-ahoymateys 1`] = `
     "consistency": 5,
     "disruption": 5.3,
     "powerLevel": 2.6,
-    "speed": 4.8,
+    "speed": 4.7,
     "versatility": 5.5
   },
   "commanders": [
@@ -134378,6 +134894,12 @@ exports[`embedded sample decks > cmd2023-blastfromthepast 1`] = `
         "Ace's Baseball Bat",
         "Hero's Blade"
       ]
+    },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 8.1,
+      "unfinished": 0
     },
     "wipe": 3,
     "wipeWeighted": 2.4
@@ -137593,6 +138115,12 @@ exports[`embedded sample decks > cmd2023-bloodrites 1`] = `
         "Heirloom Blade"
       ]
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 6.9,
+      "unfinished": 0
+    },
     "wipe": 2,
     "wipeWeighted": 1.76
   },
@@ -137600,7 +138128,7 @@ exports[`embedded sample decks > cmd2023-bloodrites 1`] = `
     "consistency": 5.8,
     "disruption": 4,
     "powerLevel": 3.3,
-    "speed": 5.5,
+    "speed": 6.1,
     "versatility": 6.1
   },
   "commanders": [
@@ -138994,6 +139522,12 @@ exports[`embedded sample decks > cmd2023-callforbackup 1`] = `
       "millOpponent": [],
       "voltron": []
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 8.7,
+      "unfinished": 0
+    },
     "wipe": 1,
     "wipeWeighted": 1
   },
@@ -139001,7 +139535,7 @@ exports[`embedded sample decks > cmd2023-callforbackup 1`] = `
     "consistency": 4.2,
     "disruption": 4.5,
     "powerLevel": 2.4,
-    "speed": 5.3,
+    "speed": 5,
     "versatility": 5.3
   },
   "commanders": [
@@ -140390,6 +140924,12 @@ exports[`embedded sample decks > cmd2023-cavalrycharge 1`] = `
         "Sigiled Sword of Valeron"
       ]
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 8,
+      "unfinished": 0
+    },
     "wipe": 2,
     "wipeWeighted": 1.76
   },
@@ -141580,6 +142120,12 @@ exports[`embedded sample decks > cmd2023-corruptinginfluence 1`] = `
         "Trailblazer's Boots"
       ]
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 7.5,
+      "unfinished": 0
+    },
     "wipe": 3,
     "wipeWeighted": 2.4000000000000004
   },
@@ -141587,7 +142133,7 @@ exports[`embedded sample decks > cmd2023-corruptinginfluence 1`] = `
     "consistency": 4,
     "disruption": 6.5,
     "powerLevel": 1.8,
-    "speed": 5.5,
+    "speed": 5.8,
     "versatility": 5.3
   },
   "commanders": [
@@ -142921,6 +143467,12 @@ exports[`embedded sample decks > cmd2023-divineconvocation 1`] = `
         "Skullclamp"
       ]
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 8.4,
+      "unfinished": 0
+    },
     "wipe": 3,
     "wipeWeighted": 2.16
   },
@@ -142928,7 +143480,7 @@ exports[`embedded sample decks > cmd2023-divineconvocation 1`] = `
     "consistency": 4.8,
     "disruption": 5.8,
     "powerLevel": 2.6,
-    "speed": 3.8,
+    "speed": 3.6,
     "versatility": 6.1
   },
   "commanders": [
@@ -144219,6 +144771,12 @@ exports[`embedded sample decks > cmd2023-eldrazi-unbound 1`] = `
         "Fireshrieker"
       ]
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 8.2,
+      "unfinished": 0
+    },
     "wipe": 0,
     "wipeWeighted": 0
   },
@@ -144226,7 +144784,7 @@ exports[`embedded sample decks > cmd2023-eldrazi-unbound 1`] = `
     "consistency": 6,
     "disruption": 3.9,
     "powerLevel": 4,
-    "speed": 5,
+    "speed": 4.9,
     "versatility": 5.8
   },
   "commanders": [
@@ -145254,6 +145812,12 @@ exports[`embedded sample decks > cmd2023-elvencouncil 1`] = `
         "Lignify"
       ]
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 7.7,
+      "unfinished": 0
+    },
     "wipe": 0,
     "wipeWeighted": 0
   },
@@ -145261,7 +145825,7 @@ exports[`embedded sample decks > cmd2023-elvencouncil 1`] = `
     "consistency": 5.4,
     "disruption": 4.9,
     "powerLevel": 2.7,
-    "speed": 4.8,
+    "speed": 5,
     "versatility": 4.9
   },
   "commanders": [
@@ -147036,6 +147600,12 @@ exports[`embedded sample decks > cmd2023-enduringenchantments 1`] = `
         "Ghoulish Impetus"
       ]
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 9,
+      "unfinished": 0.005
+    },
     "wipe": 2,
     "wipeWeighted": 1.4
   },
@@ -147043,7 +147613,7 @@ exports[`embedded sample decks > cmd2023-enduringenchantments 1`] = `
     "consistency": 4.8,
     "disruption": 3.5,
     "powerLevel": 3.6,
-    "speed": 4.9,
+    "speed": 4.5,
     "versatility": 5.9
   },
   "commanders": [
@@ -148266,6 +148836,12 @@ exports[`embedded sample decks > cmd2023-explorersofthedeep 1`] = `
       "millOpponent": [],
       "voltron": []
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 8.5,
+      "unfinished": 0
+    },
     "wipe": 0,
     "wipeWeighted": 0
   },
@@ -148273,7 +148849,7 @@ exports[`embedded sample decks > cmd2023-explorersofthedeep 1`] = `
     "consistency": 5.3,
     "disruption": 3.1,
     "powerLevel": 2.1,
-    "speed": 4.5,
+    "speed": 4.3,
     "versatility": 4.8
   },
   "commanders": [
@@ -149474,6 +150050,12 @@ exports[`embedded sample decks > cmd2023-faedominion 1`] = `
       "millOpponent": [],
       "voltron": []
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 8.2,
+      "unfinished": 0
+    },
     "wipe": 3,
     "wipeWeighted": 2.4
   },
@@ -149481,7 +150063,7 @@ exports[`embedded sample decks > cmd2023-faedominion 1`] = `
     "consistency": 4.7,
     "disruption": 5.1,
     "powerLevel": 2.9,
-    "speed": 5.3,
+    "speed": 5.2,
     "versatility": 6.1
   },
   "commanders": [
@@ -152351,6 +152933,12 @@ exports[`embedded sample decks > cmd2023-foodandfellowship 1`] = `
         "Field-Tested Frying Pan"
       ]
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 8.9,
+      "unfinished": 0
+    },
     "wipe": 4,
     "wipeWeighted": 3.26
   },
@@ -152358,7 +152946,7 @@ exports[`embedded sample decks > cmd2023-foodandfellowship 1`] = `
     "consistency": 5.4,
     "disruption": 4.7,
     "powerLevel": 2.6,
-    "speed": 5,
+    "speed": 4.6,
     "versatility": 5.6
   },
   "commanders": [
@@ -154413,6 +155001,12 @@ exports[`embedded sample decks > cmd2023-growingthreat 1`] = `
         "Scytheclaw"
       ]
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 8.5,
+      "unfinished": 0
+    },
     "wipe": 2,
     "wipeWeighted": 1.76
   },
@@ -154420,7 +155014,7 @@ exports[`embedded sample decks > cmd2023-growingthreat 1`] = `
     "consistency": 5.4,
     "disruption": 4.4,
     "powerLevel": 1.9,
-    "speed": 5.1,
+    "speed": 4.9,
     "versatility": 5.4
   },
   "commanders": [
@@ -156443,6 +157037,12 @@ exports[`embedded sample decks > cmd2023-hostsofmordor 1`] = `
         "Shiny Impetus"
       ]
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 8.8,
+      "unfinished": 0
+    },
     "wipe": 4,
     "wipeWeighted": 3.02
   },
@@ -156450,7 +157050,7 @@ exports[`embedded sample decks > cmd2023-hostsofmordor 1`] = `
     "consistency": 4.2,
     "disruption": 5.6,
     "powerLevel": 2.3,
-    "speed": 4.6,
+    "speed": 4.3,
     "versatility": 5.8
   },
   "commanders": [
@@ -158025,6 +158625,12 @@ exports[`embedded sample decks > cmd2023-mastersofevil 1`] = `
         "The Sound of Drums"
       ]
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 7.9,
+      "unfinished": 0
+    },
     "wipe": 2,
     "wipeWeighted": 1.26
   },
@@ -158032,7 +158638,7 @@ exports[`embedded sample decks > cmd2023-mastersofevil 1`] = `
     "consistency": 5.6,
     "disruption": 5.8,
     "powerLevel": 3,
-    "speed": 4.2,
+    "speed": 4.3,
     "versatility": 5.6
   },
   "commanders": [
@@ -159782,6 +160388,12 @@ exports[`embedded sample decks > cmd2023-paradoxpower 1`] = `
         "Bigger on the Inside"
       ]
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 8.1,
+      "unfinished": 0
+    },
     "wipe": 0,
     "wipeWeighted": 0
   },
@@ -161060,6 +161672,12 @@ exports[`embedded sample decks > cmd2023-planeswalkerparty 1`] = `
       ],
       "voltron": []
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 10.2,
+      "unfinished": 0
+    },
     "wipe": 3,
     "wipeWeighted": 2.26
   },
@@ -161067,7 +161685,7 @@ exports[`embedded sample decks > cmd2023-planeswalkerparty 1`] = `
     "consistency": 6.1,
     "disruption": 6.3,
     "powerLevel": 3.9,
-    "speed": 5.1,
+    "speed": 4.1,
     "versatility": 6
   },
   "commanders": [
@@ -162032,6 +162650,12 @@ exports[`embedded sample decks > cmd2023-rebellionrising 1`] = `
         "Mask of Memory"
       ]
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 7.6,
+      "unfinished": 0
+    },
     "wipe": 4,
     "wipeWeighted": 3.52
   },
@@ -162039,7 +162663,7 @@ exports[`embedded sample decks > cmd2023-rebellionrising 1`] = `
     "consistency": 5.6,
     "disruption": 5.3,
     "powerLevel": 3.1,
-    "speed": 4.3,
+    "speed": 4.6,
     "versatility": 5.6
   },
   "commanders": [
@@ -163300,6 +163924,12 @@ exports[`embedded sample decks > cmd2023-ridersofrohan 1`] = `
         "Heirloom Blade"
       ]
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 7.5,
+      "unfinished": 0
+    },
     "wipe": 2,
     "wipeWeighted": 2
   },
@@ -163307,7 +163937,7 @@ exports[`embedded sample decks > cmd2023-ridersofrohan 1`] = `
     "consistency": 4.7,
     "disruption": 5.5,
     "powerLevel": 2.2,
-    "speed": 4.2,
+    "speed": 4.5,
     "versatility": 5.9
   },
   "commanders": [
@@ -164538,6 +165168,12 @@ exports[`embedded sample decks > cmd2023-sliverswarm 1`] = `
       "millOpponent": [],
       "voltron": []
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 9,
+      "unfinished": 0
+    },
     "wipe": 2,
     "wipeWeighted": 1.88
   },
@@ -164545,7 +165181,7 @@ exports[`embedded sample decks > cmd2023-sliverswarm 1`] = `
     "consistency": 2.8,
     "disruption": 4.9,
     "powerLevel": 1.3,
-    "speed": 3.8,
+    "speed": 3.3,
     "versatility": 5.3
   },
   "commanders": [
@@ -165689,6 +166325,12 @@ exports[`embedded sample decks > cmd2023-timeywimey 1`] = `
         "Psychic Paper"
       ]
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 8.9,
+      "unfinished": 0.005
+    },
     "wipe": 3,
     "wipeWeighted": 1.76
   },
@@ -165696,7 +166338,7 @@ exports[`embedded sample decks > cmd2023-timeywimey 1`] = `
     "consistency": 5.6,
     "disruption": 2.8,
     "powerLevel": 3.3,
-    "speed": 3.9,
+    "speed": 3.5,
     "versatility": 5.7
   },
   "commanders": [
@@ -168238,6 +168880,12 @@ exports[`embedded sample decks > cmd2023-tinkertime 1`] = `
         "Weirding Wood"
       ]
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 7.7,
+      "unfinished": 0
+    },
     "wipe": 1,
     "wipeWeighted": 1
   },
@@ -168245,7 +168893,7 @@ exports[`embedded sample decks > cmd2023-tinkertime 1`] = `
     "consistency": 5.2,
     "disruption": 4.8,
     "powerLevel": 2.8,
-    "speed": 4.6,
+    "speed": 4.8,
     "versatility": 6
   },
   "commanders": [
@@ -169407,6 +170055,12 @@ exports[`embedded sample decks > cmd2023-velociramptor 1`] = `
       "millOpponent": [],
       "voltron": []
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 8.5,
+      "unfinished": 0.005
+    },
     "wipe": 2,
     "wipeWeighted": 1.52
   },
@@ -169414,7 +170068,7 @@ exports[`embedded sample decks > cmd2023-velociramptor 1`] = `
     "consistency": 4.1,
     "disruption": 5.4,
     "powerLevel": 3.6,
-    "speed": 4.7,
+    "speed": 4.5,
     "versatility": 4.6
   },
   "commanders": [
@@ -170538,6 +171192,12 @@ exports[`embedded sample decks > cmd2023-virtueandvalor 1`] = `
         "Pollenbright Wings"
       ]
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 7.5,
+      "unfinished": 0.005
+    },
     "wipe": 2,
     "wipeWeighted": 1.6400000000000001
   },
@@ -170545,7 +171205,7 @@ exports[`embedded sample decks > cmd2023-virtueandvalor 1`] = `
     "consistency": 5.4,
     "disruption": 3.3,
     "powerLevel": 3.3,
-    "speed": 5.3,
+    "speed": 5.6,
     "versatility": 5.2
   },
   "commanders": [
@@ -171892,6 +172552,12 @@ exports[`embedded sample decks > cmd2024-animatedarmy 1`] = `
       "millOpponent": [],
       "voltron": []
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 8.2,
+      "unfinished": 0
+    },
     "wipe": 2,
     "wipeWeighted": 1.5
   },
@@ -173007,6 +173673,12 @@ exports[`embedded sample decks > cmd2024-blamegame 1`] = `
         "Bloodthirsty Blade"
       ]
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 9,
+      "unfinished": 0.01
+    },
     "wipe": 2,
     "wipeWeighted": 1.6400000000000001
   },
@@ -173014,7 +173686,7 @@ exports[`embedded sample decks > cmd2024-blamegame 1`] = `
     "consistency": 4.9,
     "disruption": 5.6,
     "powerLevel": 2.1,
-    "speed": 4.6,
+    "speed": 4.1,
     "versatility": 5.8
   },
   "commanders": [
@@ -175766,6 +176438,12 @@ exports[`embedded sample decks > cmd2024-creativeenergy 1`] = `
         "Razorfield Ripper"
       ]
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 8.2,
+      "unfinished": 0
+    },
     "wipe": 3,
     "wipeWeighted": 2.4000000000000004
   },
@@ -175773,7 +176451,7 @@ exports[`embedded sample decks > cmd2024-creativeenergy 1`] = `
     "consistency": 5.7,
     "disruption": 3,
     "powerLevel": 5,
-    "speed": 5.5,
+    "speed": 5.4,
     "versatility": 7.1
   },
   "commanders": [
@@ -176998,6 +177676,12 @@ exports[`embedded sample decks > cmd2024-deadlydisguise 1`] = `
         "Wild Growth"
       ]
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 8.7,
+      "unfinished": 0.005
+    },
     "wipe": 3,
     "wipeWeighted": 2.14
   },
@@ -177005,7 +177689,7 @@ exports[`embedded sample decks > cmd2024-deadlydisguise 1`] = `
     "consistency": 4.2,
     "disruption": 4.3,
     "powerLevel": 4.7,
-    "speed": 4.9,
+    "speed": 4.6,
     "versatility": 5.4
   },
   "commanders": [
@@ -179612,6 +180296,12 @@ exports[`embedded sample decks > cmd2024-deathtoll 1`] = `
       "millOpponent": [],
       "voltron": []
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 9,
+      "unfinished": 0.005
+    },
     "wipe": 1,
     "wipeWeighted": 1
   },
@@ -179619,7 +180309,7 @@ exports[`embedded sample decks > cmd2024-deathtoll 1`] = `
     "consistency": 5.5,
     "disruption": 4.1,
     "powerLevel": 2.8,
-    "speed": 5.7,
+    "speed": 5.3,
     "versatility": 6
   },
   "commanders": [
@@ -182642,6 +183332,12 @@ exports[`embedded sample decks > cmd2024-deepcluesea 1`] = `
         "Nettlecyst"
       ]
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 7.5,
+      "unfinished": 0
+    },
     "wipe": 3,
     "wipeWeighted": 2.14
   },
@@ -182649,7 +183345,7 @@ exports[`embedded sample decks > cmd2024-deepcluesea 1`] = `
     "consistency": 5.2,
     "disruption": 3.5,
     "powerLevel": 5,
-    "speed": 4.5,
+    "speed": 4.8,
     "versatility": 6.1
   },
   "commanders": [
@@ -185928,6 +186624,12 @@ exports[`embedded sample decks > cmd2024-desertbloom 1`] = `
       "millOpponent": [],
       "voltron": []
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 9.2,
+      "unfinished": 0
+    },
     "wipe": 3,
     "wipeWeighted": 2.76
   },
@@ -185935,7 +186637,7 @@ exports[`embedded sample decks > cmd2024-desertbloom 1`] = `
     "consistency": 4.4,
     "disruption": 5.4,
     "powerLevel": 3.1,
-    "speed": 4.4,
+    "speed": 3.9,
     "versatility": 6.8
   },
   "commanders": [
@@ -187528,6 +188230,12 @@ exports[`embedded sample decks > cmd2024-eldrazi-incursion 1`] = `
         "Imprisoned in the Moon"
       ]
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 9,
+      "unfinished": 0
+    },
     "wipe": 1,
     "wipeWeighted": 1
   },
@@ -187535,7 +188243,7 @@ exports[`embedded sample decks > cmd2024-eldrazi-incursion 1`] = `
     "consistency": 4.7,
     "disruption": 4.4,
     "powerLevel": 3.5,
-    "speed": 4.7,
+    "speed": 4.3,
     "versatility": 5.7
   },
   "commanders": [
@@ -189463,6 +190171,12 @@ exports[`embedded sample decks > cmd2024-endlesspunishment 1`] = `
         "Basilisk Collar"
       ]
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 7.2,
+      "unfinished": 0
+    },
     "wipe": 2,
     "wipeWeighted": 1.02
   },
@@ -189470,7 +190184,7 @@ exports[`embedded sample decks > cmd2024-endlesspunishment 1`] = `
     "consistency": 6.2,
     "disruption": 6.9,
     "powerLevel": 4.5,
-    "speed": 5.6,
+    "speed": 6,
     "versatility": 7.1
   },
   "commanders": [
@@ -190851,6 +191565,12 @@ exports[`embedded sample decks > cmd2024-familymatters 1`] = `
         "Helm of the Host"
       ]
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 8.7,
+      "unfinished": 0
+    },
     "wipe": 4,
     "wipeWeighted": 3.1399999999999997
   },
@@ -190858,7 +191578,7 @@ exports[`embedded sample decks > cmd2024-familymatters 1`] = `
     "consistency": 5.3,
     "disruption": 5.6,
     "powerLevel": 3.9,
-    "speed": 5.5,
+    "speed": 5.2,
     "versatility": 6.2
   },
   "commanders": [
@@ -191844,6 +192564,12 @@ exports[`embedded sample decks > cmd2024-grandlarceny 1`] = `
         "Dream-Thief's Bandana"
       ]
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 7.8,
+      "unfinished": 0
+    },
     "wipe": 1,
     "wipeWeighted": 0.52
   },
@@ -191851,7 +192577,7 @@ exports[`embedded sample decks > cmd2024-grandlarceny 1`] = `
     "consistency": 4,
     "disruption": 3.6,
     "powerLevel": 3,
-    "speed": 4.7,
+    "speed": 4.9,
     "versatility": 4.4
   },
   "commanders": [
@@ -194239,6 +194965,12 @@ exports[`embedded sample decks > cmd2024-graveyardoverdrive 1`] = `
         "The Reaver Cleaver"
       ]
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 8.9,
+      "unfinished": 0.005
+    },
     "wipe": 2,
     "wipeWeighted": 1.6400000000000001
   },
@@ -194246,7 +194978,7 @@ exports[`embedded sample decks > cmd2024-graveyardoverdrive 1`] = `
     "consistency": 4.5,
     "disruption": 5.8,
     "powerLevel": 2.7,
-    "speed": 5.3,
+    "speed": 4.9,
     "versatility": 6.3
   },
   "commanders": [
@@ -197435,6 +198167,12 @@ exports[`embedded sample decks > cmd2024-hailcaesar 1`] = `
         "Skullclamp"
       ]
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 7.9,
+      "unfinished": 0
+    },
     "wipe": 6,
     "wipeWeighted": 5.28
   },
@@ -197442,7 +198180,7 @@ exports[`embedded sample decks > cmd2024-hailcaesar 1`] = `
     "consistency": 5.2,
     "disruption": 6.1,
     "powerLevel": 3.6,
-    "speed": 5,
+    "speed": 5.1,
     "versatility": 6.3
   },
   "commanders": [
@@ -198872,6 +199610,12 @@ exports[`embedded sample decks > cmd2024-jumpscare 1`] = `
       "millOpponent": [],
       "voltron": []
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 9,
+      "unfinished": 0
+    },
     "wipe": 1,
     "wipeWeighted": 0.88
   },
@@ -198879,7 +199623,7 @@ exports[`embedded sample decks > cmd2024-jumpscare 1`] = `
     "consistency": 4.7,
     "disruption": 3.8,
     "powerLevel": 4.7,
-    "speed": 4.4,
+    "speed": 3.9,
     "versatility": 6.5
   },
   "commanders": [
@@ -200467,6 +201211,12 @@ exports[`embedded sample decks > cmd2024-miracleworker 1`] = `
       "millOpponent": [],
       "voltron": []
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 9.9,
+      "unfinished": 0.005
+    },
     "wipe": 1,
     "wipeWeighted": 0.88
   },
@@ -200474,7 +201224,7 @@ exports[`embedded sample decks > cmd2024-miracleworker 1`] = `
     "consistency": 5,
     "disruption": 4,
     "powerLevel": 2.6,
-    "speed": 3.5,
+    "speed": 2.6,
     "versatility": 6.5
   },
   "commanders": [
@@ -203215,6 +203965,12 @@ exports[`embedded sample decks > cmd2024-mostwanted 1`] = `
         "Trailblazer's Boots"
       ]
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 7.2,
+      "unfinished": 0
+    },
     "wipe": 1,
     "wipeWeighted": 1
   },
@@ -203222,7 +203978,7 @@ exports[`embedded sample decks > cmd2024-mostwanted 1`] = `
     "consistency": 5.3,
     "disruption": 4.5,
     "powerLevel": 4,
-    "speed": 5.3,
+    "speed": 5.7,
     "versatility": 6
   },
   "commanders": [
@@ -204640,6 +205396,12 @@ exports[`embedded sample decks > cmd2024-mutantmenace 1`] = `
         "Fraying Sanity"
       ]
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 7.8,
+      "unfinished": 0
+    },
     "wipe": 0,
     "wipeWeighted": 0
   },
@@ -204647,7 +205409,7 @@ exports[`embedded sample decks > cmd2024-mutantmenace 1`] = `
     "consistency": 5.2,
     "disruption": 1.7,
     "powerLevel": 2.6,
-    "speed": 4.8,
+    "speed": 5,
     "versatility": 5.6
   },
   "commanders": [
@@ -206464,6 +207226,12 @@ exports[`embedded sample decks > cmd2024-peaceoffering 1`] = `
         "Martial Impetus"
       ]
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 8.4,
+      "unfinished": 0
+    },
     "wipe": 0,
     "wipeWeighted": 0
   },
@@ -206471,7 +207239,7 @@ exports[`embedded sample decks > cmd2024-peaceoffering 1`] = `
     "consistency": 5.8,
     "disruption": 4.7,
     "powerLevel": 4.7,
-    "speed": 5.3,
+    "speed": 5.1,
     "versatility": 5.3
   },
   "commanders": [
@@ -208702,6 +209470,12 @@ exports[`embedded sample decks > cmd2024-quickdraw 1`] = `
         "Winged Boots"
       ]
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 9.5,
+      "unfinished": 0
+    },
     "wipe": 2,
     "wipeWeighted": 1.88
   },
@@ -208709,7 +209483,7 @@ exports[`embedded sample decks > cmd2024-quickdraw 1`] = `
     "consistency": 5,
     "disruption": 5.4,
     "powerLevel": 2.6,
-    "speed": 6,
+    "speed": 5.3,
     "versatility": 5.7
   },
   "commanders": [
@@ -210701,6 +211475,12 @@ exports[`embedded sample decks > cmd2024-revenantrecon 1`] = `
         "Animate Dead"
       ]
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 8.4,
+      "unfinished": 0
+    },
     "wipe": 1,
     "wipeWeighted": 1
   },
@@ -210708,7 +211488,7 @@ exports[`embedded sample decks > cmd2024-revenantrecon 1`] = `
     "consistency": 5,
     "disruption": 4.6,
     "powerLevel": 2.5,
-    "speed": 5.1,
+    "speed": 5,
     "versatility": 5.4
   },
   "commanders": [
@@ -212782,6 +213562,12 @@ exports[`embedded sample decks > cmd2024-science 1`] = `
         "Nerd Rage"
       ]
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 8.2,
+      "unfinished": 0
+    },
     "wipe": 1,
     "wipeWeighted": 0.76
   },
@@ -212789,7 +213575,7 @@ exports[`embedded sample decks > cmd2024-science 1`] = `
     "consistency": 6.3,
     "disruption": 3.8,
     "powerLevel": 4.5,
-    "speed": 5.6,
+    "speed": 5.5,
     "versatility": 5.6
   },
   "commanders": [
@@ -214716,6 +215502,12 @@ exports[`embedded sample decks > cmd2024-scrappysurvivors 1`] = `
         "Explorer's Scope",
         "Fireshrieker"
       ]
+    },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 8,
+      "unfinished": 0.005
     },
     "wipe": 2,
     "wipeWeighted": 1.26
@@ -219476,6 +220268,12 @@ exports[`embedded sample decks > cmd2024-squirreledaway 1`] = `
         "Skullclamp"
       ]
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 7.5,
+      "unfinished": 0
+    },
     "wipe": 2,
     "wipeWeighted": 1.52
   },
@@ -219483,7 +220281,7 @@ exports[`embedded sample decks > cmd2024-squirreledaway 1`] = `
     "consistency": 5.6,
     "disruption": 5.1,
     "powerLevel": 4.3,
-    "speed": 5.3,
+    "speed": 5.6,
     "versatility": 5.8
   },
   "commanders": [
@@ -220781,6 +221579,12 @@ exports[`embedded sample decks > cmd2024-trickyterrain 1`] = `
       ],
       "voltron": []
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 10.1,
+      "unfinished": 0.015
+    },
     "wipe": 0,
     "wipeWeighted": 0
   },
@@ -220788,7 +221592,7 @@ exports[`embedded sample decks > cmd2024-trickyterrain 1`] = `
     "consistency": 4.8,
     "disruption": 3.9,
     "powerLevel": 3.5,
-    "speed": 4.5,
+    "speed": 3.5,
     "versatility": 6.4
   },
   "commanders": [
@@ -222047,6 +222851,12 @@ exports[`embedded sample decks > cmd2025-abzanarmor 1`] = `
       "millOpponent": [],
       "voltron": []
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 10.3,
+      "unfinished": 0.02
+    },
     "wipe": 2,
     "wipeWeighted": 1.88
   },
@@ -222054,7 +222864,7 @@ exports[`embedded sample decks > cmd2025-abzanarmor 1`] = `
     "consistency": 4.4,
     "disruption": 4.7,
     "powerLevel": 2.7,
-    "speed": 5.1,
+    "speed": 4,
     "versatility": 5.7
   },
   "commanders": [
@@ -223622,6 +224432,12 @@ exports[`embedded sample decks > cmd2025-counterblitz 1`] = `
       "millOpponent": [],
       "voltron": []
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 8.4,
+      "unfinished": 0
+    },
     "wipe": 3,
     "wipeWeighted": 2.4000000000000004
   },
@@ -223629,7 +224445,7 @@ exports[`embedded sample decks > cmd2025-counterblitz 1`] = `
     "consistency": 4.9,
     "disruption": 6.6,
     "powerLevel": 5,
-    "speed": 5.4,
+    "speed": 5.3,
     "versatility": 5.5
   },
   "commanders": [
@@ -225038,6 +225854,12 @@ exports[`embedded sample decks > cmd2025-counterintelligence 1`] = `
         "Gavel of the Righteous"
       ]
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 9.5,
+      "unfinished": 0.01
+    },
     "wipe": 3,
     "wipeWeighted": 2.38
   },
@@ -225045,7 +225867,7 @@ exports[`embedded sample decks > cmd2025-counterintelligence 1`] = `
     "consistency": 5.5,
     "disruption": 5,
     "powerLevel": 2.9,
-    "speed": 5.1,
+    "speed": 4.4,
     "versatility": 5.3
   },
   "commanders": [
@@ -227251,6 +228073,12 @@ exports[`embedded sample decks > cmd2025-eternalmight 1`] = `
       "millOpponent": [],
       "voltron": []
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 7.8,
+      "unfinished": 0
+    },
     "wipe": 4,
     "wipeWeighted": 3.38
   },
@@ -227258,7 +228086,7 @@ exports[`embedded sample decks > cmd2025-eternalmight 1`] = `
     "consistency": 5.2,
     "disruption": 5.3,
     "powerLevel": 3.3,
-    "speed": 4.4,
+    "speed": 4.6,
     "versatility": 5.4
   },
   "commanders": [
@@ -228806,6 +229634,12 @@ exports[`embedded sample decks > cmd2025-everyonesinvited 1`] = `
       ],
       "voltron": []
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 9.1,
+      "unfinished": 0
+    },
     "wipe": 1,
     "wipeWeighted": 0.64
   },
@@ -228813,7 +229647,7 @@ exports[`embedded sample decks > cmd2025-everyonesinvited 1`] = `
     "consistency": 3.4,
     "disruption": 3.7,
     "powerLevel": 3.8,
-    "speed": 4.4,
+    "speed": 3.9,
     "versatility": 6.2
   },
   "commanders": [
@@ -230850,6 +231684,12 @@ exports[`embedded sample decks > cmd2025-jeskaistriker 1`] = `
         "Shiny Impetus"
       ]
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 8.4,
+      "unfinished": 0.005
+    },
     "wipe": 3,
     "wipeWeighted": 2.4
   },
@@ -230857,7 +231697,7 @@ exports[`embedded sample decks > cmd2025-jeskaistriker 1`] = `
     "consistency": 4.8,
     "disruption": 6.2,
     "powerLevel": 3,
-    "speed": 6.1,
+    "speed": 5.9,
     "versatility": 6
   },
   "commanders": [
@@ -232078,6 +232918,12 @@ exports[`embedded sample decks > cmd2025-limitbreak 1`] = `
         "Skullclamp",
         "Trailblazer's Boots"
       ]
+    },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 8.1,
+      "unfinished": 0
     },
     "wipe": 5,
     "wipeWeighted": 4.04
@@ -234352,6 +235198,12 @@ exports[`embedded sample decks > cmd2025-livingenergy 1`] = `
         "Adaptive Omnitool"
       ]
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 7.8,
+      "unfinished": 0.005
+    },
     "wipe": 2,
     "wipeWeighted": 1.5
   },
@@ -234359,7 +235211,7 @@ exports[`embedded sample decks > cmd2025-livingenergy 1`] = `
     "consistency": 5.8,
     "disruption": 4.6,
     "powerLevel": 3.3,
-    "speed": 5,
+    "speed": 5.1,
     "versatility": 6.7
   },
   "commanders": [
@@ -237188,6 +238040,12 @@ exports[`embedded sample decks > cmd2025-mardusurge 1`] = `
         "Skullclamp"
       ]
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 7.4,
+      "unfinished": 0
+    },
     "wipe": 1,
     "wipeWeighted": 0.64
   },
@@ -237195,7 +238053,7 @@ exports[`embedded sample decks > cmd2025-mardusurge 1`] = `
     "consistency": 5.5,
     "disruption": 3.8,
     "powerLevel": 3,
-    "speed": 4.5,
+    "speed": 4.9,
     "versatility": 5.7
   },
   "commanders": [
@@ -239826,6 +240684,12 @@ exports[`embedded sample decks > cmd2025-revivaltrance 1`] = `
       "infect": [],
       "millOpponent": [],
       "voltron": []
+    },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 8.2,
+      "unfinished": 0
     },
     "wipe": 1,
     "wipeWeighted": 0.64
@@ -243032,6 +243896,12 @@ exports[`embedded sample decks > cmd2025-scionsandspellcraft 1`] = `
         "Sage's Nouliths"
       ]
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 8.7,
+      "unfinished": 0
+    },
     "wipe": 3,
     "wipeWeighted": 2.52
   },
@@ -243039,7 +243909,7 @@ exports[`embedded sample decks > cmd2025-scionsandspellcraft 1`] = `
     "consistency": 5.2,
     "disruption": 6.3,
     "powerLevel": 3.9,
-    "speed": 5.1,
+    "speed": 4.8,
     "versatility": 6.4
   },
   "commanders": [
@@ -247489,6 +248359,12 @@ exports[`embedded sample decks > cmd2025-sultaiarisen 1`] = `
       ],
       "voltron": []
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 8.3,
+      "unfinished": 0
+    },
     "wipe": 1,
     "wipeWeighted": 0.64
   },
@@ -247496,7 +248372,7 @@ exports[`embedded sample decks > cmd2025-sultaiarisen 1`] = `
     "consistency": 4,
     "disruption": 2.8,
     "powerLevel": 2.8,
-    "speed": 5.2,
+    "speed": 5.1,
     "versatility": 6.5
   },
   "commanders": [
@@ -248597,6 +249473,12 @@ exports[`embedded sample decks > cmd2025-temurroar 1`] = `
       "infect": [],
       "millOpponent": [],
       "voltron": []
+    },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 8.1,
+      "unfinished": 0
     },
     "wipe": 3,
     "wipeWeighted": 2.38
@@ -251159,6 +252041,12 @@ exports[`embedded sample decks > cmd2025-worldshaper 1`] = `
       "millOpponent": [],
       "voltron": []
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 8.4,
+      "unfinished": 0
+    },
     "wipe": 2,
     "wipeWeighted": 1.38
   },
@@ -251166,7 +252054,7 @@ exports[`embedded sample decks > cmd2025-worldshaper 1`] = `
     "consistency": 4.2,
     "disruption": 5.2,
     "powerLevel": 4.2,
-    "speed": 4.8,
+    "speed": 4.7,
     "versatility": 7.5
   },
   "commanders": [
@@ -252560,6 +253448,12 @@ exports[`embedded sample decks > cmd2026-avengersassemble 1`] = `
         "Hero's Blade"
       ]
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 7.3,
+      "unfinished": 0
+    },
     "wipe": 3,
     "wipeWeighted": 2.52
   },
@@ -252567,7 +253461,7 @@ exports[`embedded sample decks > cmd2026-avengersassemble 1`] = `
     "consistency": 6.2,
     "disruption": 4.9,
     "powerLevel": 2,
-    "speed": 4.2,
+    "speed": 4.6,
     "versatility": 6.3
   },
   "commanders": [
@@ -259643,6 +260537,12 @@ exports[`embedded sample decks > cmd2026-blightcurse 1`] = `
       "millOpponent": [],
       "voltron": []
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 8.8,
+      "unfinished": 0
+    },
     "wipe": 2,
     "wipeWeighted": 1.88
   },
@@ -259650,7 +260550,7 @@ exports[`embedded sample decks > cmd2026-blightcurse 1`] = `
     "consistency": 5,
     "disruption": 6.6,
     "powerLevel": 4.6,
-    "speed": 5.3,
+    "speed": 5,
     "versatility": 5.6
   },
   "commanders": [
@@ -260615,6 +261515,12 @@ exports[`embedded sample decks > cmd2026-callingallangels 1`] = `
         "Angelic Destiny"
       ]
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 7.2,
+      "unfinished": 0
+    },
     "wipe": 4,
     "wipeWeighted": 3.4000000000000004
   },
@@ -260622,7 +261528,7 @@ exports[`embedded sample decks > cmd2026-callingallangels 1`] = `
     "consistency": 5.8,
     "disruption": 4.9,
     "powerLevel": 1.9,
-    "speed": 5.1,
+    "speed": 5.6,
     "versatility": 5.5
   },
   "commanders": [
@@ -262367,6 +263273,12 @@ exports[`embedded sample decks > cmd2026-danceoftheelements 1`] = `
         "Abundant Growth"
       ]
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 8.7,
+      "unfinished": 0.005
+    },
     "wipe": 3,
     "wipeWeighted": 2.26
   },
@@ -262374,7 +263286,7 @@ exports[`embedded sample decks > cmd2026-danceoftheelements 1`] = `
     "consistency": 4,
     "disruption": 4.5,
     "powerLevel": 3,
-    "speed": 4,
+    "speed": 3.7,
     "versatility": 4.9
   },
   "commanders": [
@@ -263939,6 +264851,12 @@ exports[`embedded sample decks > cmd2026-doomprevails 1`] = `
         "Skullclamp"
       ]
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 7.8,
+      "unfinished": 0
+    },
     "wipe": 4,
     "wipeWeighted": 3.14
   },
@@ -263946,7 +264864,7 @@ exports[`embedded sample decks > cmd2026-doomprevails 1`] = `
     "consistency": 5.4,
     "disruption": 6.4,
     "powerLevel": 2.6,
-    "speed": 3.4,
+    "speed": 3.5,
     "versatility": 6.3
   },
   "commanders": [
@@ -265213,6 +266131,12 @@ exports[`embedded sample decks > cmd2026-fantasticfour 1`] = `
         "Unstable Molecule Suit"
       ]
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 9.4,
+      "unfinished": 0.005
+    },
     "wipe": 2,
     "wipeWeighted": 1.76
   },
@@ -265220,7 +266144,7 @@ exports[`embedded sample decks > cmd2026-fantasticfour 1`] = `
     "consistency": 4.9,
     "disruption": 5.1,
     "powerLevel": 1.5,
-    "speed": 4.2,
+    "speed": 3.5,
     "versatility": 5.3
   },
   "commanders": [
@@ -266677,6 +267601,12 @@ exports[`embedded sample decks > cmd2026-federationfleet 1`] = `
       "infect": [],
       "millOpponent": [],
       "voltron": []
+    },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 8.2,
+      "unfinished": 0
     },
     "wipe": 3,
     "wipeWeighted": 2.88
@@ -269063,6 +269993,12 @@ exports[`embedded sample decks > cmd2026-goblinstorm 1`] = `
         "Skullclamp"
       ]
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 7.6,
+      "unfinished": 0
+    },
     "wipe": 2,
     "wipeWeighted": 1.5
   },
@@ -269070,7 +270006,7 @@ exports[`embedded sample decks > cmd2026-goblinstorm 1`] = `
     "consistency": 6.1,
     "disruption": 5.4,
     "powerLevel": 3.4,
-    "speed": 7.4,
+    "speed": 7.7,
     "versatility": 6.1
   },
   "commanders": [
@@ -270088,6 +271024,12 @@ exports[`embedded sample decks > cmd2026-keenengineering 1`] = `
         "Nettlecyst",
         "Fall from Favor"
       ]
+    },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 8.1,
+      "unfinished": 0
     },
     "wipe": 1,
     "wipeWeighted": 1
@@ -271318,6 +272260,12 @@ exports[`embedded sample decks > cmd2026-klingonfury 1`] = `
         "Sword of Light and Shadow"
       ]
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 7.9,
+      "unfinished": 0
+    },
     "wipe": 3,
     "wipeWeighted": 2.16
   },
@@ -271325,7 +272273,7 @@ exports[`embedded sample decks > cmd2026-klingonfury 1`] = `
     "consistency": 5.3,
     "disruption": 5.2,
     "powerLevel": 1.6,
-    "speed": 4.1,
+    "speed": 4.2,
     "versatility": 5.4
   },
   "commanders": [
@@ -272945,6 +273893,12 @@ exports[`embedded sample decks > cmd2026-landingparty 1`] = `
         "Starfleet Communicator"
       ]
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 9.3,
+      "unfinished": 0
+    },
     "wipe": 2,
     "wipeWeighted": 1.76
   },
@@ -272952,7 +273906,7 @@ exports[`embedded sample decks > cmd2026-landingparty 1`] = `
     "consistency": 4.6,
     "disruption": 3.3,
     "powerLevel": 2,
-    "speed": 3.8,
+    "speed": 3.2,
     "versatility": 5.7
   },
   "commanders": [
@@ -275221,6 +276175,12 @@ exports[`embedded sample decks > cmd2026-loreholdspirit 1`] = `
         "Bitterthorn, Nissa's Animus"
       ]
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 7.6,
+      "unfinished": 0
+    },
     "wipe": 1,
     "wipeWeighted": 0.88
   },
@@ -275228,7 +276188,7 @@ exports[`embedded sample decks > cmd2026-loreholdspirit 1`] = `
     "consistency": 5.4,
     "disruption": 4.1,
     "powerLevel": 2.3,
-    "speed": 5.4,
+    "speed": 5.6,
     "versatility": 5.8
   },
   "commanders": [
@@ -276659,6 +277619,12 @@ exports[`embedded sample decks > cmd2026-multiversereforged 1`] = `
       ],
       "voltron": []
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 9.4,
+      "unfinished": 0
+    },
     "wipe": 7,
     "wipeWeighted": 5.799999999999999
   },
@@ -276666,7 +277632,7 @@ exports[`embedded sample decks > cmd2026-multiversereforged 1`] = `
     "consistency": 5.5,
     "disruption": 5.5,
     "powerLevel": 4.6,
-    "speed": 4.7,
+    "speed": 4.1,
     "versatility": 5.9
   },
   "commanders": [
@@ -277888,6 +278854,12 @@ exports[`embedded sample decks > cmd2026-oddsandends 1`] = `
         "Swift Reconfiguration"
       ]
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 9.6,
+      "unfinished": 0
+    },
     "wipe": 1,
     "wipeWeighted": 1
   },
@@ -277895,7 +278867,7 @@ exports[`embedded sample decks > cmd2026-oddsandends 1`] = `
     "consistency": 4.8,
     "disruption": 4.8,
     "powerLevel": 2,
-    "speed": 3.9,
+    "speed": 3.1,
     "versatility": 5.5
   },
   "commanders": [
@@ -279741,6 +280713,12 @@ exports[`embedded sample decks > cmd2026-prismariartistry 1`] = `
       "millOpponent": [],
       "voltron": []
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 7.9,
+      "unfinished": 0
+    },
     "wipe": 3,
     "wipeWeighted": 2.38
   },
@@ -279748,7 +280726,7 @@ exports[`embedded sample decks > cmd2026-prismariartistry 1`] = `
     "consistency": 5,
     "disruption": 4.8,
     "powerLevel": 2.7,
-    "speed": 5.7,
+    "speed": 5.8,
     "versatility": 5.6
   },
   "commanders": [
@@ -281437,6 +282415,12 @@ exports[`embedded sample decks > cmd2026-quandrixunlimited 1`] = `
         "Fractal Harness"
       ]
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 8,
+      "unfinished": 0
+    },
     "wipe": 1,
     "wipeWeighted": 0.88
   },
@@ -282443,6 +283427,12 @@ exports[`embedded sample decks > cmd2026-reignofdragons 1`] = `
         "Basilisk Collar"
       ]
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 7.7,
+      "unfinished": 0
+    },
     "wipe": 4,
     "wipeWeighted": 3.5
   },
@@ -282450,7 +283440,7 @@ exports[`embedded sample decks > cmd2026-reignofdragons 1`] = `
     "consistency": 5.4,
     "disruption": 5.8,
     "powerLevel": 2.6,
-    "speed": 5.2,
+    "speed": 5.4,
     "versatility": 5.4
   },
   "commanders": [
@@ -283590,6 +284580,12 @@ exports[`embedded sample decks > cmd2026-silverquillinfluence 1`] = `
         "Parasitic Impetus"
       ]
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 8,
+      "unfinished": 0
+    },
     "wipe": 1,
     "wipeWeighted": 0.88
   },
@@ -283597,7 +284593,7 @@ exports[`embedded sample decks > cmd2026-silverquillinfluence 1`] = `
     "consistency": 5.4,
     "disruption": 4.7,
     "powerLevel": 2.5,
-    "speed": 4.3,
+    "speed": 4.4,
     "versatility": 5.8
   },
   "commanders": [
@@ -284449,6 +285445,12 @@ exports[`embedded sample decks > cmd2026-tramplesaurusrex 1`] = `
         "Tangleweave Armor",
         "Kenrith's Transformation"
       ]
+    },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 8,
+      "unfinished": 0
     },
     "wipe": 1,
     "wipeWeighted": 0.76
@@ -286847,6 +287849,12 @@ exports[`embedded sample decks > cmd2026-turtlepower 1`] = `
         "Level Up"
       ]
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 7.7,
+      "unfinished": 0
+    },
     "wipe": 3,
     "wipeWeighted": 1.9
   },
@@ -286854,7 +287862,7 @@ exports[`embedded sample decks > cmd2026-turtlepower 1`] = `
     "consistency": 4.4,
     "disruption": 5.5,
     "powerLevel": 2.5,
-    "speed": 4,
+    "speed": 4.2,
     "versatility": 5.5
   },
   "commanders": [
@@ -288659,6 +289667,12 @@ exports[`embedded sample decks > cmd2026-wakandaforever 1`] = `
         "Sword of the Animist"
       ]
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 7,
+      "unfinished": 0
+    },
     "wipe": 3,
     "wipeWeighted": 2.4
   },
@@ -288666,7 +289680,7 @@ exports[`embedded sample decks > cmd2026-wakandaforever 1`] = `
     "consistency": 6.1,
     "disruption": 4.8,
     "powerLevel": 2,
-    "speed": 4.7,
+    "speed": 5.3,
     "versatility": 6.2
   },
   "commanders": [
@@ -290028,6 +291042,12 @@ exports[`embedded sample decks > cmd2026-wearetheborg 1`] = `
         "Skullclamp"
       ]
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 8.4,
+      "unfinished": 0
+    },
     "wipe": 2,
     "wipeWeighted": 1.6400000000000001
   },
@@ -290035,7 +291055,7 @@ exports[`embedded sample decks > cmd2026-wearetheborg 1`] = `
     "consistency": 6.2,
     "disruption": 4.4,
     "powerLevel": 2.5,
-    "speed": 5.5,
+    "speed": 5.4,
     "versatility": 5.7
   },
   "commanders": [
@@ -294118,6 +295138,12 @@ exports[`embedded sample decks > cmd2026-witherbloompestilence 1`] = `
       ],
       "voltron": []
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 6.2,
+      "unfinished": 0
+    },
     "wipe": 4,
     "wipeWeighted": 3.76
   },
@@ -294125,7 +295151,7 @@ exports[`embedded sample decks > cmd2026-witherbloompestilence 1`] = `
     "consistency": 5.6,
     "disruption": 5.1,
     "powerLevel": 3,
-    "speed": 5.5,
+    "speed": 6.5,
     "versatility": 6.2
   },
   "commanders": [
@@ -296252,6 +297278,12 @@ exports[`embedded sample decks > cmd2026-wretchedranks 1`] = `
       "millOpponent": [],
       "voltron": []
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 7.2,
+      "unfinished": 0
+    },
     "wipe": 2,
     "wipeWeighted": 2
   },
@@ -296259,7 +297291,7 @@ exports[`embedded sample decks > cmd2026-wretchedranks 1`] = `
     "consistency": 5.2,
     "disruption": 4.8,
     "powerLevel": 1.8,
-    "speed": 4.5,
+    "speed": 4.9,
     "versatility": 4.9
   },
   "commanders": [
@@ -297538,6 +298570,12 @@ exports[`embedded sample decks > grandarbiter 1`] = `
       "millOpponent": [],
       "voltron": []
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 10.8,
+      "unfinished": 0.01
+    },
     "wipe": 4,
     "wipeWeighted": 3.6399999999999997
   },
@@ -297545,7 +298583,7 @@ exports[`embedded sample decks > grandarbiter 1`] = `
     "consistency": 6.3,
     "disruption": 9.8,
     "powerLevel": 8.3,
-    "speed": 5.5,
+    "speed": 4.1,
     "versatility": 5.9
   },
   "commanders": [
@@ -299332,6 +300370,12 @@ exports[`embedded sample decks > kess 1`] = `
       "millOpponent": [],
       "voltron": []
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 9.7,
+      "unfinished": 0
+    },
     "wipe": 4,
     "wipeWeighted": 3.5
   },
@@ -299339,7 +300383,7 @@ exports[`embedded sample decks > kess 1`] = `
     "consistency": 7.1,
     "disruption": 9.2,
     "powerLevel": 8,
-    "speed": 9,
+    "speed": 8.8,
     "versatility": 6.6
   },
   "commanders": [
@@ -303253,6 +304297,12 @@ exports[`embedded sample decks > korvold 1`] = `
         "The Reaver Cleaver"
       ]
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 8,
+      "unfinished": 0.005
+    },
     "wipe": 1,
     "wipeWeighted": 0.5
   },
@@ -305640,6 +306690,12 @@ exports[`embedded sample decks > lumra 1`] = `
       "millOpponent": [],
       "voltron": []
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 10.3,
+      "unfinished": 0.09
+    },
     "wipe": 0,
     "wipeWeighted": 0
   },
@@ -305647,7 +306703,7 @@ exports[`embedded sample decks > lumra 1`] = `
     "consistency": 6.5,
     "disruption": 2.9,
     "powerLevel": 8.8,
-    "speed": 8.9,
+    "speed": 8.4,
     "versatility": 7.2
   },
   "commanders": [
@@ -307462,6 +308518,12 @@ exports[`embedded sample decks > purphoros 1`] = `
         "Skullclamp"
       ]
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 6.7,
+      "unfinished": 0
+    },
     "wipe": 3,
     "wipeWeighted": 2.38
   },
@@ -307469,7 +308531,7 @@ exports[`embedded sample decks > purphoros 1`] = `
     "consistency": 6.2,
     "disruption": 8.4,
     "powerLevel": 4.7,
-    "speed": 8.4,
+    "speed": 8.8,
     "versatility": 5.9
   },
   "commanders": [
@@ -309459,6 +310521,12 @@ exports[`embedded sample decks > showcase-kenrith-combo-reference 1`] = `
         "Freed from the Real"
       ]
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combo",
+      "turn": 5,
+      "unfinished": 0
+    },
     "wipe": 0,
     "wipeWeighted": 0
   },
@@ -309466,7 +310534,7 @@ exports[`embedded sample decks > showcase-kenrith-combo-reference 1`] = `
     "consistency": 8.3,
     "disruption": 9.3,
     "powerLevel": 9.8,
-    "speed": 8.9,
+    "speed": 9.3,
     "versatility": 7.1
   },
   "commanders": [
@@ -310910,6 +311978,12 @@ exports[`embedded sample decks > showcase-kinnan-siege-2026 1`] = `
       "millOpponent": [],
       "voltron": []
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combo",
+      "turn": 6.3,
+      "unfinished": 0
+    },
     "wipe": 0,
     "wipeWeighted": 0
   },
@@ -310917,7 +311991,7 @@ exports[`embedded sample decks > showcase-kinnan-siege-2026 1`] = `
     "consistency": 8,
     "disruption": 8.8,
     "powerLevel": 9.3,
-    "speed": 9,
+    "speed": 9.3,
     "versatility": 6.3
   },
   "commanders": [
@@ -312324,6 +313398,12 @@ exports[`embedded sample decks > uril 1`] = `
         "Wild Growth"
       ]
     },
+    "winSpeed": {
+      "games": 200,
+      "method": "combat",
+      "turn": 8,
+      "unfinished": 0.005
+    },
     "wipe": 1,
     "wipeWeighted": 0.88
   },
@@ -312331,7 +313411,7 @@ exports[`embedded sample decks > uril 1`] = `
     "consistency": 6.9,
     "disruption": 2.9,
     "powerLevel": 4,
-    "speed": 6,
+    "speed": 6.1,
     "versatility": 5
   },
   "commanders": [

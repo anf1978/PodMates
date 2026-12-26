@@ -175,10 +175,11 @@ from its scores by `referenceSparks()`), and `benchmarks.ts` the closest-precon 
 benchmark; `src/services/reference-data.ts` holds their datasets. `opening-hand/` is the seeded Monte Carlo
 opening-hand simulator (`simulateOpeningHands`: card model, standard keep rule, six goldfished turns,
 summary rates; 056). `matchup/` builds on it: `buildMatchDeck` adds each card's role in a fight (creature
-stats and evasion, removal, wipe, counter, burn, tokens, draw) and its win combos, and `simulateMatchup` plays
+stats and evasion, removal, wipe, counter), what its text does to the race (`powers.ts`, 129) and its win combos, and `simulateMatchup` plays
 two decks heads-up at 40 life for up to 15 rounds (059). `analyzeDeck` stores its result as `agg.openingHand`; Speed's early-spending term and
 Consistency's mana-base reliability term read it (057), and the Speed and Consistency explainers show the
-deck's own figures (`deck-chart/explainers/opening-hand.ts`). Versatility's win-path and combo-group inputs are
+deck's own figures (`deck-chart/explainers/opening-hand.ts`). `matchup/win-speed.ts` plays a deck
+against an idle opponent; `analyzeDeck` stores the result as `winSpeed`, which Speed scores (129). Versatility's win-path and combo-group inputs are
 `axes/versatility-paths.ts`: each card counts toward one win path (from `agg.winPathCards`), an alternate win
 is half a path, a plan's credit rises on a slope up to its card count, and combos sharing a
 non-commander card are one group (076). `combo-payoffs.ts` adds a scored three-card line when an infinite

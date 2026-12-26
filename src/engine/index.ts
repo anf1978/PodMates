@@ -13,7 +13,7 @@ export type { DeckAnalysis, DeckTallies } from "./analyze-tallies.ts";
 export { buildSpellbookIndex } from "./combos.ts";
 export { detectCommander, parseCommanderField, resolveCommanderName } from "./commanders.ts";
 export { detectWinCondition } from "./win-condition.ts";
-export { scoreSpeed } from "./axes/speed.ts";
+export { scoreSpeed, SPEED_WIN_TURN_BASELINE, winSpeedPoints } from "./axes/speed.ts";
 export { scoreConsistency } from "./axes/consistency.ts";
 export { scoreVersatility } from "./axes/versatility.ts";
 export { scoreDisruption } from "./axes/disruption.ts";
@@ -30,7 +30,15 @@ export { measureCommanderReliance } from "./matchup/commander-reliance.ts";
 export type { CommanderReliance } from "./matchup/commander-reliance.ts";
 export { PRECON_TYPICAL_ANSWERS, readAnswers } from "./answers.ts";
 export type { AnswerCoverage, AnswerKind } from "./answers.ts";
-export type { MatchDeck, MatchupResult, MatchupRun, SideSummary } from "./matchup/index.ts";
+export type {
+  MatchDeck,
+  MatchupResult,
+  MatchupRun,
+  SideSummary,
+  WinMethod,
+} from "./matchup/index.ts";
+export { measureWinSpeed } from "./matchup/win-speed.ts";
+export type { WinSpeed } from "./matchup/win-speed.ts";
 export {
   computeAxisPercentile,
   computeSparkPercentile,

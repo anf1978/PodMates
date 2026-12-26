@@ -92,6 +92,8 @@ describe("combat", () => {
     power,
     toughness,
     evasive: false,
+    doubleStrike: false,
+    attached: 0,
     sick: false,
     tapped: false,
     isCommander: false,

@@ -66,7 +66,7 @@ export const TABLE_VIBE_ARCHETYPES: Readonly<
 };
 
 // Pace: how SUDDENLY a deck ends the game, distinct from Speed (which only
-// measures how fast a deck gets its engine running). Two decks can share a
+// measures how fast a deck gets going and reaches its win). Two decks can share a
 // Speed score while having completely different relationships to time — a
 // ramp-into-big-creatures deck telegraphs its threat over several turns,
 // while a combo deck can end the game in one turn with no warning. This

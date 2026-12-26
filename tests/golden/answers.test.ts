@@ -51,6 +51,6 @@ describe("Stress Test figures", () => {
     expect(first).toEqual(reliance("showcase-kinnan-siege-2026"));
   });
   it("does not measure a commander the simulator cannot play", () => {
-    expect(reliance("cmd2023-planeswalkerparty")).toBeNull();
+    expect(reliance("cmd2025-counterintelligence")).toBeNull();
   });
 });

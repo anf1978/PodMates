@@ -22,7 +22,7 @@ import type { TemplateResult } from "../../../ui/html.ts";
 import { howBuilt } from "../view.ts";
 
 const HOW_BUILT =
-  "Blind spots are read from each card's text: anything that destroys, exiles, damages, shrinks, bounces, steals or shuts off that kind of card counts, and a flexible card counts in every row it fits. The percentage is the chance of having drawn at least one by turn 8 (15 cards), without tutors or extra card draw; under 45% reads as Few. Commander reliance plays your deck 200 times against an opponent who does nothing, with your commander and then without it, and compares the average winning turn. That simulation knows a commander's body, mana and combos, but not its other abilities, equipment or counters, so it can understate a commander; Commander Centrality reads the text. None of this changes your scores or Spark.";
+  "Blind spots are read from each card's text: anything that destroys, exiles, damages, shrinks, bounces, steals or shuts off that kind of card counts, and a flexible card counts in every row it fits. The percentage is the chance of having drawn at least one by turn 8 (15 cards), without tutors or extra card draw; under 45% reads as Few. Commander reliance plays your deck 200 times against an opponent who does nothing, with your commander and then without it, and compares the average winning turn. That simulation knows a commander's body, mana, combos and common abilities (tokens, damage, card draw, counters, team pumps), but not unusual ones, so it can understate a commander; Commander Centrality reads the text. The winning turn with your commander also feeds Speed; nothing else here changes your scores or Spark.";
 
 const KIND_LABELS: Record<AnswerKind, string> = {
   creature: "Creatures",
@@ -106,7 +106,7 @@ function relianceTemplate(state: RelianceState): TemplateResult {
   const lost = state.turnsLost;
   const turns = (n: number) => `${n.toFixed(1)} ${n === 1 ? "turn" : "turns"}`;
   const verdict = lost > 0 ? `${turns(lost)} slower without it` : "No slower without it";
-  const figures = `Against one idle opponent at 40 life, this deck wins around turn ${state.withCommander.toFixed(1)}, or turn ${state.withoutCommander.toFixed(1)} if its commander never arrives. A typical precon loses about half a turn.`;
+  const figures = `Against one idle opponent at 40 life, this deck wins around turn ${state.withCommander.toFixed(1)}, or turn ${state.withoutCommander.toFixed(1)} if its commander never arrives. A typical precon loses about 0.6 turns.`;
   return html`<p class="dc-st-verdict">
       <strong class="dc-strong-gold">${RELIANCE_LABELS[state.level]}</strong>
       <span>${verdict}</span>

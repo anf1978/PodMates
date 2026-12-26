@@ -1,3 +1,5 @@
+import { buildMatchDeck } from "./matchup/cards.ts";
+import { measureWinSpeed } from "./matchup/win-speed.ts";
 import { simulateOpeningHands } from "./opening-hand/index.ts";
 import { tallyCard } from "./analyze-card.ts";
 import type { CardPassTotals } from "./analyze-card.ts";
@@ -97,6 +99,17 @@ export function analyzeDeck(
   agg.redundancy = agg.themeScores.length ? agg.themeScores[0].count : 0;
 
   detectDeckCombos(ctx, agg, { namesInDeck, nameToCard, commanders, matchedCards });
+
+  // After combo detection: a deck may win by one.
+  agg.winSpeed = measureWinSpeed(
+    buildMatchDeck(
+      "deck",
+      matchedCards,
+      [...commanderCardNames],
+      [...deckColorIdentity].join(""),
+      agg.detectedComboDetails,
+    ),
+  );
 
   agg.versatilityFeatures = t.versatilityFeatures.size;
   agg.versatilityModes = t.versatilityModes;

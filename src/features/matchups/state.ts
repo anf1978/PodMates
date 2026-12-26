@@ -227,6 +227,7 @@ export function methodShares(side: SideSummary): { label: string; share: number 
     { label: "Combat", share: side.methods.combat },
     { label: "Combo", share: side.methods.combo },
     { label: "Direct damage", share: side.methods.burn },
+    { label: "Mill", share: side.methods.mill },
     { label: "On points", share: side.methods.points },
   ];
   return parts.filter((p) => p.share >= 0.02).sort((a, b) => b.share - a.share);
