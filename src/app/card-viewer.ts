@@ -26,7 +26,7 @@ document.getElementById("viewDeckBtn")?.addEventListener("click", () => {
   if (!parsed.entries.length) return showToast("Paste a decklist first.");
   const { matched } = matchDecklist(parsed.entries, cardDb(), lookupIndexes());
   if (!matched.length) return showToast("Could not read any cards from this decklist.");
-  const commanders = parseCommanderField(pageContext(), fieldValue("commanderInput"));
+  const commanders = parseCommanderField(pageContext(), fieldValue("commanderInput"), matched);
   // Deck notes: the saved deck in the form (if any) and who is looking.
   const saved = chartedDeck();
   const user = getCurrentUser();

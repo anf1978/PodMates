@@ -132215,7 +132215,7 @@ exports[`embedded sample decks > cmd2023-blastfromthepast 1`] = `
     ],
     "auraCount": 0,
     "avgCmc": 3.390625,
-    "avgCmcLibrary": 3.380952380952381,
+    "avgCmcLibrary": 3.403225806451613,
     "bannedCards": [],
     "bannedCount": 0,
     "burnFaceCount": 0,
@@ -132673,6 +132673,27 @@ exports[`embedded sample decks > cmd2023-blastfromthepast 1`] = `
         "mv": 6
       },
       {
+        "best": 90.5,
+        "count": 1,
+        "lines": [
+          {
+            "cmdr": false,
+            "held": [
+              "Romana II",
+              "The Sixth Doctor"
+            ],
+            "inf": true,
+            "len": 3,
+            "outcome": "Infinite mana creatures you control can produce",
+            "rank": 90.5,
+            "source": "spellbook",
+            "win": false
+          }
+        ],
+        "missing": "Gideon, Martial Paragon",
+        "mv": 5
+      },
+      {
         "best": 87.5,
         "count": 1,
         "lines": [
@@ -132775,7 +132796,8 @@ exports[`embedded sample decks > cmd2023-blastfromthepast 1`] = `
     ],
     "commanderAlignment": 0.15625,
     "commanderNames": [
-      "The Fourth Doctor"
+      "The Fourth Doctor",
+      "Sarah Jane Smith"
     ],
     "costReducer": 0,
     "costReducerWeighted": 0,
@@ -132944,9 +132966,9 @@ exports[`embedded sample decks > cmd2023-blastfromthepast 1`] = `
       "Ash Barrens"
     ],
     "drawWeighted": 19.76,
-    "earlyDensity": 0.3333333333333333,
+    "earlyDensity": 0.3225806451612903,
     "earlySpells": 21,
-    "engineRatio": 0.3333333333333333,
+    "engineRatio": 0.3225806451612903,
     "engines": 21,
     "equipmentCount": 2,
     "expensiveInteraction": 8,
@@ -133145,7 +133167,36 @@ exports[`embedded sample decks > cmd2023-blastfromthepast 1`] = `
         "Path of Ancestry",
         "Island"
       ],
-      "W": []
+      "W": [
+        "Gallifrey Council Chamber",
+        "Port Town",
+        "Exotic Orchard",
+        "Temple of Enlightenment",
+        "Fortified Village",
+        "Prairie Stream",
+        "Canopy Vista",
+        "Sungrass Prairie",
+        "Temple of Plenty",
+        "Irrigated Farmland",
+        "Scattered Groves",
+        "Celestial Colonnade",
+        "Deserted Beach",
+        "Glacial Fortress",
+        "Horizon Canopy",
+        "Overgrown Farmland",
+        "Skycloud Expanse",
+        "Sonic Screwdriver",
+        "Arcane Signet",
+        "Talisman of Unity",
+        "Talisman of Progress",
+        "Thriving Isle",
+        "Thriving Grove",
+        "Thriving Heath",
+        "Seaside Citadel",
+        "Command Tower",
+        "Path of Ancestry",
+        "Plains"
+      ]
     },
     "manaSourcesAvailable": {
       "B": 0,
@@ -133153,7 +133204,7 @@ exports[`embedded sample decks > cmd2023-blastfromthepast 1`] = `
       "G": 26,
       "R": 0,
       "U": 27,
-      "W": 0
+      "W": 29
     },
     "millOpponentCount": 0,
     "millSelfCount": 1,
@@ -133162,36 +133213,36 @@ exports[`embedded sample decks > cmd2023-blastfromthepast 1`] = `
     "mldWeighted": 0,
     "nonlandCount": 64,
     "openingHand": {
-      "colorsByTurn3": 0.953,
-      "commanderByTurn4": 0.663,
+      "colorsByTurn3": 0.945,
+      "commanderByTurn4": 0.989,
       "commanderTurn": {
-        "mean": 4.24,
-        "median": 4,
-        "p25": 4,
-        "p75": 5
+        "mean": 2.71,
+        "median": 3,
+        "p25": 2,
+        "p75": 3
       },
-      "flood": 0.061,
-      "functionalStart": 0.768,
+      "flood": 0.059,
+      "functionalStart": 0.766,
       "games": 1000,
-      "keepFirstSeven": 0.68,
-      "landDropsByTurn3": 0.905,
-      "manaStallTurn3": 0.12,
-      "manaStallTurn4": 0.195,
+      "keepFirstSeven": 0.67,
+      "landDropsByTurn3": 0.913,
+      "manaStallTurn3": 0.119,
+      "manaStallTurn4": 0.168,
       "manaTurn4": {
-        "mean": 4.47,
+        "mean": 4.54,
         "median": 4,
         "p25": 4,
         "p75": 5
       },
-      "mulliganBelowSeven": 0.104,
-      "screwTurn4": 0.057,
+      "mulliganBelowSeven": 0.095,
+      "screwTurn4": 0.053,
       "spentTurns1to4": {
-        "mean": 7.38,
-        "median": 7,
-        "p25": 5,
+        "mean": 9.05,
+        "median": 9,
+        "p25": 7,
         "p75": 10
       },
-      "tutoredLand": 0
+      "tutoredLand": 0.02
     },
     "protection": 2,
     "protectionCards": [
@@ -133474,11 +133525,12 @@ exports[`embedded sample decks > cmd2023-blastfromthepast 1`] = `
     "consistency": 5.6,
     "disruption": 6.1,
     "powerLevel": 2.5,
-    "speed": 4.4,
+    "speed": 4.9,
     "versatility": 6.6
   },
   "commanders": [
-    "The Fourth Doctor"
+    "The Fourth Doctor",
+    "Sarah Jane Smith"
   ],
   "fuzzyMatches": [],
   "notFound": []
@@ -148491,7 +148543,7 @@ exports[`embedded sample decks > cmd2023-foodandfellowship 1`] = `
     "altWinCards": [],
     "auraCount": 0,
     "avgCmc": 3.2580645161290325,
-    "avgCmcLibrary": 3.278688524590164,
+    "avgCmcLibrary": 3.283333333333333,
     "bannedCards": [],
     "bannedCount": 0,
     "burnFaceCount": 0,
@@ -148967,11 +149019,32 @@ exports[`embedded sample decks > cmd2023-foodandfellowship 1`] = `
         ],
         "missing": "Plague of Vermin",
         "mv": 7
+      },
+      {
+        "best": 87.5,
+        "count": 1,
+        "lines": [
+          {
+            "cmdr": false,
+            "held": [
+              "Rosie Cotton of South Lane"
+            ],
+            "inf": true,
+            "len": 2,
+            "outcome": "Infinite colorless mana",
+            "rank": 87.5,
+            "source": "spellbook",
+            "win": false
+          }
+        ],
+        "missing": "Basking Broodscale",
+        "mv": 2
       }
     ],
-    "commanderAlignment": 0,
+    "commanderAlignment": 0.46774193548387094,
     "commanderNames": [
-      "Frodo, Adventurous Hobbit"
+      "Frodo, Adventurous Hobbit",
+      "Sam, Loyal Attendant"
     ],
     "costReducer": 0,
     "costReducerWeighted": 0,
@@ -149106,9 +149179,9 @@ exports[`embedded sample decks > cmd2023-foodandfellowship 1`] = `
       "Ash Barrens"
     ],
     "drawWeighted": 16.28,
-    "earlyDensity": 0.3442622950819672,
+    "earlyDensity": 0.35,
     "earlySpells": 22,
-    "engineRatio": 0.45901639344262296,
+    "engineRatio": 0.45,
     "engines": 29,
     "equipmentCount": 1,
     "expensiveInteraction": 4,
@@ -149267,7 +149340,28 @@ exports[`embedded sample decks > cmd2023-foodandfellowship 1`] = `
         "Ghost Quarter",
         "Rogue's Passage"
       ],
-      "G": [],
+      "G": [
+        "Prize Pig",
+        "Birds of Paradise",
+        "Gilded Goose",
+        "Chromatic Lantern",
+        "Brushland",
+        "Canopy Vista",
+        "Exotic Orchard",
+        "Fortified Village",
+        "Murmuring Bosk",
+        "Necroblossom Snarl",
+        "Scattered Groves",
+        "Sunpetal Grove",
+        "Woodland Cemetery",
+        "Arcane Signet",
+        "Commander's Sphere",
+        "Command Tower",
+        "Graypelt Refuge",
+        "Path of Ancestry",
+        "Sandsteppe Citadel",
+        "Forest"
+      ],
       "R": [],
       "U": [],
       "W": [
@@ -149297,7 +149391,7 @@ exports[`embedded sample decks > cmd2023-foodandfellowship 1`] = `
     "manaSourcesAvailable": {
       "B": 20,
       "C": 8,
-      "G": 0,
+      "G": 27,
       "R": 0,
       "U": 0,
       "W": 24
@@ -149309,34 +149403,34 @@ exports[`embedded sample decks > cmd2023-foodandfellowship 1`] = `
     "mldWeighted": 0,
     "nonlandCount": 62,
     "openingHand": {
-      "colorsByTurn3": 0.887,
-      "commanderByTurn4": 0.836,
+      "colorsByTurn3": 0.928,
+      "commanderByTurn4": 0.961,
       "commanderTurn": {
-        "mean": 3.26,
+        "mean": 3,
         "median": 3,
         "p25": 2,
-        "p75": 4
+        "p75": 3
       },
       "flood": 0.08,
-      "functionalStart": 0.787,
+      "functionalStart": 0.82,
       "games": 1000,
-      "keepFirstSeven": 0.726,
-      "landDropsByTurn3": 0.948,
-      "manaStallTurn3": 0.069,
-      "manaStallTurn4": 0.143,
+      "keepFirstSeven": 0.731,
+      "landDropsByTurn3": 0.959,
+      "manaStallTurn3": 0.072,
+      "manaStallTurn4": 0.072,
       "manaTurn4": {
-        "mean": 4.44,
-        "median": 4,
+        "mean": 4.88,
+        "median": 5,
         "p25": 4,
-        "p75": 5
+        "p75": 6
       },
-      "mulliganBelowSeven": 0.071,
-      "screwTurn4": 0.027,
+      "mulliganBelowSeven": 0.059,
+      "screwTurn4": 0.023,
       "spentTurns1to4": {
-        "mean": 6.92,
-        "median": 7,
-        "p25": 5,
-        "p75": 9
+        "mean": 9.05,
+        "median": 9,
+        "p25": 7,
+        "p75": 11
       },
       "tutoredLand": 0
     },
@@ -149385,12 +149479,63 @@ exports[`embedded sample decks > cmd2023-foodandfellowship 1`] = `
     "synergyEdges": [
       {
         "a": "Sam, Loyal Attendant",
+        "b": "Field-Tested Frying Pan",
+        "reasons": [
+          "shared tokens theme",
+          "shared lifegain theme",
+          "aligned with commander signals"
+        ],
+        "score": 5.25
+      },
+      {
+        "a": "Sam, Loyal Attendant",
         "b": "Lobelia, Defender of Bag End",
         "reasons": [
           "shared lifegain theme",
-          "tokens feed sacrifice/death payoffs"
+          "tokens feed sacrifice/death payoffs",
+          "aligned with commander signals"
         ],
-        "score": 5.5
+        "score": 7.75
+      },
+      {
+        "a": "Sam, Loyal Attendant",
+        "b": "Farmer Cotton",
+        "reasons": [
+          "shared tokens theme",
+          "shared lifegain theme",
+          "aligned with commander signals"
+        ],
+        "score": 5.25
+      },
+      {
+        "a": "Sam, Loyal Attendant",
+        "b": "Merry, Warden of Isengard",
+        "reasons": [
+          "shared tokens theme",
+          "shared lifegain theme",
+          "aligned with commander signals"
+        ],
+        "score": 5.25
+      },
+      {
+        "a": "Sam, Loyal Attendant",
+        "b": "Treebeard, Gracious Host",
+        "reasons": [
+          "shared tokens theme",
+          "shared lifegain theme",
+          "aligned with commander signals"
+        ],
+        "score": 5.25
+      },
+      {
+        "a": "Sam, Loyal Attendant",
+        "b": "Dawn of Hope",
+        "reasons": [
+          "shared tokens theme",
+          "shared lifegain theme",
+          "aligned with commander signals"
+        ],
+        "score": 5.25
       },
       {
         "a": "Sam, Loyal Attendant",
@@ -149398,9 +149543,10 @@ exports[`embedded sample decks > cmd2023-foodandfellowship 1`] = `
         "reasons": [
           "shared tokens theme",
           "shared lifegain theme",
-          "tokens feed sacrifice/death payoffs"
+          "tokens feed sacrifice/death payoffs",
+          "aligned with commander signals"
         ],
-        "score": 7
+        "score": 9.25
       },
       {
         "a": "Sam, Loyal Attendant",
@@ -149408,18 +149554,140 @@ exports[`embedded sample decks > cmd2023-foodandfellowship 1`] = `
         "reasons": [
           "shared tokens theme",
           "shared lifegain theme",
-          "tokens feed sacrifice/death payoffs"
+          "tokens feed sacrifice/death payoffs",
+          "aligned with commander signals"
         ],
-        "score": 7
+        "score": 9.5
+      },
+      {
+        "a": "Sam, Loyal Attendant",
+        "b": "Rosie Cotton of South Lane",
+        "reasons": [
+          "shared tokens theme",
+          "shared lifegain theme",
+          "aligned with commander signals"
+        ],
+        "score": 5.25
+      },
+      {
+        "a": "Sam, Loyal Attendant",
+        "b": "Generous Ent",
+        "reasons": [
+          "shared tokens theme",
+          "shared lifegain theme",
+          "aligned with commander signals"
+        ],
+        "score": 5.25
+      },
+      {
+        "a": "Sam, Loyal Attendant",
+        "b": "Revive the Shire",
+        "reasons": [
+          "shared tokens theme",
+          "shared lifegain theme",
+          "aligned with commander signals"
+        ],
+        "score": 5.25
+      },
+      {
+        "a": "Sam, Loyal Attendant",
+        "b": "Butterbur, Bree Innkeeper",
+        "reasons": [
+          "shared tokens theme",
+          "shared lifegain theme",
+          "aligned with commander signals"
+        ],
+        "score": 5.25
+      },
+      {
+        "a": "Sam, Loyal Attendant",
+        "b": "Orchard Strider",
+        "reasons": [
+          "shared tokens theme",
+          "shared lifegain theme",
+          "aligned with commander signals"
+        ],
+        "score": 5.25
+      },
+      {
+        "a": "Sam, Loyal Attendant",
+        "b": "Prosperous Innkeeper",
+        "reasons": [
+          "shared tokens theme",
+          "shared lifegain theme",
+          "aligned with commander signals"
+        ],
+        "score": 5.25
+      },
+      {
+        "a": "Sam, Loyal Attendant",
+        "b": "Tireless Provisioner",
+        "reasons": [
+          "shared tokens theme",
+          "shared lifegain theme",
+          "aligned with commander signals"
+        ],
+        "score": 5.25
+      },
+      {
+        "a": "Sam, Loyal Attendant",
+        "b": "Savvy Hunter",
+        "reasons": [
+          "shared tokens theme",
+          "shared lifegain theme",
+          "aligned with commander signals"
+        ],
+        "score": 5.25
       },
       {
         "a": "Field-Tested Frying Pan",
         "b": "Lobelia, Defender of Bag End",
         "reasons": [
           "shared lifegain theme",
-          "tokens feed sacrifice/death payoffs"
+          "tokens feed sacrifice/death payoffs",
+          "aligned with commander signals"
         ],
-        "score": 5.5
+        "score": 7.75
+      },
+      {
+        "a": "Field-Tested Frying Pan",
+        "b": "Farmer Cotton",
+        "reasons": [
+          "shared tokens theme",
+          "shared lifegain theme",
+          "aligned with commander signals"
+        ],
+        "score": 5.25
+      },
+      {
+        "a": "Field-Tested Frying Pan",
+        "b": "Merry, Warden of Isengard",
+        "reasons": [
+          "shared tokens theme",
+          "shared lifegain theme",
+          "aligned with commander signals"
+        ],
+        "score": 5.25
+      },
+      {
+        "a": "Field-Tested Frying Pan",
+        "b": "Treebeard, Gracious Host",
+        "reasons": [
+          "shared tokens theme",
+          "shared lifegain theme",
+          "aligned with commander signals"
+        ],
+        "score": 5.25
+      },
+      {
+        "a": "Field-Tested Frying Pan",
+        "b": "Dawn of Hope",
+        "reasons": [
+          "shared tokens theme",
+          "shared lifegain theme",
+          "aligned with commander signals"
+        ],
+        "score": 5.25
       },
       {
         "a": "Field-Tested Frying Pan",
@@ -149427,9 +149695,10 @@ exports[`embedded sample decks > cmd2023-foodandfellowship 1`] = `
         "reasons": [
           "shared tokens theme",
           "shared lifegain theme",
-          "tokens feed sacrifice/death payoffs"
+          "tokens feed sacrifice/death payoffs",
+          "aligned with commander signals"
         ],
-        "score": 7
+        "score": 9.25
       },
       {
         "a": "Field-Tested Frying Pan",
@@ -149437,231 +149706,387 @@ exports[`embedded sample decks > cmd2023-foodandfellowship 1`] = `
         "reasons": [
           "shared tokens theme",
           "shared lifegain theme",
-          "tokens feed sacrifice/death payoffs"
+          "tokens feed sacrifice/death payoffs",
+          "aligned with commander signals"
         ],
-        "score": 7
+        "score": 9.5
+      },
+      {
+        "a": "Field-Tested Frying Pan",
+        "b": "Rosie Cotton of South Lane",
+        "reasons": [
+          "shared tokens theme",
+          "shared lifegain theme",
+          "aligned with commander signals"
+        ],
+        "score": 5.25
+      },
+      {
+        "a": "Field-Tested Frying Pan",
+        "b": "Generous Ent",
+        "reasons": [
+          "shared tokens theme",
+          "shared lifegain theme",
+          "aligned with commander signals"
+        ],
+        "score": 5.25
+      },
+      {
+        "a": "Field-Tested Frying Pan",
+        "b": "Revive the Shire",
+        "reasons": [
+          "shared tokens theme",
+          "shared lifegain theme",
+          "aligned with commander signals"
+        ],
+        "score": 5.25
+      },
+      {
+        "a": "Field-Tested Frying Pan",
+        "b": "Butterbur, Bree Innkeeper",
+        "reasons": [
+          "shared tokens theme",
+          "shared lifegain theme",
+          "aligned with commander signals"
+        ],
+        "score": 5.25
+      },
+      {
+        "a": "Field-Tested Frying Pan",
+        "b": "Orchard Strider",
+        "reasons": [
+          "shared tokens theme",
+          "shared lifegain theme",
+          "aligned with commander signals"
+        ],
+        "score": 5.25
+      },
+      {
+        "a": "Field-Tested Frying Pan",
+        "b": "Prosperous Innkeeper",
+        "reasons": [
+          "shared tokens theme",
+          "shared lifegain theme",
+          "aligned with commander signals"
+        ],
+        "score": 5.25
+      },
+      {
+        "a": "Field-Tested Frying Pan",
+        "b": "Tireless Provisioner",
+        "reasons": [
+          "shared tokens theme",
+          "shared lifegain theme",
+          "aligned with commander signals"
+        ],
+        "score": 5.25
+      },
+      {
+        "a": "Field-Tested Frying Pan",
+        "b": "Savvy Hunter",
+        "reasons": [
+          "shared tokens theme",
+          "shared lifegain theme",
+          "aligned with commander signals"
+        ],
+        "score": 5.25
       },
       {
         "a": "Gwaihir, Greatest of the Eagles",
         "b": "Lobelia, Defender of Bag End",
         "reasons": [
-          "tokens feed sacrifice/death payoffs"
+          "tokens feed sacrifice/death payoffs",
+          "aligned with commander signals"
         ],
-        "score": 4
+        "score": 6.25
       },
       {
         "a": "Gwaihir, Greatest of the Eagles",
         "b": "Gilded Goose",
         "reasons": [
           "shared tokens theme",
-          "tokens feed sacrifice/death payoffs"
+          "tokens feed sacrifice/death payoffs",
+          "aligned with commander signals"
         ],
-        "score": 5.5
+        "score": 7.75
       },
       {
         "a": "Gwaihir, Greatest of the Eagles",
         "b": "Trading Post",
         "reasons": [
           "shared tokens theme",
-          "tokens feed sacrifice/death payoffs"
+          "tokens feed sacrifice/death payoffs",
+          "aligned with commander signals"
         ],
-        "score": 5.5
+        "score": 8
       },
       {
         "a": "Of Herbs and Stewed Rabbit",
         "b": "Lobelia, Defender of Bag End",
         "reasons": [
-          "tokens feed sacrifice/death payoffs"
+          "tokens feed sacrifice/death payoffs",
+          "aligned with commander signals"
         ],
-        "score": 4
+        "score": 6.25
+      },
+      {
+        "a": "Of Herbs and Stewed Rabbit",
+        "b": "Rapacious Guest",
+        "reasons": [
+          "shared tokens theme",
+          "shared counters theme",
+          "aligned with commander signals"
+        ],
+        "score": 4.5
+      },
+      {
+        "a": "Of Herbs and Stewed Rabbit",
+        "b": "Treebeard, Gracious Host",
+        "reasons": [
+          "shared tokens theme",
+          "shared counters theme",
+          "aligned with commander signals"
+        ],
+        "score": 5.25
       },
       {
         "a": "Of Herbs and Stewed Rabbit",
         "b": "Gilded Goose",
         "reasons": [
           "shared tokens theme",
-          "tokens feed sacrifice/death payoffs"
+          "tokens feed sacrifice/death payoffs",
+          "aligned with commander signals"
         ],
-        "score": 5.5
+        "score": 7.75
       },
       {
         "a": "Of Herbs and Stewed Rabbit",
         "b": "Trading Post",
         "reasons": [
           "shared tokens theme",
-          "tokens feed sacrifice/death payoffs"
+          "tokens feed sacrifice/death payoffs",
+          "aligned with commander signals"
         ],
-        "score": 5.5
+        "score": 8
+      },
+      {
+        "a": "Of Herbs and Stewed Rabbit",
+        "b": "Rosie Cotton of South Lane",
+        "reasons": [
+          "shared tokens theme",
+          "shared counters theme",
+          "aligned with commander signals"
+        ],
+        "score": 5.25
       },
       {
         "a": "Lobelia, Defender of Bag End",
         "b": "Rapacious Guest",
         "reasons": [
           "shared drain theme",
-          "tokens feed sacrifice/death payoffs"
+          "tokens feed sacrifice/death payoffs",
+          "aligned with commander signals"
         ],
-        "score": 5.5
+        "score": 7.75
       },
       {
         "a": "Lobelia, Defender of Bag End",
         "b": "Farmer Cotton",
         "reasons": [
           "shared lifegain theme",
-          "tokens feed sacrifice/death payoffs"
+          "tokens feed sacrifice/death payoffs",
+          "aligned with commander signals"
         ],
-        "score": 5.5
+        "score": 7.75
       },
       {
         "a": "Lobelia, Defender of Bag End",
         "b": "Merry, Warden of Isengard",
         "reasons": [
           "shared lifegain theme",
-          "tokens feed sacrifice/death payoffs"
+          "tokens feed sacrifice/death payoffs",
+          "aligned with commander signals"
         ],
-        "score": 5.5
+        "score": 7.75
       },
       {
         "a": "Lobelia, Defender of Bag End",
         "b": "Pippin, Warden of Isengard",
         "reasons": [
-          "tokens feed sacrifice/death payoffs"
+          "tokens feed sacrifice/death payoffs",
+          "aligned with commander signals"
         ],
-        "score": 4
+        "score": 6.25
       },
       {
         "a": "Lobelia, Defender of Bag End",
         "b": "Treebeard, Gracious Host",
         "reasons": [
           "shared lifegain theme",
-          "tokens feed sacrifice/death payoffs"
+          "tokens feed sacrifice/death payoffs",
+          "aligned with commander signals"
         ],
-        "score": 5.5
+        "score": 7.75
       },
       {
         "a": "Lobelia, Defender of Bag End",
         "b": "Dawn of Hope",
         "reasons": [
           "shared lifegain theme",
-          "tokens feed sacrifice/death payoffs"
+          "tokens feed sacrifice/death payoffs",
+          "aligned with commander signals"
         ],
-        "score": 5.5
+        "score": 7.75
       },
       {
         "a": "Lobelia, Defender of Bag End",
         "b": "Gilded Goose",
         "reasons": [
           "shared lifegain theme",
-          "tokens feed sacrifice/death payoffs"
+          "tokens feed sacrifice/death payoffs",
+          "aligned with commander signals"
         ],
-        "score": 5.5
+        "score": 7.75
       },
       {
         "a": "Lobelia, Defender of Bag End",
         "b": "Trading Post",
         "reasons": [
           "shared lifegain theme",
-          "tokens feed sacrifice/death payoffs"
+          "tokens feed sacrifice/death payoffs",
+          "aligned with commander signals"
         ],
-        "score": 5.5
+        "score": 8
       },
       {
         "a": "Lobelia, Defender of Bag End",
         "b": "Rosie Cotton of South Lane",
         "reasons": [
           "shared lifegain theme",
-          "tokens feed sacrifice/death payoffs"
+          "tokens feed sacrifice/death payoffs",
+          "aligned with commander signals"
         ],
-        "score": 5.5
+        "score": 7.75
       },
       {
         "a": "Lobelia, Defender of Bag End",
         "b": "Mirkwood Bats",
         "reasons": [
           "shared drain theme",
-          "tokens feed sacrifice/death payoffs"
+          "tokens feed sacrifice/death payoffs",
+          "aligned with commander signals"
         ],
-        "score": 5.5
+        "score": 7.75
       },
       {
         "a": "Lobelia, Defender of Bag End",
         "b": "Generous Ent",
         "reasons": [
           "shared lifegain theme",
-          "tokens feed sacrifice/death payoffs"
+          "tokens feed sacrifice/death payoffs",
+          "aligned with commander signals"
         ],
-        "score": 5.5
+        "score": 7.75
       },
       {
         "a": "Lobelia, Defender of Bag End",
         "b": "Revive the Shire",
         "reasons": [
           "shared lifegain theme",
-          "tokens feed sacrifice/death payoffs"
+          "tokens feed sacrifice/death payoffs",
+          "aligned with commander signals"
         ],
-        "score": 5.5
+        "score": 7.75
       },
       {
         "a": "Lobelia, Defender of Bag End",
         "b": "Butterbur, Bree Innkeeper",
         "reasons": [
           "shared lifegain theme",
-          "tokens feed sacrifice/death payoffs"
+          "tokens feed sacrifice/death payoffs",
+          "aligned with commander signals"
         ],
-        "score": 5.5
+        "score": 7.75
       },
       {
         "a": "Lobelia, Defender of Bag End",
         "b": "Orchard Strider",
         "reasons": [
           "shared lifegain theme",
-          "tokens feed sacrifice/death payoffs"
+          "tokens feed sacrifice/death payoffs",
+          "aligned with commander signals"
         ],
-        "score": 5.5
+        "score": 7.75
       },
       {
         "a": "Lobelia, Defender of Bag End",
         "b": "Prosperous Innkeeper",
         "reasons": [
           "shared lifegain theme",
-          "tokens feed sacrifice/death payoffs"
+          "tokens feed sacrifice/death payoffs",
+          "aligned with commander signals"
         ],
-        "score": 5.5
+        "score": 7.75
       },
       {
         "a": "Lobelia, Defender of Bag End",
         "b": "Tireless Provisioner",
         "reasons": [
           "shared lifegain theme",
-          "tokens feed sacrifice/death payoffs"
+          "tokens feed sacrifice/death payoffs",
+          "aligned with commander signals"
         ],
-        "score": 5.5
+        "score": 7.75
       },
       {
         "a": "Lobelia, Defender of Bag End",
         "b": "Savvy Hunter",
         "reasons": [
           "shared lifegain theme",
-          "tokens feed sacrifice/death payoffs"
+          "tokens feed sacrifice/death payoffs",
+          "aligned with commander signals"
         ],
-        "score": 5.5
+        "score": 7.75
+      },
+      {
+        "a": "Rapacious Guest",
+        "b": "Treebeard, Gracious Host",
+        "reasons": [
+          "shared tokens theme",
+          "shared counters theme",
+          "aligned with commander signals"
+        ],
+        "score": 5.25
       },
       {
         "a": "Rapacious Guest",
         "b": "Gilded Goose",
         "reasons": [
           "shared tokens theme",
-          "tokens feed sacrifice/death payoffs"
+          "tokens feed sacrifice/death payoffs",
+          "aligned with commander signals"
         ],
-        "score": 5.5
+        "score": 7.75
       },
       {
         "a": "Rapacious Guest",
         "b": "Trading Post",
         "reasons": [
           "shared tokens theme",
-          "tokens feed sacrifice/death payoffs"
+          "tokens feed sacrifice/death payoffs",
+          "aligned with commander signals"
         ],
-        "score": 5.5
+        "score": 8
+      },
+      {
+        "a": "Rapacious Guest",
+        "b": "Rosie Cotton of South Lane",
+        "reasons": [
+          "shared tokens theme",
+          "shared counters theme",
+          "aligned with commander signals"
+        ],
+        "score": 5.25
       },
       {
         "a": "Rapacious Guest",
@@ -149669,9 +150094,59 @@ exports[`embedded sample decks > cmd2023-foodandfellowship 1`] = `
         "reasons": [
           "both interact with sacrifices",
           "shared tokens theme",
-          "shared drain theme"
+          "shared drain theme",
+          "aligned with commander signals"
         ],
-        "score": 6
+        "score": 7.5
+      },
+      {
+        "a": "Prize Pig",
+        "b": "Trading Post",
+        "reasons": [
+          "shared lifegain theme",
+          "aligned with commander signals"
+        ],
+        "score": 4
+      },
+      {
+        "a": "Prize Pig",
+        "b": "Tireless Provisioner",
+        "reasons": [
+          "shared lifegain theme",
+          "mana development supports landfall plan",
+          "aligned with commander signals"
+        ],
+        "score": 5.75
+      },
+      {
+        "a": "Farmer Cotton",
+        "b": "Merry, Warden of Isengard",
+        "reasons": [
+          "shared tokens theme",
+          "shared lifegain theme",
+          "aligned with commander signals"
+        ],
+        "score": 5.25
+      },
+      {
+        "a": "Farmer Cotton",
+        "b": "Treebeard, Gracious Host",
+        "reasons": [
+          "shared tokens theme",
+          "shared lifegain theme",
+          "aligned with commander signals"
+        ],
+        "score": 5.25
+      },
+      {
+        "a": "Farmer Cotton",
+        "b": "Dawn of Hope",
+        "reasons": [
+          "shared tokens theme",
+          "shared lifegain theme",
+          "aligned with commander signals"
+        ],
+        "score": 5.25
       },
       {
         "a": "Farmer Cotton",
@@ -149679,9 +150154,10 @@ exports[`embedded sample decks > cmd2023-foodandfellowship 1`] = `
         "reasons": [
           "shared tokens theme",
           "shared lifegain theme",
-          "tokens feed sacrifice/death payoffs"
+          "tokens feed sacrifice/death payoffs",
+          "aligned with commander signals"
         ],
-        "score": 7
+        "score": 9.25
       },
       {
         "a": "Farmer Cotton",
@@ -149689,9 +150165,110 @@ exports[`embedded sample decks > cmd2023-foodandfellowship 1`] = `
         "reasons": [
           "shared tokens theme",
           "shared lifegain theme",
-          "tokens feed sacrifice/death payoffs"
+          "tokens feed sacrifice/death payoffs",
+          "aligned with commander signals"
         ],
-        "score": 7
+        "score": 9.5
+      },
+      {
+        "a": "Farmer Cotton",
+        "b": "Rosie Cotton of South Lane",
+        "reasons": [
+          "shared tokens theme",
+          "shared lifegain theme",
+          "aligned with commander signals"
+        ],
+        "score": 5.25
+      },
+      {
+        "a": "Farmer Cotton",
+        "b": "Generous Ent",
+        "reasons": [
+          "shared tokens theme",
+          "shared lifegain theme",
+          "aligned with commander signals"
+        ],
+        "score": 5.25
+      },
+      {
+        "a": "Farmer Cotton",
+        "b": "Revive the Shire",
+        "reasons": [
+          "shared tokens theme",
+          "shared lifegain theme",
+          "aligned with commander signals"
+        ],
+        "score": 5.25
+      },
+      {
+        "a": "Farmer Cotton",
+        "b": "Butterbur, Bree Innkeeper",
+        "reasons": [
+          "shared tokens theme",
+          "shared lifegain theme",
+          "aligned with commander signals"
+        ],
+        "score": 5.25
+      },
+      {
+        "a": "Farmer Cotton",
+        "b": "Orchard Strider",
+        "reasons": [
+          "shared tokens theme",
+          "shared lifegain theme",
+          "aligned with commander signals"
+        ],
+        "score": 5.25
+      },
+      {
+        "a": "Farmer Cotton",
+        "b": "Prosperous Innkeeper",
+        "reasons": [
+          "shared tokens theme",
+          "shared lifegain theme",
+          "aligned with commander signals"
+        ],
+        "score": 5.25
+      },
+      {
+        "a": "Farmer Cotton",
+        "b": "Tireless Provisioner",
+        "reasons": [
+          "shared tokens theme",
+          "shared lifegain theme",
+          "aligned with commander signals"
+        ],
+        "score": 5.25
+      },
+      {
+        "a": "Farmer Cotton",
+        "b": "Savvy Hunter",
+        "reasons": [
+          "shared tokens theme",
+          "shared lifegain theme",
+          "aligned with commander signals"
+        ],
+        "score": 5.25
+      },
+      {
+        "a": "Merry, Warden of Isengard",
+        "b": "Treebeard, Gracious Host",
+        "reasons": [
+          "shared tokens theme",
+          "shared lifegain theme",
+          "aligned with commander signals"
+        ],
+        "score": 5.25
+      },
+      {
+        "a": "Merry, Warden of Isengard",
+        "b": "Dawn of Hope",
+        "reasons": [
+          "shared tokens theme",
+          "shared lifegain theme",
+          "aligned with commander signals"
+        ],
+        "score": 5.25
       },
       {
         "a": "Merry, Warden of Isengard",
@@ -149699,9 +150276,10 @@ exports[`embedded sample decks > cmd2023-foodandfellowship 1`] = `
         "reasons": [
           "shared tokens theme",
           "shared lifegain theme",
-          "tokens feed sacrifice/death payoffs"
+          "tokens feed sacrifice/death payoffs",
+          "aligned with commander signals"
         ],
-        "score": 7
+        "score": 9.25
       },
       {
         "a": "Merry, Warden of Isengard",
@@ -149709,27 +150287,120 @@ exports[`embedded sample decks > cmd2023-foodandfellowship 1`] = `
         "reasons": [
           "shared tokens theme",
           "shared lifegain theme",
-          "tokens feed sacrifice/death payoffs"
+          "tokens feed sacrifice/death payoffs",
+          "aligned with commander signals"
         ],
-        "score": 7
+        "score": 9.5
+      },
+      {
+        "a": "Merry, Warden of Isengard",
+        "b": "Rosie Cotton of South Lane",
+        "reasons": [
+          "shared tokens theme",
+          "shared lifegain theme",
+          "aligned with commander signals"
+        ],
+        "score": 5.25
+      },
+      {
+        "a": "Merry, Warden of Isengard",
+        "b": "Generous Ent",
+        "reasons": [
+          "shared tokens theme",
+          "shared lifegain theme",
+          "aligned with commander signals"
+        ],
+        "score": 5.25
+      },
+      {
+        "a": "Merry, Warden of Isengard",
+        "b": "Revive the Shire",
+        "reasons": [
+          "shared tokens theme",
+          "shared lifegain theme",
+          "aligned with commander signals"
+        ],
+        "score": 5.25
+      },
+      {
+        "a": "Merry, Warden of Isengard",
+        "b": "Butterbur, Bree Innkeeper",
+        "reasons": [
+          "shared tokens theme",
+          "shared lifegain theme",
+          "aligned with commander signals"
+        ],
+        "score": 5.25
+      },
+      {
+        "a": "Merry, Warden of Isengard",
+        "b": "Orchard Strider",
+        "reasons": [
+          "shared tokens theme",
+          "shared lifegain theme",
+          "aligned with commander signals"
+        ],
+        "score": 5.25
+      },
+      {
+        "a": "Merry, Warden of Isengard",
+        "b": "Prosperous Innkeeper",
+        "reasons": [
+          "shared tokens theme",
+          "shared lifegain theme",
+          "aligned with commander signals"
+        ],
+        "score": 5.25
+      },
+      {
+        "a": "Merry, Warden of Isengard",
+        "b": "Tireless Provisioner",
+        "reasons": [
+          "shared tokens theme",
+          "shared lifegain theme",
+          "aligned with commander signals"
+        ],
+        "score": 5.25
+      },
+      {
+        "a": "Merry, Warden of Isengard",
+        "b": "Savvy Hunter",
+        "reasons": [
+          "shared tokens theme",
+          "shared lifegain theme",
+          "aligned with commander signals"
+        ],
+        "score": 5.25
       },
       {
         "a": "Pippin, Warden of Isengard",
         "b": "Gilded Goose",
         "reasons": [
           "shared tokens theme",
-          "tokens feed sacrifice/death payoffs"
+          "tokens feed sacrifice/death payoffs",
+          "aligned with commander signals"
         ],
-        "score": 5.5
+        "score": 7.75
       },
       {
         "a": "Pippin, Warden of Isengard",
         "b": "Trading Post",
         "reasons": [
           "shared tokens theme",
-          "tokens feed sacrifice/death payoffs"
+          "tokens feed sacrifice/death payoffs",
+          "aligned with commander signals"
         ],
-        "score": 5.5
+        "score": 8
+      },
+      {
+        "a": "Treebeard, Gracious Host",
+        "b": "Dawn of Hope",
+        "reasons": [
+          "shared tokens theme",
+          "shared lifegain theme",
+          "aligned with commander signals"
+        ],
+        "score": 5.25
       },
       {
         "a": "Treebeard, Gracious Host",
@@ -149737,9 +150408,10 @@ exports[`embedded sample decks > cmd2023-foodandfellowship 1`] = `
         "reasons": [
           "shared tokens theme",
           "shared lifegain theme",
-          "tokens feed sacrifice/death payoffs"
+          "tokens feed sacrifice/death payoffs",
+          "aligned with commander signals"
         ],
-        "score": 7
+        "score": 9.25
       },
       {
         "a": "Treebeard, Gracious Host",
@@ -149747,9 +150419,10 @@ exports[`embedded sample decks > cmd2023-foodandfellowship 1`] = `
         "reasons": [
           "shared tokens theme",
           "shared lifegain theme",
-          "tokens feed sacrifice/death payoffs"
+          "tokens feed sacrifice/death payoffs",
+          "aligned with commander signals"
         ],
-        "score": 7
+        "score": 9.5
       },
       {
         "a": "Treebeard, Gracious Host",
@@ -149757,9 +150430,89 @@ exports[`embedded sample decks > cmd2023-foodandfellowship 1`] = `
         "reasons": [
           "shared tokens theme",
           "shared lifegain theme",
-          "shared counters theme"
+          "shared counters theme",
+          "aligned with commander signals"
         ],
-        "score": 4.5
+        "score": 6.75
+      },
+      {
+        "a": "Treebeard, Gracious Host",
+        "b": "Generous Ent",
+        "reasons": [
+          "shared tokens theme",
+          "shared lifegain theme",
+          "aligned with commander signals"
+        ],
+        "score": 5.25
+      },
+      {
+        "a": "Treebeard, Gracious Host",
+        "b": "Revive the Shire",
+        "reasons": [
+          "shared tokens theme",
+          "shared lifegain theme",
+          "aligned with commander signals"
+        ],
+        "score": 5.25
+      },
+      {
+        "a": "Treebeard, Gracious Host",
+        "b": "Butterbur, Bree Innkeeper",
+        "reasons": [
+          "shared tokens theme",
+          "shared lifegain theme",
+          "aligned with commander signals"
+        ],
+        "score": 5.25
+      },
+      {
+        "a": "Treebeard, Gracious Host",
+        "b": "Orchard Strider",
+        "reasons": [
+          "shared tokens theme",
+          "shared lifegain theme",
+          "aligned with commander signals"
+        ],
+        "score": 5.25
+      },
+      {
+        "a": "Treebeard, Gracious Host",
+        "b": "Prosperous Innkeeper",
+        "reasons": [
+          "shared tokens theme",
+          "shared lifegain theme",
+          "aligned with commander signals"
+        ],
+        "score": 5.25
+      },
+      {
+        "a": "Treebeard, Gracious Host",
+        "b": "Tireless Provisioner",
+        "reasons": [
+          "shared tokens theme",
+          "shared lifegain theme",
+          "aligned with commander signals"
+        ],
+        "score": 5.25
+      },
+      {
+        "a": "Treebeard, Gracious Host",
+        "b": "Savvy Hunter",
+        "reasons": [
+          "shared tokens theme",
+          "shared lifegain theme",
+          "aligned with commander signals"
+        ],
+        "score": 5.25
+      },
+      {
+        "a": "Hithlain Rope",
+        "b": "Tireless Provisioner",
+        "reasons": [
+          "mana development supports landfall plan",
+          "aligned with commander signals"
+        ],
+        "score": 4.25
       },
       {
         "a": "Dawn of Hope",
@@ -149767,9 +150520,10 @@ exports[`embedded sample decks > cmd2023-foodandfellowship 1`] = `
         "reasons": [
           "shared tokens theme",
           "shared lifegain theme",
-          "tokens feed sacrifice/death payoffs"
+          "tokens feed sacrifice/death payoffs",
+          "aligned with commander signals"
         ],
-        "score": 7
+        "score": 9.25
       },
       {
         "a": "Dawn of Hope",
@@ -149777,9 +150531,117 @@ exports[`embedded sample decks > cmd2023-foodandfellowship 1`] = `
         "reasons": [
           "shared tokens theme",
           "shared lifegain theme",
-          "tokens feed sacrifice/death payoffs"
+          "tokens feed sacrifice/death payoffs",
+          "aligned with commander signals"
         ],
-        "score": 7
+        "score": 9.5
+      },
+      {
+        "a": "Dawn of Hope",
+        "b": "Rosie Cotton of South Lane",
+        "reasons": [
+          "shared tokens theme",
+          "shared lifegain theme",
+          "aligned with commander signals"
+        ],
+        "score": 5.25
+      },
+      {
+        "a": "Dawn of Hope",
+        "b": "Generous Ent",
+        "reasons": [
+          "shared tokens theme",
+          "shared lifegain theme",
+          "aligned with commander signals"
+        ],
+        "score": 5.25
+      },
+      {
+        "a": "Dawn of Hope",
+        "b": "Revive the Shire",
+        "reasons": [
+          "shared tokens theme",
+          "shared lifegain theme",
+          "aligned with commander signals"
+        ],
+        "score": 5.25
+      },
+      {
+        "a": "Dawn of Hope",
+        "b": "Butterbur, Bree Innkeeper",
+        "reasons": [
+          "shared tokens theme",
+          "shared lifegain theme",
+          "aligned with commander signals"
+        ],
+        "score": 5.25
+      },
+      {
+        "a": "Dawn of Hope",
+        "b": "Orchard Strider",
+        "reasons": [
+          "shared tokens theme",
+          "shared lifegain theme",
+          "aligned with commander signals"
+        ],
+        "score": 5.25
+      },
+      {
+        "a": "Dawn of Hope",
+        "b": "Prosperous Innkeeper",
+        "reasons": [
+          "shared tokens theme",
+          "shared lifegain theme",
+          "aligned with commander signals"
+        ],
+        "score": 5.25
+      },
+      {
+        "a": "Dawn of Hope",
+        "b": "Tireless Provisioner",
+        "reasons": [
+          "shared tokens theme",
+          "shared lifegain theme",
+          "aligned with commander signals"
+        ],
+        "score": 5.25
+      },
+      {
+        "a": "Dawn of Hope",
+        "b": "Savvy Hunter",
+        "reasons": [
+          "shared tokens theme",
+          "shared lifegain theme",
+          "aligned with commander signals"
+        ],
+        "score": 5.25
+      },
+      {
+        "a": "Fumigate",
+        "b": "Trading Post",
+        "reasons": [
+          "shared lifegain theme",
+          "aligned with commander signals"
+        ],
+        "score": 4
+      },
+      {
+        "a": "Sanguine Bond",
+        "b": "Trading Post",
+        "reasons": [
+          "shared lifegain theme",
+          "aligned with commander signals"
+        ],
+        "score": 4
+      },
+      {
+        "a": "Birds of Paradise",
+        "b": "Tireless Provisioner",
+        "reasons": [
+          "mana development supports landfall plan",
+          "aligned with commander signals"
+        ],
+        "score": 4.25
       },
       {
         "a": "Gilded Goose",
@@ -149788,9 +150650,10 @@ exports[`embedded sample decks > cmd2023-foodandfellowship 1`] = `
           "shared tokens theme",
           "shared lifegain theme",
           "tokens feed sacrifice/death payoffs",
-          "tokens feed sacrifice/death payoffs"
+          "tokens feed sacrifice/death payoffs",
+          "aligned with commander signals"
         ],
-        "score": 11
+        "score": 13.5
       },
       {
         "a": "Gilded Goose",
@@ -149798,18 +150661,20 @@ exports[`embedded sample decks > cmd2023-foodandfellowship 1`] = `
         "reasons": [
           "shared tokens theme",
           "shared lifegain theme",
-          "tokens feed sacrifice/death payoffs"
+          "tokens feed sacrifice/death payoffs",
+          "aligned with commander signals"
         ],
-        "score": 7
+        "score": 9.25
       },
       {
         "a": "Gilded Goose",
         "b": "Mirkwood Bats",
         "reasons": [
           "shared tokens theme",
-          "tokens feed sacrifice/death payoffs"
+          "tokens feed sacrifice/death payoffs",
+          "aligned with commander signals"
         ],
-        "score": 5.5
+        "score": 7.75
       },
       {
         "a": "Gilded Goose",
@@ -149817,9 +150682,10 @@ exports[`embedded sample decks > cmd2023-foodandfellowship 1`] = `
         "reasons": [
           "shared tokens theme",
           "shared lifegain theme",
-          "tokens feed sacrifice/death payoffs"
+          "tokens feed sacrifice/death payoffs",
+          "aligned with commander signals"
         ],
-        "score": 7
+        "score": 9.25
       },
       {
         "a": "Gilded Goose",
@@ -149827,9 +150693,10 @@ exports[`embedded sample decks > cmd2023-foodandfellowship 1`] = `
         "reasons": [
           "shared tokens theme",
           "shared lifegain theme",
-          "tokens feed sacrifice/death payoffs"
+          "tokens feed sacrifice/death payoffs",
+          "aligned with commander signals"
         ],
-        "score": 7
+        "score": 9.25
       },
       {
         "a": "Gilded Goose",
@@ -149837,9 +150704,10 @@ exports[`embedded sample decks > cmd2023-foodandfellowship 1`] = `
         "reasons": [
           "shared tokens theme",
           "shared lifegain theme",
-          "tokens feed sacrifice/death payoffs"
+          "tokens feed sacrifice/death payoffs",
+          "aligned with commander signals"
         ],
-        "score": 7
+        "score": 9.25
       },
       {
         "a": "Gilded Goose",
@@ -149847,9 +150715,10 @@ exports[`embedded sample decks > cmd2023-foodandfellowship 1`] = `
         "reasons": [
           "shared tokens theme",
           "shared lifegain theme",
-          "tokens feed sacrifice/death payoffs"
+          "tokens feed sacrifice/death payoffs",
+          "aligned with commander signals"
         ],
-        "score": 7
+        "score": 9.25
       },
       {
         "a": "Gilded Goose",
@@ -149857,9 +150726,10 @@ exports[`embedded sample decks > cmd2023-foodandfellowship 1`] = `
         "reasons": [
           "shared tokens theme",
           "shared lifegain theme",
-          "tokens feed sacrifice/death payoffs"
+          "tokens feed sacrifice/death payoffs",
+          "aligned with commander signals"
         ],
-        "score": 7
+        "score": 9.25
       },
       {
         "a": "Gilded Goose",
@@ -149868,9 +150738,10 @@ exports[`embedded sample decks > cmd2023-foodandfellowship 1`] = `
           "shared tokens theme",
           "shared lifegain theme",
           "tokens feed sacrifice/death payoffs",
-          "mana development supports landfall plan"
+          "mana development supports landfall plan",
+          "aligned with commander signals"
         ],
-        "score": 9
+        "score": 11.25
       },
       {
         "a": "Gilded Goose",
@@ -149878,9 +150749,28 @@ exports[`embedded sample decks > cmd2023-foodandfellowship 1`] = `
         "reasons": [
           "shared tokens theme",
           "shared lifegain theme",
-          "tokens feed sacrifice/death payoffs"
+          "tokens feed sacrifice/death payoffs",
+          "aligned with commander signals"
         ],
-        "score": 7
+        "score": 9.25
+      },
+      {
+        "a": "Chromatic Lantern",
+        "b": "Tireless Provisioner",
+        "reasons": [
+          "mana development supports landfall plan",
+          "aligned with commander signals"
+        ],
+        "score": 4.25
+      },
+      {
+        "a": "Trading Post",
+        "b": "Well of Lost Dreams",
+        "reasons": [
+          "shared lifegain theme",
+          "aligned with commander signals"
+        ],
+        "score": 4
       },
       {
         "a": "Trading Post",
@@ -149888,18 +150778,20 @@ exports[`embedded sample decks > cmd2023-foodandfellowship 1`] = `
         "reasons": [
           "shared tokens theme",
           "shared lifegain theme",
-          "tokens feed sacrifice/death payoffs"
+          "tokens feed sacrifice/death payoffs",
+          "aligned with commander signals"
         ],
-        "score": 7
+        "score": 9.5
       },
       {
         "a": "Trading Post",
         "b": "Mirkwood Bats",
         "reasons": [
           "shared tokens theme",
-          "tokens feed sacrifice/death payoffs"
+          "tokens feed sacrifice/death payoffs",
+          "aligned with commander signals"
         ],
-        "score": 5.5
+        "score": 8
       },
       {
         "a": "Trading Post",
@@ -149907,9 +150799,10 @@ exports[`embedded sample decks > cmd2023-foodandfellowship 1`] = `
         "reasons": [
           "shared tokens theme",
           "shared lifegain theme",
-          "tokens feed sacrifice/death payoffs"
+          "tokens feed sacrifice/death payoffs",
+          "aligned with commander signals"
         ],
-        "score": 7
+        "score": 9.5
       },
       {
         "a": "Trading Post",
@@ -149918,9 +150811,10 @@ exports[`embedded sample decks > cmd2023-foodandfellowship 1`] = `
           "shared tokens theme",
           "shared graveyard theme",
           "shared lifegain theme",
-          "tokens feed sacrifice/death payoffs"
+          "tokens feed sacrifice/death payoffs",
+          "aligned with commander signals"
         ],
-        "score": 8.5
+        "score": 11
       },
       {
         "a": "Trading Post",
@@ -149928,9 +150822,28 @@ exports[`embedded sample decks > cmd2023-foodandfellowship 1`] = `
         "reasons": [
           "shared tokens theme",
           "shared lifegain theme",
-          "tokens feed sacrifice/death payoffs"
+          "tokens feed sacrifice/death payoffs",
+          "aligned with commander signals"
         ],
-        "score": 7
+        "score": 9.5
+      },
+      {
+        "a": "Trading Post",
+        "b": "Crypt Incursion",
+        "reasons": [
+          "shared lifegain theme",
+          "aligned with commander signals"
+        ],
+        "score": 4
+      },
+      {
+        "a": "Trading Post",
+        "b": "Essence Warden",
+        "reasons": [
+          "shared lifegain theme",
+          "aligned with commander signals"
+        ],
+        "score": 4
       },
       {
         "a": "Trading Post",
@@ -149938,9 +150851,10 @@ exports[`embedded sample decks > cmd2023-foodandfellowship 1`] = `
         "reasons": [
           "shared tokens theme",
           "shared lifegain theme",
-          "tokens feed sacrifice/death payoffs"
+          "tokens feed sacrifice/death payoffs",
+          "aligned with commander signals"
         ],
-        "score": 7
+        "score": 9.5
       },
       {
         "a": "Trading Post",
@@ -149948,9 +150862,10 @@ exports[`embedded sample decks > cmd2023-foodandfellowship 1`] = `
         "reasons": [
           "shared tokens theme",
           "shared lifegain theme",
-          "tokens feed sacrifice/death payoffs"
+          "tokens feed sacrifice/death payoffs",
+          "aligned with commander signals"
         ],
-        "score": 7
+        "score": 9.5
       },
       {
         "a": "Trading Post",
@@ -149958,9 +150873,10 @@ exports[`embedded sample decks > cmd2023-foodandfellowship 1`] = `
         "reasons": [
           "shared tokens theme",
           "shared lifegain theme",
-          "tokens feed sacrifice/death payoffs"
+          "tokens feed sacrifice/death payoffs",
+          "aligned with commander signals"
         ],
-        "score": 7
+        "score": 9.5
       },
       {
         "a": "Trading Post",
@@ -149968,9 +150884,267 @@ exports[`embedded sample decks > cmd2023-foodandfellowship 1`] = `
         "reasons": [
           "shared tokens theme",
           "shared lifegain theme",
-          "tokens feed sacrifice/death payoffs"
+          "tokens feed sacrifice/death payoffs",
+          "aligned with commander signals"
         ],
-        "score": 7
+        "score": 9.5
+      },
+      {
+        "a": "Trading Post",
+        "b": "Pristine Talisman",
+        "reasons": [
+          "shared lifegain theme",
+          "aligned with commander signals"
+        ],
+        "score": 4
+      },
+      {
+        "a": "Rosie Cotton of South Lane",
+        "b": "Generous Ent",
+        "reasons": [
+          "shared tokens theme",
+          "shared lifegain theme",
+          "aligned with commander signals"
+        ],
+        "score": 5.25
+      },
+      {
+        "a": "Rosie Cotton of South Lane",
+        "b": "Revive the Shire",
+        "reasons": [
+          "shared tokens theme",
+          "shared lifegain theme",
+          "aligned with commander signals"
+        ],
+        "score": 5.25
+      },
+      {
+        "a": "Rosie Cotton of South Lane",
+        "b": "Butterbur, Bree Innkeeper",
+        "reasons": [
+          "shared tokens theme",
+          "shared lifegain theme",
+          "aligned with commander signals"
+        ],
+        "score": 5.25
+      },
+      {
+        "a": "Rosie Cotton of South Lane",
+        "b": "Orchard Strider",
+        "reasons": [
+          "shared tokens theme",
+          "shared lifegain theme",
+          "aligned with commander signals"
+        ],
+        "score": 5.25
+      },
+      {
+        "a": "Rosie Cotton of South Lane",
+        "b": "Prosperous Innkeeper",
+        "reasons": [
+          "shared tokens theme",
+          "shared lifegain theme",
+          "aligned with commander signals"
+        ],
+        "score": 5.25
+      },
+      {
+        "a": "Rosie Cotton of South Lane",
+        "b": "Tireless Provisioner",
+        "reasons": [
+          "shared tokens theme",
+          "shared lifegain theme",
+          "aligned with commander signals"
+        ],
+        "score": 5.25
+      },
+      {
+        "a": "Rosie Cotton of South Lane",
+        "b": "Savvy Hunter",
+        "reasons": [
+          "shared tokens theme",
+          "shared lifegain theme",
+          "aligned with commander signals"
+        ],
+        "score": 5.25
+      },
+      {
+        "a": "Generous Ent",
+        "b": "Revive the Shire",
+        "reasons": [
+          "shared tokens theme",
+          "shared lifegain theme",
+          "aligned with commander signals"
+        ],
+        "score": 5.25
+      },
+      {
+        "a": "Generous Ent",
+        "b": "Butterbur, Bree Innkeeper",
+        "reasons": [
+          "shared tokens theme",
+          "shared lifegain theme",
+          "aligned with commander signals"
+        ],
+        "score": 5.25
+      },
+      {
+        "a": "Generous Ent",
+        "b": "Orchard Strider",
+        "reasons": [
+          "shared tokens theme",
+          "shared lifegain theme",
+          "aligned with commander signals"
+        ],
+        "score": 5.25
+      },
+      {
+        "a": "Generous Ent",
+        "b": "Prosperous Innkeeper",
+        "reasons": [
+          "shared tokens theme",
+          "shared lifegain theme",
+          "aligned with commander signals"
+        ],
+        "score": 5.25
+      },
+      {
+        "a": "Generous Ent",
+        "b": "Tireless Provisioner",
+        "reasons": [
+          "shared tokens theme",
+          "shared lifegain theme",
+          "aligned with commander signals"
+        ],
+        "score": 5.25
+      },
+      {
+        "a": "Generous Ent",
+        "b": "Savvy Hunter",
+        "reasons": [
+          "shared tokens theme",
+          "shared lifegain theme",
+          "aligned with commander signals"
+        ],
+        "score": 5.25
+      },
+      {
+        "a": "Revive the Shire",
+        "b": "Butterbur, Bree Innkeeper",
+        "reasons": [
+          "shared tokens theme",
+          "shared lifegain theme",
+          "aligned with commander signals"
+        ],
+        "score": 5.25
+      },
+      {
+        "a": "Revive the Shire",
+        "b": "Orchard Strider",
+        "reasons": [
+          "shared tokens theme",
+          "shared lifegain theme",
+          "aligned with commander signals"
+        ],
+        "score": 5.25
+      },
+      {
+        "a": "Revive the Shire",
+        "b": "Prosperous Innkeeper",
+        "reasons": [
+          "shared tokens theme",
+          "shared lifegain theme",
+          "aligned with commander signals"
+        ],
+        "score": 5.25
+      },
+      {
+        "a": "Revive the Shire",
+        "b": "Tireless Provisioner",
+        "reasons": [
+          "shared tokens theme",
+          "shared lifegain theme",
+          "aligned with commander signals"
+        ],
+        "score": 5.25
+      },
+      {
+        "a": "Revive the Shire",
+        "b": "Savvy Hunter",
+        "reasons": [
+          "shared tokens theme",
+          "shared lifegain theme",
+          "aligned with commander signals"
+        ],
+        "score": 5.25
+      },
+      {
+        "a": "Butterbur, Bree Innkeeper",
+        "b": "Orchard Strider",
+        "reasons": [
+          "shared tokens theme",
+          "shared lifegain theme",
+          "aligned with commander signals"
+        ],
+        "score": 5.25
+      },
+      {
+        "a": "Butterbur, Bree Innkeeper",
+        "b": "Prosperous Innkeeper",
+        "reasons": [
+          "shared tokens theme",
+          "shared lifegain theme",
+          "aligned with commander signals"
+        ],
+        "score": 5.25
+      },
+      {
+        "a": "Butterbur, Bree Innkeeper",
+        "b": "Tireless Provisioner",
+        "reasons": [
+          "shared tokens theme",
+          "shared lifegain theme",
+          "aligned with commander signals"
+        ],
+        "score": 5.25
+      },
+      {
+        "a": "Butterbur, Bree Innkeeper",
+        "b": "Savvy Hunter",
+        "reasons": [
+          "shared tokens theme",
+          "shared lifegain theme",
+          "aligned with commander signals"
+        ],
+        "score": 5.25
+      },
+      {
+        "a": "Cultivate",
+        "b": "Tireless Provisioner",
+        "reasons": [
+          "mana development supports landfall plan",
+          "aligned with commander signals"
+        ],
+        "score": 4.25
+      },
+      {
+        "a": "Farseek",
+        "b": "Tireless Provisioner",
+        "reasons": [
+          "mana development supports landfall plan",
+          "aligned with commander signals"
+        ],
+        "score": 4.25
+      },
+      {
+        "a": "Orchard Strider",
+        "b": "Prosperous Innkeeper",
+        "reasons": [
+          "shared tokens theme",
+          "shared lifegain theme",
+          "aligned with commander signals"
+        ],
+        "score": 5.25
       },
       {
         "a": "Orchard Strider",
@@ -149978,9 +151152,20 @@ exports[`embedded sample decks > cmd2023-foodandfellowship 1`] = `
         "reasons": [
           "shared tokens theme",
           "shared lifegain theme",
-          "mana development supports landfall plan"
+          "mana development supports landfall plan",
+          "aligned with commander signals"
         ],
-        "score": 5
+        "score": 7.25
+      },
+      {
+        "a": "Orchard Strider",
+        "b": "Savvy Hunter",
+        "reasons": [
+          "shared tokens theme",
+          "shared lifegain theme",
+          "aligned with commander signals"
+        ],
+        "score": 5.25
       },
       {
         "a": "Prosperous Innkeeper",
@@ -149988,9 +151173,67 @@ exports[`embedded sample decks > cmd2023-foodandfellowship 1`] = `
         "reasons": [
           "shared tokens theme",
           "shared lifegain theme",
-          "mana development supports landfall plan"
+          "mana development supports landfall plan",
+          "aligned with commander signals"
         ],
-        "score": 5
+        "score": 7.25
+      },
+      {
+        "a": "Prosperous Innkeeper",
+        "b": "Savvy Hunter",
+        "reasons": [
+          "shared tokens theme",
+          "shared lifegain theme",
+          "aligned with commander signals"
+        ],
+        "score": 5.25
+      },
+      {
+        "a": "Tireless Provisioner",
+        "b": "Savvy Hunter",
+        "reasons": [
+          "shared tokens theme",
+          "shared lifegain theme",
+          "aligned with commander signals"
+        ],
+        "score": 5.25
+      },
+      {
+        "a": "Tireless Provisioner",
+        "b": "Arcane Signet",
+        "reasons": [
+          "mana development supports landfall plan",
+          "aligned with commander signals"
+        ],
+        "score": 4.25
+      },
+      {
+        "a": "Tireless Provisioner",
+        "b": "Commander's Sphere",
+        "reasons": [
+          "mana development supports landfall plan",
+          "aligned with commander signals"
+        ],
+        "score": 4.25
+      },
+      {
+        "a": "Tireless Provisioner",
+        "b": "Pristine Talisman",
+        "reasons": [
+          "shared lifegain theme",
+          "mana development supports landfall plan",
+          "aligned with commander signals"
+        ],
+        "score": 5.75
+      },
+      {
+        "a": "Tireless Provisioner",
+        "b": "Sol Ring",
+        "reasons": [
+          "mana development supports landfall plan",
+          "aligned with commander signals"
+        ],
+        "score": 4.25
       }
     ],
     "synergyEngineCards": [
@@ -150032,7 +151275,7 @@ exports[`embedded sample decks > cmd2023-foodandfellowship 1`] = `
       "Sol Ring"
     ],
     "synergyEngineCount": 36,
-    "synergyTopClusterSize": 22,
+    "synergyTopClusterSize": 37,
     "themeScores": [
       {
         "count": 26,
@@ -150150,14 +151393,15 @@ exports[`embedded sample decks > cmd2023-foodandfellowship 1`] = `
     "wipeWeighted": 3.26
   },
   "axes": {
-    "consistency": 5.1,
+    "consistency": 5.3,
     "disruption": 6.2,
     "powerLevel": 1.9,
-    "speed": 4.3,
+    "speed": 5,
     "versatility": 6
   },
   "commanders": [
-    "Frodo, Adventurous Hobbit"
+    "Frodo, Adventurous Hobbit",
+    "Sam, Loyal Attendant"
   ],
   "fuzzyMatches": [],
   "notFound": []
@@ -155804,7 +157048,7 @@ exports[`embedded sample decks > cmd2023-paradoxpower 1`] = `
     "altWinCards": [],
     "auraCount": 2,
     "avgCmc": 3.4375,
-    "avgCmcLibrary": 3.4444444444444446,
+    "avgCmcLibrary": 3.435483870967742,
     "bannedCards": [],
     "bannedCount": 0,
     "burnFaceCount": 4,
@@ -156264,6 +157508,26 @@ exports[`embedded sample decks > cmd2023-paradoxpower 1`] = `
         "mv": 2
       },
       {
+        "best": 85.5,
+        "count": 1,
+        "lines": [
+          {
+            "cmdr": false,
+            "held": [
+              "Last Night Together"
+            ],
+            "inf": true,
+            "len": 2,
+            "outcome": "Infinite combat phases",
+            "rank": 85.5,
+            "source": "spellbook",
+            "win": false
+          }
+        ],
+        "missing": "Anzrag, the Quake-Mole",
+        "mv": 4
+      },
+      {
         "best": 85,
         "count": 1,
         "lines": [
@@ -156324,9 +157588,10 @@ exports[`embedded sample decks > cmd2023-paradoxpower 1`] = `
         "mv": 5
       }
     ],
-    "commanderAlignment": 0.203125,
+    "commanderAlignment": 0.234375,
     "commanderNames": [
-      "The Thirteenth Doctor"
+      "The Thirteenth Doctor",
+      "Yasmin Khan"
     ],
     "costReducer": 0,
     "costReducerWeighted": 0,
@@ -156459,9 +157724,9 @@ exports[`embedded sample decks > cmd2023-paradoxpower 1`] = `
       "Growth Spiral"
     ],
     "drawWeighted": 18.759999999999998,
-    "earlyDensity": 0.3333333333333333,
+    "earlyDensity": 0.3387096774193548,
     "earlySpells": 21,
-    "engineRatio": 0.2698412698412698,
+    "engineRatio": 0.25806451612903225,
     "engines": 17,
     "equipmentCount": 1,
     "expensiveInteraction": 3,
@@ -156643,7 +157908,28 @@ exports[`embedded sample decks > cmd2023-paradoxpower 1`] = `
         "Command Tower",
         "Forest"
       ],
-      "R": [],
+      "R": [
+        "Cursed Mirror",
+        "Rockfall Vale",
+        "Rootbound Crag",
+        "Temple of Abandon",
+        "Cinder Glade",
+        "Sheltered Thicket",
+        "Temple of Epiphany",
+        "Frostboil Snarl",
+        "Stormcarved Coast",
+        "Fiery Islet",
+        "Game Trail",
+        "Exotic Orchard",
+        "Gallifrey Council Chamber",
+        "Sonic Screwdriver",
+        "Arcane Signet",
+        "Talisman of Impulse",
+        "Frontier Bivouac",
+        "Path of Ancestry",
+        "Command Tower",
+        "Mountain"
+      ],
       "U": [
         "Nardole, Resourceful Cyborg",
         "Dreamroot Cascade",
@@ -156670,7 +157956,7 @@ exports[`embedded sample decks > cmd2023-paradoxpower 1`] = `
       "B": 0,
       "C": 11,
       "G": 23,
-      "R": 0,
+      "R": 22,
       "U": 21,
       "W": 0
     },
@@ -156681,36 +157967,36 @@ exports[`embedded sample decks > cmd2023-paradoxpower 1`] = `
     "mldWeighted": 0,
     "nonlandCount": 64,
     "openingHand": {
-      "colorsByTurn3": 0.918,
-      "commanderByTurn4": 0.834,
+      "colorsByTurn3": 0.911,
+      "commanderByTurn4": 0.864,
       "commanderTurn": {
-        "mean": 3.73,
+        "mean": 3.62,
         "median": 3,
         "p25": 3,
         "p75": 4
       },
-      "flood": 0.061,
-      "functionalStart": 0.793,
+      "flood": 0.06,
+      "functionalStart": 0.776,
       "games": 1000,
-      "keepFirstSeven": 0.713,
-      "landDropsByTurn3": 0.943,
-      "manaStallTurn3": 0.088,
-      "manaStallTurn4": 0.146,
+      "keepFirstSeven": 0.722,
+      "landDropsByTurn3": 0.94,
+      "manaStallTurn3": 0.093,
+      "manaStallTurn4": 0.121,
       "manaTurn4": {
-        "mean": 4.58,
+        "mean": 4.61,
         "median": 4,
         "p25": 4,
         "p75": 5
       },
-      "mulliganBelowSeven": 0.079,
-      "screwTurn4": 0.032,
+      "mulliganBelowSeven": 0.074,
+      "screwTurn4": 0.041,
       "spentTurns1to4": {
-        "mean": 7.65,
-        "median": 8,
-        "p25": 6,
-        "p75": 9
+        "mean": 8.76,
+        "median": 9,
+        "p25": 7,
+        "p75": 10
       },
-      "tutoredLand": 0.009
+      "tutoredLand": 0.008
     },
     "protection": 1,
     "protectionCards": [
@@ -157492,14 +158778,15 @@ exports[`embedded sample decks > cmd2023-paradoxpower 1`] = `
     "wipeWeighted": 0
   },
   "axes": {
-    "consistency": 5.1,
+    "consistency": 5,
     "disruption": 2.7,
     "powerLevel": 1.9,
-    "speed": 4.2,
+    "speed": 4.6,
     "versatility": 6
   },
   "commanders": [
-    "The Thirteenth Doctor"
+    "The Thirteenth Doctor",
+    "Yasmin Khan"
   ],
   "fuzzyMatches": [],
   "notFound": []
@@ -162233,7 +163520,7 @@ exports[`embedded sample decks > cmd2023-timeywimey 1`] = `
     "altWinCards": [],
     "auraCount": 0,
     "avgCmc": 3.6031746031746033,
-    "avgCmcLibrary": 3.5806451612903225,
+    "avgCmcLibrary": 3.6065573770491803,
     "bannedCards": [],
     "bannedCount": 0,
     "burnFaceCount": 0,
@@ -162701,7 +163988,7 @@ exports[`embedded sample decks > cmd2023-timeywimey 1`] = `
         "mv": 4
       },
       {
-        "best": 185.5,
+        "best": 186,
         "count": 1,
         "lines": [
           {
@@ -162711,14 +163998,34 @@ exports[`embedded sample decks > cmd2023-timeywimey 1`] = `
             ],
             "inf": true,
             "len": 2,
-            "outcome": "Near-infinite damage to one opponent",
-            "rank": 185.5,
+            "outcome": "Infinite damage",
+            "rank": 186,
             "source": "spellbook",
             "win": true
           }
         ],
-        "missing": "Dawnsire, Sunstar Dreadnought",
-        "mv": 5
+        "missing": "Boros Reckoner",
+        "mv": 3
+      },
+      {
+        "best": 186,
+        "count": 1,
+        "lines": [
+          {
+            "cmdr": false,
+            "held": [
+              "Fractured Identity"
+            ],
+            "inf": true,
+            "len": 2,
+            "outcome": "Each opponent loses the game",
+            "rank": 186,
+            "source": "spellbook",
+            "win": true
+          }
+        ],
+        "missing": "Transcendence",
+        "mv": 6
       },
       {
         "best": 185,
@@ -162761,49 +164068,30 @@ exports[`embedded sample decks > cmd2023-timeywimey 1`] = `
         "mv": 5
       },
       {
-        "best": 87.5,
+        "best": 183,
         "count": 1,
         "lines": [
           {
             "cmdr": false,
             "held": [
-              "Sol Ring"
+              "Nanogene Conversion"
             ],
             "inf": true,
             "len": 2,
-            "outcome": "Infinite colorless mana",
-            "rank": 87.5,
+            "outcome": "Each opponent loses the game",
+            "rank": 183,
             "source": "spellbook",
-            "win": false
+            "win": true
           }
         ],
-        "missing": "Tidespout Tyrant",
-        "mv": 8
-      },
-      {
-        "best": 86.5,
-        "count": 1,
-        "lines": [
-          {
-            "cmdr": false,
-            "held": [
-              "Wedding Ring"
-            ],
-            "inf": true,
-            "len": 2,
-            "outcome": "Infinite card draw",
-            "rank": 86.5,
-            "source": "spellbook",
-            "win": false
-          }
-        ],
-        "missing": "Consecrated Sphinx",
-        "mv": 6
+        "missing": "Angel of Destiny",
+        "mv": 5
       }
     ],
     "commanderAlignment": 0.031746031746031744,
     "commanderNames": [
-      "The Tenth Doctor"
+      "The Tenth Doctor",
+      "Rose Tyler"
     ],
     "costReducer": 0,
     "costReducerWeighted": 0,
@@ -162936,9 +164224,9 @@ exports[`embedded sample decks > cmd2023-timeywimey 1`] = `
       "Mind Stone"
     ],
     "drawWeighted": 16.759999999999998,
-    "earlyDensity": 0.3225806451612903,
+    "earlyDensity": 0.3114754098360656,
     "earlySpells": 20,
-    "engineRatio": 0.25806451612903225,
+    "engineRatio": 0.26229508196721313,
     "engines": 16,
     "equipmentCount": 2,
     "expensiveInteraction": 6,
@@ -163104,7 +164392,28 @@ exports[`embedded sample decks > cmd2023-timeywimey 1`] = `
         "Mystic Monastery",
         "Island"
       ],
-      "W": []
+      "W": [
+        "Port Town",
+        "Temple of Triumph",
+        "Exotic Orchard",
+        "Temple of Enlightenment",
+        "Prairie Stream",
+        "Irrigated Farmland",
+        "Deserted Beach",
+        "Glacial Fortress",
+        "Skycloud Expanse",
+        "Furycalm Snarl",
+        "Sunbaked Canyon",
+        "Sundown Pass",
+        "Sonic Screwdriver",
+        "Arcane Signet",
+        "Talisman of Conviction",
+        "Command Tower",
+        "Path of Ancestry",
+        "Thriving Bluff",
+        "Mystic Monastery",
+        "Plains"
+      ]
     },
     "manaSourcesAvailable": {
       "B": 0,
@@ -163112,7 +164421,7 @@ exports[`embedded sample decks > cmd2023-timeywimey 1`] = `
       "G": 0,
       "R": 20,
       "U": 23,
-      "W": 0
+      "W": 22
     },
     "millOpponentCount": 0,
     "millSelfCount": 0,
@@ -163121,36 +164430,36 @@ exports[`embedded sample decks > cmd2023-timeywimey 1`] = `
     "mldWeighted": 0,
     "nonlandCount": 63,
     "openingHand": {
-      "colorsByTurn3": 0.927,
-      "commanderByTurn4": 0.394,
+      "colorsByTurn3": 0.91,
+      "commanderByTurn4": 0.971,
       "commanderTurn": {
-        "mean": 4.92,
-        "median": 5,
-        "p25": 4,
-        "p75": 6
+        "mean": 2.71,
+        "median": 3,
+        "p25": 2,
+        "p75": 3
       },
-      "flood": 0.07,
-      "functionalStart": 0.804,
+      "flood": 0.055,
+      "functionalStart": 0.782,
       "games": 1000,
-      "keepFirstSeven": 0.721,
-      "landDropsByTurn3": 0.924,
-      "manaStallTurn3": 0.071,
-      "manaStallTurn4": 0.133,
+      "keepFirstSeven": 0.728,
+      "landDropsByTurn3": 0.921,
+      "manaStallTurn3": 0.089,
+      "manaStallTurn4": 0.127,
       "manaTurn4": {
-        "mean": 4.61,
+        "mean": 4.64,
         "median": 4,
         "p25": 4,
         "p75": 5
       },
-      "mulliganBelowSeven": 0.071,
-      "screwTurn4": 0.04,
+      "mulliganBelowSeven": 0.065,
+      "screwTurn4": 0.045,
       "spentTurns1to4": {
-        "mean": 7.5,
-        "median": 8,
-        "p25": 5,
-        "p75": 10
+        "mean": 9.36,
+        "median": 9,
+        "p25": 8,
+        "p75": 11
       },
-      "tutoredLand": 0.011
+      "tutoredLand": 0.022
     },
     "protection": 3,
     "protectionCards": [
@@ -163335,14 +164644,15 @@ exports[`embedded sample decks > cmd2023-timeywimey 1`] = `
     "wipeWeighted": 1.76
   },
   "axes": {
-    "consistency": 5.8,
+    "consistency": 5.7,
     "disruption": 4.1,
     "powerLevel": 2.7,
-    "speed": 3.7,
+    "speed": 4.2,
     "versatility": 6.1
   },
   "commanders": [
-    "The Tenth Doctor"
+    "The Tenth Doctor",
+    "Rose Tyler"
   ],
   "fuzzyMatches": [],
   "notFound": []

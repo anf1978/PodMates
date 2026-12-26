@@ -1,5 +1,6 @@
 import type { CardRecord } from "../cards/tuple.ts";
 import type { EngineContext } from "./context.ts";
+import { completeCommanderPair } from "./partner-pair.ts";
 import type { DeckEntry } from "./types.ts";
 
 // ---- Commander names: reading what a person typed --------------------------
@@ -32,6 +33,7 @@ export function resolveCommanderName(
 
 // "Tymna the Weaver / Kraum, Ludevic's Opus" -> two commanders.
 // "Esika, God of the Tree // The Prismatic Bridge" or just "Esika, God of the Tree" -> one.
+// One name whose partner is in the list, proved by the deck's colours -> two (partner-pair.ts).
 export function parseCommanderField(
   ctx: EngineContext,
   raw: unknown,
@@ -40,7 +42,7 @@ export function parseCommanderField(
   const text = String(raw == null ? "" : raw).trim();
   if (!text) return [];
   const whole = resolveCommanderName(ctx, text, matchedCards);
-  if (whole) return [whole.n]; // one card, however it was typed
+  if (whole) return completeCommanderPair([whole.n], matchedCards); // one card, however it was typed
   const SENT = "\u0001";
   const parts = text
     .replace(/\s*\/\/\s*/g, SENT)
@@ -76,7 +78,7 @@ export function detectCommander(
       if (m) found.push(m.card.n);
       else found.push(cn); // keep typed name even if not in DB
     }
-    if (found.length) return [...new Set(found)];
+    if (found.length) return completeCommanderPair([...new Set(found)], matched);
   }
   // Fallback: single-copy legendary creatures / planeswalkers
   const legendaries = matched.filter((m) => {

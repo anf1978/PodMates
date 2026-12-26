@@ -22,10 +22,10 @@
       "source": "Committed extraction snapshot"
     },
     "MANABASE_BASELINE.json": {
-      "version": "b08ce936e8f9",
-      "generatedAt": "2026-11-13T12:47:17.383Z",
-      "sha256": "b08ce936e8f9aef53bfff0b204741469ff2f30306217d0cc013bf1782c9ccfa2",
-      "bytes": 3132,
+      "version": "9a34f3f23e85",
+      "generatedAt": "2026-12-26T13:51:41.567Z",
+      "sha256": "9a34f3f23e852dbb8818ab5d13e028e22afb7f7d19498a78d88439e55e0195ac",
+      "bytes": 3133,
       "source": "pipelines/reference-corpus/benchmark-baselines.mjs"
     },
     "PRECON_FINGERPRINTS.json": {
@@ -36,10 +36,10 @@
       "source": "pipelines/reference-corpus/benchmark-baselines.mjs"
     },
     "REFERENCE_SCORES.json": {
-      "version": "95ccd17eeaac",
-      "generatedAt": "2026-12-17T12:30:20.687Z",
-      "sha256": "95ccd17eeaac4771094f8a34e11e5090afcfd6d6e8e76f991380b0c6d12601e1",
-      "bytes": 4667,
+      "version": "8e4fd6b7082d",
+      "generatedAt": "2026-12-26T13:51:41.566Z",
+      "sha256": "8e4fd6b7082d1f972645ddf5fa6c3abbd877fe4a749fe8960c8e7e9d2070f98b",
+      "bytes": 4663,
       "source": "pipelines/reference-corpus/benchmark-baselines.mjs"
     },
     "REFERENCE_TIERS.json": {

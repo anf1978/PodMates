@@ -46,7 +46,7 @@ export function computeQuickSummary(deck: ProfileDeck): QuickSummary | { error: 
     const parsed = parseDecklist(deck.decklistText);
     const { matched } = matchDecklist(parsed.entries, runtime.cards(), runtime.indexes());
     if (!matched.length) return { error: "Could not read this deck’s cards." };
-    const commanders = parseCommanderField(context, deck.commander || "");
+    const commanders = parseCommanderField(context, deck.commander || "", matched);
     const agg = { ...analyzeDeck(context, matched, commanders), commanders };
     const winCons = detectWinCondition(agg);
     const speed = scoreSpeed(agg, winCons.length > 0 && winCons[0].confidence !== "fallback");

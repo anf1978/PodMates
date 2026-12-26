@@ -43,7 +43,7 @@ export function analyzeList(
   );
   if (!matched.length) return null;
   const commanders = commanderOverride?.trim()
-    ? parseCommanderField(input.context, commanderOverride)
+    ? parseCommanderField(input.context, commanderOverride, matched)
     : input.detectCommander(matched, parsed.commanderNames);
   const agg = { ...analyzeDeck(input.context, matched, commanders), commanders };
   const winCons = detectWinCondition(agg);

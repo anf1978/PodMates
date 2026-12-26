@@ -136,6 +136,11 @@ export async function runAnalysis(ports: ChartPorts, panels: ReportPorts): Promi
   let commanders: string[];
   if (cmdField) {
     commanders = parseCommanderField(ctx, cmdField, matched);
+    // The list proved a partner the field left out (125): show the pair, so saving keeps both.
+    if (commanderInput && commanders.length > parseCommanderField(ctx, cmdField).length) {
+      commanderInput.value = commanders.join(" / ");
+      ports.autoFillDeckName();
+    }
   } else {
     commanders = detectCommander(matched, parsed.commanderNames);
     // Auto-fill the field when we detected something
