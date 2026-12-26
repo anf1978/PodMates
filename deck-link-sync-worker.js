@@ -105,9 +105,15 @@ function parseDeckUrl(raw) {
 async function readUpstream(url) {
   const res = await fetch(url, {
     headers: { "User-Agent": PODMATES_USER_AGENT, Accept: "application/json" },
-    redirect: "error",
+    // Never follow a redirect off the fixed upstream. Cloudflare rejects "error" outright (without a
+    // compatibility flag), so take the redirect response and refuse it here.
+    redirect: "manual",
     signal: AbortSignal.timeout(10000),
   });
+  if (res.status >= 300 && res.status < 400) {
+    await res.body?.cancel();
+    throw new Error("The deck site redirected the request.");
+  }
   if (Number(res.headers.get("content-length")) > MAX_RESPONSE_BYTES) {
     await res.body?.cancel();
     throw new Error("Deck response exceeds the 2 MiB limit.");

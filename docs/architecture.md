@@ -114,7 +114,8 @@ in Cloudflare); after changing the file, paste it into the Cloudflare editor or 
 For Moxfield decks the Worker returns the commander only in `commander`, not in `decklistText`;
 `fetchDeckByLink` (`src/services/cloud/linked-decks.ts`) adds any commander missing from the list (`121`).
 For Archidekt decks the Worker skips cards whose first category is not part of the deck, such as the Maybeboard
-(`123`, 2026-12-26; live only once the owner has pasted that version into Cloudflare).
+(`123`). Upstream requests use `redirect: "manual"` and refuse a 3xx: Cloudflare rejects `"error"`, which Node
+accepts, so the repo file failed when it was first pasted on 2026-12-26 (`124`; the corrected file is to be pasted).
 
 ## Layers
 

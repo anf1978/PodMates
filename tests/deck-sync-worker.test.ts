@@ -63,11 +63,24 @@ describe("deck-sync request boundary", () => {
     expect(fetch).toHaveBeenCalledWith(
       upstream,
       expect.objectContaining({
-        redirect: "error",
+        redirect: "manual",
         signal: expect.any(AbortSignal),
         headers: expect.objectContaining({ "User-Agent": expect.any(String) }),
       }),
     );
+  });
+
+  it("refuses an upstream redirect without following it", async () => {
+    const fetch = vi
+      .fn()
+      .mockResolvedValue(
+        new Response(null, { status: 302, headers: { Location: "https://evil.example/" } }),
+      );
+    vi.stubGlobal("fetch", fetch);
+    const response = await worker.fetch(request("https://archidekt.com/decks/123"));
+    expect(response.status).toBe(502);
+    expect(await response.json()).toMatchObject({ error: expect.stringContaining("redirected") });
+    expect(fetch).toHaveBeenCalledOnce();
   });
 
   it("leaves out Archidekt cards whose first category is not in the deck", async () => {
