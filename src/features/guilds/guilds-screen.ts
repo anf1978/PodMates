@@ -81,10 +81,10 @@ export function openGuilds(
     past.push(game);
     if (past.length > UNDO_MAX) past.shift();
     const known = new Set(dealtIn(game));
-    saveSeen(
-      seenStore,
-      dealtIn(next).filter((id) => !known.has(id)),
-    );
+    const dealt = dealtIn(next).filter((id) => !known.has(id));
+    // Undo takes a task out of the game's log; remembered here, it still won't be dealt again tonight.
+    history.push(...dealt);
+    saveSeen(seenStore, dealt);
     show(next);
   };
   /** True on the second tap; the first only changes the button's words. */
@@ -120,7 +120,12 @@ export function openGuilds(
         claim: () => update(rules.claim(game)),
         dispute: () => update(rules.dispute(game)),
         agree: () => update(rules.agree(game, rng)),
-        takeReward: (keepOld) => update(rules.takeReward(game, keepOld)),
+        takeReward: (choice) => {
+          const seat = rules.activeSeat(game);
+          if (choice === "use" && game.reward && seat !== null)
+            ui.used = { seat, boon: game.reward };
+          update(rules.takeReward(game, choice));
+        },
         change: () => update(rules.change(game, rng, history)),
         fail: () => update(rules.fail(game)),
         endTurn: () => {
@@ -132,6 +137,7 @@ export function openGuilds(
           if (!boon || !confirmed(`bank-${seat}`)) return;
           ui.used = { seat, boon };
           update(rules.useBank(game, seat));
+          modal.scrollTo?.({ top: 0 });
         },
         dismissUsed: () => {
           ui.used = null;

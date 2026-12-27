@@ -101,3 +101,5 @@ life and counters are still set by judgement, and the playtest report is how to 
 ## Related
 
 `065` (Mana Maelstrom), `070` and `101` (the turn tracker and clocks), `100` (sample tables).
+
+Later changes: 134

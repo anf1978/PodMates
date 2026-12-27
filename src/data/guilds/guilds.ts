@@ -43,7 +43,12 @@ export type Trait =
   | "counters"
   | "gear"
   | "artifacts"
-  | "ramp";
+  | "ramp"
+  // Built for doing one thing on a large scale.
+  | "wide"
+  | "mighty"
+  | "costly"
+  | "flurry";
 
 export interface Guild {
   id: GuildId;

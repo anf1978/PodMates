@@ -19,72 +19,75 @@ import {
 import { boonCard, taskNoun } from "./turn-view";
 import type { ViewActions, ViewState } from "./view";
 
-export function tableView(game: GuildGame, s: ViewState, a: ViewActions): TemplateResult {
+/** A secret Boon just used, shown to the table until they are done with it. */
+export function usedView(
+  game: GuildGame,
+  s: ViewState,
+  a: ViewActions,
+): TemplateResult | typeof nothing {
   const used = s.used ? guildBoonById(s.used.boon) : undefined;
+  if (!used || !s.used) return nothing;
+  return html`<section class="wg-used" role="status">
+    ${boonCard(used, `${seatLabel(game, s.used.seat)} reveals a secret Boon`)}
+    <button type="button" class="ghost wg-small" @click=${a.dismissUsed}>Done with it</button>
+  </section>`;
+}
+
+export function tableView(game: GuildGame, s: ViewState, a: ViewActions): TemplateResult {
   const locked = !!game.stage;
-  return html`${
-      used && s.used
-        ? html`<section class="wg-used" role="status">
-            ${boonCard(used, `${seatLabel(game, s.used.seat)} reveals a banked Boon`)}
-            <button type="button" class="ghost wg-small" @click=${a.dismissUsed}>
-              Done with it
-            </button>
-          </section>`
-        : nothing
-    }
-    <details class="wg-table" open>
-      <summary>The table</summary>
-      <ul>
-        ${game.players.map((player, i) => {
-          const guild = GUILDS[player.guild];
-          const out = game.out.includes(i);
-          const rumour = player.task?.heard ? rumourOf(player) : null;
-          const who = seatLabel(game, i);
-          return html`<li class=${`wg-g-${player.guild}${out ? " wg-out" : ""}`}>
-            <span class="wg-badge">${badge(player.guild)}</span>
-            <div class="wg-seat-main">
-              <strong>${who}</strong>
-              <small
-                >${`${guild.name} ${guild.ranks[player.level - 1]} · rank ${player.level} of 5`}</small
-              >
-              ${rumour ? html`<small class="wg-last-rumour">${`Final ${taskNoun(player.guild)}: “${rumour}”`}</small>` : nothing}
-              ${
-                player.bank && !out
-                  ? html`<button
-                      type="button"
-                      class="ghost wg-small"
-                      ?disabled=${locked}
-                      @click=${() => a.useBank(i)}
-                    >
-                      ${boonGem()}
-                      ${
-                        s.confirming === `bank-${i}`
-                          ? "Tap again to reveal and use it"
-                          : `${guild.bank}: use ${who}'s secret Boon`
-                      }
-                    </button>`
-                  : nothing
-              }
-            </div>
-            <label class="wg-in">
-              <input
-                type="checkbox"
-                .checked=${!out}
-                ?disabled=${locked}
-                @change=${() => a.toggleOut(i)}
-              />
-              <span>In</span>
-            </label>
-          </li>`;
-        })}
-      </ul>
-    </details>`;
+  return html`<details class="wg-table" open>
+    <summary>The table</summary>
+    <ul>
+      ${game.players.map((player, i) => {
+        const guild = GUILDS[player.guild];
+        const out = game.out.includes(i);
+        const rumour = player.task?.heard ? rumourOf(player) : null;
+        const who = seatLabel(game, i);
+        return html`<li class=${`wg-g-${player.guild}${out ? " wg-out" : ""}`}>
+          <span class="wg-badge">${badge(player.guild)}</span>
+          <div class="wg-seat-main">
+            <strong>${who}</strong>
+            <small
+              >${`${guild.name} ${guild.ranks[player.level - 1]} · rank ${player.level} of 5`}</small
+            >
+            ${rumour ? html`<small class="wg-last-rumour">${`Final ${taskNoun(player.guild)}: “${rumour}”`}</small>` : nothing}
+            ${
+              player.bank && !out
+                ? html`<button
+                    type="button"
+                    class="ghost wg-small"
+                    ?disabled=${locked}
+                    @click=${() => a.useBank(i)}
+                  >
+                    ${boonGem()}
+                    ${
+                      s.confirming === `bank-${i}`
+                        ? "Tap again to reveal and use it"
+                        : `Use ${who}'s saved Boon · ${guild.bank}`
+                    }
+                  </button>`
+                : nothing
+            }
+          </div>
+          <label class="wg-in">
+            <input
+              type="checkbox"
+              .checked=${!out}
+              ?disabled=${locked}
+              @change=${() => a.toggleOut(i)}
+            />
+            <span>In</span>
+          </label>
+        </li>`;
+      })}
+    </ul>
+  </details>`;
 }
 
 const RESULT: Record<Entry["result"], string> = {
   done: "Completed",
   failed: "Failed",
-  changed: "Changed",
+  changed: "Swapped",
   void: "Became impossible",
 };
 
@@ -109,7 +112,7 @@ export function secretsOf(game: GuildGame, seat: number): Secret[] {
     : told;
 }
 
-/** A plain-text account of the game's tasks, to tune their difficulty from. No player names. */
+/** A plain-text account of the game's tasks and Boons, to tune their difficulty from. No player names. */
 export function report(game: GuildGame): string {
   const lines = game.log.map((e) => {
     const seat = game.seats[e.seat]!;
@@ -125,6 +128,10 @@ export function report(game: GuildGame): string {
         ]
       : [],
   );
+  const boons = (game.boons ?? []).map(
+    (b) =>
+      `Boon T${b.round} ${game.players[b.seat]!.guild} ${b.boon} ${b.fate}: ${guildBoonById(b.boon)?.name ?? ""}`,
+  );
   const gone = game.out.map((seat) => game.players[seat]!.guild);
   const end = game.winner
     ? `Won by ${game.players[game.winner.seat]!.guild} (${game.winner.how})`
@@ -133,6 +140,7 @@ export function report(game: GuildGame): string {
     `War of the Guilds: ${game.seats.length} players, ${game.turns.at(-1)?.round ?? 0} game turns. ${end}.`,
     ...lines,
     ...open,
+    ...boons,
     ...(gone.length ? [`left early: ${gone.join(", ")}`] : []),
   ].join("\n");
 }

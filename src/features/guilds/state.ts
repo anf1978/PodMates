@@ -61,11 +61,26 @@ export interface Entry {
   result: Result;
 }
 
+/** What became of a Boon. "given up": the bank holds only one. */
+export type BoonFate = "used" | "saved" | "next turn" | "given up" | "used from the bank";
+
+export interface BoonEntry {
+  round: number;
+  seat: number;
+  boon: string;
+  fate: BoonFate;
+}
+
+/** A task held for this many turns may be swapped without using up the rank's one swap. */
+export const FREE_SWAP_AFTER = 3;
+
 export interface GuildTurn extends TableTurn {
   /** Boons that arrived at the start of this turn. */
   arrived: readonly string[];
   /** A task became impossible and was swapped for free. */
   replaced?: boolean;
+  /** The task in hand came from a swap this turn. */
+  swapped?: boolean;
 }
 
 export interface GuildGame {
@@ -78,6 +93,8 @@ export interface GuildGame {
   started: boolean;
   turns: readonly GuildTurn[];
   log: readonly Entry[];
+  /** Absent from games saved before it was kept. */
+  boons?: readonly BoonEntry[];
   /** "claim": the task is shown to the table, which must agree. "reward": its Boon is being taken. */
   stage: "claim" | "reward" | null;
   /** The Boon just won, while `stage` is "reward". */
@@ -275,34 +292,49 @@ export function agree(game: GuildGame, rng: Rng): GuildGame {
   });
 }
 
-/** Puts the Boon where it belongs. A secret Boon goes in the bank; `keepOld` leaves the one there. */
-export function takeReward(game: GuildGame, keepOld = false): GuildGame {
+const noted = (game: GuildGame, seat: number, boon: string, fate: BoonFate): GuildGame => ({
+  ...game,
+  boons: [...(game.boons ?? []), { round: roundOf(game), seat, boon, fate }],
+});
+
+/** What to do with a secret Boon just won: save it (giving up any other), keep the old one, or use it now. */
+export type RewardChoice = "save" | "old" | "use";
+
+/** Puts the Boon where it belongs. Only a secret one leaves the player a choice. */
+export function takeReward(game: GuildGame, choice: RewardChoice = "save"): GuildGame {
   const seat = activeSeat(game);
   const boon = game.reward ? guildBoonById(game.reward) : undefined;
   if (game.stage !== "reward" || seat === null || !boon) return game;
   const me = game.players[seat] as PlayerState;
   const next: GuildGame = { ...game, stage: null, reward: null };
-  if (boon.when === "next") return withPlayer(next, seat, { due: [...me.due, boon.id] });
-  if (boon.when === "hold" && !(keepOld && me.bank))
-    return withPlayer(next, seat, { bank: boon.id });
-  return next;
+  if (boon.when === "next")
+    return withPlayer(noted(next, seat, boon.id, "next turn"), seat, { due: [...me.due, boon.id] });
+  if (boon.when === "now" || choice === "use") return noted(next, seat, boon.id, "used");
+  if (choice === "old" && me.bank) return noted(next, seat, boon.id, "given up");
+  const freed = me.bank ? noted(next, seat, me.bank, "given up") : next;
+  return withPlayer(noted(freed, seat, boon.id, "saved"), seat, { bank: boon.id });
 }
 
 /** A banked Boon is used, on anyone's turn. */
-export const useBank = (game: GuildGame, seat: number): GuildGame =>
-  game.players[seat]?.bank ? withPlayer(game, seat, { bank: null }) : game;
+export function useBank(game: GuildGame, seat: number): GuildGame {
+  const boon = game.players[seat]?.bank;
+  return boon
+    ? withPlayer(noted(game, seat, boon, "used from the bank"), seat, { bank: null })
+    : game;
+}
 
-/** Swaps the task for another at once, once per level. */
+/** Held so long that swapping it costs nothing. */
+export const freeSwap = (player: PlayerState | undefined): boolean =>
+  (player?.task?.turns ?? 0) >= FREE_SWAP_AFTER;
+
+/** Swaps the task for another at once: once per level, and for free when it has been held long enough. */
 export function change(game: GuildGame, rng: Rng, history: readonly string[] = []): GuildGame {
   const me = acting(game);
   const seat = activeSeat(game);
-  if (!me?.task || me.changed || seat === null) return game;
-  return deal(
-    withPlayer(close(game, seat, "changed"), seat, { changed: true }),
-    seat,
-    rng,
-    history,
-  );
+  const free = freeSwap(me ?? undefined);
+  if (!me?.task || (me.changed && !free) || seat === null) return game;
+  const closed = withPlayer(close(game, seat, "changed"), seat, { changed: me.changed || !free });
+  return withTurn(deal(closed, seat, rng, history), { swapped: true });
 }
 
 /** Gives the task up: another at the same level comes at the player's next turn. */

@@ -444,7 +444,7 @@ guild (`traits.ts`: `guildsFor()`, `suggestGuild()`, and `deckTraits()`, which r
 and card texts). `deal.ts` picks tasks (deck traits, players left, unseen first, Spark leaning), rivals and Boons;
 `state.ts` holds the pure turn rules and `storage.ts` the saves: the game per tab (`pm-guilds:<key>`) and the tasks this
 device has seen (`pm-guilds-seen` in `localStorage`). `seal.ts` holds the press-and-hold secrets, a wax-sealed scroll for a task and a gemmed casket for a Boon: a secret is never in the
-page while it is closed. `view.ts`, `turn-view.ts` and `panels.ts` render, `emblems.ts` holds our own emblems and `art.ts` turns them into badges, crests and wax seals (its `artDefs()` must be on the page once), and
+page while it is closed. `view.ts`, `turn-view.ts` and `panels.ts` render, `emblems.ts` holds our own emblems and `art.ts` turns them into badges, crests and wax seals (its `artDefs()` must be on the page once), `icons.ts` the turn buttons' icons (the same for every guild), and
 `scenes.ts`, `finale.css` and `finale-scenes.css` stage each guild's win. The content is `src/data/guilds/`: `guilds.ts` (each guild's words and ranks),
 `tasks.ts` + `tasks-shared-later.ts` + `tasks-guilds-later.ts` (each fifth-rank row holds its own Rumour), `boons.ts` and `endings.ts`; `tasks.test.ts` keeps the guilds' difficulty equal
 and `tests/golden/guild-tasks.test.ts` checks every sample deck has enough tasks. `src/app/guilds.ts` wires it. No Firestore.

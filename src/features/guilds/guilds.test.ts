@@ -255,7 +255,7 @@ describe("Boons", () => {
     const [first, second] = [boon("hold"), boon("hold", 1)];
     expect(player(takeReward(won(first))).bank).toBe(first);
     expect(player(takeReward(won(second, { bank: first }))).bank).toBe(second);
-    expect(player(takeReward(won(second, { bank: first }), true)).bank).toBe(first);
+    expect(player(takeReward(won(second, { bank: first }), "old")).bank).toBe(first);
     expect(player(useBank(takeReward(won(first)), 0)).bank).toBeNull();
   });
 
@@ -308,7 +308,7 @@ describe("winning and leaving", () => {
   it("tells every secret at the end, and reports without player names", () => {
     const game = finish(change(readAloud(begun()), seeded(3)));
     expect(secretsOf(game, 0).map((s) => s.outcome)).toEqual([
-      "Changed, turn 1",
+      "Swapped, turn 1",
       "Never completed",
     ]);
     expect(report(game)).toContain("No winner");

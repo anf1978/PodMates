@@ -174,7 +174,13 @@ export const TIPS: readonly Tip[] = [
     id: "tip-guilds-seal",
     when: ".wg-seal",
     title: "Your secret task",
-    text: "Hold the seal to read it and let go to hide it. Change it once per rank, give up for free, or end your turn to hold it.",
+    text: "Hold the seal to read it and let go to hide it. The icons are the same for every guild: the hourglass keeps it, the arrows swap it and the cross fails it.",
+  },
+  {
+    id: "tip-guilds-boon",
+    when: "#wgBoonRules",
+    title: "Your Boon",
+    text: "Play it like a triggered ability: it goes on the stack and others may respond. Use a secret one now, or save it for later.",
   },
   {
     id: "tip-maelstrom",

@@ -6,7 +6,18 @@ import { html, nothing, type TemplateResult } from "../../ui/html";
 import { lastTurnOf } from "../../services/table-turns";
 import { casket, sealedScroll } from "./seal";
 import { badge, boonGem } from "./art";
-import { rumourOf, seatLabel, taskText, type GuildGame, type HeldTask, type Phase } from "./state";
+import { actIcon } from "./icons";
+import {
+  FREE_SWAP_AFTER,
+  freeSwap,
+  rumourOf,
+  seatLabel,
+  taskText,
+  type GuildGame,
+  type HeldTask,
+  type Phase,
+  type PlayerState,
+} from "./state";
 import type { ViewActions, ViewState } from "./view";
 
 /** "an Act" → "Act". */
@@ -15,7 +26,7 @@ export const taskNoun = (guild: GuildId): string => GUILDS[guild].task.replace(/
 const WHEN = {
   now: "Use it now",
   next: "At the start of your next turn",
-  hold: "Secret: use it whenever you like",
+  hold: "Secret: use it now or save it",
 } as const;
 
 export function boonCard(boon: GuildBoon, kicker: string = WHEN[boon.when]): TemplateResult {
@@ -24,6 +35,55 @@ export function boonCard(boon: GuildBoon, kicker: string = WHEN[boon.when]): Tem
     <h4>${boon.name}</h4>
     <p>${boon.text}</p>
   </article>`;
+}
+
+/** What a Boon is in the rules of Magic. */
+export const boonRules = html`<ul>
+  <li>
+    A Boon is a <strong>triggered ability</strong> you control. When you use it, it goes on the
+    stack and everyone may respond.
+  </li>
+  <li>
+    It isn't a spell or a card: a card that counters only spells can't stop it, but one that
+    counters abilities can.
+  </li>
+  <li>
+    Choose its targets as it goes on the stack. It is colourless and has no permanent as its source.
+  </li>
+  <li>
+    Use a “Use it now” Boon as soon as you get it, and a “next turn” Boon in your upkeep. Use a
+    secret Boon whenever you could cast an instant, on anyone's turn.
+  </li>
+</ul>`;
+
+const boonHelp = html`<details class="wg-help" id="wgBoonRules">
+  <summary>What is a Boon?</summary>
+  ${boonRules}
+</details>`;
+
+/** The Boon a player saved: theirs to read again, or to use. */
+function savedBoon(
+  player: PlayerState,
+  seat: number,
+  s: ViewState,
+  a: ViewActions,
+): TemplateResult {
+  const boon = guildBoonById(player.bank ?? "")!;
+  return html`<details class="wg-help wg-saved">
+    <summary>${boonGem()} Your saved Boon</summary>
+    ${casket({
+      guild: player.guild,
+      id: "bank",
+      title: GUILDS[player.guild].bank,
+      what: "your saved Boon",
+      open: s.open === "bank",
+      setOpen: (open) => a.seal(open ? "bank" : null),
+      content: () => boonCard(boon),
+    })}
+    <button type="button" id="wgUseSavedBtn" class="wg-wide" @click=${() => a.useBank(seat)}>
+      ${s.confirming === `bank-${seat}` ? "Tap again to reveal and use it" : "Use it now"}
+    </button>
+  </details>`;
 }
 
 function header(game: GuildGame, seat: number): TemplateResult {
@@ -82,9 +142,22 @@ function playView(game: GuildGame, seat: number, s: ViewState, a: ViewActions): 
   ${
     turn?.replaced
       ? html`<p class="wg-note" role="status">
-          ${`Your last ${noun} became impossible, so here is another. It doesn't use up your change.`}
+          ${`Your last ${noun} became impossible, so here is another. It doesn't use up your swap.`}
         </p>`
       : nothing
+  }
+  ${
+    task && turn?.swapped
+      ? html`<p class="wg-note wg-news" role="status">
+          ${`Swapped: a new ${noun} is under the seal. The old one won't come back this game.`}
+        </p>`
+      : task && freeSwap(player)
+        ? html`<p class="wg-note wg-news" role="status">
+            ${`You've held this ${noun} for ${task.turns} turns. You can swap it for free now, without using up your swap.`}
+          </p>`
+        : task?.turns
+          ? html`<p class="wg-note wg-news">${`You kept this ${noun} from your last turn.`}</p>`
+          : nothing
   }
   ${
     task
@@ -98,7 +171,7 @@ function playView(game: GuildGame, seat: number, s: ViewState, a: ViewActions): 
             content: () => taskPaper(game, seat),
           })}
           <button type="button" id="wgDoneBtn" class="wg-primary wg-done" @click=${a.claim}>
-            <span>${guild.done}</span>
+            <span>${actIcon("done")}${guild.done}</span>
             <small>${player.level === 5 ? "I did it. I win." : "I did it"}</small>
           </button>
           <div class="wg-row">
@@ -106,20 +179,22 @@ function playView(game: GuildGame, seat: number, s: ViewState, a: ViewActions): 
               type="button"
               id="wgChangeBtn"
               class="ghost"
-              ?disabled=${player.changed}
+              ?disabled=${player.changed && !freeSwap(player)}
               @click=${a.change}
             >
-              <span>${guild.change}</span>
-              <small>${player.changed ? "Used at this rank" : "Change it, once per rank"}</small>
+              <span>${actIcon("swap")}${guild.change}</span>
+              <small
+                >${freeSwap(player) ? "Swap it for free" : player.changed ? `Swap used. Free after ${FREE_SWAP_AFTER} turns` : "Swap it, once per rank"}</small
+              >
             </button>
             <button type="button" id="wgFailBtn" class="ghost" @click=${a.fail}>
-              <span>${guild.failed}</span>
-              <small>Give up, new one next turn</small>
+              <span>${actIcon("fail")}${guild.failed}</span>
+              <small>Fail it, new one next turn</small>
             </button>
           </div>
           <button type="button" id="wgEndTurnBtn" class="ghost wg-wide" @click=${a.endTurn}>
-            <span>${guild.hold}</span>
-            <small>${`End my turn and hold the ${noun}`}</small>
+            <span>${actIcon("keep")}${guild.hold}</span>
+            <small>${`Keep the ${noun} and end my turn`}</small>
           </button>`
       : html`<p class="wg-between">
             ${`Your next ${noun} arrives at the start of your next turn.`}
@@ -127,7 +202,8 @@ function playView(game: GuildGame, seat: number, s: ViewState, a: ViewActions): 
           <button type="button" id="wgEndTurnBtn" class="wg-primary" @click=${a.endTurn}>
             End my turn
           </button>`
-  }`;
+  }
+  ${player.bank ? savedBoon(player, seat, s, a) : nothing} ${arrived.length ? boonHelp : nothing}`;
 }
 
 function claimView(game: GuildGame, seat: number, a: ViewActions): TemplateResult {
@@ -164,9 +240,10 @@ function rewardView(game: GuildGame, seat: number, s: ViewState, a: ViewActions)
   if (boon.when !== "hold")
     return html`<section class="wg-reward">
       ${promoted} ${boonCard(boon)}
-      <button type="button" id="wgTakeBtn" class="wg-primary" @click=${() => a.takeReward(false)}>
+      <button type="button" id="wgTakeBtn" class="wg-primary" @click=${() => a.takeReward()}>
         ${boon.when === "now" ? "Used it" : "Send it to my next turn"}
       </button>
+      ${boonHelp}
     </section>`;
   const closed = (id: string, card: GuildBoon, what: string): TemplateResult =>
     casket({
@@ -181,29 +258,35 @@ function rewardView(game: GuildGame, seat: number, s: ViewState, a: ViewActions)
   const old = player.bank ? guildBoonById(player.bank) : undefined;
   return html`<section class="wg-reward">
     ${promoted} ${closed("new", boon, "Your secret Boon")}
+    <button type="button" id="wgUseNowBtn" class="wg-primary" @click=${() => a.takeReward("use")}>
+      <span>Use it now</span>
+      <small>Show it to the table and put it on the stack</small>
+    </button>
     ${
       old
-        ? html`<p class="wg-note">
-              ${`${guild.bank} holds one Boon. Keep one and give up the other.`}
+        ? html`<p class="wg-note wg-news">
+              ${`Or save it. ${guild.bank} holds one Boon, so choose which to keep.`}
             </p>
             ${closed("old", old, "The Boon you already have")}
             <div class="wg-row">
-              <button type="button" id="wgTakeBtn" @click=${() => a.takeReward(false)}>
-                Keep the new one
+              <button type="button" id="wgTakeBtn" @click=${() => a.takeReward("save")}>
+                Save the new one
               </button>
-              <button type="button" id="wgKeepBtn" @click=${() => a.takeReward(true)}>
+              <button type="button" id="wgKeepBtn" @click=${() => a.takeReward("old")}>
                 Keep the old one
               </button>
             </div>`
         : html`<button
             type="button"
             id="wgTakeBtn"
-            class="wg-primary"
-            @click=${() => a.takeReward(false)}
+            class="ghost wg-wide"
+            @click=${() => a.takeReward("save")}
           >
-            ${`Bank it · ${guild.bank}`}
+            <span>Save it for later</span>
+            <small>${`${guild.bank} keeps it secret until you use it`}</small>
           </button>`
     }
+    ${boonHelp}
   </section>`;
 }
 

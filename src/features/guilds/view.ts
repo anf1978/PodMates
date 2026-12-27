@@ -4,11 +4,18 @@ import { GUILDS, type GuildId } from "../../data/guilds/guilds";
 import { html, nothing, type TemplateResult } from "../../ui/html";
 import { trackerView } from "../../ui/turn-tracker";
 import { gameTimeOf, progressOf, roundOf, turnTimeOf } from "../../services/table-turns";
-import { overView, tableView } from "./panels";
+import { overView, tableView, usedView } from "./panels";
 import { artDefs, badge, crest } from "./art";
-import { activeSeat, phase, seatLabel, type GuildGame, type Phase } from "./state";
+import {
+  activeSeat,
+  phase,
+  seatLabel,
+  type GuildGame,
+  type Phase,
+  type RewardChoice,
+} from "./state";
 import { guildsFor } from "./traits";
-import { turnView } from "./turn-view";
+import { boonRules, turnView } from "./turn-view";
 
 export interface ViewActions {
   close(): void;
@@ -20,7 +27,7 @@ export interface ViewActions {
   claim(): void;
   dispute(): void;
   agree(): void;
-  takeReward(keepOld: boolean): void;
+  takeReward(choice?: RewardChoice): void;
   change(): void;
   fail(): void;
   endTurn(): void;
@@ -137,15 +144,18 @@ const help = html`<details class="wg-help">
     </li>
     <li>A wax seal hides a task. A gold gem hides a Boon.</li>
     <li>
-      You may change a task once per rank. Failing one costs nothing: another comes next turn.
+      You may swap a task once per rank, and for free once you have held it for three turns. Failing
+      one costs nothing: another comes next turn.
     </li>
-    <li>You can bank one secret Boon and use it whenever you like, even on someone else's turn.</li>
+    <li>You can use a secret Boon at once or save it. You can save only one.</li>
     <li>
       Extra turns don't count: finish them before you end your turn here, and complete nothing in
       them.
     </li>
     <li>If players leave and a task becomes impossible, it is replaced for free.</li>
   </ul>
+  <h4>What is a Boon?</h4>
+  ${boonRules}
 </details>`;
 
 function trackerOf(game: GuildGame, p: Phase): TemplateResult {
@@ -177,7 +187,8 @@ export function guildsView(game: GuildGame, s: ViewState, a: ViewActions): Templ
     <button class="tad-close" id="tadCloseBtn" @click=${a.close}>Close ×</button>
     <h2 class="wg-title">War of the Guilds</h2>
     <p class="wg-sub">${game.title || "This battle"}</p>
-    ${p === "setup" ? nothing : trackerOf(game, p)} ${body}
+    ${p === "setup" ? nothing : trackerOf(game, p)} ${p === "over" ? nothing : usedView(game, s, a)}
+    ${body}
     ${
       p === "setup"
         ? help

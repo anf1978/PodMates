@@ -63,6 +63,12 @@ export function deckTraits(agg: Numbers, cards: readonly CardRecord[]): Trait[] 
   when("gear", agg.auraCount + agg.equipmentCount >= 5);
   when("artifacts", types("Artifact") >= 12);
   when("ramp", agg.ramp >= 8);
+  // For the tasks that ask for a great deal of one thing. Each is met by about three in ten of the sample decks.
+  const spells = cards.filter((c) => !/\bland\b/i.test(c.t));
+  when("wide", types("Creature") >= 36 || agg.themes.tokens >= 14);
+  when("mighty", spells.filter((c) => Number(c.pw) >= 5).length >= 7);
+  when("costly", spells.filter((c) => c.m >= 7).length >= 6);
+  when("flurry", spells.filter((c) => c.m <= 2).length >= 21);
   for (const [trait, [pattern, atLeast]] of Object.entries(TEXTS))
     when(trait as Trait, texts.filter((text) => pattern.test(text)).length >= atLeast);
   return [...found];

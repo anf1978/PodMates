@@ -350,6 +350,30 @@
   background: var(--bg-main);
   animation: wg-rise 0.5s ease-out both;
 }
+/* The same four icons for every guild. */
+.wg-act {
+  width: 20px;
+  height: 20px;
+  margin-right: 8px;
+  vertical-align: -5px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.wg-note.wg-news {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--wg-a);
+  margin: 0 0 6px;
+  text-align: center;
+}
+.wg-saved summary .wg-gem {
+  width: 16px;
+  height: 20px;
+  vertical-align: -5px;
+}
 .wg-between {
   margin: 8px 0;
   font-size: 15px;

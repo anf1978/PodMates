@@ -20,7 +20,7 @@ These describe current behaviour, not promises about the refactored architecture
 | Task (War of the Guilds) | A secret thing to do within one of your own turns. Each guild has its own word for it (an Act, an Edict, a Harvest).                  |
 | Rumour                   | A true hint about a fifth-rank War of the Guilds task, written for that task and read aloud before it is opened.                      |
 | Rank                     | A War of the Guilds level, 1 to 5; each completed task raises it by one. Ranks are public.                                            |
-| Bank (War of the Guilds) | Where a player keeps their one secret Boon until they use it.                                                                         |
+| Bank (War of the Guilds) | Where a player saves one secret Boon until they use it; they may also use it as soon as they win it.                                  |
 | Chronicle                | A pod's saved match record: results, notes, lessons and feedback; the UI also calls these Chronicles & Stories.                       |
 | Bracket                  | Official Commander Bracket (1–2 Exhibition/Battlecruiser, 3 Clash, 4 High-Power, 5 Unlimited) read from the cards.                    |
 | Game Changer             | One of the 59 cards (Dec 2026) on the official Game Changers list, used in bracket checks; not an Impact card.                        |
