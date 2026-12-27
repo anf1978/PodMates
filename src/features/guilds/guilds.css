@@ -1,0 +1,639 @@
+/* War of the Guilds: the launch button and the in-game dialog. Prefix wg-. A guild's two colours come from its
+ * wg-g-<guild> class, on the whole game during that player's turn and on each row of the table. */
+.wg-g-azorius {
+  --wg-a: var(--w);
+  --wg-b: var(--u);
+}
+.wg-g-dimir {
+  --wg-a: var(--u);
+  --wg-b: #6f6a94;
+}
+.wg-g-rakdos {
+  --wg-a: #f0654c;
+  --wg-b: #8c7a99;
+}
+.wg-g-gruul {
+  --wg-a: #ef8a52;
+  --wg-b: var(--g);
+}
+.wg-g-selesnya {
+  --wg-a: var(--g);
+  --wg-b: var(--w);
+}
+.wg-g-orzhov {
+  --wg-a: var(--w);
+  --wg-b: #8f8799;
+}
+.wg-g-izzet {
+  --wg-a: #6db3f2;
+  --wg-b: #ee6d4d;
+}
+.wg-g-golgari {
+  --wg-a: #a3b36a;
+  --wg-b: #7d6d8c;
+}
+.wg-g-boros {
+  --wg-a: #f2a65a;
+  --wg-b: #e8604c;
+}
+.wg-g-simic {
+  --wg-a: #58c7a9;
+  --wg-b: var(--u);
+}
+.wg-g-gateless {
+  --wg-a: #c3bcb0;
+  --wg-b: #8a8277;
+}
+
+.wg-launch {
+  text-align: center;
+  border-color: var(--wine-bright);
+}
+.wg-launch-btn {
+  width: 100%;
+  padding: 14px 22px;
+  font-size: 15px;
+  color: var(--text-primary);
+  border-color: var(--gold);
+  background: linear-gradient(180deg, var(--wine-bright), var(--wine));
+}
+.wg-launch-note {
+  margin: 8px 0 0;
+  font-size: 12px;
+  color: var(--text-soft);
+}
+
+.wg-modal {
+  max-width: 520px;
+}
+/* No weight of its own, so the player's guild class wins. */
+:where(.wg-game) {
+  --wg-a: var(--gold);
+  --wg-b: var(--wine-bright);
+}
+.wg-game {
+  color: var(--text-primary);
+}
+.wg-game button {
+  touch-action: manipulation;
+}
+.wg-title {
+  margin: 0 0 2px;
+  color: var(--gold-bright);
+}
+.wg-sub {
+  margin: 0 0 14px;
+}
+.wg-sub,
+.wg-kicker,
+.wg-note,
+.wg-hint,
+.wg-rank,
+.wg-motto {
+  font-size: 13px;
+  color: var(--text-soft);
+}
+.wg-kicker,
+.wg-note,
+.wg-rank {
+  margin: 0;
+}
+.wg-intro {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text-soft);
+}
+.wg-player {
+  margin: 2px 0;
+  font-size: 22px;
+  color: var(--text-primary);
+}
+.wg-sigil {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.wg-badge {
+  flex: none;
+  display: inline-block;
+  width: 34px;
+  height: 34px;
+  padding: 7px;
+  border-radius: 50%;
+  color: var(--wg-a);
+  border: 2px solid var(--wg-b);
+  background: var(--bg-main);
+}
+.wg-crest {
+  display: block;
+  width: 84px;
+  height: 84px;
+  margin: 0 auto 10px;
+  padding: 16px;
+  border-radius: 50%;
+  color: var(--wg-a);
+  border: 3px solid var(--wg-b);
+  background: var(--bg-main);
+}
+
+/* Buttons: the guild's words in large type, what they mean underneath. */
+.wg-game button.wg-primary {
+  width: 100%;
+  margin-top: 14px;
+  padding: 13px 14px;
+}
+.wg-game button.wg-done {
+  color: #14100c;
+  border-color: var(--wg-a);
+  background: var(--wg-a);
+}
+.wg-game button > span,
+.wg-game button > small {
+  display: block;
+}
+.wg-game button > small {
+  margin-top: 3px;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.wg-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 8px;
+}
+.wg-row button {
+  padding: 10px 6px;
+}
+.wg-game button.wg-wide {
+  width: 100%;
+  margin-top: 8px;
+}
+.wg-game button.wg-small {
+  padding: 9px 10px;
+  font-size: 12px;
+}
+.wg-foot {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+/* Setup */
+.wg-seats {
+  margin: 12px 0;
+  padding: 0;
+  list-style: none;
+}
+.wg-seat {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+.wg-seat-main {
+  flex: 1;
+  min-width: 0;
+}
+.wg-seat-main strong,
+.wg-seat-main small {
+  display: block;
+}
+.wg-seat-main small {
+  font-size: 12px;
+  color: var(--text-soft);
+}
+.wg-pledge {
+  width: 100%;
+  margin-top: 5px;
+  padding: 8px;
+  font-size: 16px;
+  color: var(--wg-a);
+  border: 1px solid var(--wg-b);
+  border-radius: 4px;
+  background: var(--bg-main);
+}
+.wg-pledged {
+  color: var(--wg-a);
+}
+.wg-motto {
+  flex-basis: 100%;
+  margin: 0;
+  font-style: italic;
+}
+.wg-game button.wg-icon-btn {
+  padding: 9px 12px;
+}
+
+/* A turn */
+.wg-handover {
+  padding: 18px 0 6px;
+  text-align: center;
+}
+.wg-turn-head {
+  display: flex;
+  text-align: left;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.wg-turn-head .wg-player {
+  text-align: left;
+}
+.wg-pips {
+  display: flex;
+  gap: 4px;
+  margin-left: auto;
+}
+.wg-pips i {
+  width: 9px;
+  height: 16px;
+  border: 1px solid var(--wg-b);
+  border-radius: 2px;
+}
+.wg-pips .wg-pip-on {
+  border-color: var(--wg-a);
+  background: var(--wg-a);
+}
+.wg-read {
+  margin: 0 0 8px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--wg-a);
+}
+.wg-final {
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  font-weight: 700;
+  color: #14100c;
+  border-radius: 6px;
+  background: var(--wg-a);
+}
+.wg-quote {
+  margin: 0 0 10px;
+  padding: 18px 16px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 21px;
+  line-height: 1.4;
+  border-radius: 8px;
+  border: 1px solid var(--wg-b);
+  background: var(--bg-main);
+  animation: wg-rise 0.5s ease-out both;
+}
+.wg-between {
+  margin: 8px 0;
+  font-size: 15px;
+  color: var(--text-soft);
+}
+.wg-heard {
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--text-soft);
+}
+.wg-heard p {
+  margin: 6px 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 15px;
+}
+.wg-game summary {
+  padding: 6px 0;
+  cursor: pointer;
+}
+
+/* The sealed scroll. The paper keeps its height, so the seal never moves under the finger. */
+.wg-scroll {
+  text-align: center;
+}
+.wg-paper {
+  display: grid;
+  place-items: center;
+  min-height: 184px;
+  padding: 14px 16px 34px;
+  color: #2a2016;
+  border-radius: 6px;
+  background:
+    linear-gradient(90deg, rgba(60, 35, 10, 0.28), transparent 12% 88%, rgba(60, 35, 10, 0.28)),
+    repeating-linear-gradient(0deg, rgba(90, 60, 20, 0.05) 0 1px, transparent 1px 5px), #d9c49a;
+  box-shadow: inset 0 0 28px rgba(80, 50, 15, 0.45);
+  clip-path: inset(38% 6% 38% 6% round 20px);
+  transition: clip-path 0.22s ease-out;
+}
+.wg-scroll-open .wg-paper {
+  clip-path: inset(0 0 0 0 round 6px);
+}
+.wg-writing {
+  width: 100%;
+  animation: wg-ink 0.3s ease-out 0.08s both;
+}
+.wg-paper .wg-kicker,
+.wg-paper .wg-note {
+  color: #5a4326;
+}
+.wg-task {
+  margin: 8px 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 20px;
+  line-height: 1.35;
+}
+.wg-game button.wg-seal {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 96px;
+  height: 96px;
+  margin: -26px auto 0;
+  padding: 22px;
+  color: rgba(255, 240, 220, 0.92);
+  border: 0;
+  border-radius: 47% 53% 50% 50% / 52% 48% 52% 48%;
+  clip-path: none;
+  background: radial-gradient(
+    circle at 34% 28%,
+    var(--wg-wax-hi),
+    var(--wg-wax) 58%,
+    var(--wg-wax-lo)
+  );
+  box-shadow:
+    inset 0 0 0 7px rgba(0, 0, 0, 0.14),
+    inset 0 3px 7px rgba(255, 255, 255, 0.3),
+    0 5px 12px rgba(0, 0, 0, 0.55);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  transition: transform 0.15s;
+}
+.wg-scroll-open button.wg-seal {
+  transform: scale(0.92);
+}
+.wg-scroll {
+  --wg-wax: #9c2f2a;
+  --wg-wax-hi: #c9564a;
+  --wg-wax-lo: #621a18;
+}
+.wg-scroll-azorius {
+  --wg-wax: #33639c;
+  --wg-wax-hi: #6b9bd0;
+  --wg-wax-lo: #1c3b63;
+}
+.wg-scroll-dimir {
+  --wg-wax: #2c2f52;
+  --wg-wax-hi: #575b8a;
+  --wg-wax-lo: #14162c;
+}
+.wg-scroll-gruul {
+  --wg-wax: #a4502a;
+  --wg-wax-hi: #cf7c4d;
+  --wg-wax-lo: #652c13;
+}
+.wg-scroll-selesnya {
+  --wg-wax: #477a37;
+  --wg-wax-hi: #7bab66;
+  --wg-wax-lo: #28491e;
+}
+.wg-scroll-orzhov {
+  --wg-wax: #383338;
+  --wg-wax-hi: #6b636b;
+  --wg-wax-lo: #18151a;
+}
+.wg-scroll-izzet {
+  --wg-wax: #b2472a;
+  --wg-wax-hi: #4b8ec9;
+  --wg-wax-lo: #5e2212;
+}
+.wg-scroll-golgari {
+  --wg-wax: #56602c;
+  --wg-wax-hi: #88935a;
+  --wg-wax-lo: #2d3315;
+}
+.wg-scroll-boros {
+  --wg-wax: #b5382a;
+  --wg-wax-hi: #e58a48;
+  --wg-wax-lo: #6d1b12;
+}
+.wg-scroll-simic {
+  --wg-wax: #22786a;
+  --wg-wax-hi: #56ab9b;
+  --wg-wax-lo: #104339;
+}
+.wg-scroll-gateless {
+  --wg-wax: #6b635a;
+  --wg-wax-hi: #989084;
+  --wg-wax-lo: #3b362f;
+}
+/* What each guild writes on. */
+.wg-scroll-rakdos .wg-paper {
+  background: repeating-linear-gradient(90deg, #e2c793 0 26px, #dba98a 26px 52px);
+}
+.wg-scroll-dimir .wg-paper,
+.wg-scroll-orzhov .wg-paper {
+  background: linear-gradient(160deg, #d6d2c8, #b9b4a8);
+}
+.wg-scroll-izzet .wg-paper {
+  color: #eaf4ff;
+  background:
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.12) 0 1px, transparent 1px 18px),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.12) 0 1px, transparent 1px 18px), #1f4d7d;
+}
+.wg-scroll-izzet .wg-paper :is(.wg-kicker, .wg-note) {
+  color: #cfe4f7;
+}
+.wg-scroll-gruul .wg-paper {
+  background: radial-gradient(circle at 30% 20%, #c9a57c, #a98258);
+}
+.wg-scroll-gruul .wg-paper :is(.wg-kicker, .wg-note) {
+  color: #2a2016;
+}
+.wg-scroll-selesnya .wg-paper {
+  background: linear-gradient(135deg, #cfdcae, #b4c78d);
+}
+.wg-scroll-selesnya .wg-paper :is(.wg-kicker, .wg-note) {
+  color: #35431f;
+}
+.wg-scroll-simic .wg-paper {
+  background: linear-gradient(180deg, #d9efe8, #b5dbd0);
+}
+.wg-scroll-simic .wg-paper :is(.wg-kicker, .wg-note) {
+  color: #1f4a40;
+}
+.wg-hint {
+  margin: 8px 0 0;
+}
+
+/* Boons, claims and rewards */
+.wg-boon {
+  padding: 12px 14px;
+  text-align: left;
+  border: 1px solid var(--wg-b);
+  border-left-width: 5px;
+  border-radius: 6px;
+  background: var(--bg-main);
+}
+.wg-boon h4 {
+  margin: 4px 0;
+  font-size: 17px;
+  color: var(--wg-a);
+}
+.wg-boon p:last-child {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.45;
+}
+.wg-paper .wg-boon {
+  padding: 0;
+  text-align: center;
+  border: 0;
+  background: none;
+}
+.wg-paper .wg-boon h4 {
+  color: inherit;
+}
+.wg-arrived {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.wg-claim {
+  text-align: center;
+}
+.wg-claim .wg-task {
+  margin: 10px 0;
+  font-size: 23px;
+}
+.wg-stamp {
+  display: inline-block;
+  margin: 8px 0 18px;
+  padding: 8px 16px;
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--wg-a);
+  border: 4px double currentColor;
+  border-radius: 6px;
+  transform: rotate(-5deg);
+  animation: wg-stamp 0.35s cubic-bezier(0.2, 1.3, 0.4, 1) both;
+}
+.wg-promoted {
+  margin: 0 0 12px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--wg-a);
+}
+.wg-reward .wg-scroll + .wg-note {
+  margin: 16px 0;
+}
+
+/* The table */
+.wg-table,
+.wg-help {
+  margin-top: 16px;
+  font-size: 14px;
+  border-top: 1px solid var(--line);
+}
+.wg-table ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.wg-table li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 8px 0;
+}
+.wg-table .wg-last-rumour {
+  margin: 3px 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 14px;
+  font-style: italic;
+}
+.wg-table li button {
+  margin-top: 5px;
+}
+.wg-out .wg-badge,
+.wg-out strong {
+  filter: grayscale(1);
+  text-decoration: line-through;
+  opacity: 0.65;
+}
+.wg-in {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 34px;
+}
+.wg-help ul {
+  margin: 4px 0;
+  padding-left: 18px;
+  color: var(--text-soft);
+}
+.wg-help li {
+  margin: 5px 0;
+}
+.wg-used {
+  margin-top: 14px;
+}
+.wg-used button {
+  width: 100%;
+  margin-top: 6px;
+}
+.wg-secrets h3 {
+  margin: 22px 0 8px;
+}
+.wg-secrets h4 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0 4px;
+  color: var(--wg-a);
+}
+.wg-secrets ol {
+  margin: 0;
+  padding-left: 22px;
+  font-size: 14px;
+}
+.wg-secrets li {
+  margin: 6px 0;
+}
+.wg-secrets small {
+  display: block;
+  color: var(--text-soft);
+}
+
+@keyframes wg-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@keyframes wg-ink {
+  from {
+    opacity: 0;
+    filter: blur(3px);
+  }
+}
+@keyframes wg-stamp {
+  from {
+    opacity: 0;
+    transform: rotate(-14deg) scale(2.2);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wg-paper,
+  .wg-seal {
+    transition: none;
+  }
+  .wg-quote,
+  .wg-writing,
+  .wg-stamp {
+    animation: none;
+  }
+}

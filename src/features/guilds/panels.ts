@@ -1,0 +1,192 @@
+// War of the Guilds' public side: the table (ranks, Rumours heard, banked Boons, who is still in) and the end
+// of the game, when every secret comes out.
+import { guildBoonById } from "../../data/guilds/boons";
+import { ENDINGS } from "../../data/guilds/endings";
+import { GUILDS } from "../../data/guilds/guilds";
+import { taskById } from "../../data/guilds/tasks";
+import { html, nothing, type TemplateResult } from "../../ui/html";
+import { sigil } from "./sigils";
+import { heardRumours, phase, seatLabel, taskText, type Entry, type GuildGame } from "./state";
+import { boonCard } from "./turn-view";
+import type { ViewActions, ViewState } from "./view";
+
+export function tableView(game: GuildGame, s: ViewState, a: ViewActions): TemplateResult {
+  const used = s.used ? guildBoonById(s.used.boon) : undefined;
+  const locked = !!game.stage;
+  return html`${
+      used && s.used
+        ? html`<section class="wg-used" role="status">
+            ${boonCard(used, `${seatLabel(game, s.used.seat)} reveals a banked Boon`)}
+            <button type="button" class="ghost wg-small" @click=${a.dismissUsed}>
+              Done with it
+            </button>
+          </section>`
+        : nothing
+    }
+    <details class="wg-table" open>
+      <summary>The table</summary>
+      <ul>
+        ${game.players.map((player, i) => {
+          const guild = GUILDS[player.guild];
+          const out = game.out.includes(i);
+          const heard = heardRumours(player);
+          const who = seatLabel(game, i);
+          return html`<li class=${`wg-g-${player.guild}${out ? " wg-out" : ""}`}>
+            <span class="wg-badge">${sigil(player.guild)}</span>
+            <div class="wg-seat-main">
+              <strong>${who}</strong>
+              <small
+                >${`${guild.name} ${guild.ranks[player.level - 1]} · rank ${player.level} of 5`}</small
+              >
+              ${heard.length ? html`<small class="wg-last-rumour">${heard[heard.length - 1]}</small>` : nothing}
+              ${
+                player.bank && !out
+                  ? html`<button
+                      type="button"
+                      class="ghost wg-small"
+                      ?disabled=${locked}
+                      @click=${() => a.useBank(i)}
+                    >
+                      ${
+                        s.confirming === `bank-${i}`
+                          ? "Tap again to reveal and use it"
+                          : `${guild.bank}: use ${who}'s secret Boon`
+                      }
+                    </button>`
+                  : nothing
+              }
+            </div>
+            <label class="wg-in">
+              <input
+                type="checkbox"
+                .checked=${!out}
+                ?disabled=${locked}
+                @change=${() => a.toggleOut(i)}
+              />
+              <span>In</span>
+            </label>
+          </li>`;
+        })}
+      </ul>
+    </details>`;
+}
+
+const RESULT: Record<Entry["result"], string> = {
+  done: "Completed",
+  failed: "Failed",
+  changed: "Changed",
+  void: "Became impossible",
+};
+
+interface Secret {
+  text: string;
+  level: number;
+  outcome: string;
+}
+
+/** Every task a player was given, in order, with what became of it. */
+export function secretsOf(game: GuildGame, seat: number): Secret[] {
+  const told = game.log
+    .filter((e) => e.seat === seat)
+    .map((e) => ({
+      text: taskText(game, e.task, e.rival),
+      level: e.level,
+      outcome: `${RESULT[e.result]}, turn ${e.round}`,
+    }));
+  const { task, level } = game.players[seat]!;
+  return task
+    ? [...told, { text: taskText(game, task.id, task.rival), level, outcome: "Never completed" }]
+    : told;
+}
+
+/** A plain-text account of the game's tasks, to tune their difficulty from. No player names. */
+export function report(game: GuildGame): string {
+  const lines = game.log.map((e) => {
+    const seat = game.seats[e.seat]!;
+    const guild = game.players[e.seat]!.guild;
+    return `T${e.round} ${guild} (Spark ${seat.spark.toFixed(1)}) ${e.task} ${e.result}, held ${e.turns}: ${taskById(e.task)?.text ?? ""}`;
+  });
+  const open = game.players.flatMap((p, i) =>
+    p.task
+      ? [
+          `open ${p.guild} (Spark ${game.seats[i]!.spark.toFixed(1)}) ${p.task.id}, held ${p.task.turns}`,
+        ]
+      : [],
+  );
+  const end = game.winner
+    ? `Won by ${game.players[game.winner.seat]!.guild} (${game.winner.how})`
+    : "No winner";
+  return [
+    `War of the Guilds: ${game.seats.length} players, ${game.turns.at(-1)?.round ?? 0} game turns. ${end}.`,
+    ...lines,
+    ...open,
+  ].join("\n");
+}
+
+function finale(game: GuildGame): TemplateResult {
+  const { seat, ending, how } = game.winner!;
+  const player = game.players[seat]!;
+  const guild = GUILDS[player.guild];
+  const { title, text } = ENDINGS[player.guild][ending] ?? ENDINGS[player.guild][0]!;
+  const fill = text
+    .replaceAll("{player}", seatLabel(game, seat))
+    .replaceAll("{commander}", game.seats[seat]!.commander);
+  return html`<section class=${`wg-finale wg-finale-${player.guild}`}>
+    <span class="wg-fx" aria-hidden="true">${Array.from({ length: 18 }, () => html`<i></i>`)}</span>
+    <span class="wg-crest">${sigil(player.guild)}</span>
+    <p class="wg-kicker">${`${guild.name} wins the war`}</p>
+    <h3 class="wg-player">${seatLabel(game, seat)}</h3>
+    <p class="wg-rank">${guild.ranks[5]}</p>
+    <h4 class="wg-ending-title">${title}</h4>
+    <p class="wg-ending">${fill}</p>
+    ${how === "last" ? html`<p class="wg-note">The last guild standing.</p>` : nothing}
+  </section>`;
+}
+
+export function overView(game: GuildGame, s: ViewState, a: ViewActions): TemplateResult {
+  if (phase(game) !== "over") return html``;
+  return html`${
+      game.winner
+        ? finale(game)
+        : html`<p class="wg-intro">The guilds call a truce. Now every secret comes out.</p>`
+    }
+    <section class="wg-secrets">
+      <h3>Every secret</h3>
+      ${game.players.map((player, i) => {
+        const secrets = secretsOf(game, i);
+        return html`<div class=${`wg-g-${player.guild}`}>
+          <h4><span class="wg-badge">${sigil(player.guild)}</span>${seatLabel(game, i)}</h4>
+          ${
+            secrets.length
+              ? html`<ol>
+                  ${secrets.map(
+                    (t) =>
+                      html`<li>
+                        ${t.text}
+                        <small>${`Rank ${t.level} · ${t.outcome}`}</small>
+                      </li>`,
+                  )}
+                </ol>`
+              : html`<p class="wg-note">No tasks.</p>`
+          }
+        </div>`;
+      })}
+    </section>
+    <div class="wg-foot">
+      <button
+        type="button"
+        id="wgUndoBtn"
+        class="ghost wg-small"
+        ?disabled=${!s.canUndo}
+        @click=${a.undo}
+      >
+        Undo
+      </button>
+      <button type="button" id="wgReportBtn" class="ghost wg-small" @click=${a.copyReport}>
+        ${s.copied ? "Copied" : "Copy playtest report"}
+      </button>
+    </div>
+    <button type="button" id="wgLeaveBtn" class="wg-primary" @click=${a.leave}>
+      Close the game
+    </button>`;
+}

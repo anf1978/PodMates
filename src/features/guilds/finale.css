@@ -1,0 +1,331 @@
+/* War of the Guilds finales: each guild wins in its own way. Eighteen <i> pieces are the fallout; a guild sets
+ * their shape, colours and how they move. Rakdos gets a full show; the others will be built up later. */
+.wg-finale {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  padding: 30px 18px 26px;
+  text-align: center;
+  border: 2px solid var(--wg-b);
+  border-radius: 10px;
+  background: radial-gradient(
+    circle at 50% 20%,
+    color-mix(in srgb, var(--wg-b) 40%, #0c0908),
+    #0c0908 75%
+  );
+}
+.wg-finale .wg-kicker,
+.wg-finale .wg-note {
+  color: var(--text-primary);
+}
+.wg-finale .wg-player {
+  font-size: 34px;
+}
+.wg-finale .wg-rank {
+  font-size: 16px;
+  color: var(--wg-a);
+}
+.wg-ending-title {
+  margin: 18px 0 6px;
+  font-size: 21px;
+  color: var(--wg-a);
+}
+.wg-ending {
+  margin: 0 auto 8px;
+  max-width: 40ch;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 18px;
+  line-height: 1.5;
+}
+.wg-finale .wg-crest {
+  animation: wg-crest-in 0.9s cubic-bezier(0.2, 1.3, 0.4, 1) both;
+}
+.wg-fx {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.wg-fx i {
+  --n: 0;
+  position: absolute;
+  top: -20px;
+  left: calc(var(--x) * 1%);
+  width: var(--size, 9px);
+  height: var(--size, 9px);
+  background: var(--wg-a);
+  opacity: 0;
+  animation: var(--move, wg-fall) var(--time, 4.5s) linear calc(var(--n) * -0.47s) infinite;
+}
+.wg-fx i:nth-child(even) {
+  background: var(--wg-b);
+}
+.wg-fx i:nth-child(1) {
+  --n: 1;
+  --x: 4;
+}
+.wg-fx i:nth-child(2) {
+  --n: 9;
+  --x: 10;
+}
+.wg-fx i:nth-child(3) {
+  --n: 4;
+  --x: 15;
+}
+.wg-fx i:nth-child(4) {
+  --n: 13;
+  --x: 21;
+}
+.wg-fx i:nth-child(5) {
+  --n: 7;
+  --x: 26;
+}
+.wg-fx i:nth-child(6) {
+  --n: 2;
+  --x: 32;
+}
+.wg-fx i:nth-child(7) {
+  --n: 11;
+  --x: 37;
+}
+.wg-fx i:nth-child(8) {
+  --n: 5;
+  --x: 43;
+}
+.wg-fx i:nth-child(9) {
+  --n: 15;
+  --x: 48;
+}
+.wg-fx i:nth-child(10) {
+  --n: 8;
+  --x: 54;
+}
+.wg-fx i:nth-child(11) {
+  --n: 3;
+  --x: 59;
+}
+.wg-fx i:nth-child(12) {
+  --n: 12;
+  --x: 65;
+}
+.wg-fx i:nth-child(13) {
+  --n: 6;
+  --x: 70;
+}
+.wg-fx i:nth-child(14) {
+  --n: 16;
+  --x: 76;
+}
+.wg-fx i:nth-child(15) {
+  --n: 10;
+  --x: 81;
+}
+.wg-fx i:nth-child(16) {
+  --n: 14;
+  --x: 87;
+}
+.wg-fx i:nth-child(17) {
+  --n: 0;
+  --x: 92;
+}
+.wg-fx i:nth-child(18) {
+  --n: 17;
+  --x: 97;
+}
+
+/* Orders of the court, spores, bubbles, embers, leaves, coins, sparks. */
+.wg-finale-azorius .wg-fx i {
+  height: 14px;
+  background: #efe6cc;
+}
+.wg-finale-dimir .wg-fx i {
+  --size: 34px;
+  --move: wg-drift;
+  border-radius: 50%;
+  background: #15162b;
+  filter: blur(8px);
+}
+.wg-finale-gruul .wg-fx i {
+  --time: 2.2s;
+  clip-path: polygon(20% 0, 100% 25%, 75% 100%, 0 70%);
+  --size: 13px;
+}
+.wg-finale-gruul {
+  animation: wg-quake 0.5s linear 2;
+}
+.wg-finale-selesnya .wg-fx i {
+  --time: 7s;
+  --size: 12px;
+  border-radius: 0 100% 0 100%;
+}
+.wg-finale-orzhov .wg-fx i {
+  --time: 3s;
+  --size: 12px;
+  border-radius: 50%;
+  background: #e8c14a;
+}
+.wg-finale-izzet .wg-fx i {
+  --move: wg-rise-up;
+  --time: 1.6s;
+  --size: 5px;
+  box-shadow: 0 0 8px var(--wg-a);
+}
+.wg-finale-golgari .wg-fx i {
+  --move: wg-rise-up;
+  --time: 8s;
+  --size: 7px;
+  border-radius: 50%;
+  filter: blur(1px);
+}
+.wg-finale-boros .wg-fx i {
+  --move: wg-rise-up;
+  --time: 3s;
+  --size: 6px;
+  border-radius: 50%;
+  background: #ffd27a;
+}
+.wg-finale-simic .wg-fx i {
+  --move: wg-rise-up;
+  --time: 5s;
+  --size: 14px;
+  border-radius: 50%;
+  background: none;
+  border: 2px solid var(--wg-a);
+}
+.wg-finale-gateless .wg-fx i {
+  --time: 6s;
+  --size: 6px;
+}
+
+/* Rakdos: the house lights go down, two follow spots find the winner, the footlights burn. */
+.wg-finale-rakdos {
+  background:
+    linear-gradient(0deg, rgba(240, 101, 76, 0.55), transparent 16%),
+    repeating-linear-gradient(90deg, #3a0d10 0 16px, #551417 16px 34px, #2a090b 34px 40px);
+  animation: wg-lights 1.4s ease-in both;
+}
+.wg-finale-rakdos::before,
+.wg-finale-rakdos::after {
+  content: "";
+  position: absolute;
+  top: -12%;
+  left: 50%;
+  z-index: -1;
+  width: 74%;
+  height: 130%;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 226, 160, 0.5),
+    rgba(255, 226, 160, 0.08) 80%,
+    transparent
+  );
+  clip-path: polygon(46% 0, 54% 0, 100% 100%, 0 100%);
+  transform-origin: 50% 0;
+  animation: wg-spot 3.6s ease-in-out infinite alternate;
+}
+.wg-finale-rakdos::after {
+  animation-direction: alternate-reverse;
+}
+.wg-finale-rakdos .wg-ending,
+.wg-finale-rakdos .wg-ending-title,
+.wg-finale-rakdos .wg-player {
+  text-shadow:
+    0 1px 6px #000,
+    0 0 2px #000;
+}
+.wg-finale-rakdos .wg-fx i {
+  --time: 3.6s;
+  width: 7px;
+  height: 14px;
+}
+.wg-finale-rakdos .wg-fx i:nth-child(3n) {
+  background: #ffd27a;
+}
+
+@keyframes wg-crest-in {
+  from {
+    opacity: 0;
+    transform: scale(2.4) rotate(-20deg);
+  }
+}
+@keyframes wg-fall {
+  0% {
+    opacity: 0;
+    transform: translateY(0) rotate(0);
+  }
+  10%,
+  80% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(22px, 620px) rotate(540deg);
+  }
+}
+@keyframes wg-rise-up {
+  0% {
+    opacity: 0;
+    transform: translateY(620px);
+  }
+  15%,
+  75% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-14px, 0);
+  }
+}
+@keyframes wg-drift {
+  0% {
+    opacity: 0;
+    transform: translate(-40px, 520px) scale(1);
+  }
+  50% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(60px, 60px) scale(4);
+  }
+}
+@keyframes wg-quake {
+  25% {
+    transform: translate(-5px, 3px) rotate(-0.6deg);
+  }
+  75% {
+    transform: translate(5px, -3px) rotate(0.6deg);
+  }
+}
+@keyframes wg-lights {
+  0%,
+  35% {
+    filter: brightness(0.05);
+  }
+  45% {
+    filter: brightness(1.7);
+  }
+}
+@keyframes wg-spot {
+  from {
+    transform: translateX(-50%) rotate(-17deg);
+  }
+  to {
+    transform: translateX(-50%) rotate(9deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wg-finale,
+  .wg-finale .wg-crest,
+  .wg-finale-rakdos::before,
+  .wg-finale-rakdos::after {
+    animation: none;
+  }
+  .wg-finale-rakdos::before,
+  .wg-finale-rakdos::after {
+    transform: translateX(-50%);
+  }
+  .wg-fx {
+    display: none;
+  }
+}

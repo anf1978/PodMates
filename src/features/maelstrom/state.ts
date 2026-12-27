@@ -1,9 +1,23 @@
 // Mana Maelstrom game state and pure transitions: seat order, each upkeep's mana entry, the Boon on
 // the stack and the game log. Saved per tab (sessionStorage) so a reload doesn't lose the game.
 import { boonById, type BoonTier } from "../../data/maelstrom-boons";
+import {
+  activeSeatOf,
+  lastTurnOf,
+  liveSeats,
+  progressOf,
+  roundOf,
+  seatAfter,
+  swapped,
+  turnTimeOf,
+  type TurnMark,
+  type TurnTime,
+} from "../../services/table-turns";
 import type { Rng } from "./dice";
 import { drawBoon, eyeOfTheStorm, type DrawnBoon } from "./draw";
 import { readTier, rollTier, type Axis, type TierReading } from "./tiers";
+
+export type { TurnMark, TurnTime };
 
 export interface MaelstromDeck {
   name: string;
@@ -59,16 +73,12 @@ export function newGame(
   return { version: 1, key, title, seats: [...decks], out: [], started: false, turns: [] };
 }
 
-export const lastTurn = (game: MaelstromGame): Turn | undefined =>
-  game.turns[game.turns.length - 1];
-
-const live = (game: MaelstromGame): number[] =>
-  game.seats.map((_, i) => i).filter((i) => !game.out.includes(i));
+export const lastTurn = (game: MaelstromGame): Turn | undefined => lastTurnOf(game);
 
 export function phase(game: MaelstromGame): Phase {
   if (!game.started) return "setup";
   if (lastTurn(game)?.outcome === "stack") return "stack";
-  if (live(game).length < 2) return "over";
+  if (liveSeats(game).length < 2) return "over";
   return lastTurn(game)?.ended === false ? "turn" : "upkeep";
 }
 
@@ -77,22 +87,9 @@ export const inProgress = (turn: Turn | undefined): boolean =>
   turn?.outcome === "stack" || turn?.ended === false;
 
 /** The seat whose upkeep or turn it is (or whose Boon is on the stack). */
-export function activeSeat(game: MaelstromGame): number | null {
-  const last = lastTurn(game);
-  if (last && inProgress(last)) return last.seat;
-  const seats = live(game);
-  if (!seats.length) return null;
-  if (!last) return seats[0];
-  return seats.find((s) => s > last.seat) ?? seats[0];
-}
+export const activeSeat = (game: MaelstromGame): number | null => activeSeatOf(game);
 
-export function currentRound(game: MaelstromGame): number {
-  const last = lastTurn(game);
-  if (!last) return 1;
-  if (inProgress(last)) return last.round;
-  const next = activeSeat(game);
-  return next !== null && next <= last.seat ? last.round + 1 : last.round;
-}
+export const currentRound = (game: MaelstromGame): number => roundOf(game);
 
 /** The game turn shown on the turn tracker. It goes up by one once every player still in the game
  * has had their upkeep; when the storm has passed it stays on the last turn played. */
@@ -101,22 +98,9 @@ export function gameTurn(game: MaelstromGame): number {
   return currentRound(game);
 }
 
-export type TurnMark = "done" | "now" | "waiting";
-
 /** Each player still in, in turn order, and where they are in this game turn. */
-export function turnProgress(game: MaelstromGame): { seat: number; mark: TurnMark }[] {
-  const turn = gameTurn(game);
-  const now = phase(game) === "over" ? null : activeSeat(game);
-  return live(game).map((seat) => ({
-    seat,
-    mark:
-      seat === now
-        ? "now"
-        : game.turns.some((t) => t.round === turn && t.seat === seat)
-          ? "done"
-          : "waiting",
-  }));
-}
+export const turnProgress = (game: MaelstromGame): { seat: number; mark: TurnMark }[] =>
+  progressOf(game, gameTurn(game), phase(game) === "over" ? null : activeSeat(game));
 
 /** The seat whose mana is entered next: the player at their upkeep, or, while a player's Boon is
  * on the stack or they take their turn, the next player still in. */
@@ -125,28 +109,11 @@ export function nextSeat(game: MaelstromGame): number | null {
   if (p === "upkeep") return activeSeat(game);
   const last = lastTurn(game);
   if ((p !== "stack" && p !== "turn") || !last) return null;
-  const seats = live(game).filter((s) => s !== last.seat);
-  return seats.find((s) => s > last.seat) ?? seats[0] ?? null;
-}
-
-export interface TurnTime {
-  /** Time spent on the seat's finished turns, in ms. */
-  spent: number;
-  /** When the seat's turn under way began, or null when it isn't their turn. */
-  since: number | null;
+  return seatAfter(game, last.seat);
 }
 
 /** A player's cumulative turn clock: every turn from its Boon being summoned to End turn. */
-export function turnTime(game: MaelstromGame, seat: number): TurnTime {
-  let spent = 0;
-  let since: number | null = null;
-  for (const t of game.turns) {
-    if (t.seat !== seat || t.startedAt === undefined) continue;
-    if (t.endedAt !== undefined) spent += Math.max(0, t.endedAt - t.startedAt);
-    else if (inProgress(t)) since = t.startedAt;
-  }
-  return { spent, since };
-}
+export const turnTime = (game: MaelstromGame, seat: number): TurnTime => turnTimeOf(game, seat);
 
 /** Mana the seat entered at the start of its most recent turn. */
 export function lastMana(game: MaelstromGame, seat: number): number | null {
@@ -156,11 +123,8 @@ export function lastMana(game: MaelstromGame, seat: number): number | null {
 }
 
 export function moveSeat(game: MaelstromGame, index: number, delta: -1 | 1): MaelstromGame {
-  const target = index + delta;
-  if (game.started || target < 0 || target >= game.seats.length) return game;
-  const seats = [...game.seats];
-  [seats[index], seats[target]] = [seats[target], seats[index]];
-  return { ...game, seats };
+  const seats = swapped(game.seats, index, delta);
+  return game.started || seats === game.seats ? game : { ...game, seats: [...seats] };
 }
 
 export const start = (game: MaelstromGame): MaelstromGame => ({ ...game, started: true });
@@ -178,7 +142,7 @@ export function summon(
   if (phase(game) !== "upkeep" || seat === null) return game;
   const amount = Math.max(0, Math.min(MANA_MAX, Math.round(mana) || 0));
   const me = game.seats[seat];
-  const opponents = live(game)
+  const opponents = liveSeats(game)
     .filter((s) => s !== seat)
     .map((s) => ({ seat: s, ...game.seats[s], lastMana: lastMana(game, s) }));
   const reading = readTier({ seat, ...me }, amount, opponents);

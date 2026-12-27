@@ -76,6 +76,8 @@ Fallback Refresh** (manual) copies the published card database into the committe
   The page loads `cards-core.json` first and merges `cards-text.json` (Oracle text) before Ready (`119`); the deploy
   and `vite.config.js` split them from `cards.json` with `pipelines/lib/split-card-db.mjs`.
 - `src/data/` — curated tables (`combos.ts`, `game-changers.ts`, …) and the dataset loader (`load-dataset.ts`).
+- `src/data/guilds/` — War of the Guilds content: guild words, tasks, Rumours, Boons, endings. Add to the end of a list; never
+  reorder or delete (ids come from positions, and saves hold them).
 - `src/services/` — shared state and behaviour below the features:
   - `card-data.ts` — the card DB, lookup indexes, Spellbook, win-rates, tags, lazy deck library and knowledge,
     `pageContext()` and the ranked card search; `card-db-boot.ts` loads them; `boot-status.ts` owns the loading bar.
@@ -85,18 +87,18 @@ Fallback Refresh** (manual) copies the published card database into the committe
     (`reportError(error, { operation, userTriggered })`; preserve rejection/return contracts).
   - `cloud/` — the **only** place that talks to Firebase; one repository per Firestore area; `limits.ts` holds
     `PM_LIMITS`.
-  - Also `deck-analysis`, `matchup-decks` (a decklist as a matchup deck), `reference-data`, `saved-decks`, `deck-rows`, `linked-duplicates`, `decklist-limits`,
+  - Also `deck-analysis`, `matchup-decks` (a decklist as a matchup deck), `reference-data`, `saved-decks`, `deck-rows`, `table-turns` (turn order and clocks for the in-game companions), `linked-duplicates`, `decklist-limits`,
     `deck-editing`, `card-art`, `scryfall`, `price-data`, `trade-ledger`, `safe-url` and `pwa` (bounded SW
     registration; Workbox config is in `vite.config.js`; `scripts/sw-kill-switch.js` is the emergency replacement).
 - `src/ui/` — shared primitives: `html.ts` (lit-html), modal, `tad-modal.ts` overlays, confirm, info dialog, toast,
-  status, tooltip, tabs, radar, mana symbols, card search list, decks table, sticky Close, count-up (numbers that
+  status, tooltip, tabs, radar, mana symbols, card search list, decks table, sticky Close, turn tracker, count-up (numbers that
   count up into view), collapse footer (a bottom "Collapse −" on open panels taller than the screen).
 - `src/styles/` — `tokens.css` (CSS variables) and `base.css`.
 - `src/features/<name>/` — one folder per user-facing area: `index.ts` (mount + ports), `state.ts`, `view.ts` /
   `panels/`, `<name>.css`, `*.test.ts`. Features: `deck-chart`, `deck-form`, `try-a-deck`, `export`, `scan-cards`,
   `deck-crafter`, `card-viewer`, `saved-decks`, `deck-log`, `deck-notes`, `auth`, `profile`, `pods`, `gatherings`, `chronicles`, `impact`, `matchups`,
   `spoiler-bait`, `trades`, `ledger`, `comparison`, `maelstrom` (Mana Maelstrom; game screen and Boon catalogue are a lazy
-  chunk), `notifications`, `tutorials`, `themes`, `pricescry` (lazy chunk; read
+  chunk), `guilds` (War of the Guilds; game screen and content are a lazy chunk), `notifications`, `tutorials`, `themes`, `pricescry` (lazy chunk; read
   [src/features/pricescry/CLAUDE.md](src/features/pricescry/CLAUDE.md)). What each owns: `docs/architecture.md`.
 - `public/data/` — committed dataset snapshots (generated); `public/` — icons and manifest.
 - `pipelines/` — typed Node data builders and shared helpers run by Actions; see `pipelines/README.md`.

@@ -4,6 +4,7 @@ import { AXES, bestTier, generatePodSummary, type ComparisonDeck, type TableStat
 export function shellView(): TemplateResult {
   return html`<div id="battleControlsArea"></div>
     <div id="maelstromLaunchArea"></div>
+    <div id="guildsLaunchArea"></div>
     <div id="podSummaryBanner" class="pod-summary-banner" hidden></div>
     <div class="panel">
       <details class="panel-collapsible">
@@ -107,10 +108,10 @@ export function rankView(state: TableState, open: (index: number) => void): Temp
       </tbody>
     </table>
     <p class="comparison-caption comparison-rank-caption">
-      Spark is a weighted average of all five axes — Power Level and Venom count for more,
-      since they're what most directly predicts whether a deck will dominate a table. Cmdr Tier is
-      real win-rate data from Playgroup.gg (S=35%+, A=30-35%, B=23-30%, C=18-23%, D=below 18%),
-      shown only when the commander has enough tracked games — a different kind of evidence than
+      Spark is a weighted average of all five axes — Power Level and Venom count for more, since
+      they're what most directly predicts whether a deck will dominate a table. Cmdr Tier is real
+      win-rate data from Playgroup.gg (S=35%+, A=30-35%, B=23-30%, C=18-23%, D=below 18%), shown
+      only when the commander has enough tracked games — a different kind of evidence than
       everything else in this table. Tap a deck's name for the full breakdown behind these numbers.
     </p>`;
 }

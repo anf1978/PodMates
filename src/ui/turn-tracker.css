@@ -1,5 +1,5 @@
-/* Mana Maelstrom turn tracker (070): the game turn on a dial ringed by the
- * storm, and a pip per player. A new game turn replays the dial's entrance (the number is keyed). */
+/* The in-game turn tracker (070; shared by Mana Maelstrom and War of the Guilds since 130): the game turn on a
+ * dial, and a pip per player. A new game turn replays the dial's entrance (the number is keyed). */
 .mm-turns {
   display: flex;
   align-items: center;

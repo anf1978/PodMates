@@ -53,3 +53,5 @@ A pause button, if games are often interrupted.
 ## Related
 
 `065` (Mana Maelstrom), `070` (turn tracker), `071` (End turn).
+
+Later changes: 130

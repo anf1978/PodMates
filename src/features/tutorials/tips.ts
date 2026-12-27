@@ -159,6 +159,24 @@ export const TIPS: readonly Tip[] = [
     text: "For a Gathering's host, or any sample table. Mana Maelstrom gives each player a Boon at their upkeep. Decks that trail the table have better odds of bigger Boons.",
   },
   {
+    id: "tip-guilds-launch",
+    when: "#guildsLaunchBtn",
+    title: "War of the Guilds",
+    text: "For a Gathering's host, or any sample table. Each deck pledges to a guild and gets secret tasks. Complete them for Boons and promotions; a fifth-rank task wins the game.",
+  },
+  {
+    id: "tip-guilds-rumour",
+    when: "#wgReadAloud",
+    title: "Rumours",
+    text: "Read the Rumour out before you open your task. It's a true hint, and you'll read a plainer one each turn you hold the task.",
+  },
+  {
+    id: "tip-guilds-seal",
+    when: ".wg-seal",
+    title: "Your secret task",
+    text: "Hold the seal to read it and let go to hide it. Change it once per rank, give up for free, or end your turn to hold it.",
+  },
+  {
     id: "tip-maelstrom",
     when: ".mm-title",
     title: "Mana Maelstrom",

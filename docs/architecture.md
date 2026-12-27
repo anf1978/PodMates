@@ -421,7 +421,7 @@ charted decks from `src/app/battle.ts`, whose `onBattleChange()` re-renders the 
 shell's `#maelstromLaunchArea`. A Sample a Gathering table (`showPodResults(decks, { sample: true })`,
 `isSampleBattle()`) offers it too, with the battle key `sample` (`100`). No Firestore, no engine changes. `boon-frames.css` draws a distinct frame and entrance per tier
 (verdant, gilded, storm; `068`), still under `prefers-reduced-motion`.
-`turn-tracker.ts`/`.css` (`070`) show the game turn (`gameTurn()`, up by one once every player still in has
+`turn-tracker.ts` (`070`; the shared tracker in `src/ui` since `130`) shows the game turn (`gameTurn()`, up by one once every player still in has
 ended their turn) and a pip per player (`turnProgress()`), each with its turn clock (`turnTime()`: turns' `startedAt`
 to `endedAt`, `101`); `tickClocks()` writes the clock text every second without a re-render. A Boon is dealt straight into the `turn` phase (the
 table plays the stack and any counter itself, `079`; only Eye of the Storm waits in `stack` for its d100) until the
@@ -431,6 +431,17 @@ Boons from earlier turns still in effect (`lastingEnd()` reads "until your next 
 the text); `game-log.ts` holds that "Still in effect" strip, the player list and the Storm log, whose entries open the
 old Boon card in a native `popover` that fills the screen (so a tap beside the card or Escape closes only the
 card, not the dialog; `081`).
+
+`guilds` (prefix `wg-`, `130`) is War of the Guilds, launched beside Mana Maelstrom for the same tables. Each deck pledges to a
+guild (`traits.ts`: `guildsFor()`, `suggestGuild()`, and `deckTraits()`, which reads what a deck can do from its analysis
+and card texts). `deal.ts` picks tasks (deck traits, players left, unseen first, Spark leaning), rivals and Boons;
+`state.ts` holds the pure turn rules and `storage.ts` the saves: the game per tab (`pm-guilds:<key>`) and the tasks this
+device has seen (`pm-guilds-seen` in `localStorage`). `seal.ts` is the press-and-hold scroll: a secret is never in the
+page while it is closed. `view.ts`, `turn-view.ts` and `panels.ts` render, `sigils.ts` draws our own emblems, and
+`finale.css` animates each guild's win. The content is `src/data/guilds/`: `guilds.ts` (each guild's words and ranks),
+`tasks.ts` + `tasks-later.ts`, `rumours.ts`, `boons.ts` and `endings.ts`; `tasks.test.ts` keeps the guilds' difficulty equal
+and `tests/golden/guild-tasks.test.ts` checks every sample deck has enough tasks. `src/app/guilds.ts` wires it. No Firestore.
+Both games share `src/services/table-turns.ts` (turn order and clocks) and `src/ui/turn-tracker.ts`/`.css`.
 
 `chronicles` (prefix `chronicles-`) owns the shared pod journal, newest-first Gathering-title grouping,
 historical entries, participant/leader edit visibility, notes, deletion, two-Steward clearing (`clear.ts`, 091) and optional

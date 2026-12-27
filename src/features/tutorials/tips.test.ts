@@ -156,10 +156,13 @@ describe("tip markers", () => {
     const { readFileSync, readdirSync } = await import("node:fs");
     const { join } = await import("node:path");
     const root = process.cwd(); // vitest runs from the repository root
-    const features = join(root, "src", "features");
-    const files = readdirSync(features, { recursive: true, encoding: "utf8" })
-      .filter((f) => f.endsWith(".ts") && !f.startsWith("tutorials") && !f.endsWith(".test.ts"))
-      .map((f) => readFileSync(join(features, f), "utf8"));
+    // Shared pieces such as the turn tracker draw their own markup, so src/ui counts too.
+    const files = ["features", "ui"].flatMap((folder) => {
+      const base = join(root, "src", folder);
+      return readdirSync(base, { recursive: true, encoding: "utf8" })
+        .filter((f) => f.endsWith(".ts") && !f.startsWith("tutorials") && !f.endsWith(".test.ts"))
+        .map((f) => readFileSync(join(base, f), "utf8"));
+    });
     const source = [...files, readFileSync(join(root, "index.html"), "utf8")].join("\n");
     // Tour steps' targets and icons are checked the same way.
     const tourChecks = TOUR_STEPS.map((step) => ({
