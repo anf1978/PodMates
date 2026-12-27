@@ -1,5 +1,5 @@
 // Deck Log: per-deck history on users/{uid}/decks/{deckId}. The counters live on the deck document
-// (firstSavedAt, chartCount, podViewCount, lastChartedAt, lastChartedBy, wins); the change log is the
+// (firstSavedAt, chartCount, podViewCount, lastChartedAt, lastChartedBy, wins, losses); the change log is the
 // users/{uid}/decks/{deckId}/changes sub-collection; battles are counted from the pods' Chronicles.
 // Everything here is best effort: a failed log write never gets in the way of saving or charting.
 import { parseDecklist } from "../../cards/parse-decklist";
@@ -144,15 +144,21 @@ export async function recordDeckChart(ref: DeckRef): Promise<void> {
   }
 }
 
-/** Owner only: adds `delta` (+1 or -1) to the deck's wins, never below zero. Returns the new count. */
-export async function changeDeckWins(ref: DeckRef, delta: 1 | -1): Promise<number> {
+export type DeckResult = "wins" | "losses";
+
+/** Owner only: adds `delta` to the deck's wins or losses, never below zero. Returns the new count. */
+export async function changeDeckResult(
+  ref: DeckRef,
+  result: DeckResult,
+  delta: 1 | -1,
+): Promise<number> {
   const user = requireUser();
-  if (user.uid !== ref.uid) throw new Error("Only the deck's owner can change its wins.");
+  if (user.uid !== ref.uid) throw new Error("Only the deck's owner can change its record.");
   const snap = await getDoc(deckDoc(ref));
   if (!snap.exists()) throw new Error("That deck no longer exists.");
-  const wins = Math.max(0, (Number((snap.data() as DeckDoc).wins) || 0) + delta);
-  await updateDoc(deckDoc(ref), { wins });
-  return wins;
+  const count = Math.max(0, (Number((snap.data() as DeckDoc)[result]) || 0) + delta);
+  await updateDoc(deckDoc(ref), { [result]: count });
+  return count;
 }
 
 /** Owner only: the note on one change entry (empty removes it). */

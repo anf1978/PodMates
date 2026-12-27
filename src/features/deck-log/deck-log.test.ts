@@ -24,7 +24,7 @@ vi.mock("../../services/report-error", () => ({ reportError: fake.report }));
 vi.mock("../../services/cloud/deck-log", () => ({
   recordDeckChart: fake.record,
   loadDeckLog: fake.load,
-  changeDeckWins: fake.wins,
+  changeDeckResult: fake.wins,
   setDeckChangeNote: fake.note,
 }));
 
@@ -95,7 +95,7 @@ describe("Spark answers", () => {
       log({}, { exact: 2, approximate: 1 }, { stronger: 1, right: 3, weaker: 0 }),
     );
     await feature.refresh();
-    expect(rows()[6]).toEqual(["Against its Spark", "3 about right · 1 stronger"]);
+    expect(rows()[8]).toEqual(["Against its Spark", "3 about right · 1 stronger"]);
   });
 });
 
@@ -111,7 +111,9 @@ describe("panel", () => {
       ["Viewed by podmates", "2"],
       ["Last charted", "2 h ago by Bo"],
       ["Battles", "3 (1 approximate)"],
-      ["Wins", "1 · 33% win rate"],
+      ["Win rate", "33%"],
+      ["Wins", "1"],
+      ["Losses", "0"],
     ]);
     const entry = area().querySelector<HTMLDetailsElement>("details.dlog-change")!;
     expect(entry.open).toBe(false); // collapsed by default
@@ -152,19 +154,45 @@ describe("panel", () => {
     await feature.refresh();
     area().querySelector<HTMLButtonElement>("#deckLogWinBtn")!.click();
     await vi.runAllTimersAsync();
-    expect(fake.wins).toHaveBeenCalledWith({ uid: "u1", id: "d1" }, 1);
-    expect(rows()[5]).toEqual(["Wins", "2 · 67% win rate"]);
+    expect(fake.wins).toHaveBeenCalledWith({ uid: "u1", id: "d1" }, "wins", 1);
+    expect(rows().slice(5, 7)).toEqual([
+      ["Win rate", "67%"],
+      ["Wins", "2"],
+    ]);
     fake.load.mockResolvedValue(log({ wins: 0 }, { exact: 0, approximate: 0 }));
     await feature.refresh();
     expect(area().querySelector<HTMLButtonElement>("#deckLogUndoWinBtn")!.disabled).toBe(true);
-    expect(rows()[5]).toEqual(["Wins", "0"]);
+    expect(rows().slice(5, 7)).toEqual([
+      ["Win rate", "After 3 games"],
+      ["Wins", "0"],
+    ]);
   });
 
+  it("adds and undoes losses, and says which count failed", async () => {
+    fake.wins.mockResolvedValue(3);
+    await feature.refresh();
+    expect(area().querySelector<HTMLButtonElement>("#deckLogUndoLossBtn")!.disabled).toBe(true);
+    area().querySelector<HTMLButtonElement>("#deckLogLossBtn")!.click();
+    await vi.runAllTimersAsync();
+    expect(fake.wins).toHaveBeenCalledWith({ uid: "u1", id: "d1" }, "losses", 1);
+    expect(rows().slice(5, 8)).toEqual([
+      ["Win rate", "25%"],
+      ["Wins", "1"],
+      ["Losses", "3"],
+    ]);
+    fake.wins.mockRejectedValue(new Error("offline"));
+    area().querySelector<HTMLButtonElement>("#deckLogUndoLossBtn")!.click();
+    await vi.runAllTimersAsync();
+    expect(fake.wins).toHaveBeenLastCalledWith({ uid: "u1", id: "d1" }, "losses", -1);
+    expect(area().querySelector(".dlog-error")!.textContent).toContain("update the losses");
+  });
   it("shows podmates the log without owner controls", async () => {
     fake.user = { uid: "u2", isAnonymous: false };
     await feature.refresh();
     expect(rows()[1]).toEqual(["Charted by its owner", "4"]);
     expect(area().querySelector("#deckLogWinBtn")).toBeNull();
+    expect(area().querySelector("#deckLogLossBtn")).toBeNull();
+    expect(rows()[7]).toEqual(["Losses", "0"]);
     expect(area().querySelector(".dlog-note-btn")).toBeNull();
   });
 
@@ -198,9 +226,10 @@ describe("panel", () => {
 describe("state helpers", () => {
   it("formats dates, rates, card lines and change summaries", () => {
     expect(formatDate(new Date(2026, 0, 5).getTime())).toBe("5 Jan 2026");
-    expect(winRate(1, 2)).toBeNull();
-    expect(winRate(2, 3)).toBe("67%");
-    expect(winRate(5, 3)).toBe("100%");
+    expect(winRate(1, 0, 2)).toBeNull();
+    expect(winRate(2, 1, 0)).toBe("67%");
+    expect(winRate(5, 0, 3)).toBe("100%");
+    expect(winRate(3, 1, 10)).toBe("30%"); // battles with no mark still count
     expect(cardLine("12 Relentless Rats")).toEqual({ qty: 12, name: "Relentless Rats" });
     expect(cardLine("Sol Ring")).toEqual({ qty: 1, name: "Sol Ring" });
     expect(firstCharted({})).toBe("Before Deck Logs");

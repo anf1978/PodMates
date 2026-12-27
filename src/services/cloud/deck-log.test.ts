@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
-  changeDeckWins,
+  changeDeckResult,
   configureDeckLog,
   countBattles,
   diffCards,
@@ -46,7 +46,11 @@ describe("saving", () => {
   it("stamps the first save, keeps counters on re-save, and logs card changes with Spark", async () => {
     await saveDeck("Atraxa (Ann)", { commander: "Atraxa", list: "1 Sol Ring" });
     expect(fake.get(`users/u1/decks/${mine.id}`)).toMatchObject({ firstSavedAt: 1_000 });
-    await fb.updateDoc(fb.doc(fb.db, "users", "u1", "decks", mine.id), { chartCount: 4, wins: 2 });
+    await fb.updateDoc(fb.doc(fb.db, "users", "u1", "decks", mine.id), {
+      chartCount: 4,
+      wins: 2,
+      losses: 3,
+    });
     now = 2_000;
     await saveDeck("Atraxa (Ann)", { commander: "Atraxa", list: "1 Sol Ring\n1 Mana Crypt" });
     await flush();
@@ -54,6 +58,7 @@ describe("saving", () => {
       firstSavedAt: 1_000,
       chartCount: 4,
       wins: 2,
+      losses: 3,
       list: "1 Sol Ring\n1 Mana Crypt",
     });
     expect(changes().map((p) => fake.get(p))).toEqual([
@@ -113,12 +118,14 @@ describe("counters and notes", () => {
     expect(fake.get(`users/u1/decks/${mine.id}`)).not.toHaveProperty("podViewCount");
   });
 
-  it("lets only the owner add and undo wins, never below zero", async () => {
-    expect(await changeDeckWins(mine, 1)).toBe(1);
-    expect(await changeDeckWins(mine, -1)).toBe(0);
-    expect(await changeDeckWins(mine, -1)).toBe(0);
+  it("lets only the owner add and undo wins and losses, never below zero", async () => {
+    expect(await changeDeckResult(mine, "wins", 1)).toBe(1);
+    expect(await changeDeckResult(mine, "wins", -1)).toBe(0);
+    expect(await changeDeckResult(mine, "wins", -1)).toBe(0);
+    expect(await changeDeckResult(mine, "losses", 1)).toBe(1);
+    expect(fake.get(`users/u1/decks/${mine.id}`)).toMatchObject({ wins: 0, losses: 1 });
     fake.signIn({ uid: "u2", displayName: "Bo", email: "bo@example.com" });
-    await expect(changeDeckWins(mine, 1)).rejects.toThrow("Only the deck's owner");
+    await expect(changeDeckResult(mine, "wins", 1)).rejects.toThrow("Only the deck's owner");
   });
 
   it("edits a change note (owner only) and loads the whole log", async () => {

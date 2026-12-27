@@ -123,7 +123,7 @@ export const TOUR_STEPS: readonly TourStep[] = [
     id: "log",
     target: "#deckLogPanel",
     title: "Deck Log",
-    text: "Save a deck and its history lives here: charts, battles, wins and card changes.",
+    text: "Save a deck and its history lives here: charts, battles, wins, losses and card changes.",
     advance: "next",
   },
   {

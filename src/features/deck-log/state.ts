@@ -10,7 +10,7 @@ export type PanelState =
       kind: "log";
       name: string;
       log: DeckLog;
-      /** The signed-in user owns this deck (wins and notes are theirs to change). */
+      /** The signed-in user owns this deck (wins, losses and notes are theirs to change). */
       mine: boolean;
       /** The change entry whose note is being edited, if any. */
       editing: string | null;
@@ -38,10 +38,12 @@ export function ago(ms: number, now: number): string {
 
 export const battlesTotal = (b: BattleCount): number => b.exact + b.approximate;
 
-/** "43%" once the deck has 3 or more battles; null before that. */
-export function winRate(wins: number, battles: number): string | null {
-  if (battles < 3) return null;
-  return `${Math.round((Math.min(wins, battles) / battles) * 100)}%`;
+/** "43%" from 3 games; null before that. Games are the logged battles, or the wins and losses once they
+ * add up to more (games played without a logged battle). A battle with neither mark counts as not won. */
+export function winRate(wins: number, losses: number, battles: number): string | null {
+  const games = Math.max(battles, wins + losses);
+  if (games < 3) return null;
+  return `${Math.round((wins / games) * 100)}%`;
 }
 
 /** "First Charted" text: the first save. Decks saved before Deck Logs have no record of it

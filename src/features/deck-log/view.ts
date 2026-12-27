@@ -2,7 +2,7 @@
 // are always interpolated (escaped by lit), never inserted as markup.
 import { cardNameLink } from "../../ui/card-name";
 import { html, nothing, type TemplateResult } from "../../ui/html";
-import type { DeckChange } from "../../services/cloud/deck-log";
+import type { DeckChange, DeckResult } from "../../services/cloud/deck-log";
 import {
   ago,
   battlesTotal,
@@ -16,7 +16,7 @@ import {
 } from "./state";
 
 export interface DeckLogActions {
-  win(delta: 1 | -1): void;
+  result(kind: DeckResult, delta: 1 | -1): void;
   editNote(changeId: string | null): void;
   saveNote(changeId: string, note: string): void;
 }
@@ -102,6 +102,32 @@ function changeEntry(
   </details>`;
 }
 
+function resultButtons(
+  kind: DeckResult,
+  name: "Win" | "Loss",
+  count: number,
+  busy: boolean,
+  actions: DeckLogActions,
+): TemplateResult {
+  return html`<button
+      type="button"
+      id=${`deckLog${name}Btn`}
+      ?disabled=${busy}
+      @click=${() => actions.result(kind, 1)}
+    >
+      ${`+1 ${name}`}
+    </button>
+    <button
+      type="button"
+      class="ghost"
+      id=${`deckLogUndo${name}Btn`}
+      ?disabled=${busy || count === 0}
+      @click=${() => actions.result(kind, -1)}
+    >
+      ${`Undo ${name.toLowerCase()}`}
+    </button>`;
+}
+
 export function panelView(state: PanelState, actions: DeckLogActions, now: number): TemplateResult {
   switch (state.kind) {
     case "signed-out":
@@ -119,8 +145,9 @@ export function panelView(state: PanelState, actions: DeckLogActions, now: numbe
   }
   const { deck, battles, changes } = state.log;
   const wins = Number(deck.wins) || 0;
+  const losses = Number(deck.losses) || 0;
   const total = battlesTotal(battles);
-  const rate = winRate(wins, total);
+  const rate = winRate(wins, losses, total);
   const spark = sparkChecksLine(state.log.sparkChecks ?? { stronger: 0, right: 0, weaker: 0 });
   const last = deck.lastChartedAt
     ? `${ago(deck.lastChartedAt, now)}${deck.lastChartedBy ? ` by ${deck.lastChartedBy}` : ""}`
@@ -136,29 +163,14 @@ export function panelView(state: PanelState, actions: DeckLogActions, now: numbe
         "Battles",
         battles.approximate ? `${total} (${battles.approximate} approximate)` : String(total),
       )}
-      ${row("Wins", rate ? `${wins} · ${rate} win rate` : String(wins))}
-      ${spark ? row("Against its Spark", spark) : nothing}
+      ${row("Win rate", rate ?? "After 3 games")} ${row("Wins", String(wins))}
+      ${row("Losses", String(losses))} ${spark ? row("Against its Spark", spark) : nothing}
     </dl>
     ${
       state.mine
-        ? html`<div class="row dlog-wins">
-            <button
-              type="button"
-              id="deckLogWinBtn"
-              ?disabled=${state.busy}
-              @click=${() => actions.win(1)}
-            >
-              +1 Win
-            </button>
-            <button
-              type="button"
-              class="ghost"
-              id="deckLogUndoWinBtn"
-              ?disabled=${state.busy || wins === 0}
-              @click=${() => actions.win(-1)}
-            >
-              Undo win
-            </button>
+        ? html`<div class="dlog-results">
+            ${resultButtons("wins", "Win", wins, state.busy, actions)}
+            ${resultButtons("losses", "Loss", losses, state.busy, actions)}
           </div>`
         : nothing
     }

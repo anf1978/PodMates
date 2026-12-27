@@ -1,8 +1,8 @@
 // Deck Log: the history of the saved deck on the Deck Chart, under Structure & Legality. Each finished
 // chart of a saved deck counts once (the owner's charts or a podmate's view), then the panel shows
-// its first save, counts, battles, wins and change log.
+// its first save, counts, battles, wins, losses and change log.
 import {
-  changeDeckWins,
+  changeDeckResult,
   loadDeckLog,
   recordDeckChart,
   setDeckChangeNote,
@@ -30,26 +30,26 @@ export function mount(panel: HTMLElement): DeckLogFeature {
   const showing = () => (state.kind === "log" ? state : null);
 
   const actions: DeckLogActions = {
-    win(delta) {
+    result(kind, delta) {
       const current = showing();
       if (!current?.mine || current.busy) return;
       state = { ...current, busy: true, error: null };
       draw();
-      changeDeckWins(current.log.ref, delta)
-        .then((wins) => {
+      changeDeckResult(current.log.ref, kind, delta)
+        .then((count) => {
           const latest = showing();
           if (latest?.log.ref === current.log.ref)
             state = {
               ...latest,
               busy: false,
-              log: { ...latest.log, deck: { ...latest.log.deck, wins } },
+              log: { ...latest.log, deck: { ...latest.log.deck, [kind]: count } },
             };
         })
         .catch((error: unknown) => {
           reportError(error, { operation: "cloud", userTriggered: true });
           const latest = showing();
           if (latest)
-            state = { ...latest, busy: false, error: "Couldn't update the wins. Try again." };
+            state = { ...latest, busy: false, error: `Couldn't update the ${kind}. Try again.` };
         })
         .finally(draw);
     },

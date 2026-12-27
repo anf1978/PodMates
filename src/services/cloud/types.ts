@@ -29,6 +29,8 @@ export interface DeckDoc {
   lastChartedBy?: string;
   /** Deck Log: battles the owner marked as won. */
   wins?: number;
+  /** Deck Log: battles the owner marked as lost. */
+  losses?: number;
 }
 
 /** users/{uid}/decks/{deckId}/changes/{changeId}: one Deck Log change entry. */

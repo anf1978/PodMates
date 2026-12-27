@@ -521,7 +521,7 @@ the purchase, sale and price-check screenshots are byte-identical to their pre-e
 profiles and deck-notice previews; cleared by refilling, clearing or typing), counts the chart with
 `recordDeckChart()` (the owner's `chartCount` or a podmate's `podViewCount`), then shows `loadDeckLog()`: first
 save, counts, last chart, battles (Chronicles entries whose deck carries this `deckRef`, plus older ones matched
-by player and commander as approximate), owner-only wins and the change log (`users/{uid}/decks/{id}/changes`,
+by player and commander as approximate), owner-only wins and losses, and the change log (`users/{uid}/decks/{id}/changes`,
 newest 50, written by `saveDeck` when cards change, with Spark before/after from the page via
 `configureDeckLog` in `src/app/deck-log.ts`). Change entries reuse the combo card and chip styles.
 
