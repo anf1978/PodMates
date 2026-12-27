@@ -2,12 +2,15 @@
 //
 // Each row is [effort, text, ...options]. EFFORT is what keeps the guilds level with each other: four
 // digits, 0 to 5, for
-//   mana   0 none · 1 up to 3 · 2 up to 6 · 3 up to 9 · 4 up to 15 · 5 more
+//   mana   0 none · 1 up to 3 · 2 up to 5 · 3 up to 8 · 4 up to 11 · 5 more
 //   cards  how many particular cards it takes from the hand or the deck
 //   board  how much must already be on the battlefield
 //   risk   how easily opponents can stop it
 // They add up to the task's score, which must fall in its level's band (BANDS). tasks.test.ts keeps every
 // guild's average and spread at each level the same, so a new or reworded task needs an honest effort first.
+//
+// The amounts a task asks for (damage, mana, cards, spells, creatures) come from simulating the sample decks: see
+// "Difficulty" in docs/changes/130_feature_guilds.md for the table, and take a new task's amount from it.
 //
 // Ids come from the position in each list (`rakdos-1-03`), and saved games and the "already seen" list hold
 // them: add to the end of a list, and reword in place; never reorder or delete.
@@ -18,8 +21,9 @@
 //
 // Options: a trait the deck must have ("removal|bounce" = either), and `foes` = opponents still in the game.
 // `{rival}` is replaced by the opponent chosen when the task is dealt.
-import type { GuildId, Level, Trait } from "./guilds";
-import { LATER_SHARED, RAKDOS_LATER } from "./tasks-later";
+import { GUILD_IDS, type GuildId, type Level, type Trait } from "./guilds";
+import { GUILD_LATER } from "./tasks-guilds-later";
+import { LATER_SHARED } from "./tasks-shared-later";
 
 export interface Task {
   id: string;
@@ -91,7 +95,7 @@ const SHARED_1: readonly TaskRow[] = [
   ["2000", "Cast a spell with mana value 4 or greater."],
   ["2000", "Spend five or more mana."],
   ["1100", "Draw a card, on top of your normal draw for the turn.", "draw"],
-  ["2100", "Draw two cards, on top of your normal draw for the turn.", "draw"],
+  ["2100", "Draw an extra card, then cast it.", "draw"],
   ["1100", "Play a land, then cast a creature spell.", "creatures"],
   ["1200", "Have two lands enter under your control.", "ramp"],
   ["1100", "Create a token.", "tokens|treasure"],
@@ -214,10 +218,10 @@ const GUILD_1: Readonly<Record<GuildId, readonly TaskRow[]>> = {
       "Put a counter on a creature or raise its power, then attack with it.",
       "counters|gear",
     ],
-    ["0021", "Attack with creatures whose total power is 6 or more."],
+    ["0021", "Attack with creatures whose total power is 4 or more."],
     ["0022", "Attack {rival} with two or more creatures and have them all survive."],
     ["0022", "Attack {rival} while you control more creatures than they do."],
-    ["2200", "Create two or more creature tokens.", "tokens"],
+    ["1210", "Create a creature token, then attack with another creature.", "tokens"],
   ],
   orzhov: [
     ["1100", "Make an opponent lose life without attacking them.", "drain|burn"],
@@ -271,8 +275,8 @@ const GUILD_1: Readonly<Record<GuildId, readonly TaskRow[]>> = {
     ["1010", "Cast a spell before combat, then attack."],
     ["0011", "Attack with at least half of your creatures."],
     ["0011", "Attack a player nobody attacked on the turn before yours."],
-    ["0030", "Attack with three or more creatures.", "creatures|tokens"],
-    ["0012", "Deal 3 or more combat damage to one player."],
+    ["0030", "Attack with two creatures, and have them both survive.", "creatures|tokens"],
+    ["0012", "Deal combat damage to a player with your weakest attacking creature."],
     ["1110", "Give an attacking creature a new ability or more power.", "gear|counters"],
     ["0021", "Attack with two creatures with different powers.", "creatures"],
     [
@@ -309,7 +313,7 @@ const GUILD_1: Readonly<Record<GuildId, readonly TaskRow[]>> = {
     ["0011", "Attack a player who has pledged to a guild."],
     ["2100", "Cast an artifact spell with mana value 3 or greater.", "artifacts"],
     ["1020", "Attack with an artifact creature or an equipped creature."],
-    ["3000", "Spend six or more mana on a single spell or ability."],
+    ["3000", "Spend five or more mana on a single spell or ability."],
     ["1020", "Control three or more artifacts, then attack.", "artifacts"],
     ["0022", "Deal combat damage to an opponent whose rank is the highest among your opponents."],
     ["1021", "Attack {rival} with a colorless creature."],
@@ -326,10 +330,10 @@ export const TASKS: readonly Task[] = [
   ...Object.entries(GUILD_1).flatMap(([guild, list]) => tasks(guild as GuildId, 1, list)),
   ...([2, 3, 4] as const).flatMap((level) => [
     ...tasks(null, level, LATER_SHARED[level]),
-    ...tasks("rakdos", level, RAKDOS_LATER[level]),
+    ...GUILD_IDS.flatMap((guild) => tasks(guild, level, GUILD_LATER[guild][level])),
   ]),
   ...finals(null, LATER_SHARED[5]),
-  ...finals("rakdos", RAKDOS_LATER[5]),
+  ...GUILD_IDS.flatMap((guild) => finals(guild, GUILD_LATER[guild][5])),
 ];
 
 const byId = new Map(TASKS.map((task) => [task.id, task]));

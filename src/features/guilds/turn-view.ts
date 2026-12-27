@@ -5,7 +5,7 @@ import { GUILDS, type GuildId } from "../../data/guilds/guilds";
 import { html, nothing, type TemplateResult } from "../../ui/html";
 import { lastTurnOf } from "../../services/table-turns";
 import { casket, sealedScroll } from "./seal";
-import { boonGem, sigil } from "./sigils";
+import { badge, boonGem } from "./art";
 import { rumourOf, seatLabel, taskText, type GuildGame, type HeldTask, type Phase } from "./state";
 import type { ViewActions, ViewState } from "./view";
 
@@ -30,7 +30,7 @@ function header(game: GuildGame, seat: number): TemplateResult {
   const player = game.players[seat]!;
   const guild = GUILDS[player.guild];
   return html`<header class="wg-turn-head">
-    <span class="wg-badge">${sigil(player.guild)}</span>
+    <span class="wg-badge">${badge(player.guild)}</span>
     <div>
       <h3 class="wg-player">${seatLabel(game, seat)}</h3>
       <p class="wg-rank">

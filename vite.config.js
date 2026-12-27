@@ -107,6 +107,7 @@ export default defineConfig({
           "./src/ui/turn-tracker.css",
           "./src/features/guilds/guilds.css",
           "./src/features/guilds/finale.css",
+          "./src/features/guilds/finale-scenes.css",
           "./src/features/impact/impact.css",
           "./src/features/spoiler-bait/spoiler-bait.css",
           "./src/features/trades/trades.css",

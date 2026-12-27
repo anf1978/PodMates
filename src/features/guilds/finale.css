@@ -1,18 +1,27 @@
 /* War of the Guilds finales: each guild wins in its own way. Eighteen <i> pieces are the fallout; a guild sets
- * their shape, colours and how they move. Rakdos gets a full show; the others will be built up later. */
+ * their shape, colours and how they move. The place
+ * behind them is drawn in scenes.ts and moves in finale-scenes.css. */
 .wg-finale {
   position: relative;
   overflow: hidden;
   isolation: isolate;
-  padding: 30px 18px 26px;
+  padding: 30px 18px 128px;
   text-align: center;
   border: 2px solid var(--wg-b);
   border-radius: 10px;
-  background: radial-gradient(
-    circle at 50% 20%,
-    color-mix(in srgb, var(--wg-b) 40%, #0c0908),
-    #0c0908 75%
-  );
+  background: #0c0908;
+}
+/* A dark haze behind the words, so they read over any scene. */
+.wg-finale-veil {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(ellipse 74% 42% at 50% 50%, rgba(8, 5, 6, 0.86) 62%, transparent);
+}
+.wg-finale > :not(.wg-scene, .wg-fx, .wg-finale-veil, button) {
+  text-shadow:
+    0 1px 5px #000,
+    0 0 2px #000;
 }
 .wg-finale .wg-kicker,
 .wg-finale .wg-note {
@@ -199,9 +208,12 @@
 
 /* Rakdos: the house lights go down, two follow spots find the winner, the footlights burn. */
 .wg-finale-rakdos {
-  background:
-    linear-gradient(0deg, rgba(240, 101, 76, 0.55), transparent 16%),
-    repeating-linear-gradient(90deg, #3a0d10 0 16px, #551417 16px 34px, #2a090b 34px 40px);
+  background: repeating-linear-gradient(
+    90deg,
+    #3a0d10 0 16px,
+    #551417 16px 34px,
+    #2a090b 34px 40px
+  );
   animation: wg-lights 1.4s ease-in both;
 }
 .wg-finale-rakdos::before,
@@ -225,13 +237,6 @@
 }
 .wg-finale-rakdos::after {
   animation-direction: alternate-reverse;
-}
-.wg-finale-rakdos .wg-ending,
-.wg-finale-rakdos .wg-ending-title,
-.wg-finale-rakdos .wg-player {
-  text-shadow:
-    0 1px 6px #000,
-    0 0 2px #000;
 }
 .wg-finale-rakdos .wg-fx i {
   --time: 3.6s;
@@ -327,5 +332,26 @@
   }
   .wg-fx {
     display: none;
+  }
+}
+
+/* Dimir: the record arrives blacked out, and is declassified a moment later. */
+.wg-finale-dimir .wg-ending {
+  animation: wg-declassify 1.8s ease-in 0.9s both;
+}
+@keyframes wg-declassify {
+  from {
+    color: transparent;
+    text-shadow: none;
+    background: repeating-linear-gradient(180deg, #000 0 1.2em, transparent 1.2em 1.5em);
+  }
+  70% {
+    color: transparent;
+    text-shadow: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wg-finale-dimir .wg-ending {
+    animation: none;
   }
 }

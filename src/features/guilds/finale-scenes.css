@@ -1,0 +1,191 @@
+/* War of the Guilds finale scenes (scenes.ts): how each guild's place is lit and moves. Prefix wgs-. */
+.wg-scene {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+}
+.wg-scene * {
+  animation-delay: calc(var(--d, 0s) * -1);
+}
+.wgs-rays {
+  fill: #fff6d2;
+  opacity: 0.2;
+}
+.wgs-spin {
+  animation: wgs-spin 90s linear infinite;
+}
+.wgs-back {
+  animation-direction: reverse;
+  animation-duration: 60s;
+}
+.wgs-blink {
+  fill: #dfe6ff;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: wgs-blink 6s linear infinite;
+}
+.wgs-flicker {
+  animation: wgs-flicker 3.4s linear infinite;
+}
+.wgs-flame {
+  animation: wgs-flame 0.7s ease-in-out infinite alternate;
+}
+.wgs-cheer {
+  animation: wgs-cheer 0.55s ease-in-out infinite alternate;
+}
+.wgs-crack path {
+  stroke: #ffb347;
+  stroke-width: 5;
+  filter: drop-shadow(0 0 6px #ff5a1f);
+  stroke-dasharray: 700;
+  animation: wgs-crack 1.4s ease-out both;
+}
+.wgs-wave {
+  animation: wgs-wave 2.6s ease-in-out infinite alternate;
+}
+.wgs-beam {
+  animation: wgs-beam 5s ease-in-out infinite alternate;
+}
+.wgs-sway {
+  animation: wgs-sway 3.4s ease-in-out infinite alternate;
+}
+.wgs-glass {
+  animation: wgs-beam 4s ease-in-out infinite alternate;
+}
+.wgs-bolt {
+  fill: none;
+  stroke: #eef8ff;
+  stroke-width: 3.5;
+  stroke-linejoin: bevel;
+  filter: drop-shadow(0 0 7px #6db3f2);
+  animation: wgs-bolt 2.1s linear infinite;
+}
+.wgs-flash {
+  animation: wgs-flicker 2.1s linear infinite;
+}
+.wgs-grow {
+  transform-origin: 0 10px;
+  animation: wgs-grow 1.6s cubic-bezier(0.3, 1.4, 0.5, 1) both;
+}
+.wg-scene .wgs-grow {
+  animation-delay: var(--d);
+}
+.wgs-bob {
+  animation: wgs-bob 4.5s ease-in-out infinite alternate;
+}
+.wgs-gate {
+  transform-origin: 44px 0;
+  transform: scaleX(0.34);
+  animation: wgs-gate 3.2s cubic-bezier(0.6, 0, 0.3, 1) both;
+}
+
+@keyframes wgs-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+@keyframes wgs-blink {
+  0%,
+  46%,
+  54%,
+  100% {
+    transform: scaleY(1);
+  }
+  48%,
+  52% {
+    transform: scaleY(0);
+  }
+}
+@keyframes wgs-flicker {
+  0%,
+  41%,
+  47%,
+  100% {
+    opacity: 0.9;
+  }
+  44%,
+  74% {
+    opacity: 0.55;
+  }
+}
+@keyframes wgs-flame {
+  from {
+    transform: scale(1, 0.86) skewX(-4deg);
+  }
+  to {
+    transform: scale(0.88, 1.16) skewX(5deg);
+  }
+}
+@keyframes wgs-cheer {
+  to {
+    transform: translateY(-12px);
+  }
+}
+@keyframes wgs-crack {
+  from {
+    stroke-dashoffset: 700;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes wgs-wave {
+  from {
+    transform: skewX(-3deg);
+  }
+  to {
+    transform: skewX(3deg) scaleX(0.95);
+  }
+}
+@keyframes wgs-beam {
+  from {
+    opacity: 0.55;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes wgs-sway {
+  from {
+    transform: skewX(-4deg);
+  }
+  to {
+    transform: skewX(5deg);
+  }
+}
+@keyframes wgs-bolt {
+  0%,
+  6%,
+  12%,
+  40%,
+  100% {
+    opacity: 0;
+  }
+  2%,
+  9%,
+  15% {
+    opacity: 1;
+  }
+}
+@keyframes wgs-grow {
+  from {
+    transform: scale(0);
+  }
+}
+@keyframes wgs-bob {
+  to {
+    transform: translateY(-22px);
+  }
+}
+@keyframes wgs-gate {
+  from {
+    transform: scaleX(1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wg-scene * {
+    animation: none !important;
+  }
+}

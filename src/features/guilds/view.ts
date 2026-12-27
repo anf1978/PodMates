@@ -5,7 +5,7 @@ import { html, nothing, type TemplateResult } from "../../ui/html";
 import { trackerView } from "../../ui/turn-tracker";
 import { gameTimeOf, progressOf, roundOf, turnTimeOf } from "../../services/table-turns";
 import { overView, tableView } from "./panels";
-import { sigil } from "./sigils";
+import { artDefs, badge, crest } from "./art";
 import { activeSeat, phase, seatLabel, type GuildGame, type Phase } from "./state";
 import { guildsFor } from "./traits";
 import { turnView } from "./turn-view";
@@ -58,7 +58,7 @@ function setupView(game: GuildGame, a: ViewActions): TemplateResult {
         const options = guildsFor(deck.colors);
         const who = deck.player || deck.commander;
         return html`<li class=${`wg-seat wg-g-${mine}`}>
-          <span class="wg-badge">${sigil(mine)}</span>
+          <span class="wg-badge">${badge(mine)}</span>
           <div class="wg-seat-main">
             <strong>${who}</strong>
             <small>${deck.commander}</small>
@@ -112,7 +112,7 @@ function handoverView(game: GuildGame, seat: number, a: ViewActions): TemplateRe
   const player = game.players[seat]!;
   const guild = GUILDS[player.guild];
   return html`<section class="wg-handover">
-    <span class="wg-crest">${sigil(player.guild)}</span>
+    <span class="wg-crest">${crest(player.guild)}</span>
     <p class="wg-kicker">Pass the phone to</p>
     <h3 class="wg-player">${seatLabel(game, seat)}</h3>
     <p class="wg-rank">
@@ -173,6 +173,7 @@ export function guildsView(game: GuildGame, s: ViewState, a: ViewActions): Templ
   else if (p === "handover") body = handoverView(game, seat as number, a);
   else body = turnView(game, seat as number, p, s, a);
   return html`<div class=${`wg-game${guild ? ` wg-g-${guild}` : ""}`}>
+    ${artDefs()}
     <button class="tad-close" id="tadCloseBtn" @click=${a.close}>Close ×</button>
     <h2 class="wg-title">War of the Guilds</h2>
     <p class="wg-sub">${game.title || "This battle"}</p>

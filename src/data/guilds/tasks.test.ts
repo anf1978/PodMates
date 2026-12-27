@@ -6,7 +6,7 @@ const list = (guild: GuildId | null, level: Level): Task[] =>
   TASKS.filter((t) => t.guild === guild && t.level === level);
 const mean = (tasks: readonly Task[]): number =>
   tasks.reduce((sum, t) => sum + t.score, 0) / tasks.length;
-/** Every list that has been written: guilds without tasks at a level play from the shared list. */
+/** Every list, shared and guild, at every level. */
 const written = LEVELS.flatMap((level) =>
   [null, ...GUILD_IDS]
     .map((guild) => ({ guild, level, tasks: list(guild, level) }))
@@ -23,6 +23,7 @@ describe("task difficulty", () => {
   });
 
   it("gives every guild the same number of tasks, average and spread at a level", () => {
+    expect(written).toHaveLength(LEVELS.length * (GUILD_IDS.length + 1));
     for (const { guild, level, tasks } of written.filter((l) => l.guild)) {
       const [low, high] = BANDS[level];
       const label = `${guild} ${level}`;
@@ -36,6 +37,7 @@ describe("task difficulty", () => {
   it("keeps the shared lists on the same average", () => {
     for (const { level, tasks } of written.filter((l) => !l.guild)) {
       const [low, high] = BANDS[level];
+      expect(tasks.length, String(level)).toBeGreaterThanOrEqual(50);
       expect(Math.abs(mean(tasks) - (low + high) / 2), String(level)).toBeLessThan(0.15);
     }
   });

@@ -10,9 +10,17 @@ describe("guild Boons", () => {
     expect(guildBoonById(GUILD_BOONS[0].id)).toBe(GUILD_BOONS[0]);
   });
 
-  it("give every guild four at level 1 and a mix of timings at every level", () => {
+  it("give every guild four with a mix of timings at every level", () => {
     for (const guild of GUILD_IDS)
-      expect(GUILD_BOONS.filter((b) => b.guild === guild && b.level === 1)).toHaveLength(4);
+      for (const level of [1, 2, 3, 4]) {
+        const own = GUILD_BOONS.filter((b) => b.guild === guild && b.level === level);
+        expect(own.map((b) => b.when).sort(), `${guild} ${level}`).toEqual([
+          "hold",
+          "hold",
+          "next",
+          "now",
+        ]);
+      }
     for (const level of [1, 2, 3, 4]) {
       const shared = GUILD_BOONS.filter((b) => !b.guild && b.level === level);
       expect(shared).toHaveLength(16);
@@ -25,8 +33,11 @@ describe("guild Boons", () => {
 describe("endings", () => {
   it("name the winner, for every guild", () => {
     for (const guild of GUILD_IDS) {
-      expect(ENDINGS[guild].length).toBeGreaterThanOrEqual(1);
-      for (const ending of ENDINGS[guild]) expect(ending.text).toMatch(/\{(player|commander)\}/);
+      expect(ENDINGS[guild]).toHaveLength(5);
+      for (const ending of ENDINGS[guild]) {
+        expect(ending.text).toMatch(/\{(player|commander)\}/);
+        expect(ending.title).not.toContain("{");
+      }
     }
     const titles = GUILD_IDS.flatMap((g) => ENDINGS[g].map((e) => e.title));
     expect(new Set(titles).size).toBe(titles.length);

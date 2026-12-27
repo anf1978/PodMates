@@ -3,7 +3,9 @@ import { afterEach, describe, expect, it } from "vitest";
 import { GUILD_BOONS } from "../../data/guilds/boons";
 import { GUILD_IDS, GUILDS, type GuildId, type Level } from "../../data/guilds/guilds";
 import { TASKS, taskById } from "../../data/guilds/tasks";
+import { html, render, type TemplateResult } from "../../ui/html";
 import { closeTryADeckModal } from "../../ui/tad-modal";
+import { artDefs, badge, crest, waxSeal } from "./art";
 import { dealTask, possible, strengthWeight, type DealRequest } from "./deal";
 import { openGuilds } from "./guilds-screen";
 import { mountLaunch } from "./index";
@@ -31,6 +33,7 @@ import {
   type GuildGame,
   type GuildSeat,
 } from "./state";
+import { scene } from "./scenes";
 import { loadGame, loadSeen, saveGame, saveSeen } from "./storage";
 import { guildsFor, suggestGuild } from "./traits";
 
@@ -70,7 +73,11 @@ const memory = (): Storage => {
   } as unknown as Storage;
 };
 
-afterEach(closeTryADeckModal);
+afterEach(() => {
+  // The game's own button also stops its clock, which must not outlive the page.
+  document.getElementById("tadCloseBtn")?.click();
+  closeTryADeckModal();
+});
 
 describe("pledges", () => {
   it("offer the guilds in a deck's colours", () => {
@@ -466,5 +473,23 @@ describe("screens", () => {
     expect(document.querySelector(".wg-secrets")).toBeNull();
     $("#wgEndBtn").click();
     expect($(".wg-secrets").textContent).toContain("Never completed");
+  });
+});
+
+describe("artwork", () => {
+  it("has an emblem, a seal and a finale scene for every guild, each drawn differently", () => {
+    const host = document.createElement("div");
+    const drawn = (what: TemplateResult): string => {
+      render(html`${what}`, host);
+      return host.innerHTML.replace(/<!--.*?-->/g, "");
+    };
+    const defs = drawn(artDefs());
+    const scenes = GUILD_IDS.map((guild) => drawn(scene(guild)));
+    for (const guild of GUILD_IDS) {
+      expect(defs).toContain(`id="wg-m-${guild}"`);
+      for (const art of [badge(guild), crest(guild), waxSeal(guild)])
+        expect(drawn(art)).toContain(`url(#wg-m-${guild})`);
+    }
+    expect(new Set(scenes).size).toBe(GUILD_IDS.length);
   });
 });

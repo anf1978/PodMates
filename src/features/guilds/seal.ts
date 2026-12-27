@@ -3,7 +3,7 @@
 // all while it is closed. A tap from a keyboard or a screen reader, which can't hold, opens and closes it.
 import { html, nothing, type TemplateResult } from "../../ui/html";
 import type { GuildId } from "../../data/guilds/guilds";
-import { boonGem, sigil } from "./sigils";
+import { boonGem, waxSeal } from "./art";
 
 export interface SealProps {
   guild: GuildId;
@@ -19,7 +19,7 @@ export interface SealProps {
 }
 
 export const sealedScroll = (p: SealProps): TemplateResult =>
-  secret(p, `wg-scroll wg-scroll-${p.guild}`, "seal", sigil(p.guild));
+  secret(p, `wg-scroll wg-scroll-${p.guild}`, "seal", waxSeal(p.guild));
 
 export const casket = (p: SealProps): TemplateResult =>
   secret(p, "wg-scroll wg-casket", "gem", boonGem());
@@ -40,8 +40,10 @@ function secret(p: SealProps, look: string, handle: string, mark: TemplateResult
   };
   return html`<div class=${`${look}${p.open ? " wg-scroll-open" : ""}`}>
     <p class="wg-secret-title">${p.title}</p>
-    <div class="wg-paper" id=${`wgPaper-${p.id}`} aria-live="polite">
-      ${p.open ? html`<div class="wg-writing">${p.content()}</div>` : nothing}
+    <div class="wg-furl">
+      <div class="wg-paper" id=${`wgPaper-${p.id}`} aria-live="polite">
+        ${p.open ? html`<div class="wg-writing">${p.content()}</div>` : nothing}
+      </div>
     </div>
     <button
       type="button"

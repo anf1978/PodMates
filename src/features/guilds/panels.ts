@@ -5,7 +5,8 @@ import { ENDINGS } from "../../data/guilds/endings";
 import { GUILDS } from "../../data/guilds/guilds";
 import { taskById } from "../../data/guilds/tasks";
 import { html, nothing, type TemplateResult } from "../../ui/html";
-import { boonGem, sigil } from "./sigils";
+import { badge, boonGem, crest } from "./art";
+import { scene } from "./scenes";
 import {
   guildName,
   phase,
@@ -40,7 +41,7 @@ export function tableView(game: GuildGame, s: ViewState, a: ViewActions): Templa
           const rumour = player.task?.heard ? rumourOf(player) : null;
           const who = seatLabel(game, i);
           return html`<li class=${`wg-g-${player.guild}${out ? " wg-out" : ""}`}>
-            <span class="wg-badge">${sigil(player.guild)}</span>
+            <span class="wg-badge">${badge(player.guild)}</span>
             <div class="wg-seat-main">
               <strong>${who}</strong>
               <small
@@ -145,8 +146,10 @@ function finale(game: GuildGame): TemplateResult {
     .replaceAll("{player}", seatLabel(game, seat))
     .replaceAll("{commander}", game.seats[seat]!.commander);
   return html`<section class=${`wg-finale wg-finale-${player.guild}`}>
+    ${scene(player.guild)}
     <span class="wg-fx" aria-hidden="true">${Array.from({ length: 18 }, () => html`<i></i>`)}</span>
-    <span class="wg-crest">${sigil(player.guild)}</span>
+    <span class="wg-finale-veil" aria-hidden="true"></span>
+    <span class="wg-crest">${crest(player.guild)}</span>
     <p class="wg-kicker">${`${guild.name} wins the war`}</p>
     <h3 class="wg-player">${seatLabel(game, seat)}</h3>
     <p class="wg-rank">${guild.ranks[5]}</p>
@@ -168,7 +171,7 @@ export function overView(game: GuildGame, s: ViewState, a: ViewActions): Templat
       ${game.players.map((player, i) => {
         const secrets = secretsOf(game, i);
         return html`<div class=${`wg-g-${player.guild}`}>
-          <h4><span class="wg-badge">${sigil(player.guild)}</span>${seatLabel(game, i)}</h4>
+          <h4><span class="wg-badge">${badge(player.guild)}</span>${seatLabel(game, i)}</h4>
           ${
             secrets.length
               ? html`<ol>

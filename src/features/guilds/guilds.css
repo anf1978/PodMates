@@ -108,36 +108,97 @@
   font-size: 22px;
   color: var(--text-primary);
 }
-.wg-sigil {
+/* Drawn in art.ts: solid things in gold, enamel and wax, lit from the top left. */
+.wg-defs {
+  position: absolute;
+}
+.wg-sigil,
+.wg-wax {
+  display: block;
   width: 100%;
   height: 100%;
-  fill: none;
-  stroke: currentColor;
+  overflow: visible;
+}
+.wg-w {
+  fill: #fff;
+}
+.wg-o {
+  stroke: #000;
   stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+.wg-k {
+  fill: #000;
+}
+.wg-c,
+.wg-h,
+.wg-l {
+  fill: none;
+  stroke: #000;
+  stroke-width: 1.5;
   stroke-linecap: round;
   stroke-linejoin: round;
+}
+.wg-h {
+  stroke-width: 0.9;
+}
+.wg-l {
+  stroke: #fff;
+}
+.wg-thick {
+  stroke-width: 3.4;
+}
+.wg-strand {
+  stroke-width: 6;
+}
+.wg-case {
+  stroke-width: 9;
+}
+.wg-enamel {
+  fill: color-mix(in srgb, var(--wg-b) 64%, #0b0806);
+}
+.wg-enamel-b {
+  fill: color-mix(in srgb, var(--wg-a) 56%, #0b0806);
+}
+.wg-engraved {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.1);
+  stroke-width: 1.4;
+}
+.wg-beads {
+  fill: none;
+  stroke: #fff0bd;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-dasharray: 0 5;
+}
+.wg-wax-fill,
+.wg-wax-ring {
+  fill: var(--wg-wax);
+}
+.wg-wax-grain {
+  mix-blend-mode: multiply;
+  opacity: 0.5;
+}
+.wg-press {
+  fill: none;
+  stroke: rgba(0, 0, 0, 0.4);
+  stroke-width: 3;
 }
 .wg-badge {
   flex: none;
   display: inline-block;
-  width: 34px;
-  height: 34px;
-  padding: 7px;
+  width: 42px;
+  height: 42px;
   border-radius: 50%;
-  color: var(--wg-a);
-  border: 2px solid var(--wg-b);
-  background: var(--bg-main);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.6);
 }
 .wg-crest {
   display: block;
-  width: 84px;
-  height: 84px;
-  margin: 0 auto 10px;
-  padding: 16px;
-  border-radius: 50%;
-  color: var(--wg-a);
-  border: 3px solid var(--wg-b);
-  background: var(--bg-main);
+  width: 132px;
+  height: 132px;
+  margin: 0 auto 12px;
+  filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.6));
 }
 
 /* Buttons: the guild's words in large type, what they mean underneath. */
@@ -299,26 +360,74 @@
   cursor: pointer;
 }
 
-/* The sealed scroll. The paper keeps its height, so the seal never moves under the finger. */
+/* The sealed scroll: a sheet between two rolls, tied with a ribbon that the seal holds. The sheet keeps its height,
+ * so the seal never moves under the finger. */
 .wg-scroll {
+  --wg-roll: #d9c49a;
   text-align: center;
+}
+.wg-furl {
+  position: relative;
+  margin: 10px 0 12px;
+}
+.wg-furl::before,
+.wg-furl::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  left: -3px;
+  right: -3px;
+  height: 32px;
+  border-radius: 5px / 16px;
+  background:
+    linear-gradient(
+      90deg,
+      #3d2410 0 9px,
+      #a8763a 9px 13px,
+      transparent 13px calc(100% - 13px),
+      #a8763a calc(100% - 13px) calc(100% - 9px),
+      #3d2410 calc(100% - 9px)
+    ),
+    linear-gradient(
+      180deg,
+      rgba(40, 20, 0, 0.55),
+      rgba(255, 255, 255, 0.5) 26%,
+      transparent 48%,
+      rgba(40, 20, 0, 0.5) 82%,
+      rgba(20, 10, 0, 0.75)
+    ),
+    var(--wg-roll);
+  box-shadow: 0 5px 9px rgba(0, 0, 0, 0.45);
+  transition: transform 0.22s ease-out;
+}
+.wg-furl::before {
+  top: -12px;
+  transform: translateY(72px);
+}
+.wg-furl::after {
+  bottom: -12px;
+  transform: translateY(-72px);
+}
+.wg-scroll-open .wg-furl::before,
+.wg-scroll-open .wg-furl::after {
+  transform: none;
 }
 .wg-paper {
   display: grid;
   place-items: center;
   min-height: 184px;
-  padding: 14px 16px 34px;
+  padding: 30px 18px 38px;
   color: #2a2016;
-  border-radius: 6px;
   background:
-    linear-gradient(90deg, rgba(60, 35, 10, 0.28), transparent 12% 88%, rgba(60, 35, 10, 0.28)),
-    repeating-linear-gradient(0deg, rgba(90, 60, 20, 0.05) 0 1px, transparent 1px 5px), #d9c49a;
-  box-shadow: inset 0 0 28px rgba(80, 50, 15, 0.45);
-  clip-path: inset(38% 6% 38% 6% round 20px);
+    linear-gradient(180deg, rgba(50, 28, 5, 0.5), transparent 16% 84%, rgba(50, 28, 5, 0.5)),
+    linear-gradient(90deg, rgba(60, 35, 10, 0.3), transparent 9% 91%, rgba(60, 35, 10, 0.3)),
+    repeating-linear-gradient(0deg, rgba(90, 60, 20, 0.05) 0 1px, transparent 1px 5px),
+    var(--wg-roll);
+  clip-path: inset(44% 3% 44% 3%);
   transition: clip-path 0.22s ease-out;
 }
 .wg-scroll-open .wg-paper {
-  clip-path: inset(0 0 0 0 round 6px);
+  clip-path: inset(0 1.5% 0 1.5%);
 }
 .wg-writing {
   width: 100%;
@@ -329,7 +438,7 @@
   color: #5a4326;
 }
 .wg-secret-title {
-  margin: 6px 0 8px;
+  margin: 6px 0 20px;
   font-size: 17px;
   font-weight: 700;
   color: var(--wg-a);
@@ -342,34 +451,56 @@
 }
 .wg-game button.wg-seal {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   display: block;
-  width: 96px;
-  height: 96px;
-  margin: -26px auto 0;
-  padding: 22px;
-  color: rgba(255, 240, 220, 0.92);
+  width: 112px;
+  height: 112px;
+  margin: -34px auto 0;
+  padding: 0;
   border: 0;
-  border-radius: 47% 53% 50% 50% / 52% 48% 52% 48%;
   clip-path: none;
-  background: radial-gradient(
-    circle at 34% 28%,
-    var(--wg-wax-hi),
-    var(--wg-wax) 58%,
-    var(--wg-wax-lo)
-  );
-  box-shadow:
-    inset 0 0 0 7px rgba(0, 0, 0, 0.14),
-    inset 0 3px 7px rgba(255, 255, 255, 0.3),
-    0 5px 12px rgba(0, 0, 0, 0.55);
+  background: none;
+  box-shadow: none;
   touch-action: none;
   user-select: none;
   -webkit-user-select: none;
   -webkit-touch-callout: none;
   transition: transform 0.15s;
 }
+.wg-seal .wg-wax {
+  filter: drop-shadow(0 5px 6px rgba(0, 0, 0, 0.6));
+}
+/* The ribbon round the closed scroll. */
+.wg-seal::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 40px;
+  bottom: 60px;
+  width: 32px;
+  height: 152px;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(0, 0, 0, 0.55),
+      rgba(255, 255, 255, 0.28) 16%,
+      transparent 34%,
+      rgba(0, 0, 0, 0.45) 56%,
+      transparent 74%
+    ),
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.22) 0 1px, transparent 1px 3px), var(--wg-wax);
+  box-shadow:
+    inset 3px 0 0 rgba(255, 240, 200, 0.35),
+    inset -3px 0 0 rgba(0, 0, 0, 0.3);
+  transform-origin: 50% 100%;
+  transition: transform 0.16s ease-in;
+}
+.wg-scroll-open .wg-seal::before,
+.wg-casket .wg-seal::before {
+  transform: scaleY(0);
+}
 .wg-scroll-open button.wg-seal {
-  transform: scale(0.92);
+  transform: scale(0.94);
 }
 .wg-scroll {
   --wg-wax: #9c2f2a;
@@ -427,6 +558,22 @@
   --wg-wax-lo: #3b362f;
 }
 /* What each guild writes on. */
+.wg-scroll-dimir,
+.wg-scroll-orzhov {
+  --wg-roll: #c6c1b5;
+}
+.wg-scroll-izzet {
+  --wg-roll: #1f4d7d;
+}
+.wg-scroll-gruul {
+  --wg-roll: #b38c62;
+}
+.wg-scroll-selesnya {
+  --wg-roll: #bfce9b;
+}
+.wg-scroll-simic {
+  --wg-roll: #c3e3d9;
+}
 .wg-scroll-rakdos .wg-paper {
   background: repeating-linear-gradient(90deg, #e2c793 0 26px, #dba98a 26px 52px);
 }
@@ -485,9 +632,8 @@
 }
 .wg-gem {
   flex: none;
-  width: 20px;
-  height: 20px;
-  color: var(--gold-bright);
+  width: 22px;
+  height: 27px;
 }
 .wg-boon h4 {
   margin: 4px 0;
@@ -502,12 +648,52 @@
 .wg-casket .wg-secret-title {
   color: var(--gold-bright);
 }
+.wg-casket .wg-furl::before,
+.wg-casket .wg-furl::after {
+  content: none;
+}
+/* A lid of buttoned velvet in a gold frame. */
 .wg-casket .wg-paper {
+  padding: 22px 22px 52px;
   color: var(--text-primary);
-  background: linear-gradient(150deg, #33290c, #0c0a08 60%);
-  border: 2px solid var(--gold);
-  box-shadow: inset 0 0 26px rgba(0, 0, 0, 0.7);
+  background:
+    radial-gradient(circle, #f3cf78 0 2.5px, #5c3c10 3px 4px, transparent 5px) 0 0 / 46px 46px,
+    linear-gradient(
+        45deg,
+        transparent 46%,
+        rgba(0, 0, 0, 0.6) 49% 51%,
+        rgba(255, 170, 150, 0.16) 54%,
+        transparent 62%
+      )
+      23px 23px / 46px 46px,
+    linear-gradient(
+        -45deg,
+        transparent 46%,
+        rgba(0, 0, 0, 0.6) 49% 51%,
+        rgba(255, 170, 150, 0.1) 54%,
+        transparent 62%
+      )
+      23px 23px / 46px 46px,
+    radial-gradient(circle at 34% 18%, #7a2436, #33101a 70%);
+  border: 9px solid;
+  border-image: linear-gradient(
+      135deg,
+      #fff0b8,
+      #b98a34 24%,
+      #6d4714 46%,
+      #f0cf7c 60%,
+      #8a5f1c 80%,
+      #4c310c
+    )
+    1;
+  box-shadow:
+    inset 0 0 0 2px #1c0d04,
+    inset 0 0 30px 6px rgba(0, 0, 0, 0.75),
+    0 7px 14px rgba(0, 0, 0, 0.55);
   clip-path: none;
+}
+.wg-casket.wg-scroll-open .wg-paper {
+  background: radial-gradient(circle at 50% 20%, #43151f, #17070b 75%);
 }
 .wg-casket .wg-boon {
   padding: 0;
@@ -518,18 +704,15 @@
   color: var(--text-soft);
 }
 .wg-game .wg-casket button.wg-seal {
-  width: 92px;
-  height: 92px;
-  padding: 18px;
-  border-radius: 0;
-  clip-path: polygon(28% 0, 72% 0, 100% 34%, 50% 100%, 0 34%);
-  background: linear-gradient(160deg, #fff0b0, #e0b13c 45%, #8a6212);
-  box-shadow: none;
+  width: 88px;
+  height: 110px;
+  margin-top: -58px;
 }
-.wg-casket button.wg-seal .wg-gem {
+.wg-seal .wg-gem {
   width: 100%;
   height: 100%;
-  color: #3a2903;
+  overflow: visible;
+  filter: drop-shadow(0 5px 6px rgba(0, 0, 0, 0.7));
 }
 .wg-arrived {
   display: grid;
@@ -585,9 +768,9 @@
 }
 .wg-table .wg-small .wg-gem {
   width: 16px;
-  height: 16px;
+  height: 20px;
   margin-right: 6px;
-  vertical-align: -3px;
+  vertical-align: -5px;
 }
 .wg-table .wg-last-rumour {
   margin: 3px 0;
@@ -668,7 +851,10 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .wg-paper,
-  .wg-seal {
+  .wg-furl::before,
+  .wg-furl::after,
+  .wg-seal,
+  .wg-seal::before {
     transition: none;
   }
   .wg-quote,
