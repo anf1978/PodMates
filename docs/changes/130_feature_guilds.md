@@ -11,6 +11,9 @@ aloud first.
 
 Every guild and the Gateless have their own tasks, Boons and endings at every rank.
 
+It was built in three stages with a playtest between them, held back from the live site until the owner approved the
+finished version on 2026-12-27.
+
 ## What users see
 
 - **Open the Gates**, under Unleash the Storm, for a charted Gathering's host and on a sample table.
