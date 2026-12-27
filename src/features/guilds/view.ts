@@ -130,9 +130,12 @@ const help = html`<details class="wg-help">
     <li>
       Do everything your task asks within one of your own turns. Prepare for as long as you like.
     </li>
+    <li>You can hold a task between turns, for as many turns as you like.</li>
     <li>
-      You can hold a task between turns, but each time you must read out a plainer Rumour about it.
+      At rank five, read the Rumour about your task aloud first. It's the table's one chance to stop
+      you.
     </li>
+    <li>A wax seal hides a task. A gold gem hides a Boon.</li>
     <li>
       You may change a task once per rank. Failing one costs nothing: another comes next turn.
     </li>

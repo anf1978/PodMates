@@ -1,5 +1,5 @@
 // War of the Guilds game state and pure transitions: pledges, turns, each player's secret task and rank, the
-// Rumours the table has heard, Boons and the one banked Boon, and the win. Saved per tab by storage.ts.
+// final task's Rumour, Boons and the one banked Boon, and the win. Saved per tab by storage.ts.
 import {
   activeSeatOf,
   lastTurnOf,
@@ -12,8 +12,7 @@ import {
 import { guildBoonById, type BoonLevel } from "../../data/guilds/boons";
 import { ENDINGS } from "../../data/guilds/endings";
 import { GUILDS, type GuildId, type Level, type Trait } from "../../data/guilds/guilds";
-import { RUMOURS, TELLS } from "../../data/guilds/rumours";
-import { taskById, type Task } from "../../data/guilds/tasks";
+import { taskById } from "../../data/guilds/tasks";
 import { dealTask, drawGuildBoon, type Rng } from "./deal";
 import { suggestGuild } from "./traits";
 
@@ -31,12 +30,10 @@ export interface GuildSeat {
 export interface HeldTask {
   id: string;
   rival: number | null;
-  /** Which wording of the first Rumour. */
-  wording: 0 | 1;
   /** The player's turns that ended with it still undone. */
   turns: number;
-  /** Rumours read aloud so far, 0–3. */
-  heard: number;
+  /** Its Rumour has been read aloud. Only a fifth-rank task has one. */
+  heard: boolean;
 }
 
 export interface PlayerState {
@@ -122,7 +119,9 @@ export const seatLabel = (game: GuildGame, seat: number): string =>
 
 export const activeSeat = (game: GuildGame): number | null => activeSeatOf(game);
 
-export const rumoursDue = (task: HeldTask): number => Math.min(3, task.turns + 1);
+/** The Rumour about a player's task: only the task that could win the game has one. */
+export const rumourOf = (player: PlayerState | undefined): string | null =>
+  (player?.task && taskById(player.task.id)?.rumour) || null;
 
 export function phase(game: GuildGame): Phase {
   if (!game.started) return "setup";
@@ -130,8 +129,8 @@ export function phase(game: GuildGame): Phase {
   if (game.stage) return game.stage;
   const last = lastTurnOf(game);
   if (!last || !isOpen(last)) return "handover";
-  const task = game.players[last.seat]?.task;
-  return task && task.heard < rumoursDue(task) ? "rumour" : "play";
+  const player = game.players[last.seat];
+  return rumourOf(player) && !player?.task?.heard ? "rumour" : "play";
 }
 
 const withPlayer = (game: GuildGame, seat: number, patch: Partial<PlayerState>): GuildGame => ({
@@ -190,8 +189,7 @@ function deal(game: GuildGame, seat: number, rng: Rng, history: readonly string[
     },
     rng,
   );
-  const wording = rng() < 0.5 ? 0 : 1;
-  return withPlayer(game, seat, { task: { ...dealt, wording, turns: 0, heard: 0 } });
+  return withPlayer(game, seat, { task: { ...dealt, turns: 0, heard: false } });
 }
 
 /** The next player takes the phone: their Boons arrive and, without a task in hand, they are dealt one. */
@@ -215,34 +213,21 @@ export function beginTurn(
   return me.task ? next : deal(next, seat, rng, history);
 }
 
-/** The Rumour to read aloud: `n` is 1 to 3. Always true, and plainer each time. */
-export function rumour(guild: GuildId, held: HeldTask, n: number): string {
-  const [family, tell] = TELLS[(taskById(held.id) as Task).tell];
-  const lines = RUMOURS[guild][family];
-  if (n === 1) return lines[held.wording];
-  return n === 2 ? lines[2] : `${GUILDS[guild].opener} “${tell}”`;
-}
-
-/** Every Rumour the table has heard about a player's task, oldest first. */
-export const heardRumours = (player: PlayerState): string[] =>
-  player.task
-    ? Array.from({ length: player.task.heard }, (_, i) =>
-        rumour(player.guild, player.task as HeldTask, i + 1),
-      )
-    : [];
-
 export function readAloud(game: GuildGame): GuildGame {
   const seat = activeSeat(game);
   if (phase(game) !== "rumour" || seat === null) return game;
   const task = (game.players[seat] as PlayerState).task as HeldTask;
-  return withPlayer(game, seat, { task: { ...task, heard: rumoursDue(task) } });
+  return withPlayer(game, seat, { task: { ...task, heard: true } });
 }
+
+export const guildName = (game: GuildGame, seat: number): string =>
+  GUILDS[(game.players[seat] as PlayerState).guild].name;
 
 /** The task in words, with the rival filled in. */
 export function taskText(game: GuildGame, id: string, rival: number | null): string {
   const text = taskById(id)?.text ?? "";
   if (rival === null) return text;
-  const guild = GUILDS[(game.players[rival] as PlayerState).guild].name;
+  const guild = guildName(game, rival);
   return text.replaceAll("{rival}", `${seatLabel(game, rival)} (${guild})`);
 }
 
@@ -326,7 +311,7 @@ export function fail(game: GuildGame): GuildGame {
   return acting(game)?.task && seat !== null ? close(game, seat, "failed") : game;
 }
 
-/** Ends the turn. A task still undone is held, and a new Rumour about it is due next time. */
+/** Ends the turn. A task still undone is held. */
 export function endTurn(game: GuildGame, now = Date.now()): GuildGame {
   const seat = activeSeat(game);
   if (phase(game) !== "play" || seat === null) return game;

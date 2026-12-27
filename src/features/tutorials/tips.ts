@@ -167,8 +167,8 @@ export const TIPS: readonly Tip[] = [
   {
     id: "tip-guilds-rumour",
     when: "#wgReadAloud",
-    title: "Rumours",
-    text: "Read the Rumour out before you open your task. It's a true hint, and you'll read a plainer one each turn you hold the task.",
+    title: "The final Rumour",
+    text: "Read this out before you open the task that could win the game. It's a true hint, so the table has a chance to stop you.",
   },
   {
     id: "tip-guilds-seal",

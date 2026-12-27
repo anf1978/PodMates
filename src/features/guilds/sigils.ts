@@ -30,3 +30,7 @@ const SHAPES: Readonly<Record<GuildId, TemplateResult>> = {
 
 export const sigil = (guild: GuildId): TemplateResult =>
   svg`<svg class="wg-sigil" viewBox="0 0 24 24" aria-hidden="true">${SHAPES[guild]}</svg>` as TemplateResult;
+
+/** The mark of every Boon, whichever guild gives it: a cut gem. */
+export const boonGem = (): TemplateResult =>
+  svg`<svg class="wg-sigil wg-gem" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10l5 6-10 13L2 9zM2 9h20M7 3l5 6 5-6M8 9l4 13 4-13" /></svg>` as TemplateResult;

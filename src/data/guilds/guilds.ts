@@ -60,8 +60,6 @@ export interface Guild {
   change: string;
   hold: string;
   bank: string;
-  /** Before the clue in the third Rumour. */
-  opener: string;
   /** Names for levels 1–5, then for the winner. */
   ranks: readonly [string, string, string, string, string, string];
   /** Deck traits that suit the guild: the pledge suggested at setup. */
@@ -83,7 +81,6 @@ export const GUILDS: Readonly<Record<GuildId, Guild>> = {
     change: "Lodge an Appeal",
     hold: "Adjourn",
     bank: "The Archive",
-    opener: "From the public notices:",
     ranks: ["Clerk", "Bailiff", "Magistrate", "Arbiter", "High Judge", "Grand Arbiter"],
     fits: ["flyers", "tapper", "bounce", "draw"],
     rivals: ["gruul", "rakdos", "izzet"],
@@ -100,7 +97,6 @@ export const GUILDS: Readonly<Record<GuildId, Guild>> = {
     change: "Burn the Letter",
     hold: "Stay in the Shadows",
     bank: "The Vault",
-    opener: "An intercepted message:",
     ranks: ["Informant", "Pickpocket", "Infiltrator", "Mind Thief", "Spymaster", "Nobody at All"],
     fits: ["mill", "discard", "thief", "scry"],
     rivals: ["azorius", "selesnya", "boros"],
@@ -117,7 +113,6 @@ export const GUILDS: Readonly<Record<GuildId, Guild>> = {
     change: "Rewrite the Act",
     hold: "Keep Them Waiting",
     bank: "Backstage",
-    opener: "Scrawled on the back of a ticket:",
     ranks: ["Heckler", "Fire-Eater", "Knife Juggler", "Ringleader", "Headliner", "Blood Witch"],
     fits: ["sac", "burn", "drain", "discard"],
     rivals: ["azorius", "selesnya", "boros"],
@@ -134,7 +129,6 @@ export const GUILDS: Readonly<Record<GuildId, Guild>> = {
     change: "Dare Me Harder",
     hold: "Crack Knuckles",
     bank: "The Hoard",
-    opener: "Scratched into a wall:",
     ranks: ["Brawler", "Wrecker", "Rager", "Clan Champion", "Warchief", "End of the City"],
     fits: ["ramp", "wreck", "creatures", "burn"],
     rivals: ["azorius", "orzhov", "izzet"],
@@ -151,7 +145,6 @@ export const GUILDS: Readonly<Record<GuildId, Guild>> = {
     change: "Listen Again",
     hold: "Let It Grow",
     bank: "The Grove",
-    opener: "Carried on the breeze:",
     ranks: [
       "Seedling",
       "Acolyte",
@@ -175,7 +168,6 @@ export const GUILDS: Readonly<Record<GuildId, Guild>> = {
     change: "Renegotiate",
     hold: "Let the Interest Build",
     bank: "The Coffers",
-    opener: "From the small print:",
     ranks: ["Debtor", "Collector", "Notary", "Pontiff", "Patriarch", "The Ghost Council"],
     fits: ["drain", "life", "sac", "treasure"],
     rivals: ["gruul", "rakdos", "boros"],
@@ -192,7 +184,6 @@ export const GUILDS: Readonly<Record<GuildId, Guild>> = {
     change: "Swap the Reagents",
     hold: "Let It Simmer",
     bank: "The Laboratory",
-    opener: "Found in the margin of a blueprint:",
     ranks: [
       "Test Subject",
       "Tinkerer",
@@ -216,7 +207,6 @@ export const GUILDS: Readonly<Record<GuildId, Guild>> = {
     change: "Turn the Soil",
     hold: "Let It Ripen",
     bank: "The Compost",
-    opener: "Whispered through the drains:",
     ranks: ["Spore", "Forager", "Rot Farmer", "Bone Tender", "Undercity Lich", "Heart of the Rot"],
     fits: ["grave", "sac", "mill", "removal"],
     rivals: ["boros", "selesnya", "simic"],
@@ -233,7 +223,6 @@ export const GUILDS: Readonly<Record<GuildId, Guild>> = {
     change: "Request New Orders",
     hold: "Hold the Line",
     bank: "The Armoury",
-    opener: "Overheard in the barracks:",
     ranks: [
       "Recruit",
       "Shieldbearer",
@@ -257,7 +246,6 @@ export const GUILDS: Readonly<Record<GuildId, Guild>> = {
     change: "Alter the Variables",
     hold: "Observe Further",
     bank: "The Specimen Tanks",
-    opener: "From a damp lab notebook:",
     ranks: ["Sample", "Lab Hand", "Splicer", "Biomancer", "Lead Researcher", "Apex Specimen"],
     fits: ["counters", "ramp", "draw", "bounce"],
     rivals: ["izzet", "golgari", "gruul"],
@@ -274,7 +262,6 @@ export const GUILDS: Readonly<Record<GuildId, Guild>> = {
     change: "Find Another Job",
     hold: "Lie Low",
     bank: "The Stash",
-    opener: "Word on the street:",
     ranks: ["Stray", "Fixer", "Smuggler", "Ringer", "Folk Hero", "The One Who Broke the Guilds"],
     fits: ["artifacts"],
     rivals: ["azorius", "orzhov", "boros", "dimir"],

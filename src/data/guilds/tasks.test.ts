@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
 import { GUILD_IDS, GUILDS, LEVELS, type GuildId, type Level } from "./guilds";
-import { RUMOURS, TELLS } from "./rumours";
 import { BANDS, TASKS, taskById, type Task } from "./tasks";
 
 const list = (guild: GuildId | null, level: Level): Task[] =>
@@ -91,38 +90,21 @@ describe("task writing", () => {
 });
 
 describe("Rumours", () => {
-  it("could each mean at least three different tasks", () => {
-    // Lists still to be written (every guild but Rakdos, from level 2) are checked once they exist.
-    for (const { guild, level, tasks } of written.filter((l) => l.guild)) {
-      const pool = [...list(null, level), ...tasks];
-      const families = pool.map((t) => TELLS[t.tell][0]);
-      for (const family of new Set(families))
-        expect(
-          families.filter((f) => f === family).length,
-          `${guild} ${level} ${family}`,
-        ).toBeGreaterThanOrEqual(3);
+  it("belong to the fifth-rank tasks only, one written for each", () => {
+    const rumours = TASKS.filter((t) => t.level === 5).map((t) => t.rumour ?? "");
+    expect(TASKS.filter((t) => t.level < 5 && t.rumour !== null)).toEqual([]);
+    expect(new Set(rumours).size).toBe(rumours.length);
+    for (const line of rumours) {
+      expect(line).toMatch(/^[A-Z].{39,129}[.]$/);
+      // The amount and the target stay secret.
+      expect(line).not.toMatch(/\d|\{/);
     }
-  });
-
-  it("are all different and never give a number away", () => {
-    const lines = GUILD_IDS.flatMap((g) => Object.values(RUMOURS[g]).flat());
-    expect(new Set(lines).size).toBe(lines.length);
-    for (const [, line] of Object.values(TELLS)) expect(line).not.toMatch(/\d/);
   });
 });
 
 describe("guild language", () => {
   it("is different for every guild", () => {
-    for (const key of [
-      "task",
-      "scroll",
-      "done",
-      "failed",
-      "change",
-      "hold",
-      "bank",
-      "opener",
-    ] as const)
+    for (const key of ["task", "scroll", "done", "failed", "change", "hold", "bank"] as const)
       expect(new Set(GUILD_IDS.map((g) => GUILDS[g][key])).size, key).toBe(GUILD_IDS.length);
     const ranks = GUILD_IDS.flatMap((g) => GUILDS[g].ranks);
     expect(new Set(ranks).size).toBe(ranks.length);

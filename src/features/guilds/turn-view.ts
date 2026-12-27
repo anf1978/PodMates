@@ -1,21 +1,12 @@
-// A player's turn in War of the Guilds: the Rumour to read aloud, the sealed task, claiming it in front of the
+// A player's turn in War of the Guilds: the final task's Rumour, the sealed task, claiming it in front of the
 // table and taking the Boon. The buttons keep their places for every guild; only their words change.
 import { guildBoonById, type GuildBoon } from "../../data/guilds/boons";
 import { GUILDS, type GuildId } from "../../data/guilds/guilds";
 import { html, nothing, type TemplateResult } from "../../ui/html";
 import { lastTurnOf } from "../../services/table-turns";
-import { sealedScroll } from "./seal";
-import { sigil } from "./sigils";
-import {
-  heardRumours,
-  rumour,
-  rumoursDue,
-  seatLabel,
-  taskText,
-  type GuildGame,
-  type HeldTask,
-  type Phase,
-} from "./state";
+import { casket, sealedScroll } from "./seal";
+import { boonGem, sigil } from "./sigils";
+import { rumourOf, seatLabel, taskText, type GuildGame, type HeldTask, type Phase } from "./state";
 import type { ViewActions, ViewState } from "./view";
 
 /** "an Act" → "Act". */
@@ -29,7 +20,7 @@ const WHEN = {
 
 export function boonCard(boon: GuildBoon, kicker: string = WHEN[boon.when]): TemplateResult {
   return html`<article class="wg-boon">
-    <p class="wg-kicker">${kicker}</p>
+    <p class="wg-kicker">${boonGem()}<b>Boon</b> ${kicker}</p>
     <h4>${boon.name}</h4>
     <p>${boon.text}</p>
   </article>`;
@@ -54,23 +45,14 @@ function header(game: GuildGame, seat: number): TemplateResult {
 
 function rumourView(game: GuildGame, seat: number, a: ViewActions): TemplateResult {
   const player = game.players[seat]!;
-  const task = player.task as HeldTask;
-  const n = rumoursDue(task);
   const noun = taskNoun(player.guild);
-  const final = player.level === 5;
   return html`<section class="wg-rumour" aria-labelledby="wgReadAloud">
-    ${
-      final
-        ? html`<p class="wg-final" role="status">
-            ${`The final ${noun}. If ${seatLabel(game, seat)} completes it, they win the game.`}
-          </p>`
-        : nothing
-    }
-    <p class="wg-read" id="wgReadAloud">Read this aloud to the table</p>
-    <blockquote class="wg-quote">${rumour(player.guild, task, n)}</blockquote>
-    <p class="wg-note">
-      ${n > 1 ? `You held your ${noun}, so word is getting out.` : `This is about your new ${noun}.`}
+    <p class="wg-final" role="status">
+      ${`The final ${noun}. If ${seatLabel(game, seat)} completes it, they win the game.`}
     </p>
+    <p class="wg-read" id="wgReadAloud">Read this aloud to the table</p>
+    <blockquote class="wg-quote">${rumourOf(player)}</blockquote>
+    <p class="wg-note">It's true, and it's the only warning the table gets.</p>
     <button type="button" id="wgReadBtn" class="wg-primary" @click=${a.readAloud}>
       I've read it aloud
     </button>
@@ -78,12 +60,8 @@ function rumourView(game: GuildGame, seat: number, a: ViewActions): TemplateResu
 }
 
 function taskPaper(game: GuildGame, seat: number): TemplateResult {
-  const { guild, level, task } = game.players[seat]!;
-  const held = task as HeldTask;
-  return html`<p class="wg-kicker">
-      ${level === 5 ? `The final ${taskNoun(guild)}` : `Your ${taskNoun(guild)}`}
-    </p>
-    <p class="wg-task">${taskText(game, held.id, held.rival)}</p>
+  const held = game.players[seat]!.task as HeldTask;
+  return html`<p class="wg-task">${taskText(game, held.id, held.rival)}</p>
     <p class="wg-note">All within one of your turns.</p>`;
 }
 
@@ -97,7 +75,7 @@ function playView(game: GuildGame, seat: number, s: ViewState, a: ViewActions): 
   return html`${
     arrived.length
       ? html`<section class="wg-arrived">
-          ${arrived.map((boon) => boonCard(boon, "Your Boon has arrived: use it now"))}
+          ${arrived.map((boon) => boonCard(boon, "It has arrived: use it now"))}
         </section>`
       : nothing
   }
@@ -113,15 +91,12 @@ function playView(game: GuildGame, seat: number, s: ViewState, a: ViewActions): 
       ? html`${sealedScroll({
             guild: player.guild,
             id: "task",
+            title: player.level === 5 ? `Your final ${noun}` : `Your ${noun}`,
             what: `your ${noun}`,
             open: s.open === "task",
             setOpen: (open) => a.seal(open ? "task" : null),
             content: () => taskPaper(game, seat),
           })}
-          <details class="wg-heard">
-            <summary>What the table has heard</summary>
-            ${heardRumours(player).map((line) => html`<p>${line}</p>`)}
-          </details>
           <button type="button" id="wgDoneBtn" class="wg-primary wg-done" @click=${a.claim}>
             <span>${guild.done}</span>
             <small>${player.level === 5 ? "I did it. I win." : "I did it"}</small>
@@ -193,24 +168,25 @@ function rewardView(game: GuildGame, seat: number, s: ViewState, a: ViewActions)
         ${boon.when === "now" ? "Used it" : "Send it to my next turn"}
       </button>
     </section>`;
-  const scroll = (id: string, card: GuildBoon, what: string): TemplateResult =>
-    sealedScroll({
+  const closed = (id: string, card: GuildBoon, what: string): TemplateResult =>
+    casket({
       guild: player.guild,
       id,
-      what,
+      title: what,
+      what: what.toLowerCase().replace("boon", "Boon"),
       open: s.open === id,
       setOpen: (open) => a.seal(open ? id : null),
       content: () => boonCard(card),
     });
   const old = player.bank ? guildBoonById(player.bank) : undefined;
   return html`<section class="wg-reward">
-    ${promoted} ${scroll("new", boon, "your secret Boon")}
+    ${promoted} ${closed("new", boon, "Your secret Boon")}
     ${
       old
         ? html`<p class="wg-note">
               ${`${guild.bank} holds one Boon. Keep one and give up the other.`}
             </p>
-            ${scroll("old", old, "the Boon you already have")}
+            ${closed("old", old, "The Boon you already have")}
             <div class="wg-row">
               <button type="button" id="wgTakeBtn" @click=${() => a.takeReward(false)}>
                 Keep the new one

@@ -1,13 +1,16 @@
-// The sealed scroll: a secret that shows only while its wax seal is held down. The text is not in the page at
-// all while the scroll is closed. A tap from a keyboard or a screen reader, which can't hold, opens and closes it.
+// Secrets that show only while something is held down. A task is a scroll with the guild's wax seal; a secret Boon
+// is a dark casket with a gold gem, the same for every guild, so the two can't be mistaken for each other. The text is not in the page at
+// all while it is closed. A tap from a keyboard or a screen reader, which can't hold, opens and closes it.
 import { html, nothing, type TemplateResult } from "../../ui/html";
 import type { GuildId } from "../../data/guilds/guilds";
-import { sigil } from "./sigils";
+import { boonGem, sigil } from "./sigils";
 
 export interface SealProps {
   guild: GuildId;
   /** Names this scroll among those on the screen. */
   id: string;
+  /** Always shown above it, open or closed. */
+  title: string;
   /** What the hint calls it: "your Act". */
   what: string;
   open: boolean;
@@ -15,7 +18,13 @@ export interface SealProps {
   content(): TemplateResult;
 }
 
-export function sealedScroll(p: SealProps): TemplateResult {
+export const sealedScroll = (p: SealProps): TemplateResult =>
+  secret(p, `wg-scroll wg-scroll-${p.guild}`, "seal", sigil(p.guild));
+
+export const casket = (p: SealProps): TemplateResult =>
+  secret(p, "wg-scroll wg-casket", "gem", boonGem());
+
+function secret(p: SealProps, look: string, handle: string, mark: TemplateResult): TemplateResult {
   const hold = (event: PointerEvent): void => {
     if (event.button > 0) return;
     const seal = event.currentTarget as HTMLElement;
@@ -29,7 +38,8 @@ export function sealedScroll(p: SealProps): TemplateResult {
     event.preventDefault();
     if (!event.repeat) p.setOpen(open);
   };
-  return html`<div class=${`wg-scroll wg-scroll-${p.guild}${p.open ? " wg-scroll-open" : ""}`}>
+  return html`<div class=${`${look}${p.open ? " wg-scroll-open" : ""}`}>
+    <p class="wg-secret-title">${p.title}</p>
     <div class="wg-paper" id=${`wgPaper-${p.id}`} aria-live="polite">
       ${p.open ? html`<div class="wg-writing">${p.content()}</div>` : nothing}
     </div>
@@ -52,10 +62,10 @@ export function sealedScroll(p: SealProps): TemplateResult {
       }}
       @contextmenu=${(e: Event) => e.preventDefault()}
     >
-      ${sigil(p.guild)}
+      ${mark}
     </button>
     <p class="wg-hint">
-      ${p.open ? "Let go to hide it again." : `Press and hold the seal to read ${p.what}. Keep it to yourself.`}
+      ${p.open ? "Let go to hide it again." : `Press and hold the ${handle} to read ${p.what}. Keep it to yourself.`}
     </p>
   </div>`;
 }

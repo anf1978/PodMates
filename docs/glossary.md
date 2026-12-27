@@ -18,7 +18,7 @@ These describe current behaviour, not promises about the refactored architecture
 | War of the Guilds        | In-game companion for a charted table: each deck pledges to a guild and completes secret tasks; a fifth-rank task wins the game.      |
 | Pledge                   | The guild a deck plays for in War of the Guilds, chosen at setup from its colours; a colourless deck is Gateless.                     |
 | Task (War of the Guilds) | A secret thing to do within one of your own turns. Each guild has its own word for it (an Act, an Edict, a Harvest).                  |
-| Rumour                   | A true hint about a secret task, read aloud. A plainer one is due each turn the task is held, up to three.                            |
+| Rumour                   | A true hint about a fifth-rank War of the Guilds task, written for that task and read aloud before it is opened.                      |
 | Rank                     | A War of the Guilds level, 1 to 5; each completed task raises it by one. Ranks are public.                                            |
 | Bank (War of the Guilds) | Where a player keeps their one secret Boon until they use it.                                                                         |
 | Chronicle                | A pod's saved match record: results, notes, lessons and feedback; the UI also calls these Chronicles & Stories.                       |

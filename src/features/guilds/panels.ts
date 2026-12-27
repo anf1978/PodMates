@@ -1,13 +1,21 @@
-// War of the Guilds' public side: the table (ranks, Rumours heard, banked Boons, who is still in) and the end
+// War of the Guilds' public side: the table (ranks, final Rumours, banked Boons, who is still in) and the end
 // of the game, when every secret comes out.
 import { guildBoonById } from "../../data/guilds/boons";
 import { ENDINGS } from "../../data/guilds/endings";
 import { GUILDS } from "../../data/guilds/guilds";
 import { taskById } from "../../data/guilds/tasks";
 import { html, nothing, type TemplateResult } from "../../ui/html";
-import { sigil } from "./sigils";
-import { heardRumours, phase, seatLabel, taskText, type Entry, type GuildGame } from "./state";
-import { boonCard } from "./turn-view";
+import { boonGem, sigil } from "./sigils";
+import {
+  guildName,
+  phase,
+  rumourOf,
+  seatLabel,
+  taskText,
+  type Entry,
+  type GuildGame,
+} from "./state";
+import { boonCard, taskNoun } from "./turn-view";
 import type { ViewActions, ViewState } from "./view";
 
 export function tableView(game: GuildGame, s: ViewState, a: ViewActions): TemplateResult {
@@ -29,7 +37,7 @@ export function tableView(game: GuildGame, s: ViewState, a: ViewActions): Templa
         ${game.players.map((player, i) => {
           const guild = GUILDS[player.guild];
           const out = game.out.includes(i);
-          const heard = heardRumours(player);
+          const rumour = player.task?.heard ? rumourOf(player) : null;
           const who = seatLabel(game, i);
           return html`<li class=${`wg-g-${player.guild}${out ? " wg-out" : ""}`}>
             <span class="wg-badge">${sigil(player.guild)}</span>
@@ -38,7 +46,7 @@ export function tableView(game: GuildGame, s: ViewState, a: ViewActions): Templa
               <small
                 >${`${guild.name} ${guild.ranks[player.level - 1]} · rank ${player.level} of 5`}</small
               >
-              ${heard.length ? html`<small class="wg-last-rumour">${heard[heard.length - 1]}</small>` : nothing}
+              ${rumour ? html`<small class="wg-last-rumour">${`Final ${taskNoun(player.guild)}: “${rumour}”`}</small>` : nothing}
               ${
                 player.bank && !out
                   ? html`<button
@@ -47,6 +55,7 @@ export function tableView(game: GuildGame, s: ViewState, a: ViewActions): Templa
                       ?disabled=${locked}
                       @click=${() => a.useBank(i)}
                     >
+                      ${boonGem()}
                       ${
                         s.confirming === `bank-${i}`
                           ? "Tap again to reveal and use it"
@@ -104,7 +113,9 @@ export function report(game: GuildGame): string {
   const lines = game.log.map((e) => {
     const seat = game.seats[e.seat]!;
     const guild = game.players[e.seat]!.guild;
-    return `T${e.round} ${guild} (Spark ${seat.spark.toFixed(1)}) ${e.task} ${e.result}, held ${e.turns}: ${taskById(e.task)?.text ?? ""}`;
+    const text = taskById(e.task)?.text ?? "";
+    const task = e.rival === null ? text : text.replaceAll("{rival}", guildName(game, e.rival));
+    return `T${e.round} ${guild} (Spark ${seat.spark.toFixed(1)}) ${e.task} ${e.result}, held ${e.turns}: ${task}`;
   });
   const open = game.players.flatMap((p, i) =>
     p.task
@@ -113,6 +124,7 @@ export function report(game: GuildGame): string {
         ]
       : [],
   );
+  const gone = game.out.map((seat) => game.players[seat]!.guild);
   const end = game.winner
     ? `Won by ${game.players[game.winner.seat]!.guild} (${game.winner.how})`
     : "No winner";
@@ -120,6 +132,7 @@ export function report(game: GuildGame): string {
     `War of the Guilds: ${game.seats.length} players, ${game.turns.at(-1)?.round ?? 0} game turns. ${end}.`,
     ...lines,
     ...open,
+    ...(gone.length ? [`left early: ${gone.join(", ")}`] : []),
   ].join("\n");
 }
 

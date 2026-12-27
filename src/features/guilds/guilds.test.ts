@@ -18,11 +18,11 @@ import {
   endTurn,
   fail,
   finish,
-  heardRumours,
   newGame,
   phase,
   pledge,
   readAloud,
+  rumourOf,
   start,
   takeReward,
   taskText,
@@ -173,41 +173,42 @@ describe("dealing", () => {
 });
 
 describe("a turn", () => {
-  it("deals a task whose first Rumour must be read before anything else", () => {
+  it("deals a task that can be played straight away below the fifth rank", () => {
     const game = begun();
+    expect(phase(game)).toBe("play");
+    expect(rumourOf(player(game))).toBeNull();
+  });
+
+  it("holds a task between turns for as long as the player likes", () => {
+    let game = begun();
+    const { id } = player(game).task!;
+    for (const turns of [1, 2, 3, 4]) {
+      game = beginTurn(roundTo(endTurn(game)), seeded(2));
+      expect(player(game).task).toMatchObject({ id, turns });
+    }
+  });
+
+  it("reads a Rumour before a fifth-rank task, once, and again for its replacement", () => {
+    const first = begun();
+    const game = beginTurn(roundTo(endTurn(fail(at(first, 0, { level: 5 })))), seeded(6));
+    expect(task(game).level).toBe(5);
     expect(phase(game)).toBe("rumour");
     expect(claim(game)).toBe(game);
     expect(endTurn(game)).toBe(game);
     const read = readAloud(game);
     expect(phase(read)).toBe("play");
-    expect(heardRumours(player(read))).toHaveLength(1);
-  });
-
-  it("leaks a plainer Rumour each turn a task is held, up to three", () => {
-    let game = endTurn(readAloud(begun()));
-    const id = player(game).task!.id;
-    for (const rumours of [2, 3]) {
-      game = beginTurn(roundTo(game), seeded(2));
-      expect(player(game).task!.id).toBe(id);
-      expect(phase(game)).toBe("rumour");
-      game = readAloud(game);
-      expect(heardRumours(player(game))).toHaveLength(rumours);
-      game = endTurn(game);
-    }
-    // Nothing new to say on the fourth turn.
-    expect(phase(beginTurn(roundTo(game), seeded(2)))).toBe("play");
-    const lines = heardRumours(player(game));
-    expect(new Set(lines).size).toBe(3);
-    expect(lines[2]).toContain(GUILDS.rakdos.opener);
+    expect(rumourOf(player(read))).toBe(task(read).rumour);
+    expect(phase(beginTurn(roundTo(endTurn(read)), seeded(2)))).toBe("play");
+    const changed = change(read, seeded(3));
+    expect(phase(changed)).toBe("rumour");
+    expect(rumourOf(player(changed))).not.toBe(rumourOf(player(read)));
   });
 
   it("changes a task at once, but only once per rank", () => {
     const game = readAloud(begun());
     const changed = change(game, seeded(3));
     expect(player(changed).task!.id).not.toBe(player(game).task!.id);
-    expect(phase(changed)).toBe("rumour");
-    const read = readAloud(changed);
-    expect(change(read, seeded(3))).toBe(read);
+    expect(change(changed, seeded(3))).toBe(changed);
     expect(changed.log.map((e) => e.result)).toEqual(["changed"]);
   });
 
@@ -266,7 +267,7 @@ describe("winning and leaving", () => {
   const final = (): GuildGame => {
     const game = readAloud(begun());
     const id = TASKS.find((t) => t.level === 5 && t.guild === "rakdos")!.id;
-    return at(game, 0, { level: 5, task: { ...player(game).task!, id, rival: null } });
+    return at(game, 0, { level: 5, task: { id, rival: null, turns: 0, heard: true } });
   };
 
   it("wins the game outright on a fifth-rank task", () => {
@@ -278,14 +279,13 @@ describe("winning and leaving", () => {
   it("replaces tasks that a departure makes impossible, for free", () => {
     const rival = TASKS.find((t) => t.guild === "rakdos" && t.level === 1 && t.rival)!;
     const hunting = at(readAloud(begun()), 0, {
-      task: { id: rival.id, rival: 1, wording: 0, turns: 2, heard: 3 },
+      task: { id: rival.id, rival: 1, turns: 2, heard: false },
     });
     expect(taskText(hunting, rival.id, 1)).toContain("Ben (Azorius)");
     const now = toggleOut(hunting, 1, seeded(3));
     expect(now.turns.at(-1)!.replaced).toBe(true);
     expect(player(now).task!.id).not.toBe(rival.id);
     expect(player(now).changed).toBe(false);
-    expect(phase(now)).toBe("rumour");
     // Between turns, the new one waits for the player's next turn.
     const later = toggleOut(endTurn(hunting), 1, seeded(3));
     expect(player(later).task).toBeNull();
@@ -306,6 +306,18 @@ describe("winning and leaving", () => {
     ]);
     expect(report(game)).toContain("No winner");
     expect(report(game)).not.toMatch(/Ana|Ben/);
+    expect(report(game)).toContain("open rakdos");
+  });
+
+  it("names rivals by guild and lists who left early in the report", () => {
+    const rival = TASKS.find((t) => t.guild === "rakdos" && t.level === 1 && t.rival)!;
+    const hunting = at(begun(), 0, {
+      task: { id: rival.id, rival: 1, turns: 0, heard: false },
+    });
+    const text = report(finish(toggleOut(fail(hunting), 2, seeded(3))));
+    expect(text).toContain("Azorius");
+    expect(text).not.toContain("{rival}");
+    expect(text).toContain(`left early: ${player(hunting, 2).guild}`);
   });
 
   it("plays whole games to the end without a repeated task, for every guild", () => {
@@ -381,12 +393,44 @@ describe("screens", () => {
     expect(host.querySelector("#guildsLaunchBtn")).not.toBeNull();
   });
 
-  it("asks for the Rumour to be read, then keeps the task out of the page until the seal is held", () => {
-    open();
+  /** Opens a saved game whose first player is on their turn. */
+  const resume = (patch: Partial<GuildGame>) => {
+    const storage = memory();
+    saveGame(storage, { ...begun(), ...patch });
+    openGuilds({ key: "g", title: "Night", isHost: true }, table, {
+      rng: seeded(4),
+      storage,
+      seen: null,
+    });
+  };
+
+  it("asks for the final task's Rumour to be read before the task can be opened", () => {
+    const final = TASKS.find((t) => t.id === "rakdos-5-01")!;
+    const held = { id: final.id, rival: null, turns: 0, heard: false };
+    const game = at(begun(), 0, { level: 5, task: held });
+    resume({ players: game.players });
     expect($("#wgReadAloud").textContent).toBe("Read this aloud to the table");
-    expect($(".wg-quote").textContent?.trim()).toBeTruthy();
+    expect($(".wg-quote").textContent).toBe(final.rumour);
     expect(document.querySelector(".wg-seal")).toBeNull();
     $("#wgReadBtn").click();
+    expect(document.querySelector(".wg-seal")).not.toBeNull();
+    expect($(".wg-last-rumour").textContent).toContain(final.rumour!);
+  });
+
+  it("hides a secret Boon in a casket with a gem, never behind a task's wax seal", () => {
+    const boon = GUILD_BOONS.find((b) => b.when === "hold")!;
+    resume({ stage: "reward", reward: boon.id });
+    expect($(".wg-casket .wg-secret-title").textContent).toBe("Your secret Boon");
+    expect(document.querySelector(".wg-casket .wg-gem")).not.toBeNull();
+    expect(document.querySelector(".wg-scroll-rakdos")).toBeNull();
+    expect(document.body.textContent).not.toContain(boon.text);
+    $("#wgSeal-new").dispatchEvent(new MouseEvent("pointerdown", { bubbles: true }));
+    expect($(".wg-casket").textContent).toContain(boon.text);
+  });
+
+  it("keeps the task out of the page until its seal is held", () => {
+    open();
+    expect($(".wg-secret-title").textContent).toBe("Your Act");
     expect(document.querySelector(".wg-task")).toBeNull();
     const seal = $("#wgSeal-task");
     seal.dispatchEvent(new MouseEvent("pointerdown", { bubbles: true }));
@@ -402,7 +446,6 @@ describe("screens", () => {
 
   it("uses the guild's words, shows a claim to the table and can be undone", () => {
     open();
-    $("#wgReadBtn").click();
     expect($("#wgDoneBtn").textContent).toContain("Take a Bow");
     expect($("#wgFailBtn").textContent).toContain("Booed Off");
     $("#wgDoneBtn").click();
