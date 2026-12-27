@@ -316,7 +316,12 @@ Condition, Closest Match, Table Vibe, the radar area, Bracket, the not-found box
 `results/chart-vfx.css` (`072`) dresses the radar, Spark seal and score bars in a tier from the Spark percentile
 (`tierOf()`: verdant, gilded, storm); `renderChart()` replays the entrance and count-ups (`src/ui/count-up.ts`) only
 for a new chart, not a redraw. On phones `src/ui/radar-chart.ts` uses short axis names, leaves percentiles to the
-score list and grows the shape into the freed room. The
+score list and grows the shape into the freed room.
+`story/` (`131`; `story.css`, `finale.css`, prefixes `tc-`, `pv-`, `rv-`, `fn-`) holds what ties the results together:
+`title-card.ts` (art, name, bracket, win condition, Spark, chapter jumps), `previews.ts` (the answer in each closed
+panel's heading, in the `pv…` slots of `index.html`), `reveal.ts` (the 1.5-second charting moment, once per commander)
+and `finale.ts` / `share-image.ts` (the deck card, drawn on a canvas on the device). The three chapters are static
+markup in `index.html`. `src/ui/deck-colors.ts` sets `--deck-1..3` and `--deck-gradient` on the results. The
 deck being charted lives in `src/services/current-chart.ts` for Impact, export, the type galleries and the
 explainers; the commander portraits and Impact caption follow the typed `chart:commanders` / `chart:radar`
 events. The shared read-only dialog is `src/ui/info-modal.ts`; `try-a-deck` (`tad-`) — all library browsing/navigation (a **Showcase Decks** card lists samples marked `showcase`, 093); `export` (`export-`) —
@@ -336,6 +341,8 @@ The deck form's own controls (Clear, which asks first when the form holds an uns
 auto-naming, the Archidekt/Moxfield link import) are `src/features/deck-form`; its shared state (whether Deck Name
 was typed by hand, the last imported link, the saved deck held, an untouched precon) is
 `src/services/deck-form.ts`, which Try-a-Deck, profiles, Deck Crafter and Saved Decks use through their ports.
+`preview.ts` draws the strip above Chart Deck (art, colours, count to 100, small curve); it redraws on typing, on
+`form:filled` (code changed the form) and on `chart:commanders`.
 
 Scanner files persist across dialog sessions, results reset on open, and obsolete asynchronous runs cannot
 write into a replacement dialog. OCR failures remain visible even when another photo succeeds (the legacy

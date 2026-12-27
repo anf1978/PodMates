@@ -63,12 +63,15 @@ export function keyPiecesTemplate(ports: KeyPiecesPorts, agg: KeyPiecesAgg): Tem
   return html`<div class="kp-body">${sections}</div>`;
 }
 
-function thumbs(names: readonly string[], urlMap: CardImageMap, combo: boolean) {
+function thumbs(names: readonly string[], urlMap: CardImageMap, combo: boolean, missing = "") {
   return names.map((name) => {
     const url = urlMap.get(name);
     // No placeholder: the chips and labels right below already name every card.
     if (!url) return nothing;
-    return html`<span class="card-name-link kp-thumb" data-card-name=${name}>
+    return html`<span
+      class=${name === missing ? "card-name-link kp-thumb kp-thumb-missing" : "card-name-link kp-thumb"}
+      data-card-name=${name}
+    >
       <img
         src=${url}
         alt=${name}
@@ -94,6 +97,10 @@ export async function fillKeyPieceThumbs(
     ...new Set([
       ...(agg.detectedComboDetails || []).flatMap((c) => c.cards || []),
       ...(agg.infiniteLoopTwoCard || []).flatMap((l) => l.cards || []),
+      ...(agg.comboNear || []).flatMap((g) => [
+        ...(g.fillIn ? [] : [g.missing]),
+        ...g.lines.flatMap((l) => l.held),
+      ]),
     ]),
   ];
   const allNames = [...new Set([...gcNames, ...comboCardNames])];
@@ -111,6 +118,6 @@ export async function fillKeyPieceThumbs(
     } catch {
       names = [];
     }
-    render(thumbs(names, urlMap, true), el);
+    render(thumbs(names, urlMap, true, el.dataset.missing), el);
   });
 }

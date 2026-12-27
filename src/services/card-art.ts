@@ -8,6 +8,7 @@ export type CardImageSize = "small" | "normal" | "large" | "art_crop" | "png";
 interface ScryfallFace {
   name?: string;
   image_uris?: Partial<Record<CardImageSize, string>>;
+  artist?: string;
 }
 
 export interface ScryfallCard extends ScryfallFace {
@@ -22,6 +23,9 @@ export interface CardImageMap {
 
 const imageCache = new Map<string, string | null>();
 const otherFaceCache = new Map<string, string | null>();
+const artistCache = new Map<string, string>();
+/** One Scryfall answer holds every size, so both sizes the Deck Chart shows are kept from it. */
+const SHARED_SIZES: readonly CardImageSize[] = ["normal", "art_crop"];
 
 function normalizeName(name: string | undefined): string {
   return (name || "").trim().toLowerCase();
@@ -70,11 +74,29 @@ export function facePair(
   return [url, pick(faces[1 - index].image_uris, size)];
 }
 
-/** One card's image URL, or null when Scryfall has none. Failures are reported, then cached as null. */
+const pending = new Map<string, Promise<string | null>>();
+
+/** One card's image URL, or null when Scryfall has none. Failures are reported, then cached as null.
+ * Requests for the same card that overlap share one lookup. */
 export async function fetchCardImageUrl(
   cardName: string,
   size: CardImageSize = "normal",
   userTriggered = false,
+): Promise<string | null> {
+  if (!userTriggered) await pending.get(cardName);
+  const lookup = lookUpImageUrl(cardName, size, userTriggered);
+  pending.set(cardName, lookup);
+  try {
+    return await lookup;
+  } finally {
+    if (pending.get(cardName) === lookup) pending.delete(cardName);
+  }
+}
+
+async function lookUpImageUrl(
+  cardName: string,
+  size: CardImageSize,
+  userTriggered: boolean,
 ): Promise<string | null> {
   const key = cardName + "|" + size;
   if (imageCache.has(key)) return imageCache.get(key) ?? null;
@@ -92,15 +114,22 @@ export async function fetchCardImageUrl(
       imageCache.set(key, null);
       return null;
     }
-    const [url, other] = facePair(card, cardName, size);
-    otherFaceCache.set(key, other);
-    imageCache.set(key, url);
-    return url;
+    const artist = card.artist || card.card_faces?.[0]?.artist;
+    if (artist) artistCache.set(cardName, artist);
+    for (const each of new Set([size, ...SHARED_SIZES])) {
+      const [url, other] = facePair(card, cardName, each);
+      otherFaceCache.set(cardName + "|" + each, other);
+      imageCache.set(cardName + "|" + each, url);
+    }
+    return imageCache.get(key) ?? null;
   } catch {
     imageCache.set(key, null);
     return null;
   }
 }
+
+/** Who painted a card already fetched by fetchCardImageUrl (named wherever cropped art is shown). */
+export const cachedArtist = (cardName: string): string | undefined => artistCache.get(cardName);
 
 /** The other face of a two-sided card already fetched by fetchCardImageUrl. */
 export function cachedOtherFaceUrl(cardName: string, size: CardImageSize = "normal") {

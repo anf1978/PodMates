@@ -374,6 +374,9 @@
   margin: 0 0 6px;
 }
 .dc-st-rows {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
+  gap: 10px;
   margin-bottom: 18px;
 }
 .dc-st-note {
@@ -383,49 +386,136 @@
   margin: 0 0 10px;
 }
 .dc-st-row {
-  border-bottom: 1px solid var(--line);
+  --dc-st: var(--gold-bright);
+  border: 1px solid color-mix(in srgb, var(--dc-st) 35%, transparent);
+  background: color-mix(in srgb, var(--dc-st) 6%, var(--bg-main));
+}
+.dc-st-covered {
+  --dc-st: var(--success-text);
+}
+.dc-st-none {
+  --dc-st: var(--danger);
+}
+details.dc-st-row[open] {
+  grid-column: 1 / -1;
 }
 .dc-st-head {
-  display: grid;
-  grid-template-columns: 150px 56px 1fr;
-  gap: 4px 12px;
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  padding: 9px 0;
+  gap: 3px;
+  padding: 12px 6px 10px;
+  text-align: center;
   font-size: 13.5px;
+  list-style: none;
+}
+.dc-st-head::-webkit-details-marker {
+  display: none;
 }
 summary.dc-st-head {
   cursor: pointer;
 }
+summary.dc-st-head:hover .dc-st-plate {
+  fill: color-mix(in srgb, var(--dc-st) 40%, transparent);
+}
+.dc-st-shield {
+  width: 46px;
+  height: 46px;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.dc-st-plate {
+  fill: color-mix(in srgb, var(--dc-st) 24%, transparent);
+  stroke: var(--dc-st);
+  stroke-width: 1.4;
+}
+.dc-st-mark {
+  stroke: var(--dc-st);
+  stroke-width: 1.8;
+}
+.dc-st-none .dc-st-plate {
+  fill: none;
+  opacity: 0.8;
+}
+.dc-st-gap {
+  stroke: var(--bg-main);
+  stroke-width: 3.4;
+}
 .dc-st-kind {
   color: var(--text-primary);
+  font-weight: 600;
 }
 .dc-st-chip {
   font-size: 12px;
-  font-weight: 600;
-  text-align: center;
-  padding: 3px 0;
-  border-radius: 3px;
-}
-.dc-st-covered {
-  background: var(--success-bg);
-  color: var(--success-text);
-}
-.dc-st-thin {
-  background: var(--medium-bg);
-  color: var(--gold-bright);
-}
-.dc-st-none {
-  border: 1px solid var(--danger);
-  color: var(--danger);
+  color: var(--text-primary);
+  border-bottom: 2px solid var(--dc-st);
+  padding: 0 4px 1px;
+  margin-bottom: 2px;
 }
 .dc-st-detail {
-  font-size: 12.5px;
+  font-size: 12px;
   color: var(--text-soft);
 }
 .dc-st-cards {
   font-size: 12.5px;
   line-height: 1.7;
-  padding: 0 0 10px;
+  padding: 0 12px 10px;
+}
+
+/* The winning turn, with and without the commander, on a track of turns. */
+.dc-wt {
+  max-width: 520px;
+  margin: 12px 0 34px;
+}
+.dc-wt-key {
+  display: flex;
+  gap: 16px;
+  font-size: 12px;
+  color: var(--text-soft);
+  margin-bottom: 16px;
+}
+.dc-wt-key i,
+.dc-wt-pin {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin-right: 6px;
+  transform: rotate(45deg) scale(0.8);
+}
+.dc-wt-with {
+  background: var(--gold-bright);
+}
+.dc-wt-without {
+  background: var(--bg-panel);
+  border: 2px solid var(--text-soft);
+}
+.dc-wt-line {
+  position: relative;
+  height: 4px;
+  margin: 0 10px;
+  background: var(--slot-border);
+}
+.dc-wt-gap {
+  position: absolute;
+  top: 0;
+  height: 4px;
+  background: var(--danger);
+}
+.dc-wt-turn {
+  position: absolute;
+  top: 12px;
+  transform: translateX(-50%);
+  font-size: 11px;
+  color: var(--text-soft);
+}
+.dc-wt-pin {
+  position: absolute;
+  top: -5px;
+  width: 14px;
+  height: 14px;
+  margin: 0 0 0 -7px;
+  transform: rotate(45deg);
 }
 .dc-st-verdict {
   display: flex;
@@ -435,11 +525,22 @@ summary.dc-st-head {
   font-size: 14px;
   margin: 0 0 6px;
 }
-@media (max-width: 560px) {
-  .dc-st-head {
-    grid-template-columns: 1fr 56px;
-  }
-  .dc-st-detail {
-    grid-column: 1 / -1;
-  }
+
+/* ---- Card types: one strip, a segment per type; the table below is its key ---- */
+
+.dc-type-strip {
+  display: flex;
+  gap: 2px;
+  height: 18px;
+  margin: 14px 0 4px;
+}
+.dc-type-strip i {
+  flex: 1 1 0;
+  min-width: 2px;
+}
+.dc-type-swatch {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 8px;
 }

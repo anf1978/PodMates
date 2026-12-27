@@ -17,7 +17,7 @@ import type {
 } from "../../../engine/index.ts";
 import type { DeckEntry } from "../../../engine/types.ts";
 import { cardNameLinkHtml } from "../../../ui/card-name.ts";
-import { html, nothing, render, trustedHtml } from "../../../ui/html.ts";
+import { html, nothing, render, styleMap, svg, trustedHtml } from "../../../ui/html.ts";
 import type { TemplateResult } from "../../../ui/html.ts";
 import { howBuilt } from "../view.ts";
 
@@ -65,21 +65,38 @@ export function blindSpotSummary(rows: readonly AnswerCoverage[]): string {
   return "No blind spots: this deck can answer every kind of problem here.";
 }
 
-function answerRow(row: AnswerCoverage, view: RowView): TemplateResult {
+const SHIELD = "M12 2 L21 5.5 V11.5 C21 17 17 20.6 12 22.5 C7 20.6 3 17 3 11.5 V5.5 Z";
+/** Whole, cracked or broken in two, so the level reads without its colour. */
+const SHIELD_MARKS: Record<AnswerCoverage["level"], TemplateResult> = {
+  covered: svg`<path class="dc-st-mark" d="M8 12 l3 3 l5.5 -6"/>`,
+  thin: svg`<path class="dc-st-mark" d="M13.5 3 L10.5 8.5 L13.5 12 L11 16.5"/>`,
+  none: svg`<path class="dc-st-gap" d="M14.5 1 L9.5 8.5 L14 13 L9 24"/>`,
+};
+
+function shield(level: AnswerCoverage["level"]): TemplateResult {
+  return html`<svg class="dc-st-shield" viewBox="0 0 24 24" aria-hidden="true">
+    ${svg`<path class="dc-st-plate" d=${SHIELD}/>`}${SHIELD_MARKS[level]}
+  </svg>`;
+}
+
+function answerTile(row: AnswerCoverage, view: RowView): TemplateResult {
   const cards = row.count === 1 ? "1 card" : `${row.count} cards`;
   const odds = row.commander
     ? "your commander does this"
     : row.count
       ? `${Math.round(row.chance * 100)}% by turn 8`
       : "no answer";
-  const detail = `${cards} (typical precon ${PRECON_TYPICAL_ANSWERS[row.kind]}) · ${odds}`;
   const names = [...(row.commander ? [row.commander] : []), ...row.cards];
-  const head = html`<span class="dc-st-kind">${KIND_LABELS[row.kind]}</span
-    ><span class=${`dc-st-chip dc-st-${row.level}`}>${LEVEL_LABELS[row.level]}</span
-    ><span class="dc-st-detail">${detail}</span>`;
-  if (!names.length) return html`<div class="dc-st-row dc-st-head">${head}</div>`;
+  const head = html`${shield(row.level)}<span class="dc-st-kind">${KIND_LABELS[row.kind]}</span
+    ><span class="dc-st-chip">${LEVEL_LABELS[row.level]}</span
+    ><span class="dc-st-detail">${`${cards} · ${odds}`}</span
+    ><span class="dc-st-detail">${`typical precon ${PRECON_TYPICAL_ANSWERS[row.kind]}`}</span>`;
+  if (!names.length)
+    return html`<div class=${`dc-st-row dc-st-${row.level}`}>
+      <div class="dc-st-head">${head}</div>
+    </div>`;
   return html`<details
-    class="dc-st-row"
+    class=${`dc-st-row dc-st-${row.level}`}
     @toggle=${(event: Event) => view.toggle(row.kind, (event.target as HTMLDetailsElement).open)}
   >
     <summary class="dc-st-head">${head}</summary>
@@ -94,6 +111,36 @@ function answerRow(row: AnswerCoverage, view: RowView): TemplateResult {
         : nothing
     }
   </details>`;
+}
+
+/** Turns 1 to 12 (or later, for a slow deck) with the two average winning turns marked. */
+export function winTrack(withCommander: number, withoutCommander: number): TemplateResult {
+  const last = Math.max(12, Math.ceil(Math.max(withCommander, withoutCommander)));
+  const at = (turn: number) =>
+    styleMap({ left: `${(((Math.max(1, turn) - 1) / (last - 1)) * 100).toFixed(1)}%` });
+  const from = Math.min(withCommander, withoutCommander);
+  const gap = Math.abs(withoutCommander - withCommander);
+  return html`<div class="dc-wt" aria-hidden="true">
+    <div class="dc-wt-key">
+      <span><i class="dc-wt-with"></i>With commander</span>
+      <span><i class="dc-wt-without"></i>Without</span>
+    </div>
+    <div class="dc-wt-line">
+      <span
+        class="dc-wt-gap"
+        style=${styleMap({
+          left: `${(((Math.max(1, from) - 1) / (last - 1)) * 100).toFixed(1)}%`,
+          width: `${((gap / (last - 1)) * 100).toFixed(1)}%`,
+        })}
+      ></span>
+      ${Array.from(
+        { length: last },
+        (_, i) => html`<span class="dc-wt-turn" style=${at(i + 1)}>${i + 1}</span>`,
+      )}
+      <i class="dc-wt-pin dc-wt-without" style=${at(withoutCommander)}></i>
+      <i class="dc-wt-pin dc-wt-with" style=${at(withCommander)}></i>
+    </div>
+  </div>`;
 }
 
 function relianceTemplate(state: RelianceState): TemplateResult {
@@ -111,6 +158,7 @@ function relianceTemplate(state: RelianceState): TemplateResult {
       <strong class="dc-strong-gold">${RELIANCE_LABELS[state.level]}</strong>
       <span>${verdict}</span>
     </p>
+    ${winTrack(state.withCommander, state.withoutCommander)}
     <p class="dc-st-note">${figures}</p>`;
 }
 
@@ -121,7 +169,7 @@ export function stressTestTemplate(
 ): TemplateResult {
   return html`<h3 class="dc-st-title">Blind spots</h3>
     <p class="dc-st-note">${blindSpotSummary(rows)}</p>
-    <div class="dc-st-rows">${rows.map((row) => answerRow(row, view))}</div>
+    <div class="dc-st-rows">${rows.map((row) => answerTile(row, view))}</div>
     <h3 class="dc-st-title">Commander reliance</h3>
     <div aria-live="polite">${relianceTemplate(reliance)}</div>
     ${howBuilt("How did we build this?", HOW_BUILT)}`;
@@ -130,18 +178,19 @@ export function stressTestTemplate(
 let latest = 0;
 const open = new Set<AnswerKind>();
 
-/** Draws the panel, then runs the commander simulation once the chart is on screen. */
+/** Draws the panel, then runs the commander simulation once the chart is on screen. Returns the
+ * answers it read, for the panel's heading. */
 export function renderStressTest(
   matched: readonly DeckEntry[],
   commanders: readonly CardRecord[],
   combos: DeckAnalysis["detectedComboDetails"],
-): void {
+): AnswerCoverage[] {
   const run = ++latest;
   const panel = document.getElementById("stressTestPanel");
   const area = document.getElementById("stressTestArea");
-  if (!panel || !area) return;
   const names = commanders.map((c) => c.n);
   const rows = readAnswers(matched, names);
+  if (!panel || !area) return rows;
   let reliance: RelianceState = names.length ? "waiting" : null;
   const view: RowView = {
     open,
@@ -154,7 +203,7 @@ export function renderStressTest(
   const draw = () => render(stressTestTemplate(rows, reliance, view), area);
   draw();
   panel.hidden = false;
-  if (!names.length) return;
+  if (!names.length) return rows;
   setTimeout(() => {
     if (run !== latest) return;
     const identity = [...new Set(commanders.flatMap((c) => [...(c.ci || "")]))].join("");
@@ -163,4 +212,5 @@ export function renderStressTest(
     reliance = measureCommanderReliance(deck);
     draw();
   }, 60);
+  return rows;
 }

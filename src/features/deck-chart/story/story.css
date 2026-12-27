@@ -1,0 +1,421 @@
+/* The charted deck's story: its title card, the answers on closed panels, the chapters and the
+ * charting moment. --deck-1..3 and --deck-gradient are the deck's own colours (ui/deck-colors.ts);
+ * they dress lines and symbols, never text. */
+
+/* ---------- The deck's colours on the results ---------- */
+#resultsSection .panel {
+  border-top-color: transparent;
+  border-image: none;
+}
+#resultsSection .panel > details::before,
+#deckProfilePanel h2::after,
+#finalePanel h2::after {
+  content: "";
+  position: absolute;
+  left: -20px;
+  right: -20px;
+  top: -22px;
+  height: 3px;
+  background: var(--deck-gradient);
+  opacity: 0.75;
+}
+#resultsSection .panel::after {
+  border-color: var(--deck-1);
+}
+#resultsSection .radar .ring-flow-1 {
+  stroke: var(--deck-1);
+}
+#resultsSection .radar .ring-flow-2 {
+  stroke: var(--deck-2);
+}
+#resultsSection .radar .ring-flow-3 {
+  stroke: var(--deck-3);
+}
+
+/* ---------- Title card ---------- */
+#deckProfilePanel > .tc-art {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 640px;
+  z-index: 0;
+  display: flex;
+  pointer-events: none;
+  opacity: 0.5;
+  mask-image: linear-gradient(#000 0%, #000 30%, rgb(0 0 0 / 22%) 58%, transparent);
+}
+.tc-art img {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+}
+.tc-art img,
+.rv-art img {
+  animation: tc-arrive 0.8s ease-out both;
+}
+.tc {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 10px;
+}
+.tc .cv-hero {
+  margin: 0;
+  flex-wrap: nowrap;
+}
+.tc .cv-hero-slot {
+  width: 170px;
+  max-width: none;
+  border-color: var(--deck-1);
+  box-shadow: 0 10px 28px rgb(0 0 0 / 60%);
+}
+.tc-text {
+  max-width: 520px;
+  padding: 16px 18px;
+  background: color-mix(in srgb, var(--bg-main) 82%, transparent);
+  border-left: 3px solid var(--deck-1);
+}
+.tc-pips {
+  display: flex;
+  gap: 5px;
+}
+.tc-name {
+  margin: 8px 0 2px;
+  font-family: "Cinzel", "Trajan Pro", Georgia, serif;
+  font-size: clamp(20px, 3vw, 30px);
+  line-height: 1.15;
+  color: var(--gold-bright);
+  overflow-wrap: anywhere;
+}
+.tc-commander {
+  color: var(--text-primary);
+  font-size: 14px;
+}
+.tc-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  margin: 14px 0 0;
+}
+.tc-fact {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.tc-fact-label {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-soft);
+}
+.tc-fact-value {
+  font-size: 16px;
+  color: var(--text-primary);
+}
+.tc-crest {
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 38px;
+  padding-bottom: 3px;
+  box-sizing: border-box;
+  clip-path: polygon(0 0, 100% 0, 100% 68%, 50% 100%, 0 68%);
+  background: var(--gold);
+  color: #1a1208;
+  font-weight: 700;
+  font-size: 17px;
+}
+.tc-jumps {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.tc-jumps .tc-jump {
+  padding: 7px 11px;
+  min-height: 0;
+  background: color-mix(in srgb, var(--bg-main) 82%, transparent);
+  border: 1px solid var(--line-strong);
+  box-shadow: none;
+  color: var(--text-primary);
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  clip-path: none;
+}
+.tc-jumps .tc-jump:hover {
+  border-color: var(--gold-bright);
+}
+.tc-credit {
+  text-align: right;
+  font-size: 11px;
+  color: var(--text-soft);
+}
+@media (max-width: 600px) {
+  .tc {
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .tc .cv-hero {
+    flex-direction: column;
+    gap: 8px;
+  }
+  .tc .cv-hero-slot {
+    width: 96px;
+  }
+  .tc-jumps .tc-jump {
+    flex: 1 1 auto;
+    padding: 9px 6px;
+  }
+  .tc-text {
+    flex: 1;
+    min-width: 0;
+    padding: 10px 12px;
+  }
+  #deckProfilePanel > .tc-art {
+    height: 560px;
+  }
+}
+
+/* ---------- Chapters ---------- */
+.chapter {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 0 14px;
+  margin: 34px 0 16px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid transparent;
+  border-image: var(--deck-gradient) 1;
+  scroll-margin-top: 12px;
+}
+.chapter-num {
+  grid-row: span 2;
+  min-width: 34px;
+  text-align: center;
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 30px;
+  color: var(--gold-bright);
+}
+.chapter-title {
+  margin: 0;
+  font-family: "Cinzel", "Trajan Pro", Georgia, serif;
+  font-size: 20px;
+  letter-spacing: 0.06em;
+  color: var(--text-primary);
+}
+.chapter-sub {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-soft);
+}
+/* Two panels side by side; one that this deck doesn't have leaves its room to the other. */
+.panel-pair {
+  display: flex;
+  gap: 0 18px;
+  align-items: flex-start;
+}
+.panel-pair > .panel {
+  flex: 1 1 0;
+  min-width: 0;
+}
+@media (max-width: 900px) {
+  .panel-pair {
+    display: block;
+  }
+}
+
+/* ---------- The answer on a closed panel ---------- */
+#resultsSection summary.panel-toggle {
+  flex-wrap: wrap;
+}
+#resultsSection .panel-title {
+  flex: 1 1 200px;
+}
+@media (max-width: 600px) {
+  #resultsSection summary.panel-toggle {
+    display: grid;
+    grid-template-columns: 1fr auto;
+  }
+  #resultsSection summary.panel-toggle::after {
+    grid-area: 1 / 2;
+  }
+  #resultsSection summary.panel-toggle > :not(.panel-title) {
+    grid-column: 1 / -1;
+    justify-self: start;
+    margin: 0 !important;
+  }
+}
+.pv {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: Georgia, serif;
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  text-shadow: none;
+  color: var(--text-primary);
+}
+details[open] > summary > .pv {
+  display: none;
+}
+.pv .tc-crest {
+  width: 24px;
+  height: 27px;
+  font-size: 13px;
+}
+.pv-spark {
+  width: 60px;
+  height: 24px;
+  fill: none;
+  stroke: var(--gold-bright);
+  stroke-width: 2;
+}
+.pv-strip {
+  width: 90px;
+}
+.pv-strip .dc-type-strip {
+  height: 12px;
+  margin: 0;
+  gap: 1px;
+}
+.pv-pips {
+  display: inline-flex;
+  gap: 4px;
+}
+.pv-pips > span {
+  line-height: 0;
+  border-radius: 50%;
+}
+.pv-pip-short {
+  outline: 2px solid var(--danger);
+  outline-offset: 1px;
+}
+.pv-dots,
+.pv-steps {
+  display: inline-flex;
+  gap: 3px;
+}
+.pv-dots i {
+  width: 9px;
+  height: 11px;
+  clip-path: polygon(0 0, 100% 0, 100% 60%, 50% 100%, 0 60%);
+  background: var(--success-text);
+}
+.pv-dots .pv-dot-thin {
+  background: var(--gold);
+}
+.pv-dots .pv-dot-none {
+  background: var(--danger);
+}
+.pv-steps i {
+  width: 14px;
+  height: 6px;
+  background: var(--slot-border);
+}
+.pv-steps i.on {
+  background: var(--gold-bright);
+}
+.pv-tier {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border: 1px solid var(--gold);
+  font-weight: 700;
+}
+
+/* ---------- The charting moment ---------- */
+.rv {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: radial-gradient(circle, #1c1510, #060504 70%);
+  cursor: pointer;
+  transition: opacity 0.25s ease;
+}
+.rv-out {
+  opacity: 0;
+  pointer-events: none;
+}
+.rv-stage {
+  position: relative;
+  width: 260px;
+  height: 260px;
+}
+.rv-art {
+  position: absolute;
+  inset: 12px;
+  clip-path: polygon(50% 0, 100% 38%, 81% 100%, 19% 100%, 0 38%);
+  background: var(--deck-gradient);
+  animation: rv-forward 1.5s cubic-bezier(0.2, 0.8, 0.3, 1) both;
+}
+.rv-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.rv-ring {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+}
+.rv-ring polygon {
+  fill: none;
+  stroke: var(--deck-1);
+  stroke-width: 4;
+  stroke-dasharray: 1;
+  filter: drop-shadow(0 0 8px var(--deck-1));
+  animation: rv-trace 1.2s ease-in-out 0.2s both;
+}
+.rv-pip {
+  position: absolute;
+  top: calc(50% - 13px);
+  left: calc(50% - 13px);
+  line-height: 0;
+  animation: rv-fly 0.75s cubic-bezier(0.5, 0, 0.3, 1) both;
+}
+@keyframes tc-arrive {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes rv-forward {
+  from {
+    transform: scale(0.55);
+  }
+}
+@keyframes rv-trace {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes rv-fly {
+  from {
+    opacity: 0;
+    transform: translate(var(--from-x), var(--from-y)) scale(1.6);
+  }
+  30% {
+    opacity: 1;
+  }
+  to {
+    transform: translate(var(--to-x), var(--to-y));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tc-art img {
+    animation: none;
+  }
+}

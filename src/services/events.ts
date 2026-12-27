@@ -27,6 +27,8 @@ type AppEvents = {
   "decks:preview": { uid: string; name: string; podId: string; deckName: string };
   /** Preview a Try-a-Deck deck by its key (from a "new in Try a Deck" notice). */
   "samples:preview": { key: string };
+  /** Code (not typing) put another deck in the Deck Chart form, or emptied it. */
+  "form:filled": undefined;
   /** A Try-a-Deck deck was chosen and loaded into the deck form. */
   "samples:chosen": { key: string };
   /** A deck was saved to the signed-in account from the deck form. */

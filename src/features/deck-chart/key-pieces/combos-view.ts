@@ -276,6 +276,7 @@ function nearGroups(ports: ComboPorts, near: NearMissGroup[], agg: CombosAgg): T
       // prettier-ignore
       return html`<details class="kp-near-line"><summary class="kp-near-summary">
           <div>${comboTag(win ? "Wins" : "Warps", win ? "win" : "warp")}${l.inf ? comboTag("Infinite", "plain") : nothing}</div>
+          <div class="kp-thumbs kp-near-thumbs" data-names=${JSON.stringify([...l.held, ...(g.fillIn ? [] : [g.missing])])} data-missing=${g.fillIn ? "" : g.missing}></div>
           <div class="kp-near-chips">${comboChips(l.held, cmdrs, g.missing, !!g.fillIn)}</div>
           <div class="kp-near-result"><span class="kp-soft">Result:</span> <strong>${comboNiceOutcome(l.outcome)}</strong> <span class="kp-soft kp-small">· how it works</span></div>
         </summary>${comboDetailsBlock(ports, l.held.concat([piece]), l.outcome, win, held, nothing)}</details>`;

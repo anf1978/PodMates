@@ -28,12 +28,14 @@ const THEME_LABELS: Record<string, string> = {
   stax: "Stax",
 };
 
+export const themeLabel = (theme: string): string => THEME_LABELS[theme] || theme;
+
 export function themeChips(themes: readonly ThemeScore[]): TemplateResult[] {
   return themes.map(
     (t) =>
       // prettier-ignore
       html`<span class="syn-theme">
-      <strong class="syn-gold">${THEME_LABELS[t.theme] || t.theme}</strong>
+      <strong class="syn-gold">${themeLabel(t.theme)}</strong>
       <span class="syn-soft">${` · ${t.count} cards · ${(t.density * 100).toFixed(0)}%`}</span>
     </span>`,
   );

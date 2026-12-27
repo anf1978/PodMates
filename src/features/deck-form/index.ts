@@ -13,6 +13,7 @@ import {
 } from "../../services/deck-form";
 import { showActionConfirmModal } from "../../ui/confirm";
 import { setStatusText } from "../../ui/status";
+import { mountPreview } from "./preview";
 
 const byId = <T extends HTMLElement = HTMLInputElement>(id: string) =>
   document.getElementById(id) as T | null;
@@ -108,7 +109,8 @@ async function importDeckLink(button: HTMLButtonElement): Promise<void> {
   byId<HTMLElement>("deckLinkSyncOption")!.style.display = "";
 }
 
-export function mount(): void {
+/** Returns a redraw of the deck preview, for when the card data arrives. */
+export function mount(): { refreshPreview(): void } {
   byId("clearBtn")!.addEventListener("click", requestClear);
   // Typing into the list or commander makes it a different deck from the saved one (Deck Log) and
   // from the precon it started as.
@@ -123,4 +125,5 @@ export function mount(): void {
   name?.addEventListener("input", () => setDeckNameChosen(name.value.trim().length > 0));
   const importButton = byId<HTMLButtonElement>("deckLinkLoadBtn");
   importButton?.addEventListener("click", () => void importDeckLink(importButton));
+  return { refreshPreview: mountPreview() };
 }

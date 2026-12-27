@@ -14,6 +14,38 @@ export interface TypeTableInput {
   manaCurve?: Record<string, number> | null;
 }
 
+/** Fixed colours per card type, checked for colour-blind separation on the panel background. */
+const TYPE_COLORS: Record<string, string> = {
+  Creature: "#3987e5",
+  Instant: "#d95926",
+  Sorcery: "#199e70",
+  Artifact: "#c98500",
+  Enchantment: "#d55181",
+  Planeswalker: "#008300",
+  Battle: "#9085e9",
+};
+const OTHER_TYPE = "#8a7b63"; // lands and anything rare: neutral
+const typeColor = (type: string) => styleMap({ background: TYPE_COLORS[type] ?? OTHER_TYPE });
+
+/** The deck as one strip, a segment per card type in a fixed order (lands last). */
+export function typeStrip(typeFrequency: Record<string, number>): TemplateResult {
+  const known = Object.keys(TYPE_COLORS);
+  const order = (type: string) => (known.includes(type) ? known.indexOf(type) : known.length);
+  const parts = Object.entries(typeFrequency).sort((a, b) => order(a[0]) - order(b[0]));
+  return html`<span class="dc-type-strip" aria-hidden="true"
+    >${parts.map(
+      ([type, count]) =>
+        html`<i
+          title=${`${type}: ${count}`}
+          style=${styleMap({
+            background: TYPE_COLORS[type] ?? OTHER_TYPE,
+            "flex-grow": String(count),
+          })}
+        ></i>`,
+    )}</span
+  >`;
+}
+
 function curveTemplate(manaCurve: Record<string, number>): TemplateResult {
   const maxBucket = Math.max(...Object.values(manaCurve), 1);
   return html`<div class="mana-curve dc-buckets">
@@ -38,7 +70,7 @@ export function typeTableTemplate(input: TypeTableInput): TemplateResult {
   return html`<div class="stats-strip dc-stats-strip">
       ${stat(totalCards, "Total Cards")}${stat(avgCmc.toFixed(2), "Avg. CMC (nonland)")}
     </div>
-    ${manaCurve ? curveTemplate(manaCurve) : nothing}
+    ${manaCurve ? curveTemplate(manaCurve) : nothing} ${typeStrip(typeFrequency)}
     <table class="type-table">
       <thead>
         <tr>
@@ -51,7 +83,7 @@ export function typeTableTemplate(input: TypeTableInput): TemplateResult {
         ${entries.map(
           ([type, count]) =>
             html`<tr class="type-row-clickable dc-type-row" data-type-name=${type}>
-              <td>${type}</td>
+              <td><i class="dc-type-swatch" style=${typeColor(type)}></i>${type}</td>
               <td class="num-col">${count}</td>
               <td class="num-col">${((count / totalCards) * 100).toFixed(1)}%</td>
             </tr>`,

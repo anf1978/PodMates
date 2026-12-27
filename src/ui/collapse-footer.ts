@@ -15,7 +15,9 @@ function footerOf(details: HTMLDetailsElement): HTMLButtonElement {
   button.type = "button";
   button.className = FOOT_CLASS;
   button.textContent = "Collapse";
-  const title = details.querySelector(":scope > summary")?.textContent?.trim();
+  const summary = details.querySelector(":scope > summary");
+  // A heading may carry a preview of the panel's answer beside its name; only the name counts.
+  const title = (summary?.querySelector(".panel-title") ?? summary)?.textContent?.trim();
   if (title) button.setAttribute("aria-label", `Collapse ${title}`);
   button.addEventListener("click", () => {
     details.open = false;

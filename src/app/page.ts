@@ -12,7 +12,8 @@ startBootWatchdog();
 onDatasetProgress(datasetProgress);
 void bootCardData(() => {
   (document.getElementById("chartBtn") as HTMLButtonElement).disabled = false;
+  deckForm.refreshPreview();
 });
-mountDeckForm();
+const deckForm = mountDeckForm();
 mountModeTabs();
 document.addEventListener("DOMContentLoaded", () => setupIconTooltips(document));

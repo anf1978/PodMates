@@ -76,13 +76,18 @@ export function renderChart(
     }),
   );
   stopCountUps();
-  if (area) {
-    if (reveal) {
-      replayClass(area, "dc-reveal");
-      stopCountUps = countUpsIn(area, "dc-counting");
-    } else area.classList.remove("dc-reveal");
-  }
+  if (reveal) playChartEntrance();
+  else area?.classList.remove("dc-reveal");
   if (agg) emit("chart:radar", agg);
+}
+
+/** Plays the radar's entrance and count-ups for the chart already drawn. */
+export function playChartEntrance(): void {
+  const area = document.getElementById("chartArea");
+  if (!area) return;
+  stopCountUps();
+  replayClass(area, "dc-reveal");
+  stopCountUps = countUpsIn(area, "dc-counting");
 }
 
 /** Re-draws the radial when the text size changes or the phone turns, so its labels are re-fitted. */

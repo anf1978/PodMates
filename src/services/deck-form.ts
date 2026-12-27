@@ -6,6 +6,8 @@
 // until the person types into Deck Name themselves, at which point their custom name stops being
 // overwritten. Clearing Deck Name back to empty resumes auto-naming.
 
+import { emit } from "./events";
+
 let nameChosen = false;
 let importedUrl: string | null = null;
 
@@ -51,6 +53,8 @@ let charted: ChartedDeck | null = null;
 export const chartedDeck = (): ChartedDeck | null => charted;
 export function setChartedDeck(deck: ChartedDeck | null): void {
   charted = deck && deck.uid && deck.id ? { ...deck } : null;
+  // Every boundary that writes the form's fields itself also says here whose deck it now holds.
+  emit("form:filled", undefined);
 }
 
 /** The form holds an untouched Try a Deck precon (it can be loaded again, so clearing it needs no
@@ -81,4 +85,5 @@ export function fillDeckForm(values: DeckFormValues): void {
   set("commanderInput", values.commander);
   set("playerInput", values.player);
   set("deckNameInput", values.name);
+  emit("form:filled", undefined);
 }

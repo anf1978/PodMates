@@ -80,10 +80,20 @@ export function datasetProgress(name: string, completed: number, total: number):
   bootProgress(`Loading ${name}... (${completed}/${total} datasets)`, 8 + (completed / total) * 12);
 }
 
+/** Once the cards are in, the header gives its room to the form (index.html). A reader who has already
+ * scrolled or started typing keeps the page where it is. */
+function settleHeader(): void {
+  const typing = document.activeElement?.matches("input, textarea") ?? false;
+  if (!typing && !window.scrollY) document.querySelector("header")?.classList.add("hd-ready");
+}
+
 /** Sets the bar's final or intermediate state ('' keeps loading, 'ok' ready, 'err' failed). */
 export function setBootStatus(state: "" | "ok" | "err", text: BootMessage): void {
   if (!state) bootProgress();
-  if (state === "ok") ready = true;
+  if (state === "ok") {
+    ready = true;
+    settleHeader();
+  }
   if (state === "err") stalled = true;
   const el = message();
   if (el) el.className = "db-load-msg" + (state === "err" ? " err" : state === "ok" ? " ok" : "");

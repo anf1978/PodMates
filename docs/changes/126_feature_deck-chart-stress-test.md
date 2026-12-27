@@ -56,4 +56,4 @@ Unusual card wording can be missed or over-read; the listed cards show what was 
 
 `005` (Deck Chart), `057` (opening hands), `059` (matchup simulator).
 
-Later changes: 129
+Later changes: 129, 131

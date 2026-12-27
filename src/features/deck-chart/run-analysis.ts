@@ -14,6 +14,7 @@ import {
   scoreSpeed,
   scoreVersatility,
 } from "../../engine/index.ts";
+import { computeManaCurve } from "../../engine/axes/shared.ts";
 import { detectBracket } from "../../engine/brackets.ts";
 import {
   detectCommanderSparkDiscrepancy,
@@ -31,6 +32,7 @@ import {
   manaBaseBenchmark,
   type SampleDeck,
 } from "../../services/reference-data.ts";
+import { applyDeckColors, deckColors } from "../../ui/deck-colors.ts";
 import { setStatusText } from "../../ui/status.ts";
 import {
   chartLegality,
@@ -41,10 +43,16 @@ import {
 } from "./panels/render.ts";
 import { renderStressTest } from "./panels/stress-test.ts";
 import * as report from "./report.ts";
+import { manaBaseRows } from "./state.ts";
+import { renderFinale, type FinalePorts } from "./story/finale.ts";
+import { renderPreviews } from "./story/previews.ts";
+import { playReveal, shouldPlayReveal } from "./story/reveal.ts";
+import { renderTitleCard, type DeckStory } from "./story/title-card.ts";
 import { showLegalityPopup } from "./results/notices.ts";
 import {
   renderArchetypeMatch,
   renderBracket,
+  playChartEntrance,
   renderChart,
   renderNotFound,
   renderTableFeel,
@@ -66,6 +74,7 @@ export interface ChartPorts {
 export interface ReportPorts {
   keyPieces: Parameters<typeof report.renderKeyPieces>[0];
   synergy: Parameters<typeof report.renderSynergyProfile>[0];
+  finale: FinalePorts;
 }
 
 function setStatus(message: string, isError?: boolean): void {
@@ -183,28 +192,49 @@ export async function runAnalysis(ports: ChartPorts, panels: ReportPorts): Promi
     .filter((c): c is CardRecord => Boolean(c));
   const benchmark = manaBaseBenchmark(matched, commanderCardsForBenchmark);
 
+  const legalityReport = chartLegality(ctx, matched, commanders, notFound);
+  // The rule-violation dialog matters more than the moment, so it never waits behind it.
+  const reveal = !legalityReport.hardViolations.length && shouldPlayReveal(commanders);
+  const scores = { speed, consistency, versatility, disruption, powerLevel };
+  const story: DeckStory = {
+    deckName: (document.getElementById("deckNameInput") as HTMLInputElement | null)?.value ?? "",
+    commanders,
+    colors: deckColors(commanderCardsForBenchmark.map((c) => c.ci)),
+    bracket,
+    winCon: winCons[0],
+    spark: commandSpark,
+  };
+
+  applyDeckColors(resultsSection(), story.colors);
+  renderTitleCard(story);
   renderWinCondition(winCons);
   renderArchetypeMatch(archetypeMatch);
   renderTableFeel(tableFeel, bracket.spirit);
-  renderChart(
-    { speed, consistency, versatility, disruption, powerLevel },
-    commandSpark,
-    agg,
-    tierDiscrepancy,
-  );
+  renderChart(scores, commandSpark, agg, tierDiscrepancy, !reveal);
   renderManaCurveChart(agg);
   report.renderSynergyProfile(panels.synergy, agg, archetypeMatch, matched, commanders);
   renderBracket(bracket, agg);
   renderTypeTable(agg.typeFrequency, agg.totalCards, agg.avgCmc, agg.manaCurve);
   renderManaBase(agg, benchmark);
-  renderStressTest(matched, commanderCardsForBenchmark, agg.detectedComboDetails);
+  const answers = renderStressTest(matched, commanderCardsForBenchmark, agg.detectedComboDetails);
   report.renderKeyPieces(panels.keyPieces, agg);
   report.renderCommanderCentrality(ctx, agg, matched, commanders, winCons, archetypeMatch);
-  const legalityReport = chartLegality(ctx, matched, commanders, notFound);
   renderLegality(legalityReport);
   report.renderCommanderTrackRecord(commanderTiers, tierDiscrepancy, ctx.winRates?.length ?? 0);
 
+  renderPreviews({
+    story,
+    agg,
+    curve: computeManaCurve(agg),
+    manaRows: manaBaseRows(agg.manaPipsRequired, agg.manaSourcesAvailable),
+    answers,
+    centrality: report.lastCentrality(),
+    tierRecords: commanderTiers,
+  });
+  renderFinale(panels.finale, { story, scores });
+
   resultsSection().style.display = "block";
+  if (reveal) playReveal(commanders, story.colors, playChartEntrance);
   updateChart({ hasResult: true });
   emit("chart:done", undefined);
 
@@ -212,7 +242,8 @@ export async function runAnalysis(ports: ChartPorts, panels: ReportPorts): Promi
 
   renderNotFound(notFound, fuzzyMatches);
 
-  resultsSection().scrollIntoView({ behavior: "smooth", block: "start" });
+  // Behind the charting moment the page is already in place when it clears.
+  resultsSection().scrollIntoView({ behavior: reveal ? "auto" : "smooth", block: "start" });
 
   if (legalityReport.hardViolations.length) {
     showLegalityPopup(legalityReport.hardViolations);

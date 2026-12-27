@@ -113,6 +113,13 @@ export const TOUR_STEPS: readonly TourStep[] = [
     advance: "next",
   },
   {
+    id: "card",
+    target: "#finalePanel",
+    title: "Deck card",
+    text: "Your deck as a picture. Share it with your pod, or save it to your device.",
+    advance: "next",
+  },
+  {
     id: "log",
     target: "#deckLogPanel",
     title: "Deck Log",

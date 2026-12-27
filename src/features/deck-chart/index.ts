@@ -31,6 +31,8 @@ export interface DeckChartPorts extends ChartPorts {
   cards(): CardRecord[];
   tags(): InteractionTags;
   loadKnowledge(): Promise<void>;
+  /** Opens Matchup Lab (the finale's button). */
+  compare(): void;
   knowledge(): { json: KnowledgeJson; byName: Map<string, KnowCard> };
 }
 
@@ -60,6 +62,7 @@ const explainerPorts: ExplainerPorts = {
 export function mount(page: DeckChartPorts): { runAnalysis(): Promise<void> } {
   const data = (): InteractionData => ({ cards: page.cards(), tags: page.tags() });
   const panels: ReportPorts = {
+    finale: { compare: () => page.compare() },
     keyPieces: {
       comboCard: (name) => comboCardByName(pageContext(), name) ?? null,
       // The decoded snapshot carries its build date beside the typed fields.

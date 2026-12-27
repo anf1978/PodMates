@@ -16,6 +16,9 @@
 <link rel="stylesheet" href="./src/features/deck-chart/report.css">
 <link rel="stylesheet" href="./src/features/deck-chart/results/results.css">
 <link rel="stylesheet" href="./src/features/deck-chart/results/chart-vfx.css">
+<link rel="stylesheet" href="./src/features/deck-chart/story/story.css">
+<link rel="stylesheet" href="./src/features/deck-chart/story/finale.css">
+<link rel="stylesheet" href="./src/features/deck-form/preview.css">
 <link rel="stylesheet" href="./src/ui/tad-modal.css">
 <link rel="stylesheet" href="./src/ui/card-search.css">
 <link rel="stylesheet" href="./src/ui/decks-table.css">
@@ -243,8 +246,6 @@
   .status{margin-top:12px; font-size:13.5px; color:var(--text-soft); min-height:18px;}
   .status.err{color:var(--danger);}
 
-  .two-col{display:grid; grid-template-columns:1fr 1.3fr; gap:20px; align-items:start;}
-  @media (max-width:900px){ .two-col{grid-template-columns:1fr;} }
 
   /* Win condition + table feel callout */
   .callout-row{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:20px;}
@@ -940,11 +941,6 @@ footer::after { content: ' ◆'; color: var(--cyan); font-style: normal; }
 
 /* Utility */
 .row { display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
-/* Column gap only: each panel already ends in its 18px margin, so stacked on a phone a row gap
-   doubled the space between the two panels (074). */
-.two-col { display: grid; grid-template-columns: 1fr 1.3fr; gap: 0 18px; align-items: start; }
-@media (max-width: 900px) { .two-col { grid-template-columns: 1fr; } }
-
 .callout-row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 18px; }
 .callout-row-3 { grid-template-columns: 1fr 1fr 1fr; }
 @media (max-width: 980px) { .callout-row-3 { grid-template-columns: 1fr 1fr; } }
@@ -974,6 +970,18 @@ footer::after { content: ' ◆'; color: var(--cyan); font-style: normal; }
   header .eyebrow { font-size: 10.5px; letter-spacing: 0.11em; white-space: nowrap; margin-bottom: 8px; }
   header .eyebrow::before, header .eyebrow::after { content: none; }
   header .sub { font-size: 14.5px; line-height: 1.4; }
+}
+/* Once the cards are loaded the header gives its room to the form (services/boot-status.ts). */
+header img, header .sub, .db-load-bar { transition: width 0.4s ease, height 0.4s ease, opacity 0.3s ease; }
+header.hd-ready { margin-bottom: 18px; }
+header.hd-ready .db-load-bar { display: none; }
+header.hd-ready .db-load-msg { font-size: 11.5px; margin-top: 0; }
+@media (max-width: 700px) {
+  header.hd-ready > img { width: 72px !important; height: 72px !important; }
+  header.hd-ready .sub, header.hd-ready .rule { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  header img, header .sub, .db-load-bar { transition: none; }
 }
 @media (pointer: coarse) {
   input[type="text"], input[type="email"], input[type="password"], input[type="number"], input[type="search"], input[type="url"], input:not([type]), select, textarea { font-size: 16px; }
@@ -1182,6 +1190,7 @@ h1 {
 ...
 
 One card per line. Formats like &quot;1x Sol Ring&quot;, plain names, or Moxfield/Archidekt-style paste all work — including a Commander: section, if your export has one."></textarea>
+    <div id="deckPreview" hidden></div>
     <div class="row">
       <button id="chartBtn" disabled>Chart Deck</button>
     </div>
@@ -1245,29 +1254,34 @@ One card per line. Formats like &quot;1x Sol Ring&quot;, plain names, or Moxfiel
   </div>
 
   <div id="resultsSection">
-    <div class="panel">
+    <div class="panel" id="deckProfilePanel">
+      <div class="tc-art" id="titleCardArt" aria-hidden="true"></div>
       <h2>Deck Profile</h2>
-      <div id="commanderHeroArea"></div>
+      <div class="tc">
+        <div id="commanderHeroArea"></div>
+        <div class="tc-text" id="titleCardText"></div>
+      </div>
+      <div class="tc-jumps" id="titleCardJumps"></div>
       <div class="chart-area" id="chartArea"></div>
+      <div class="tc-credit" id="titleCardCredit"></div>
+    </div>
+
+    <div class="chapter" id="chapterWins">
+      <span class="chapter-num" aria-hidden="true">I</span>
+      <h2 class="chapter-title">How it wins</h2>
+      <p class="chapter-sub">The plan, the combos and how strong they make it.</p>
     </div>
 
     <div class="panel" id="keyPiecesPanel" style="display:none;">
       <details class="panel-collapsible">
-        <summary class="panel-toggle">Key Pieces &amp; Combos</summary>
+        <summary class="panel-toggle"><span class="panel-title">Key Pieces &amp; Combos</span><span class="pv" id="pvKeyPieces"></span></summary>
         <div id="keyPiecesArea"></div>
       </details>
     </div>
 
     <div class="panel">
       <details class="panel-collapsible">
-        <summary class="panel-toggle">Mana Curve — Expected Available Per Turn</summary>
-        <div id="manaCurveArea"></div>
-      </details>
-    </div>
-
-    <div class="panel">
-      <details class="panel-collapsible">
-        <summary class="panel-toggle">Win Condition &amp; Table Vibe</summary>
+        <summary class="panel-toggle"><span class="panel-title">Win Condition &amp; Table Vibe</span><span class="pv" id="pvWinCondition"></span></summary>
         <div class="callout-row callout-row-3" style="margin-bottom:0;">
           <div class="callout" id="winConCallout"></div>
           <div class="callout" id="archetypeMatchCallout"></div>
@@ -1276,52 +1290,72 @@ One card per line. Formats like &quot;1x Sol Ring&quot;, plain names, or Moxfiel
       </details>
     </div>
 
-    <div class="two-col">
-      <div class="panel">
-        <details class="panel-collapsible">
-          <summary class="panel-toggle">Official Bracket Signals</summary>
-          <div id="bracketArea"></div>
-        </details>
-      </div>
-      <div class="panel">
-        <details class="panel-collapsible">
-          <summary class="panel-toggle">Card Type Frequency &amp; Curve</summary>
-          <div id="typeTableArea"></div>
-        </details>
-      </div>
+    <div class="panel-pair">
+    <div class="panel">
+      <details class="panel-collapsible">
+        <summary class="panel-toggle"><span class="panel-title">Official Bracket Signals</span><span class="pv" id="pvBracket"></span></summary>
+        <div id="bracketArea"></div>
+      </details>
+    </div>
+    <div class="panel" id="commanderTrackPanel" style="display:none;">
+      <details class="panel-collapsible">
+        <summary class="panel-toggle"><span class="panel-title">Commander Track Record</span><span class="pv" id="pvTrackRecord"></span></summary>
+        <div id="commanderTrackArea"></div>
+      </details>
+    </div>
     </div>
 
-    <div class="panel" id="stressTestPanel" hidden>
-      <details class="panel-collapsible" open>
-        <summary class="panel-toggle">Stress Test</summary>
-        <div id="stressTestArea"></div>
+    <div class="chapter" id="chapterRuns">
+      <span class="chapter-num" aria-hidden="true">II</span>
+      <h2 class="chapter-title">How it runs</h2>
+      <p class="chapter-sub">Mana, card mix and how the pieces work together.</p>
+    </div>
+
+    <div class="panel-pair">
+    <div class="panel">
+      <details class="panel-collapsible">
+        <summary class="panel-toggle"><span class="panel-title">Mana Curve — Expected Available Per Turn</span><span class="pv" id="pvManaCurve"></span></summary>
+        <div id="manaCurveArea"></div>
       </details>
+    </div>
+    <div class="panel">
+      <details class="panel-collapsible">
+        <summary class="panel-toggle"><span class="panel-title">Card Type Frequency &amp; Curve</span><span class="pv" id="pvTypes"></span></summary>
+        <div id="typeTableArea"></div>
+      </details>
+    </div>
     </div>
 
     <div class="panel" id="manaBasePanel" style="display:none;">
       <details class="panel-collapsible">
-        <summary class="panel-toggle">Mana Base: Cost vs. Production</summary>
+        <summary class="panel-toggle"><span class="panel-title">Mana Base: Cost vs. Production</span><span class="pv" id="pvManaBase"></span></summary>
         <div id="manaBaseArea"></div>
       </details>
     </div>
 
     <div class="panel" id="synergyPanel" style="display:none;">
       <details class="panel-collapsible">
-        <summary class="panel-toggle">Synergy Profile</summary>
+        <summary class="panel-toggle"><span class="panel-title">Synergy Profile</span><span class="pv" id="pvSynergy"></span></summary>
         <div id="synergyArea"></div>
       </details>
     </div>
 
-    <div class="panel" id="commanderTrackPanel" style="display:none;">
-      <details class="panel-collapsible">
-        <summary class="panel-toggle">Commander Track Record</summary>
-        <div id="commanderTrackArea"></div>
+    <div class="chapter" id="chapterWeak">
+      <span class="chapter-num" aria-hidden="true">III</span>
+      <h2 class="chapter-title">Where it's weak</h2>
+      <p class="chapter-sub">What it can’t answer, and what happens without its commander.</p>
+    </div>
+
+    <div class="panel" id="stressTestPanel" hidden>
+      <details class="panel-collapsible" open>
+        <summary class="panel-toggle"><span class="panel-title">Stress Test</span><span class="pv" id="pvStressTest"></span></summary>
+        <div id="stressTestArea"></div>
       </details>
     </div>
 
     <div class="panel" id="centralityPanel" style="display:none;">
       <details class="panel-collapsible" open>
-        <summary class="panel-toggle">Commander Centrality</summary>
+        <summary class="panel-toggle"><span class="panel-title">Commander Centrality</span><span class="pv" id="pvCentrality"></span></summary>
         <div id="centralityArea"></div>
       </details>
     </div>
@@ -1329,12 +1363,17 @@ One card per line. Formats like &quot;1x Sol Ring&quot;, plain names, or Moxfiel
     <div class="panel" id="legalityPanel" style="display:none;">
       <details class="panel-collapsible">
         <summary class="panel-toggle">
-          <span>Structure &amp; Legality</span>
+          <span class="panel-title">Structure &amp; Legality</span>
           <span id="legalityBadge" style="font-family:inherit; font-size:12px; letter-spacing:0.04em; text-transform:none; font-weight:600; padding:4px 10px; border-radius:3px; margin-left:auto; margin-right:8px;"></span>
         </summary>
         <div id="legalityArea"></div>
         <p style="font-size:12px; color:var(--text-soft); margin:12px 0 0; font-style:italic; line-height:1.45;">Soft checks only — the Compass still scores the list. Color identity and full format rules aren’t validated offline. Use this as a heads-up for the pod, not a judge ruling.</p>
       </details>
+    </div>
+
+    <div class="panel" id="finalePanel">
+      <h2>Deck Card</h2>
+      <div id="finaleArea"></div>
     </div>
 
     <div class="panel" id="deckLogPanel" hidden>

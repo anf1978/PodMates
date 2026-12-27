@@ -244,6 +244,35 @@
   margin: 0;
 }
 
+/* Combo pieces are linked: a gold bar joins each card to the next. A missing piece glows. */
+.kp-thumbs {
+  gap: 10px 18px;
+}
+.kp-thumb {
+  position: relative;
+}
+.kp-thumbs .kp-thumb + .kp-thumb::before {
+  content: "";
+  position: absolute;
+  top: calc(50% - 2px);
+  left: -17px;
+  width: 16px;
+  height: 4px;
+  background: linear-gradient(90deg, var(--bronze), var(--gold-bright), var(--bronze));
+}
+.kp-near-thumbs .kp-thumb-combo {
+  width: 74px;
+  height: 103px;
+}
+.kp-thumb-missing .kp-thumb-img {
+  border: 2px dashed var(--gold-bright);
+  opacity: 0.72;
+  box-shadow: 0 0 14px rgba(var(--gold-rgb), 0.6);
+}
+.kp-thumb-missing:hover .kp-thumb-img {
+  opacity: 1;
+}
+
 /* ---- Synergy ---- */
 
 .syn-block {
