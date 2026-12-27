@@ -59,3 +59,5 @@ None.
 ## Related
 
 `005` (Deck Chart), `006` (deck form), `011` (card viewer), `072` (radar effects), `126` (Stress Test).
+
+Later changes: 132

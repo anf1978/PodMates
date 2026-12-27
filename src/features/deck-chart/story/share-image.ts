@@ -21,7 +21,13 @@ export interface ShareCard {
   scores: AxisScores;
   /** Artist line, when art is shown. */
   credit: string;
+  /** When the deck was charted, so a kept card shows how the deck looked back then. */
+  date: Date;
 }
+
+/** "27 Dec 2026": the same in every country, unlike 27/12 or 12/27. */
+export const cardDate = (date: Date): string =>
+  date.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
 
 type Ctx = CanvasRenderingContext2D;
 
@@ -124,10 +130,10 @@ function drawFact(ctx: Ctx, label: string, value: string, y: number, width = 260
 }
 
 /** What the picture says, for screen readers. */
-export function shareAltText({ story, scores }: ShareCard): string {
+export function shareAltText({ story, scores, date }: ShareCard): string {
   const axes = AXES.map((a) => `${a.label} ${scores[a.key].toFixed(1)}`).join(", ");
   const win = story.winCon ? ` Wins with ${story.winCon.label}.` : "";
-  return `Deck card for ${story.deckName || story.commanders.join(" / ") || "this deck"}: Bracket ${story.bracket.bracket}, Spark ${story.spark.toFixed(1)}.${win} ${axes}.`;
+  return `Deck card for ${story.deckName || story.commanders.join(" / ") || "this deck"}: Bracket ${story.bracket.bracket}, Spark ${story.spark.toFixed(1)}.${win} ${axes}. Charted ${cardDate(date)}.`;
 }
 
 export function drawShareCard(
@@ -165,17 +171,18 @@ export function drawShareCard(
 
   const { number, name } = bracketParts(story.bracket.bracket);
   if (story.winCon) drawFact(ctx, "Wins with", story.winCon.label, 662, CARD_W - 144);
-  drawFact(ctx, "Bracket", name ? `${number} · ${name}` : number, 850);
+  drawFact(ctx, "Bracket", number, 840);
+  if (name) ctx.fillText(fitText(ctx, name, 30, 240, "normal"), 72, 936);
   drawFact(ctx, "Spark", story.spark.toFixed(1), 1000, 260, 84);
   drawRadar(ctx, scores, accents[0] ?? GOLD, 690, 1010);
 
   ctx.fillStyle = SOFT;
   ctx.textAlign = "left";
   ctx.font = `bold 28px ${SERIF}`;
-  ctx.fillText("PodMates", 72, CARD_H - 62);
+  ctx.fillText(`PodMates · ${cardDate(card.date)}`, 72, CARD_H - 62);
   ctx.textAlign = "right";
   if (art && card.credit)
-    ctx.fillText(fitText(ctx, card.credit, 22, 700, "normal"), CARD_W - 72, CARD_H - 62);
+    ctx.fillText(fitText(ctx, card.credit, 22, 520, "normal"), CARD_W - 72, CARD_H - 62);
 
   ctx.strokeStyle = band;
   ctx.lineWidth = 14;

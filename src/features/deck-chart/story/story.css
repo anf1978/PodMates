@@ -54,37 +54,74 @@
 .rv-art img {
   animation: tc-arrive 0.8s ease-out both;
 }
+/* Four corners (card art, names, Spark, bracket) over a full-width win condition, at every width. */
 .tc {
-  display: flex;
-  gap: 24px;
+  display: grid;
+  grid-template: "art who" auto "spark bracket" auto "win win" auto / minmax(0, 1fr) minmax(0, 1fr);
+  gap: 10px;
+  max-width: 640px;
+  margin: 0 auto 10px;
+}
+#titleCardText {
+  display: contents;
+}
+#commanderHeroArea {
+  grid-area: art;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
   align-items: center;
-  justify-content: center;
-  margin-bottom: 10px;
 }
 .tc .cv-hero {
   margin: 0;
+  gap: 8px;
   flex-wrap: nowrap;
 }
 .tc .cv-hero-slot {
-  width: 170px;
+  flex: 0 1 170px;
+  min-width: 0;
   max-width: none;
   border-color: var(--deck-1);
   box-shadow: 0 10px 28px rgb(0 0 0 / 60%);
 }
-.tc-text {
-  max-width: 520px;
-  padding: 16px 18px;
-  background: color-mix(in srgb, var(--bg-main) 82%, transparent);
-  border-left: 3px solid var(--deck-1);
+.tc-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-width: 0;
+  padding: 12px 10px;
+  text-align: center;
+  background: color-mix(in srgb, var(--bg-main) 60%, transparent);
+  border: 1px solid var(--line);
+  border-top: 2px solid var(--deck-1);
+  text-shadow:
+    0 1px 3px #000,
+    0 0 10px rgb(0 0 0 / 80%);
+}
+.tc-who {
+  grid-area: who;
+}
+.tc-spark {
+  grid-area: spark;
+}
+.tc-bracket {
+  grid-area: bracket;
+}
+.tc-win {
+  grid-area: win;
 }
 .tc-pips {
   display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 5px;
 }
 .tc-name {
-  margin: 8px 0 2px;
+  max-width: 100%;
+  margin: 4px 0 0;
   font-family: "Cinzel", "Trajan Pro", Georgia, serif;
-  font-size: clamp(20px, 3vw, 30px);
+  font-size: clamp(17px, 3vw, 28px);
   line-height: 1.15;
   color: var(--gold-bright);
   overflow-wrap: anywhere;
@@ -93,91 +130,110 @@
   color: var(--text-primary);
   font-size: 14px;
 }
-.tc-facts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px 22px;
-  margin: 14px 0 0;
-}
-.tc-fact {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-.tc-fact-label {
-  display: block;
+.tc-label {
   font-size: 11px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--text-soft);
 }
-.tc-fact-value {
+.tc-value {
   font-size: 16px;
   color: var(--text-primary);
 }
+.tc-spark-value {
+  font-family: "Cinzel", "Trajan Pro", Georgia, serif;
+  font-size: 44px;
+  line-height: 1.1;
+  color: var(--gold-bright);
+}
+/* A struck-metal shield: a rim lit from the upper left, and a face with a sheen across its top. */
 .tc-crest {
+  --shield: polygon(0 6%, 50% 0, 100% 6%, 100% 58%, 84% 80%, 50% 100%, 16% 80%, 0 58%);
+  position: relative;
+  flex: none;
   display: inline-grid;
   place-items: center;
-  width: 34px;
-  height: 38px;
-  padding-bottom: 3px;
-  box-sizing: border-box;
-  clip-path: polygon(0 0, 100% 0, 100% 68%, 50% 100%, 0 68%);
-  background: var(--gold);
-  color: #1a1208;
-  font-weight: 700;
-  font-size: 17px;
+  width: 48px;
+  height: 54px;
+  clip-path: var(--shield);
+  background: linear-gradient(135deg, #fff3c4, #c9962e 38%, #6d4710 70%, #a8791f);
+  color: #2a1a05;
+  font-size: 23px;
+  line-height: 1;
+}
+.tc-crest::before {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  clip-path: var(--shield);
+  background:
+    linear-gradient(168deg, rgb(255 255 255 / 55%), rgb(255 255 255 / 8%) 42%, transparent 43%),
+    linear-gradient(90deg, transparent 49%, rgb(90 55 8 / 22%) 50%, transparent 53%),
+    linear-gradient(#f7d873, #dda936 55%, #b9821f);
+}
+.tc-crest b {
+  position: relative;
+  padding-bottom: 4%;
+  white-space: nowrap;
+  letter-spacing: -0.04em;
+  text-shadow: 0 1px 0 rgb(255 245 205 / 75%);
 }
 .tc-jumps {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
   gap: 6px;
-  margin-bottom: 8px;
+  max-width: 640px;
+  margin: 0 auto 8px;
 }
 .tc-jumps .tc-jump {
-  padding: 7px 11px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
   min-height: 0;
-  background: color-mix(in srgb, var(--bg-main) 82%, transparent);
+  padding: 8px 4px;
+  background: color-mix(in srgb, var(--bg-main) 60%, transparent);
   border: 1px solid var(--line-strong);
   box-shadow: none;
   color: var(--text-primary);
   font-size: 12px;
-  letter-spacing: 0.02em;
-  text-transform: none;
+  line-height: 1.2;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  text-shadow: 0 1px 3px #000;
   clip-path: none;
+}
+.tc-jump-num {
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 20px;
+  color: var(--gold-bright);
 }
 .tc-jumps .tc-jump:hover {
   border-color: var(--gold-bright);
 }
 .tc-credit {
-  text-align: right;
+  text-align: center;
   font-size: 11px;
   color: var(--text-soft);
 }
 @media (max-width: 600px) {
-  .tc {
-    gap: 12px;
+  /* Two commanders fan out, so each stays large enough to recognise. */
+  .tc .cv-hero:has(.cv-shown ~ .cv-shown) {
+    gap: 0;
     align-items: flex-start;
   }
-  .tc .cv-hero {
-    flex-direction: column;
-    gap: 8px;
+  .tc .cv-hero .cv-shown:has(~ .cv-shown) {
+    flex: 0 0 64%;
   }
-  .tc .cv-hero-slot {
-    width: 96px;
+  .tc .cv-hero .cv-shown ~ .cv-shown {
+    flex: 0 0 64%;
+    margin: 26% 0 0 -28%;
   }
   .tc-jumps .tc-jump {
-    flex: 1 1 auto;
-    padding: 9px 6px;
-  }
-  .tc-text {
-    flex: 1;
-    min-width: 0;
-    padding: 10px 12px;
+    font-size: 11px;
   }
   #deckProfilePanel > .tc-art {
-    height: 560px;
+    height: 600px;
   }
 }
 
@@ -202,6 +258,7 @@
   color: var(--gold-bright);
 }
 .chapter-title {
+  text-transform: uppercase;
   margin: 0;
   font-family: "Cinzel", "Trajan Pro", Georgia, serif;
   font-size: 20px;
@@ -231,24 +288,26 @@
 
 /* ---------- The answer on a closed panel ---------- */
 #resultsSection summary.panel-toggle {
-  flex-wrap: wrap;
+  position: relative;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  padding-inline: 28px;
+  text-align: center;
 }
-#resultsSection .panel-title {
-  flex: 1 1 200px;
+#resultsSection summary.panel-toggle::after {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  translate: 0 -50%;
 }
-@media (max-width: 600px) {
-  #resultsSection summary.panel-toggle {
-    display: grid;
-    grid-template-columns: 1fr auto;
-  }
-  #resultsSection summary.panel-toggle::after {
-    grid-area: 1 / 2;
-  }
-  #resultsSection summary.panel-toggle > :not(.panel-title) {
-    grid-column: 1 / -1;
-    justify-self: start;
-    margin: 0 !important;
-  }
+#resultsSection #legalityBadge {
+  margin: 0 !important;
+}
+#deckProfilePanel h2,
+#finalePanel h2 {
+  justify-content: center;
+  text-align: center;
 }
 .pv {
   display: inline-flex;
@@ -266,9 +325,9 @@ details[open] > summary > .pv {
   display: none;
 }
 .pv .tc-crest {
-  width: 24px;
-  height: 27px;
-  font-size: 13px;
+  width: 32px;
+  height: 36px;
+  font-size: 15px;
 }
 .pv-spark {
   width: 60px;
@@ -357,7 +416,7 @@ details[open] > summary > .pv {
   inset: 12px;
   clip-path: polygon(50% 0, 100% 38%, 81% 100%, 19% 100%, 0 38%);
   background: var(--deck-gradient);
-  animation: rv-forward 1.5s cubic-bezier(0.2, 0.8, 0.3, 1) both;
+  animation: rv-forward 2s cubic-bezier(0.2, 0.8, 0.3, 1) both;
 }
 .rv-art img {
   width: 100%;
@@ -375,14 +434,14 @@ details[open] > summary > .pv {
   stroke-width: 4;
   stroke-dasharray: 1;
   filter: drop-shadow(0 0 8px var(--deck-1));
-  animation: rv-trace 1.2s ease-in-out 0.2s both;
+  animation: rv-trace 1.6s ease-in-out 0.25s both;
 }
 .rv-pip {
   position: absolute;
   top: calc(50% - 13px);
   left: calc(50% - 13px);
   line-height: 0;
-  animation: rv-fly 0.75s cubic-bezier(0.5, 0, 0.3, 1) both;
+  animation: rv-fly 1s cubic-bezier(0.5, 0, 0.3, 1) both;
 }
 @keyframes tc-arrive {
   from {

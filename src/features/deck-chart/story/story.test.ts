@@ -38,7 +38,8 @@ describe("title card", () => {
     renderTitleCard(story());
     expect(text("titleCardText")).toContain("Bears <i>");
     expect(text("titleCardText")).toContain("Clash");
-    expect(document.querySelectorAll(".tc-jump")).toHaveLength(3);
+    const numerals = [...document.querySelectorAll(".tc-jump-num")].map((el) => el.textContent);
+    expect(numerals).toEqual(["I", "II", "III"]);
     await vi.waitFor(() => expect(text("titleCardCredit")).toContain("Art by Ann <b>"));
     expect(document.querySelectorAll("#titleCardArt img")).toHaveLength(1);
   });
@@ -52,6 +53,10 @@ describe("title card", () => {
   });
   it("splits a bracket's number from its name", () => {
     expect(bracketParts("3 (Clash)")).toEqual({ number: "3", name: "Clash" });
+    expect(bracketParts("1–2 (Exhibition / Battlecruiser)")).toEqual({
+      number: "1–2",
+      name: "Exhibition / Battlecruiser",
+    });
     expect(bracketParts("5")).toEqual({ number: "5", name: "" });
   });
 });
@@ -73,8 +78,8 @@ it("answers Key Pieces with its most telling count", () => {
 
 it("describes the deck card for screen readers", () => {
   const scores = { speed: 1, consistency: 2, versatility: 3, disruption: 4, powerLevel: 5 };
-  expect(shareAltText({ story: story(), scores, credit: "" })).toBe(
-    "Deck card for Bears <i>: Bracket 3 (Clash), Spark 4.6. Speed 1.0, Consistency 2.0, Versatility 3.0, Venom 4.0, Power Level 5.0.",
+  expect(shareAltText({ story: story(), scores, credit: "", date: new Date(2026, 11, 27) })).toBe(
+    "Deck card for Bears <i>: Bracket 3 (Clash), Spark 4.6. Speed 1.0, Consistency 2.0, Versatility 3.0, Venom 4.0, Power Level 5.0. Charted 27 Dec 2026.",
   );
 });
 

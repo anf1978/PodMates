@@ -8,7 +8,7 @@ import { applyDeckColors } from "../../../ui/deck-colors.ts";
 import { html, nothing, render, styleMap } from "../../../ui/html.ts";
 import { manaSymbol } from "../../../ui/mana-symbol.ts";
 
-const REVEAL_MS = 1500;
+const REVEAL_MS = 2000;
 const FADE_MS = 250;
 const PIPS = 15;
 
@@ -33,7 +33,7 @@ function pip(i: number, color: string) {
     "--from-y": `${from.y.toFixed(0)}px`,
     "--to-x": `${to.x.toFixed(0)}px`,
     "--to-y": `${to.y.toFixed(0)}px`,
-    "animation-delay": `${i * 45}ms`,
+    "animation-delay": `${i * 60}ms`,
   });
   return html`<span class="rv-pip" style=${place}>${manaSymbol(color, 26)}</span>`;
 }

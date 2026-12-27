@@ -44,12 +44,12 @@ async function share(canvas: HTMLCanvasElement, card: ShareCard, save: boolean):
 
 let latest = 0;
 
-export function renderFinale(ports: FinalePorts, story: Omit<ShareCard, "credit">): void {
+export function renderFinale(ports: FinalePorts, story: Omit<ShareCard, "credit" | "date">): void {
   const run = ++latest;
   const area = document.getElementById("finaleArea");
   if (!area) return;
   const commander = story.story.commanders[0];
-  const card: ShareCard = { ...story, credit: "" };
+  const card: ShareCard = { ...story, credit: "", date: new Date() };
   const canvas = () => area.querySelector("canvas") as HTMLCanvasElement;
   render(
     html`<div class="fn">
