@@ -253,7 +253,7 @@ export const TIPS: readonly Tip[] = [
     id: "tip-pod-profile",
     when: "#podProfileContent .pp-header",
     title: "Pod profile",
-    text: "The whole pod at a glance. Tap a dot in the pace chart to chart that deck.",
+    text: "Your whole pod: its decks, battles and records. Under Decks, tap a deck on the pace chart to see it.",
   },
   {
     id: "tip-deck-preview",

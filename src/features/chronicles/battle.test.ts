@@ -52,6 +52,8 @@ const openGathering = vi.fn();
 const confirm = vi.fn<(message: string, label: string, action: () => Promise<void>) => void>();
 const click = (id: string): void => document.querySelector<HTMLButtonElement>(id)!.click();
 
+const pickWinner = vi.fn();
+
 beforeEach(() => {
   vi.resetAllMocks();
   context = {
@@ -80,6 +82,7 @@ beforeEach(() => {
       confirmAction: confirm,
     },
     log,
+    pickWinner,
   );
   renderBattleControls();
 });
@@ -181,4 +184,13 @@ it("does not apply an old new-battle completion to a replacement context", async
   expect(context).toBe(replacement);
   expect(clearDecks).not.toHaveBeenCalled();
   expect(openGathering).not.toHaveBeenCalled();
+});
+
+it("asks who won right after logging, for the host and the other players", () => {
+  click("#battleWinnerBtn");
+  expect(pickWinner).toHaveBeenLastCalledWith("pod-a", "old");
+  context!.isHost = false;
+  renderBattleControls();
+  click("#battleWinnerBtn");
+  expect(pickWinner).toHaveBeenCalledTimes(2);
 });

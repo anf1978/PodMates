@@ -5,6 +5,7 @@ import {
   chronicleDeck,
   feedbackSummary,
   groupChronicles,
+  winnerLabel,
   type ChroniclesState,
 } from "./state";
 
@@ -29,6 +30,7 @@ export function historyTemplate(
   state: ChroniclesState,
   edit: (id: string) => void,
   remove: (id: string) => void,
+  winner: (id: string) => void = () => {},
 ): TemplateResult {
   if (!state.entries.length)
     return html`<em
@@ -42,6 +44,7 @@ export function historyTemplate(
         ${entries.map((entry) => {
           const responses = entry.feedbackResponses || [];
           const { fun, accuracy, moments } = feedbackSummary(responses);
+          const won = winnerLabel(entry);
           const ratings = `${fun ? `Fun: ${fun}/5` : ""}${fun && accuracy ? " · " : ""}${accuracy ? `Alignment: ${accuracy}/5` : ""} (${responses.length} response${responses.length === 1 ? "" : "s"})`;
           return html`
             <div class="chronicles-entry">
@@ -52,6 +55,7 @@ export function historyTemplate(
                   return html`${index ? " · " : ""}<strong>${deck.commander || deck.name || "?"}</strong>${`${deck.player ? ` (${deck.player})` : ""} · Spark ${String(deck.spark)}`}`;
                 })}
               </div>
+              ${won ? html`<div class="chronicles-won">${won}</div>` : nothing}
               ${fun || accuracy ? html`<div class="chronicles-ratings">${ratings}</div>` : nothing}
               ${
                 moments.length
@@ -62,6 +66,14 @@ export function historyTemplate(
               ${
                 canEditChronicle(entry, state)
                   ? html`<div class="chronicles-actions">
+                      <button
+                        type="button"
+                        data-chron-winner=${entry.id}
+                        class="chronicles-edit"
+                        @click=${() => winner(entry.id)}
+                      >
+                        ${won ? "Change winner" : "Who won?"}
+                      </button>
                       <button
                         type="button"
                         data-chron-edit=${entry.id}

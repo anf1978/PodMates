@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { notify, watchActivity } from "./activity";
 import { friendlyAuthError, signUpWithEmail } from "./auth";
-import { addChronicleEntry, addChronicleFeedback } from "./chronicles";
+import { addChronicleEntry, addChronicleFeedback, setChronicleWinner } from "./chronicles";
 import { loadAllDecks, loadPodmateDecksRaw, saveDeck } from "./decks";
 import { createGathering, loadOpenGatherings, setSeatDeck, watchGathering } from "./gatherings";
 import { nominateImpact, setImpactChange, setImpactReason } from "./impact";
@@ -377,6 +377,20 @@ describe("chronicles", () => {
     expect(fake.get(`pods/p1/chronicles/${id}`)?.feedbackResponses).toEqual([
       { uid: "u1", displayName: "Ann", fun: 5, accuracy: 4, bestMoment: "Combo", submittedAt: NOW },
     ]);
+  });
+
+  it("records, changes and clears the winner without touching the rest of the entry", async () => {
+    const id = await addChronicleEntry("p1", { notes: "Close game", decks: [1, 2] });
+    const entry = () => fake.get(`pods/p1/chronicles/${id}`);
+    await setChronicleWinner("p1", id, 1);
+    expect(entry()).toMatchObject({ winnerDeck: 1, notes: "Close game", decks: [1, 2] });
+    await setChronicleWinner("p1", id, -1);
+    expect(entry()?.winnerDeck).toBe(-1);
+    await setChronicleWinner("p1", id, null);
+    expect(entry()?.winnerDeck).toBeNull();
+    for (const bad of [-2, 1.5, 6, NaN])
+      await expect(setChronicleWinner("p1", id, bad)).rejects.toThrow("isn't one of");
+    await expect(setChronicleWinner("p1", "gone", 0)).rejects.toThrow("no longer exists");
   });
 
   it("explains feedback for a deleted entry", async () => {

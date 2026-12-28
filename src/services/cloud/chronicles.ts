@@ -86,6 +86,27 @@ export async function updateChronicleNotes(
   }
 }
 
+/** Records who won: a position in the entry's `decks`, -1 for a draw, null to clear it. */
+export async function setChronicleWinner(
+  podId: string,
+  chronicleId: string,
+  winnerDeck: number | null,
+): Promise<void> {
+  requireUser();
+  const valid =
+    winnerDeck === null ||
+    (Number.isInteger(winnerDeck) &&
+      winnerDeck >= -1 &&
+      winnerDeck < (PM_LIMITS.chronicleDecks || 6));
+  if (!valid) throw new Error("That isn't one of this battle's decks.");
+  try {
+    await updateDoc(chronicleRef(podId, chronicleId), { winnerDeck });
+  } catch (e) {
+    if (isNotFound(e)) throw new Error("That Chronicle entry no longer exists.");
+    throw e;
+  }
+}
+
 export async function deleteChronicleEntry(podId: string, chronicleId: string): Promise<void> {
   requireUser();
   await deleteDoc(chronicleRef(podId, chronicleId));

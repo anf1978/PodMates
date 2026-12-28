@@ -133,6 +133,16 @@ export function chronicleDeck(value: unknown): ChronicleDeck {
   };
 }
 
+/** "Won by Atraxa (Alex)", "A draw", or null when nobody recorded the result. */
+export function winnerLabel(entry: Pick<Chronicle, "decks" | "winnerDeck">): string | null {
+  if (typeof entry.winnerDeck !== "number") return null;
+  if (entry.winnerDeck < 0) return "A draw";
+  const value = (entry.decks || [])[entry.winnerDeck];
+  if (value === undefined) return null;
+  const deck = chronicleDeck(value);
+  return `Won by ${deck.commander || deck.name || "?"}${deck.player ? ` (${deck.player})` : ""}`;
+}
+
 /** How long a logged battle stays on a player's "Battles to rate" list. */
 export const SURVEY_WINDOW_MS = 30 * 86400000;
 

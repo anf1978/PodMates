@@ -5,7 +5,8 @@ import { createEngineContext } from "../../engine";
 import { buildLookupIndexes } from "../../cards/lookup";
 import { configureProfile, mount, showProfileModal } from "./index";
 import { emit } from "../../services/events";
-import { openPlayerProfileOverlay, openPodProfileOverlay } from "./public-view";
+import { openPodProfileOverlay } from "./pod";
+import { openPlayerProfileOverlay } from "./public-view";
 import { updateMyDisplayName } from "../../services/cloud/profile";
 import { addLinkedDeck } from "../../services/cloud/linked-decks";
 import { updateMyProfileLinks } from "../../services/cloud/users";
@@ -46,8 +47,8 @@ vi.mock("../../ui/toast", () => ({ showToast: vi.fn() }));
 vi.mock("./public-view", () => ({
   renderPlayerProfileContent: vi.fn(),
   openPlayerProfileOverlay: vi.fn(),
-  openPodProfileOverlay: vi.fn(),
 }));
+vi.mock("./pod", () => ({ openPodProfileOverlay: vi.fn() }));
 
 let modal: HTMLElement;
 it("routes pod and member navigation to public profiles without legacy globals", () => {

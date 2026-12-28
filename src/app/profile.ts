@@ -16,7 +16,7 @@ import { dropLinkedDuplicates } from "../services/linked-duplicates";
 import { referenceSummary } from "../services/reference-data";
 import { safeHttpUrl } from "../services/safe-url";
 import { loadSavedDecks, refreshSavedDecks } from "../services/saved-decks";
-import { showConfirmModal, showStackedConfirmModal } from "../ui/confirm";
+import { showConfirmModal } from "../ui/confirm";
 import { showDecksTable } from "../ui/decks-table";
 import { closeTryADeckModal, openTadOverlay } from "../ui/tad-modal";
 import { activePodId } from "./active-pod";
@@ -69,7 +69,6 @@ configurePublicProfileRuntime({
   fetchCardImageUrl: (name, size) => fetchCardImageUrl(name, size),
   openTadOverlay: () => openTadOverlay(),
   closeTryADeckModal: () => closeTryADeckModal(),
-  confirmOverProfile: (message, label, confirm) => showStackedConfirmModal(message, label, confirm),
   chartDeck: (deck) => {
     fillDeckForm({
       decklist: deck._rawList || "",
@@ -83,7 +82,8 @@ configurePublicProfileRuntime({
     setMode("single");
     void runChart();
   },
-  podColors: POD_COLORS,
+  // More players than a table seats: six further colours before any repeats.
+  podColors: [...POD_COLORS, "#E58FB5", "#A9B665", "#7C93EA", "#C4836A", "#B9C0D0", "#4FA98C"],
 });
 
 mount();

@@ -282,6 +282,8 @@ export interface ChronicleDoc {
   feedbackResponses: FeedbackResponse[];
   notesEditedAt?: number;
   notesEditedBy?: string;
+  /** Who won: the position in `decks`, -1 for a draw, null or missing when not recorded (139). */
+  winnerDeck?: number | null;
 }
 
 export interface ChronicleInput {

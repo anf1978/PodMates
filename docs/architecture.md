@@ -364,7 +364,8 @@ draft restoration, draft/current-deck choices, signed-out save handoff and chart
 Also moved: `auth` (prefix `auth-`) — sign-up/log-in, provider and password-reset flows, the
 account bar and save guard; `profile` (prefix `profile-`, `pp-`) — My Profile/onboarding, saved/linked deck
 merging and mirror repair, display-name/profile-link edits, sign-in details, quick deck summaries, and
-public player/pod profiles with the unchanged aggregate analytics, and the deck preview
+public player profiles, the pod profile (`pod/`, `139`: `stats.ts` and `battles.ts` are pure statistics over the
+pod's decks and Chronicles, the rest draws them; it opens at once and fills in), and the deck preview
 (`deck-preview.ts`, event `decks:preview`): a podmate's shared deck from a deck notice, with its stats and
 "Chart this deck".
 

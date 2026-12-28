@@ -1,0 +1,581 @@
+/* The pod profile (pod/index.ts). --deck-1..3 and --deck-gradient carry the pod's or a deck's own
+ * colours (ui/deck-colors.ts): lines only, never text. Player colours are inline, on marks only. */
+.pod-profile .pod-banner {
+  position: relative;
+  overflow: hidden;
+  clear: both;
+  margin: 0 0 14px;
+  padding: 74px 14px 14px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg-slot);
+}
+.pod-banner::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 4px;
+  background: var(--deck-gradient, var(--gold));
+}
+.pod-banner-art {
+  position: absolute;
+  inset: 0;
+  display: flex;
+}
+.pod-banner-art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent, var(--bg-slot) 66%);
+}
+.pod-banner-art img {
+  flex: 1;
+  min-width: 0;
+  height: 128px;
+  object-fit: cover;
+  object-position: 50% 25%;
+  animation: pod-fade 0.6s ease-out;
+}
+.pod-profile .pod-banner .pp-pod-name {
+  position: relative;
+  margin: 0 0 10px;
+  font-size: 23px;
+  overflow-wrap: anywhere;
+}
+.pod-figures {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+.pod-figures strong {
+  display: block;
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 21px;
+}
+.pod-figures span {
+  font-size: 11.5px;
+  color: var(--text-soft);
+}
+.pod-counting {
+  position: relative;
+  -webkit-text-fill-color: transparent;
+}
+.pod-counting::after {
+  content: attr(data-shown);
+  position: absolute;
+  inset: 0;
+  -webkit-text-fill-color: currentColor;
+}
+
+/* Tabs and chips */
+.pod-tabs {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 4px;
+  margin-bottom: 18px;
+}
+.pod-profile .pod-tab {
+  padding: 9px 2px;
+  border: 0;
+  border-bottom: 3px solid var(--line);
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--text-soft);
+  font-size: 13px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.pod-profile .pod-tab-on {
+  border-bottom-color: var(--gold);
+  color: var(--text-primary);
+}
+.pod-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+.pod-profile .pod-chip {
+  padding: 6px 11px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  background: none;
+  box-shadow: none;
+  color: var(--text-primary);
+  font-size: 12.5px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.pod-profile .pod-chip-on {
+  border-color: var(--gold);
+  background: var(--medium-bg);
+}
+.pod-owner {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 6px;
+  border-radius: 50%;
+}
+.pod-dim {
+  opacity: 0.22;
+}
+
+/* Sections */
+.pod-section {
+  margin-bottom: 26px;
+}
+.pod-heading {
+  margin: 0 0 4px;
+  color: var(--gold);
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 15px;
+}
+.pod-note {
+  margin: 0 0 10px;
+  color: var(--text-soft);
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+.pod-reading progress {
+  display: block;
+  width: 60%;
+  margin: 0 auto 20px;
+  accent-color: var(--gold);
+}
+.pod-share {
+  text-align: center;
+}
+.pod-credit {
+  color: var(--text-soft);
+  font-size: 11.5px;
+}
+.pod-credit summary {
+  cursor: pointer;
+}
+.pod-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 8px;
+  margin: 0 0 12px;
+}
+.pod-facts div {
+  padding: 8px 10px;
+  border-radius: 4px;
+  background: var(--bg-slot);
+}
+.pod-facts dt {
+  color: var(--text-soft);
+  font-size: 11.5px;
+}
+.pod-facts dd {
+  margin: 2px 0 0;
+  font-size: 14.5px;
+  overflow-wrap: anywhere;
+}
+.pod-month-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+.pod-profile .pod-month-nav button {
+  padding: 4px 14px;
+  font-size: 17px;
+}
+.pod-quote {
+  margin: 0 0 10px;
+  padding: 10px 12px;
+  border-radius: 4px;
+  background: var(--bg-slot);
+  font-size: 13.5px;
+  font-style: italic;
+  overflow-wrap: anywhere;
+}
+.pod-quote cite {
+  display: block;
+  margin-top: 4px;
+  color: var(--text-soft);
+  font-size: 12px;
+  font-style: normal;
+}
+
+/* Decks: art thumbnails, awards, ladder */
+.pod-thumb {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border: 3px solid;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--bg-slot);
+}
+.pod-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.pod-awards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 8px;
+}
+.pod-profile .pod-award,
+.pod-profile .pod-rung {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  padding: 9px 10px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: var(--bg-slot);
+  box-shadow: none;
+  color: var(--text-primary);
+  font-family: inherit;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-align: left;
+  text-transform: none;
+}
+.pod-profile .pod-award:hover,
+.pod-profile .pod-rung:hover {
+  border-color: var(--gold);
+}
+.pod-award-text,
+.pod-rung-main {
+  flex: 1;
+  min-width: 0;
+}
+.pod-award-text > * {
+  display: block;
+  overflow-wrap: anywhere;
+}
+.pod-award-text b {
+  color: var(--gold);
+  font-size: 12px;
+}
+.pod-award-text span,
+.pod-rung-name {
+  font-size: 13.5px;
+}
+.pod-profile small {
+  color: var(--text-soft);
+  font-size: 12px;
+}
+.pod-ladder {
+  display: grid;
+  gap: 5px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pod-rung > strong {
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 17px;
+}
+.pod-rung-name {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pod-more {
+  margin-top: 8px;
+}
+
+/* Bars */
+.pod-bars {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pod-bars li {
+  display: grid;
+  grid-template-columns: minmax(0, 9.5em) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+}
+.pod-bar-label {
+  overflow-wrap: anywhere;
+}
+.pod-bar-value {
+  min-width: 2em;
+  color: var(--text-soft);
+  text-align: right;
+}
+.pod-bar-track {
+  position: relative;
+  display: block;
+  height: 8px;
+  margin: 3px 0;
+  border-radius: 4px;
+  background: var(--line);
+}
+.pod-bar-track i {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+  transform-origin: 0 50%;
+  animation: pod-grow 0.5s ease-out;
+}
+.pod-bar-track u {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  width: 2px;
+  background: var(--text-primary);
+}
+.pod-stack {
+  display: flex;
+  gap: 2px;
+  height: 20px;
+}
+.pod-stack i {
+  border-radius: 2px;
+}
+.pod-months {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: end;
+  gap: 4px;
+  height: 118px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  text-align: center;
+}
+.pod-months i {
+  display: block;
+  border-radius: 3px 3px 0 0;
+  background: var(--gold);
+}
+.pod-month-count,
+.pod-month-label {
+  display: block;
+  color: var(--text-soft);
+  font-size: 11px;
+}
+.pod-month-label {
+  padding-top: 3px;
+  border-top: 1px solid var(--line-strong);
+}
+
+/* Pace chart and radar */
+.pod-pace,
+.pod-radar {
+  display: block;
+  width: 100%;
+  margin: 0 auto;
+}
+.pod-pace {
+  max-width: 560px;
+}
+.pod-radar {
+  max-width: 400px;
+}
+.pod-pace-corner {
+  fill: var(--text-soft);
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 12.5px;
+}
+.pod-pace-axis,
+.pod-radar-label {
+  fill: var(--text-soft);
+  font-size: 12px;
+}
+.pod-pace-lead {
+  stroke: var(--text-soft);
+  stroke-width: 1;
+}
+.pod-dot {
+  cursor: pointer;
+  outline: none;
+}
+.pod-dot:hover circle,
+.pod-dot:focus-visible circle {
+  stroke: var(--text-primary);
+}
+.pod-radar-grid {
+  fill: none;
+  stroke: var(--line);
+}
+.pod-radar-value {
+  fill: var(--text-primary);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* Style */
+.pod-pairs {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  text-align: center;
+}
+.pod-pairs li {
+  padding: 9px 2px;
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  background: var(--bg-slot);
+  font-size: 11.5px;
+}
+.pod-pairs li > * {
+  display: block;
+}
+.pod-pairs .pod-pair-open {
+  border-style: dashed;
+  background: none;
+}
+.pod-pair-mana {
+  margin-bottom: 3px;
+}
+.pod-pets {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 14px;
+  font-size: 13px;
+}
+.pod-pets > div > * {
+  display: block;
+  margin-bottom: 4px;
+}
+.pod-pets small {
+  margin-left: 6px;
+}
+
+/* Battles and Versus */
+.pod-standings,
+.pod-versus-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+.pod-standings th,
+.pod-standings td,
+.pod-versus-table th,
+.pod-versus-table td {
+  padding: 8px 6px;
+  border-bottom: 1px solid var(--line);
+  text-align: right;
+}
+.pod-standings th,
+.pod-versus-table th {
+  color: var(--text-soft);
+  font-size: 12px;
+  font-weight: 400;
+}
+.pod-standings :is(th, td):first-child {
+  text-align: left;
+}
+.pod-versus-table :is(th, td) {
+  width: 33%;
+  text-align: center;
+}
+.pod-rivals,
+.pod-nights {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 13.5px;
+}
+.pod-rivals li {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 0 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+}
+.pod-rivals span:first-child {
+  text-align: right;
+}
+.pod-rivals small {
+  grid-column: 1 / -1;
+  text-align: center;
+}
+.pod-nights li {
+  display: flex;
+  gap: 14px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+}
+.pod-nights li > strong {
+  flex: none;
+}
+.pod-bars + .pod-note {
+  margin-top: 12px;
+}
+.pod-nights small {
+  display: block;
+}
+.pod-versus {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.pod-versus select {
+  width: 100%;
+}
+
+/* Dialogs on top of the profile */
+.pod-deck {
+  border-top: 4px solid var(--deck-1, var(--gold));
+}
+.pod-deck-art {
+  display: block;
+  width: 100%;
+  height: 170px;
+  margin-bottom: 12px;
+  border-radius: 4px;
+  object-fit: cover;
+  object-position: 50% 25%;
+}
+.pod-deck-chart {
+  width: 100%;
+  margin: 16px 0 8px;
+}
+.pod-card-canvas {
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto 14px;
+}
+.pod-card-actions {
+  justify-content: center;
+}
+
+@keyframes pod-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes pod-grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pod-banner-art img,
+  .pod-bar-track i {
+    animation: none;
+  }
+}
+@media (max-width: 480px) {
+  .pod-profile .pod-tab {
+    font-size: 12px;
+  }
+  .pod-bars li {
+    grid-template-columns: minmax(0, 7.5em) minmax(0, 1fr) auto;
+  }
+}

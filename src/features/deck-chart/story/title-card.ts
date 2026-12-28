@@ -3,7 +3,7 @@
 
 import type { BracketResult } from "../../../engine/brackets.ts";
 import type { WinCondition } from "../../../engine/types.ts";
-import { cachedArtist, fetchCardImageUrl } from "../../../services/card-art.ts";
+import { artCredit, fetchCardImageUrl } from "../../../services/card-art.ts";
 import { cardNameLinkHtml } from "../../../ui/card-name.ts";
 import { html, nothing, render, trustedHtml } from "../../../ui/html.ts";
 import type { TemplateResult } from "../../../ui/html.ts";
@@ -103,10 +103,4 @@ export function renderTitleCard(story: DeckStory): void {
     render(html`${shown.map((url) => html`<img src=${url} alt="" />`)}`, art);
     render(artCredit(names), credit);
   });
-}
-
-/** Scryfall asks for the artist to be named wherever art is shown without the card's frame. */
-export function artCredit(names: readonly string[]): string {
-  const artists = [...new Set(names.map(cachedArtist).filter(Boolean))];
-  return artists.length ? `Art by ${artists.join(" and ")} · © Wizards of the Coast` : "";
 }

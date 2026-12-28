@@ -13,11 +13,8 @@ import { renderProfileLinksSection, renderProfileSignInBox, errorMessage } from 
 import { profileTemplate } from "./view";
 import { profileRuntime } from "./runtime";
 import { openDeckPreviewOverlay, openSamplePreviewOverlay } from "./deck-preview";
-import {
-  openPlayerProfileOverlay,
-  openPodProfileOverlay,
-  renderPlayerProfileContent,
-} from "./public-view";
+import { openPlayerProfileOverlay, renderPlayerProfileContent } from "./public-view";
+import { openPodProfileOverlay } from "./pod";
 
 export { configureProfile } from "./runtime";
 export { loadAndMergeMyDecks } from "./decks";

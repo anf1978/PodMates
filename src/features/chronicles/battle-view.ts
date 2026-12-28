@@ -4,6 +4,7 @@ import type { ChronicleBattle } from "./state";
 
 export interface BattleActions {
   log: () => void;
+  winner: () => void;
   repeat: () => void;
   startNew: () => void;
   end: () => void;
@@ -20,11 +21,13 @@ export function battleTemplate(
         <p>
           Battle logged — thanks for playing! Rate it later under Battles to rate in Chronicles.
         </p>
+        <button id="battleWinnerBtn" class="ghost" @click=${actions.winner}>Who won?</button>
       </div>`;
     return html`
       <div class="panel chronicles-battle-panel">
         <p class="pm-battle-logged-pop chronicles-battle-heading">Battle logged. What's next?</p>
         <div class="row chronicles-battle-buttons">
+          <button id="battleWinnerBtn" @click=${actions.winner}>Who won?</button>
           <button id="repeatBattleBtn" class="ghost" @click=${actions.repeat}>Repeat Battle</button>
           <button id="startNewBattleBtn" class="ghost" @click=${actions.startNew}>
             Start New Battle

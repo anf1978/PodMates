@@ -2,9 +2,7 @@ import { html, render } from "../../ui/html.ts";
 import { cardNameLink } from "../../ui/card-name.ts";
 import { getCurrentUser } from "../../services/cloud/session.ts";
 import {
-  assignPlayerColors,
   computeProfileArchetypeTable,
-  computeProfileBracketDistribution,
   computeProfileColorBreakdown,
   computeProfileTypeBreakdown,
   computeProfileVibeTrait,
@@ -13,16 +11,9 @@ import {
   analyzeDecksForProfile,
   computeMostUsedCommander,
   getPlayerRawDecksForProfile,
-  getPodRawDecksForProfile,
 } from "./public-data.ts";
-import {
-  renderBracketHistogramSVG,
-  renderPlayerColorLegend,
-  renderPodPaceScatterSVG,
-} from "./public-charts.ts";
 import { renderProfileBreakdowns, renderProfileType } from "./public-sections.ts";
 import { publicProfileRuntime } from "./public-runtime.ts";
-import type { PublicProfileAnalysis, PublicProfilePod } from "./public-types.ts";
 
 function beginProfile(container: HTMLElement, message: string): boolean {
   container.classList.add("public-profile");
@@ -127,84 +118,4 @@ export function openPlayerProfileOverlay(
     displayName,
     podId,
   );
-}
-
-export function confirmChartDeckFromPodProfile(deck: PublicProfileAnalysis): void {
-  const runtime = publicProfileRuntime();
-  const label = deck.commanderLabel || deck._rawCommander || "this deck";
-  runtime.confirmOverProfile(`Chart ${label}? This loads it into Chart Deck.`, "Chart Deck", () =>
-    runtime.chartDeck(deck),
-  );
-}
-
-export async function renderPodProfileContent(
-  container: HTMLElement | null,
-  pod: PublicProfilePod,
-): Promise<void> {
-  if (!container || !beginProfile(container, "Loading pod profile…")) return;
-  const rawDecks = await getPodRawDecksForProfile(pod.id);
-  const analyzed = analyzeDecksForProfile(rawDecks);
-  if (!analyzed.length) {
-    render(
-      html`<h2 class="pp-empty-title">${pod.name}</h2>
-        <p class="pp-empty">No saved decks across this pod yet to build a profile from.</p>`,
-      container,
-    );
-    return;
-  }
-  const colors = computeProfileColorBreakdown(analyzed);
-  const types = computeProfileTypeBreakdown(analyzed);
-  const vibe = computeProfileVibeTrait(analyzed);
-  const byOwner: Record<string, number> = {};
-  rawDecks.forEach((deck) => {
-    const name = deck._ownerName || "Podmate";
-    byOwner[name] = (byOwner[name] || 0) + 1;
-  });
-  const perPlayerCounts = Object.entries(byOwner)
-    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
-    .map(([name, count]) => `${name} ${count}`)
-    .join(" · ");
-  const brackets = computeProfileBracketDistribution(analyzed);
-  const { colorMap, owners } = assignPlayerColors(analyzed, publicProfileRuntime().podColors);
-  render(
-    html`
-      <div class="pp-header">
-        <div class="pp-pod-name">${pod.name}</div>
-        <div class="pp-pod-count">
-          <strong class="pp-count">${rawDecks.length}</strong
-          >${` deck${rawDecks.length === 1 ? "" : "s"} charted across the pod`}
-        </div>
-        ${perPlayerCounts ? html`<div class="pp-player-counts">${perPlayerCounts}</div>` : null}
-      </div>
-      ${renderProfileType(vibe, "Pod Type")} ${renderProfileBreakdowns(colors, types)}
-      ${
-        brackets.length
-          ? html`<div class="pp-brackets">
-              <div class="pp-label pp-bracket-label">Bracket Spread</div>
-              ${renderBracketHistogramSVG(brackets)}
-            </div>`
-          : null
-      }
-      <div>
-        <div class="pp-label pp-chart-label">Pace &amp; Interaction, Across the Library</div>
-        <div class="pp-owner-legend">${renderPlayerColorLegend(owners, colorMap)}</div>
-        ${renderPodPaceScatterSVG(analyzed, colorMap, confirmChartDeckFromPodProfile)}
-        <p class="pp-scatter-hint">Click a dot to load that deck into Chart Deck.</p>
-      </div>
-    `,
-    container,
-  );
-}
-
-export function openPodProfileOverlay(pod: PublicProfilePod): void {
-  const runtime = publicProfileRuntime();
-  const { modal } = runtime.openTadOverlay();
-  render(
-    html`<button class="tad-close" id="tadCloseBtn" @click=${() => runtime.closeTryADeckModal()}>
-        Close ×
-      </button>
-      <div id="podProfileContent"></div>`,
-    modal,
-  );
-  void renderPodProfileContent(modal.querySelector("#podProfileContent"), pod);
 }

@@ -9,7 +9,7 @@ import { bracketParts, renderTitleCard, type DeckStory } from "./title-card.ts";
 
 vi.mock("../../../services/card-art.ts", () => ({
   fetchCardImageUrl: vi.fn(async (name: string) => (name === "No Art" ? null : "https://x/a.jpg")),
-  cachedArtist: (name: string) => (name === "No Art" ? undefined : "Ann <b>"),
+  artCredit: (names: string[]) => (names.includes("No Art") ? "" : "Art by Ann <b>"),
 }));
 
 const story = (over: Partial<DeckStory> = {}): DeckStory => ({

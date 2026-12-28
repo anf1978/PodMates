@@ -24,8 +24,6 @@ import {
 import {
   canEditChronicle,
   battleEntry,
-  pendingSurveys,
-  surveyDeckFor,
   emptyState,
   feedbackSummary,
   groupChronicles,
@@ -39,6 +37,7 @@ vi.mock("../../services/cloud/chronicles", () => ({
   updateChronicleNotes: vi.fn(),
   deleteChronicleEntry: vi.fn(),
   addChronicleFeedback: vi.fn(),
+  setChronicleWinner: vi.fn(async () => {}),
 }));
 vi.mock("../../services/cloud/members", () => ({ loadPodMembers: vi.fn() }));
 vi.mock("../../services/cloud/pods", () => ({ loadPodDoc: vi.fn(async () => ({})) }));
@@ -68,40 +67,6 @@ function entry(overrides: Partial<Chronicle> = {}): Chronicle {
     ...overrides,
   };
 }
-
-describe("battles to rate", () => {
-  const now = 40 * 86400000;
-  it("lists battles the player played and has not rated or skipped, within thirty days, newest first", () => {
-    const entries = [
-      entry({ id: "rated", createdAt: now - 5, feedbackResponses: [{ uid: "me" } as never] }),
-      entry({ id: "older", createdAt: now - 10 }),
-      entry({ id: "newer", createdAt: now - 1 }),
-      entry({ id: "not-mine", participants: ["other"] }),
-      entry({ id: "skipped", createdAt: now - 2 }),
-      entry({ id: "stale", createdAt: now - 31 * 86400000 }),
-    ];
-    expect(pendingSurveys(entries, "me", new Set(["skipped"]), now).map((e) => e.id)).toEqual([
-      "newer",
-      "older",
-    ]);
-    expect(pendingSurveys(entries, null, new Set(), now)).toEqual([]);
-  });
-
-  it("finds the player's own saved deck in a logged battle for the Spark question", () => {
-    const battle = entry({
-      decks: [
-        { commander: "Atraxa", spark: "6.3", deckRef: { uid: "other", id: "x" } },
-        { commander: "Yuriko", spark: "7.1", uid: "me", deckRef: { uid: "me", id: "d1" } },
-      ],
-    });
-    expect(surveyDeckFor(battle, "me")).toEqual({
-      ref: { uid: "me", id: "d1" },
-      name: "Yuriko",
-      spark: 7.1,
-    });
-    expect(surveyDeckFor(entry(), "me")).toBeNull();
-  });
-});
 
 describe("journal state", () => {
   it("snapshots battle identity, full partner names, guest players and one-decimal Spark", () => {
@@ -259,6 +224,46 @@ describe("journal interactions", () => {
     podId = "pod-b";
     await confirmDelete.mock.calls[0][1]();
     expect(cloud.deleteChronicleEntry).toHaveBeenCalledWith("pod-a", "battle");
+  });
+
+  it("records who won on the entry's own pod, shows it, and can clear it", async () => {
+    const decks = [
+      { commander: "Atraxa", player: "Alex", spark: "6.3" },
+      { commander: "Yuriko", player: "<b>Sam</b>", spark: "7.1" },
+    ];
+    vi.mocked(cloud.loadAllChronicles).mockResolvedValue([entry({ decks })]);
+    await refreshCloudChroniclesCache();
+    click("[data-chron-winner]");
+    await vi.waitFor(() => expect(document.querySelector('[data-winner="1"]')).not.toBeNull());
+    expect(document.querySelector('[data-winner="clear"]')).toBeNull();
+    vi.mocked(cloud.loadAllChronicles).mockResolvedValue([entry({ decks, winnerDeck: 1 })]);
+    click('[data-winner="1"]');
+    await vi.waitFor(() =>
+      expect(cloud.setChronicleWinner).toHaveBeenCalledWith("pod-a", "battle", 1),
+    );
+    await vi.waitFor(() =>
+      expect(document.querySelector(".chronicles-won")?.textContent).toBe(
+        "Won by Yuriko (<b>Sam</b>)",
+      ),
+    );
+    click("[data-chron-winner]");
+    click('[data-winner="clear"]');
+    await vi.waitFor(() =>
+      expect(cloud.setChronicleWinner).toHaveBeenLastCalledWith("pod-a", "battle", null),
+    );
+  });
+
+  it("keeps the winner question open when saving fails, and offers it only to those who may edit", async () => {
+    vi.mocked(cloud.setChronicleWinner).mockRejectedValueOnce(new Error("offline"));
+    click("[data-chron-winner]");
+    click('[data-winner="-1"]');
+    await vi.waitFor(() =>
+      expect(document.querySelector("#chronicleWinnerStatus")!.textContent).toContain("offline"),
+    );
+    closeTryADeckModal();
+    vi.mocked(cloud.loadAllChronicles).mockResolvedValue([entry({ participants: ["other"] })]);
+    await refreshCloudChroniclesCache();
+    expect(document.querySelector("[data-chron-winner]")).toBeNull();
   });
 
   it("asks a second Steward before clearing, and only another Steward can agree", async () => {

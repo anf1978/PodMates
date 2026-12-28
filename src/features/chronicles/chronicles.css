@@ -40,6 +40,22 @@
   color: var(--text-soft);
   margin-bottom: 2px;
 }
+.chronicles-won {
+  color: var(--text-primary);
+  margin-top: 4px;
+}
+.chronicles-winners {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.tad-modal .chronicles-winner {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  text-align: left;
+}
 .chronicles-ratings {
   color: var(--gold);
   margin-top: 4px;

@@ -54,4 +54,4 @@ None planned. New features should add a tip to `tips.ts` when they ship.
 
 040, 041 (tutorials phases 1 and 2).
 
-Later changes: 043
+Later changes: 043, 139

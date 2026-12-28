@@ -1,9 +1,7 @@
-import { bracketName } from "../../engine/brackets.ts";
 import { detectWinCondition } from "../../engine/win-condition.ts";
 import { TABLE_VIBE_ARCHETYPES } from "../../engine/table-feel.ts";
 import type { DeckAnalysis } from "../../engine/analyze-tallies.ts";
 import type {
-  BracketDistribution,
   ColorBreakdown,
   ProfileOwner,
   PublicProfileAnalysis,
@@ -112,20 +110,6 @@ export function computeProfileVibeTrait(decks: readonly PublicProfileAnalysis[])
   const entries = Object.entries(tally).filter(([, value]) => value > 0);
   entries.sort((a, b) => b[1] - a[1]);
   return entries[0]?.[0] ?? null;
-}
-
-export function computeProfileBracketDistribution(
-  decks: readonly Pick<PublicProfileAnalysis, "bracket">[],
-): BracketDistribution[] {
-  const order = ["1-2", "3", "4", "5"];
-  const counts: Record<string, number> = { "1-2": 0, "3": 0, "4": 0, "5": 0 };
-  for (const deck of decks) {
-    const key = deck.bracket?.bracketKey;
-    if (key && counts[key] !== undefined) counts[key] += 1;
-  }
-  return order
-    .map((key) => ({ key, label: bracketName(key), count: counts[key] }))
-    .filter((b) => b.count > 0);
 }
 
 export function assignPlayerColors(

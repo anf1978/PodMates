@@ -9,7 +9,6 @@ import { loadPodMembers } from "../../services/cloud/members.ts";
 import { loadAllChronicles } from "../../services/cloud/chronicles.ts";
 import {
   assignPlayerColors,
-  computeProfileBracketDistribution,
   computeProfileColorBreakdown,
   computeProfileTypeBreakdown,
   computeProfileVibeTrait,
@@ -22,9 +21,7 @@ import {
   getPodRawDecksForProfile,
 } from "./public-data.ts";
 import { configurePublicProfileRuntime, type PublicProfileRuntime } from "./public-runtime.ts";
-import { openPodProfileOverlay, renderPlayerProfileContent } from "./public-view.ts";
-import { showStackedConfirmModal } from "../../ui/confirm.ts";
-import { openTadOverlay } from "../../ui/tad-modal.ts";
+import { renderPlayerProfileContent } from "./public-view.ts";
 import type { PublicProfileAnalysis, PublicProfileDeck } from "./public-types.ts";
 import type { ChronicleDoc } from "../../services/cloud/types.ts";
 
@@ -109,7 +106,6 @@ beforeEach(() => {
     fetchCardImageUrl: vi.fn(async () => null),
     openTadOverlay: () => ({ modal }),
     closeTryADeckModal: vi.fn(),
-    confirmOverProfile: vi.fn(showStackedConfirmModal),
     chartDeck: vi.fn(),
     podColors: ["red", "blue"],
   };
@@ -157,25 +153,6 @@ describe("public profile collection analytics", () => {
     expect(computeProfileVibeTrait([voltron, mill, mill])).toBe("Johnny");
     expect(computeProfileVibeTrait([voltron])).toBe("Timmy");
     expect(computeProfileVibeTrait([analysis()])).toBeNull();
-  });
-
-  it("groups the inferred brackets in their stable order, Bracket 5 included", () => {
-    expect(
-      computeProfileBracketDistribution([
-        { bracket: { bracketKey: "4" } },
-        { bracket: { bracketKey: "3" } },
-        { bracket: { bracketKey: "1-2" } },
-        { bracket: { bracketKey: "3" } },
-        { bracket: { bracketKey: "5" } },
-        { bracket: { bracketKey: "cEDH" } },
-        {},
-      ]),
-    ).toEqual([
-      { key: "1-2", label: "1–2 (Exhibition / Battlecruiser)", count: 1 },
-      { key: "3", label: "3 (Clash)", count: 2 },
-      { key: "4", label: "4 (High-Power)", count: 1 },
-      { key: "5", label: "5 (Unlimited)", count: 1 },
-    ]);
   });
 
   it("keeps repeated owners one color but disambiguates accounts sharing a name", () => {
@@ -278,48 +255,4 @@ it("renders own secret-deck count without analyzing secrets or interpreting play
   expect(modal.textContent).toContain("<img src=x onerror=alert(1)>");
   expect(modal.querySelector("img")).toBeNull();
   expect(runtime.analyzeOneList).toHaveBeenCalledOnce();
-});
-
-describe("tapping a dot in the pod's pace chart", () => {
-  const confirmBox = () => document.getElementById("stackedConfirmOverlay");
-  async function openAndTapDot() {
-    vi.mocked(loadPodMembers).mockResolvedValue([member("me", "Me")]);
-    saved = { one: { list: "1 Original", commander: "Source commander" } };
-    runtime.openTadOverlay = () => openTadOverlay();
-    openPodProfileOverlay({ id: "pod", name: "My pod" });
-    await vi.waitFor(() => expect(document.querySelector("circle[data-deck-idx]")).not.toBeNull());
-    const dot = document.querySelector("circle[data-deck-idx]")!;
-    dot.dispatchEvent(new MouseEvent("click"));
-    expect(confirmBox()?.textContent).toContain("Chart Commander? This loads it into Chart Deck.");
-    return dot;
-  }
-
-  it.each([
-    ["Cancel", () => document.getElementById("actionConfirmCancelBtn")!.click()],
-    ["a click outside", () => confirmBox()!.click()],
-    [
-      "Escape",
-      () => document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true })),
-    ],
-  ])("returns to the same, still open profile after %s", async (_name, dismiss) => {
-    const dot = await openAndTapDot();
-    dismiss();
-    expect(confirmBox()).toBeNull();
-    expect(dot.isConnected).toBe(true);
-    expect(loadPodMembers).toHaveBeenCalledOnce();
-    expect(runtime.chartDeck).not.toHaveBeenCalled();
-  });
-
-  it("closes both dialogs and charts the original source when confirmed", async () => {
-    await openAndTapDot();
-    document.getElementById("actionConfirmOkBtn")!.click();
-    expect(document.querySelector(".tad-overlay")).toBeNull();
-    expect(runtime.chartDeck).toHaveBeenCalledWith(
-      expect.objectContaining({
-        _rawList: "1 Original",
-        _rawCommander: "Source commander",
-        _ownerName: "Me",
-      }),
-    );
-  });
 });

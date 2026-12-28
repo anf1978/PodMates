@@ -131,6 +131,14 @@ async function lookUpImageUrl(
 /** Who painted a card already fetched by fetchCardImageUrl (named wherever cropped art is shown). */
 export const cachedArtist = (cardName: string): string | undefined => artistCache.get(cardName);
 
+/** Scryfall asks for the artist to be named wherever art is shown without the card's frame. */
+export function artCredit(names: readonly string[]): string {
+  const artists = [...new Set(names.map(cachedArtist).filter(Boolean))];
+  return artists.length
+    ? `Art by ${artists.join(artists.length > 2 ? ", " : " and ")} · © Wizards of the Coast`
+    : "";
+}
+
 /** The other face of a two-sided card already fetched by fetchCardImageUrl. */
 export function cachedOtherFaceUrl(cardName: string, size: CardImageSize = "normal") {
   return otherFaceCache.get(cardName + "|" + size) ?? null;
@@ -179,6 +187,8 @@ export async function fetchCardImagesBatch(
               continue;
             }
             urls.set(requested, url);
+            const artist = match!.artist || match!.card_faces?.[0]?.artist;
+            if (artist) artistCache.set(name, artist);
             if (other) others.set(requested, other);
           }
         } catch {

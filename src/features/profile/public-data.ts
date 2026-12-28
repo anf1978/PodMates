@@ -2,6 +2,7 @@ import { loadPodmateDecks } from "../../services/cloud/decks.ts";
 import { loadAllChronicles } from "../../services/cloud/chronicles.ts";
 import { loadPodMembers } from "../../services/cloud/members.ts";
 import { getCurrentUser } from "../../services/cloud/session.ts";
+import type { PodMember } from "../../services/cloud/types.ts";
 import { publicProfileRuntime } from "./public-runtime.ts";
 import type { ColorBreakdown, PublicProfileAnalysis, PublicProfileDeck } from "./public-types.ts";
 
@@ -21,33 +22,55 @@ export async function getPlayerRawDecksForProfile(uid: string): Promise<PublicPr
   }
 }
 
-export function analyzeDecksForProfile(
-  rawDecks: readonly PublicProfileDeck[],
-): PublicProfileAnalysis[] {
-  const out: PublicProfileAnalysis[] = [];
-  for (const deck of rawDecks) {
-    if (!deck?.list || !deck.commander) continue;
-    const result = publicProfileRuntime().analyzeOneList(
-      deck.list,
-      deck.player || "",
-      deck.commander,
-    );
-    if (result) {
-      result._ownerUid = deck._ownerUid || null;
-      result._ownerName = deck._ownerName || deck.player || "";
-      result._rawList = deck.list;
-      result._rawCommander = deck.commander;
-      result._docId = deck.docId;
-      out.push(result);
-    }
-  }
-  return out;
+function analyzeDeckForProfile(deck: PublicProfileDeck): PublicProfileAnalysis | null {
+  if (!deck?.list || !deck.commander) return null;
+  const result = publicProfileRuntime().analyzeOneList(
+    deck.list,
+    deck.player || "",
+    deck.commander,
+  );
+  if (!result) return null;
+  result._ownerUid = deck._ownerUid || null;
+  result._ownerName = deck._ownerName || deck.player || "";
+  result._rawList = deck.list;
+  result._rawCommander = deck.commander;
+  result._docId = deck.docId;
+  return result;
 }
 
-export async function getPodRawDecksForProfile(podId: string): Promise<PublicProfileDeck[]> {
-  let members;
+const present = (deck: PublicProfileAnalysis | null): deck is PublicProfileAnalysis =>
+  deck !== null;
+
+export const analyzeDecksForProfile = (
+  rawDecks: readonly PublicProfileDeck[],
+): PublicProfileAnalysis[] => rawDecks.map(analyzeDeckForProfile).filter(present);
+
+/** The same, giving the page a turn every 40 ms so a big pod never freezes it; stops once not `alive`. */
+export async function analyzeDecksInSlices(
+  rawDecks: readonly PublicProfileDeck[],
+  progress: (read: number) => void,
+  alive: () => boolean,
+): Promise<PublicProfileAnalysis[]> {
+  const out: (PublicProfileAnalysis | null)[] = [];
+  let started = performance.now();
+  for (const deck of rawDecks) {
+    out.push(analyzeDeckForProfile(deck));
+    if (performance.now() - started < 40) continue;
+    progress(out.length);
+    await new Promise((resolve) => setTimeout(resolve));
+    if (!alive()) break;
+    started = performance.now();
+  }
+  return out.filter(present);
+}
+
+export async function getPodRawDecksForProfile(
+  podId: string,
+  known?: readonly Pick<PodMember, "uid" | "displayLabel" | "displayName">[],
+): Promise<PublicProfileDeck[]> {
+  let members: NonNullable<typeof known>;
   try {
-    members = await loadPodMembers(podId);
+    members = known || (await loadPodMembers(podId));
   } catch {
     return [];
   }

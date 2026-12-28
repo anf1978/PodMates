@@ -19,6 +19,7 @@ import {
   notesTemplate,
   ratingTemplate,
   sparkCheckTemplate,
+  winnerTemplate,
   type SurveyDeck,
 } from "./dialogs";
 import {
@@ -60,7 +61,7 @@ let clear: ClearActions;
 
 export function configureChronicles(value: ChroniclesRuntime): void {
   runtime = value;
-  configureBattle(value, runLogBattle);
+  configureBattle(value, runLogBattle, (podId, id) => void openWinnerPicker(podId, id));
   clear = clearActions({
     podId: value.podId,
     requireAccount: value.requireAccount,
@@ -95,7 +96,14 @@ export function renderMatchLog(): void {
   if (surveys)
     render(surveysPanelTemplate(pending, surveyActions(podId || "", renderAfterSurvey)), surveys);
   const area = document.getElementById("matchLogArea");
-  if (area) render(historyTemplate(state, openChronicleNotesEditor, confirmDeleteChronicle), area);
+  if (area)
+    render(
+      historyTemplate(state, openChronicleNotesEditor, confirmDeleteChronicle, (id) => {
+        const active = runtime.podId();
+        if (active) void openWinnerPicker(active, id);
+      }),
+      area,
+    );
   const clearArea = document.getElementById("chroniclesClearArea");
   if (clearArea && clear) render(clearTemplate(state, clear), clearArea);
   // The bell keeps a standing "battles to rate" reminder for this pod (also for the host, who
@@ -212,6 +220,46 @@ function openChronicleNotesEditor(entryId: string): void {
     modal,
   );
   modal.querySelector<HTMLTextAreaElement>("#chronicleNotesInput")?.focus();
+}
+
+/** Asks who won a logged battle and saves the answer on its Chronicles entry. */
+export async function openWinnerPicker(podId: string, entryId: string): Promise<void> {
+  let entry = podId === runtime.podId() ? state.entries.find((e) => e.id === entryId) : undefined;
+  if (!entry) {
+    // Just logged: the journal may not have caught up yet.
+    try {
+      entry = (await chronicles.loadAllChronicles(podId)).find((e) => e.id === entryId);
+    } catch (error) {
+      reportError(error, { operation: "cloud", userTriggered: true });
+      showToast("Could not load the battle: " + errorMessage(error));
+      return;
+    }
+  }
+  if (!entry) return showToast("That Chronicle entry no longer exists.");
+  const { modal } = openTadOverlay({ modalStyle: "max-width:460px" });
+  let saving = false;
+  const save = async (winnerDeck: number | null): Promise<void> => {
+    if (saving) return;
+    saving = true;
+    const status = modal.querySelector<HTMLElement>("#chronicleWinnerStatus")!;
+    status.className = "status";
+    status.textContent = "Saving…";
+    try {
+      await chronicles.setChronicleWinner(podId, entryId, winnerDeck);
+      if (modal.isConnected) closeTryADeckModal();
+      showToast(winnerDeck === null ? "Result cleared." : "Result saved.");
+      if (podId === runtime.podId()) await refreshCloudChroniclesCache();
+    } catch (error) {
+      reportError(error, { operation: "cloud", userTriggered: true });
+      status.className = "status err";
+      status.textContent = "Could not save: " + errorMessage(error);
+      saving = false;
+    }
+  };
+  render(
+    winnerTemplate(entry, closeTryADeckModal, (winnerDeck) => void save(winnerDeck)),
+    modal,
+  );
 }
 
 function confirmDeleteChronicle(entryId: string): void {

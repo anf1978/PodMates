@@ -22,12 +22,18 @@ export interface BattleRuntime {
 
 let runtime: BattleRuntime;
 let log: () => Promise<void>;
+let pickWinner: (podId: string, chronicleId: string) => void = () => {};
 let stopWatching: (() => void) | undefined;
 
-export function configureBattle(value: BattleRuntime, logBattle: typeof log): void {
+export function configureBattle(
+  value: BattleRuntime,
+  logBattle: typeof log,
+  winner: typeof pickWinner = () => {},
+): void {
   stopResultsPolling();
   runtime = value;
   log = logBattle;
+  pickWinner = winner;
 }
 
 export function stopResultsPolling(): void {
@@ -64,6 +70,10 @@ export function renderBattleControls(): void {
           "Log Battle",
           log,
         ),
+      winner: () => {
+        const context = runtime.context();
+        if (context?.loggedChronicleId) pickWinner(context.podId, context.loggedChronicleId);
+      },
       repeat: runRepeatBattle,
       startNew: runStartNewBattle,
       end: () => {

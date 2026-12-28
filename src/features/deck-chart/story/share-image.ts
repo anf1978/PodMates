@@ -3,13 +3,13 @@
 
 import type { AxisScores } from "../../../services/current-chart.ts";
 import { deckAccents } from "../../../ui/deck-colors.ts";
+import { fitText, PICTURE_SERIF as SERIF } from "../../../ui/share-picture.ts";
 import { AXES } from "../results/radar.ts";
 import { bracketParts, type DeckStory } from "./title-card.ts";
 
 export const CARD_W = 1080;
 export const CARD_H = 1350;
 const ART_H = 560;
-const SERIF = "Georgia, 'Times New Roman', serif";
 // Fixed colours: the picture is seen outside the app, so it doesn't follow the page's theme.
 const INK = "#f0e6d2";
 const SOFT = "#b8a88a";
@@ -30,33 +30,6 @@ export const cardDate = (date: Date): string =>
   date.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
 
 type Ctx = CanvasRenderingContext2D;
-
-/** Art the canvas may export. The extra query keeps it apart from copies cached without CORS. */
-export function loadArt(url: string | null): Promise<HTMLImageElement | null> {
-  if (!url) return Promise.resolve(null);
-  return new Promise((resolve) => {
-    const image = new Image();
-    image.crossOrigin = "anonymous";
-    image.onload = () => resolve(image);
-    image.onerror = () => resolve(null);
-    image.src = url + (url.includes("?") ? "&" : "?") + "share=1";
-  });
-}
-
-/** Sets the largest font up to `size` at which `text` fits `width`; cuts it short at 60%. */
-function fitText(ctx: Ctx, text: string, size: number, width: number, weight = "bold"): string {
-  let px = size;
-  const font = () => (ctx.font = `${weight} ${px}px ${SERIF}`);
-  font();
-  while (ctx.measureText(text).width > width && px > size * 0.6) {
-    px -= 2;
-    font();
-  }
-  let shown = text;
-  while (ctx.measureText(shown).width > width && shown.length > 4)
-    shown = shown.replace(/…$/, "").slice(0, -1).trimEnd() + "…";
-  return shown;
-}
 
 function drawArt(ctx: Ctx, art: HTMLImageElement | null, accents: readonly string[]): void {
   if (art) {
@@ -189,6 +162,3 @@ export function drawShareCard(
   ctx.strokeRect(20, 20, CARD_W - 40, CARD_H - 40);
   return true;
 }
-
-export const toPng = (canvas: HTMLCanvasElement): Promise<Blob | null> =>
-  new Promise((resolve) => canvas.toBlob(resolve, "image/png"));

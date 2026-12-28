@@ -203,6 +203,14 @@ describe("chronicle management", () => {
     },
   );
 
+  test("the players and Stewards record who won; other members cannot", async () => {
+    const game = "pods/pod/chronicles/game";
+    await assertFails(updateDoc(doc(db("dave"), game), { winnerDeck: 0 }));
+    for (const uid of ["alice", "bob", "carol"])
+      await assertSucceeds(updateDoc(doc(db(uid), game), { winnerDeck: 1 }));
+    await assertSucceeds(updateDoc(doc(db("carol"), game), { winnerDeck: null }));
+  });
+
   test("participant or leader no longer in memberIds cannot manage", async () => {
     await seed("pods/pod", { ...pod, memberIds: ["dave"] });
     for (const uid of ["alice", "bob", "carol"]) {

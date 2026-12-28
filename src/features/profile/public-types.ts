@@ -4,6 +4,7 @@ export interface PublicProfileDeck {
   list?: string;
   commander?: string;
   player?: string;
+  savedAt?: number;
   secret?: boolean;
   docId?: string;
   ownerUid?: string;
@@ -50,12 +51,6 @@ export interface ColorBreakdown {
 export interface TypeBreakdown {
   type: string;
   pct: number;
-}
-
-export interface BracketDistribution {
-  key: string;
-  label: string;
-  count: number;
 }
 
 export interface ProfileOwner {

@@ -1,7 +1,7 @@
 // Notes and optional battle feedback templates; actions are supplied by the controller.
 import { html, nothing, type TemplateResult } from "../../ui/html";
 import type { SparkVerdict } from "../../services/cloud/types";
-import type { Chronicle } from "./state";
+import { chronicleDeck, type Chronicle } from "./state";
 
 export function notesTemplate(
   entry: Chronicle,
@@ -33,6 +33,48 @@ export function notesTemplate(
       <button id="chronicleNotesCancelBtn" class="ghost" @click=${close}>Cancel</button>
       <button id="chronicleNotesSaveBtn" @click=${save}>Save notes</button>
     </div>
+  `;
+}
+
+/** Who won a battle: one button per deck, a draw, or not recorded. */
+export function winnerTemplate(
+  entry: Chronicle,
+  close: () => void,
+  pick: (winnerDeck: number | null) => void,
+): TemplateResult {
+  const current = typeof entry.winnerDeck === "number" ? entry.winnerDeck : null;
+  const choice = (value: number, label: string, player = "") =>
+    html`<button
+      type="button"
+      data-winner=${value}
+      aria-pressed=${value === current ? "true" : "false"}
+      class=${`ghost chronicles-winner${value === current ? " chronicles-rating-selected" : ""}`}
+      @click=${() => pick(value)}
+    >
+      <strong>${label}</strong>${player ? html`<span>${player}</span>` : nothing}
+    </button>`;
+  return html`
+    <button class="tad-close" id="tadCloseBtn" @click=${close}>Close ×</button>
+    <h2 class="chronicles-dialog-heading">Who won?</h2>
+    <p class="tad-sub chronicles-dialog-sub">
+      ${entry.date ? `${entry.date}. ` : ""}Counts in your pod's standings, not in a deck's own Deck
+      Log.
+    </p>
+    <div class="chronicles-winners">
+      ${(entry.decks || []).map((value, index) => {
+        const deck = chronicleDeck(value);
+        return choice(index, deck.commander || deck.name || "?", deck.player);
+      })}
+      ${choice(-1, "It was a draw")}
+    </div>
+    <div id="chronicleWinnerStatus" class="status" role="status"></div>
+    ${
+      current !== null
+        ? html`<button type="button" class="ghost" data-winner="clear" @click=${() => pick(null)}>
+            Clear the result
+          </button>`
+        : nothing
+    }
   `;
 }
 
