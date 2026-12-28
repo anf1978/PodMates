@@ -13,8 +13,9 @@ import {
   pageContext,
 } from "../services/card-data";
 import { getCurrentUser } from "../services/cloud/session";
+import { on } from "../services/events";
 import { dropLinkedDuplicates } from "../services/linked-duplicates";
-import { matchDeckFromList } from "../services/matchup-decks";
+import { findSameDeck, matchDeckFromList } from "../services/matchup-decks";
 import { archetypeMatch, loadAnalysisDatasets } from "../services/reference-data";
 import {
   loadSavedDecks,
@@ -40,9 +41,11 @@ function colorsOf(commander: string): string {
 
 const join = (...parts: string[]) => parts.filter(Boolean).join(" · ");
 
+const input = () => ({ context: pageContext(), indexes: lookupIndexes(), detectCommander });
+
 const panel = document.getElementById("matchupsPanel");
 if (panel) {
-  mount(panel, {
+  const lab = mount(panel, {
     ready: isDbReady,
     signedIn: () => !!getCurrentUser(),
     async myDecks(): Promise<DeckOption[]> {
@@ -70,6 +73,14 @@ if (panel) {
         })
         .filter((d): d is DeckOption => !!d);
     },
+    savedAs: (option, saved) =>
+      findSameDeck(
+        option,
+        [...saved].sort(
+          (a, b) => Number(b.label === option.label) - Number(a.label === option.label),
+        ),
+        input(),
+      ),
     async opponents(): Promise<DeckOption[]> {
       // Each source on its own: a podmate fetch that fails still leaves the precons.
       const [library] = await Promise.allSettled([loadDeckLibrary(), refreshPodmateDecks()]);
@@ -104,12 +115,7 @@ if (panel) {
       );
       return [...shared, ...precons].filter((d): d is DeckOption => !!d);
     },
-    build: (option) =>
-      matchDeckFromList(option.list, option.commander, option.label, {
-        context: pageContext(),
-        indexes: lookupIndexes(),
-        detectCommander,
-      }),
+    build: (option) => matchDeckFromList(option.list, option.commander, option.label, input()),
     describe(option) {
       const analysed = analyzeOneList(option.list, "", option.commander);
       return analysed
@@ -123,5 +129,22 @@ if (panel) {
       if (!match) return [];
       return [match.top, ...match.runnersUp].map((c) => `lib:${c.key}`);
     },
+  });
+
+  let sent = 0;
+  on("matchups:test", ({ name, commander, list }) => {
+    const deck = toDeckOption(
+      {
+        // Each one sent is a new deck to the panel, which remembers figures by id.
+        id: `chart:${++sent}`,
+        group: "mine",
+        label: name,
+        list,
+        commander,
+        meta: "From your Deck Chart",
+      },
+      colorsOf,
+    );
+    if (deck) lab.test(deck);
   });
 }

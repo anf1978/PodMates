@@ -534,6 +534,8 @@ source and colour filters, suggestions), Run matchup and a six-opponent Gauntlet
 `MatchDeck`s (`services/matchup-decks.ts`) and step the engine's `createMatchupRun` 40 games at a time between
 paints for the progress bar; results show as a verdict, a split win bar and per-deck cards
 (`results-view.ts`), with this visit's recent runs. Nothing is stored (059, 060).
+Deck Chart's Test it in Matchup Lab sends the charted deck with `matchups:test`; the saved deck with the same cards
+(`findSameDeck`), or the charted deck itself, becomes your deck (135).
 
 `deck-notes` (prefix `dn-`) is the Deck Primer and card notes in View Deck. `src/app/card-viewer.ts` builds
 `deckNotesExtras()` from `chartedDeck()` and the signed-in user and passes it to `showDeckViewer()` as its

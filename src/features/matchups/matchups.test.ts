@@ -251,6 +251,7 @@ describe("Matchup Lab panel", () => {
         option("p1", "precon", "Their Bears"),
         option("p2", "precon", "Other Bears"),
       ]),
+      savedAs: vi.fn(() => null),
       build: vi.fn((o: DeckOption) => deck(o.label)),
       describe: vi.fn(() => ({ spark: 4.5, bracket: "Bracket 2" })),
       suggest: vi.fn(async () => ["p2"]),
@@ -322,6 +323,47 @@ describe("Matchup Lab panel", () => {
     expect(area.querySelector(".mu-result")).toBeNull();
     expect(area.querySelectorAll(".mu-tile.is-empty").length).toBe(2);
     expect(area.querySelector("#muStartOverBtn")).toBeNull();
+    feature.destroy();
+  });
+
+  it("chooses the deck sent from Deck Chart, saved or not, over the first saved deck", async () => {
+    const saved = [option("m1", "mine", "Aardvarks"), option("m2", "mine", "Zebras")];
+    const chosen = (area: HTMLElement) =>
+      area.querySelector(".mu-tile.is-mine .mu-tile-name")?.textContent;
+    const { feature, area } = setup({
+      myDecks: async () => saved,
+      savedAs: (deck, mine) => mine.find((d) => d.label === deck.label) ?? null,
+    });
+    const details = document.querySelector("details")!;
+    feature.test(option("chart:1", "mine", "Zebras"));
+    expect(details.open).toBe(true);
+    await vi.waitFor(() => expect(chosen(area)).toBe("Zebras"));
+    // The panel is open already and the next deck isn't saved.
+    feature.test(option("chart:2", "mine", "Newts"));
+    await vi.waitFor(() => expect(chosen(area)).toBe("Newts"));
+    await feature.refresh();
+    expect(chosen(area)).toBe("Newts");
+    // Cleared, it stays cleared, but can still be picked.
+    area.querySelector<HTMLButtonElement>(".mu-tile.is-mine .mu-clear")!.click();
+    await feature.refresh();
+    expect(chosen(area)).toBeUndefined();
+    // Saved since: one deck, not two.
+    feature.test(option("chart:3", "mine", "Newts"));
+    await vi.waitFor(() => expect(chosen(area)).toBe("Newts"));
+    saved.push(option("m3", "mine", "Newts"));
+    await feature.refresh();
+    expect(chosen(area)).toBe("Newts");
+    area.querySelector<HTMLButtonElement>(".mu-tile.is-mine .mu-change")!.click();
+    expect(document.querySelectorAll('.mu-picker [data-deck^="chart"]')).toHaveLength(0);
+    expect(document.querySelectorAll(".mu-picker [data-deck]")).toHaveLength(3);
+    feature.destroy();
+  });
+
+  it("offers the sent deck to a player with no saved decks", async () => {
+    const { feature, area } = setup({ myDecks: async () => [] });
+    feature.test(option("chart:1", "mine", "Newts"));
+    await vi.waitFor(() => expect(area.textContent).toContain("Newts"));
+    expect(area.textContent).not.toContain("Save a deck");
     feature.destroy();
   });
 

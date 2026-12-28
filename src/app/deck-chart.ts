@@ -11,9 +11,10 @@ import {
   loadKnowledge,
   lookupIndexes,
 } from "../services/card-data";
-import { setChartRunner } from "../services/current-chart";
+import { currentChart, setChartRunner } from "../services/current-chart";
 import { decklistProblem } from "../services/decklist-limits";
 import { autoFillDeckName } from "../services/deck-form";
+import { emit } from "../services/events";
 import { setMode } from "./mode";
 
 const chart = mount({
@@ -25,10 +26,14 @@ const chart = mount({
   cards: cardDb,
   tags: () => interactionTags() as InteractionTags,
   loadKnowledge,
-  compare: () => {
+  compare: ({ deckName, commanders }) => {
     setMode("pod");
     const panel = document.getElementById("matchupsPanel");
-    panel?.querySelector("details")?.setAttribute("open", "");
+    emit("matchups:test", {
+      name: deckName,
+      commander: commanders.join(" / "),
+      list: (currentChart().matched ?? []).map((m) => `${m.qty} ${m.card.n}`).join("\n"),
+    });
     panel?.scrollIntoView({ behavior: "smooth", block: "start" });
   },
   knowledge: () => {

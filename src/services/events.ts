@@ -49,6 +49,8 @@ type AppEvents = {
   "pricescry:open": undefined;
   /** Save the Deck Chart form's deck (Deck Crafter's Save). */
   "decks:save": undefined;
+  /** Open Matchup Lab with this deck chosen as the player's own; it need not be saved. */
+  "matchups:test": { name: string; commander: string; list: string };
   /** Open Load a Deck for a Gathering seat. */
   "decks:pick": DeckPickTarget;
   "pricescry:tab": "search" | "movers" | "signals" | "bait" | "radar" | "ledger";

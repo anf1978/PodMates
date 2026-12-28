@@ -29,6 +29,8 @@ export interface MatchupPorts {
   signedIn(): boolean;
   /** The signed-in player's saved decks. */
   myDecks(): Promise<DeckOption[]>;
+  /** Your saved deck with exactly this deck's cards, or null. */
+  savedAs(option: DeckOption, saved: DeckOption[]): DeckOption | null;
   /** Precons, curated decks and podmates' shared decks. */
   opponents(): Promise<DeckOption[]>;
   /** A deck the simulator can play, or null when the list does not read. */
@@ -41,6 +43,8 @@ export interface MatchupPorts {
 
 export interface MatchupsFeature {
   refresh(): Promise<void>;
+  /** Opens the panel with this deck chosen as yours, whether or not it is saved. */
+  test(deck: DeckOption): void;
   destroy(): void;
 }
 
@@ -54,6 +58,9 @@ export function mount(panel: HTMLElement, ports: MatchupPorts): MatchupsFeature 
   let state: MatchupState = initialState();
   let generation = 0;
   let alive = true;
+  /** The deck sent from Deck Chart, offered beside the saved ones, and whether it still has to be chosen. */
+  let sent: DeckOption | null = null;
+  let choosing = false;
   const draw = () => {
     if (alive) render(panelView(state, actions), area);
   };
@@ -270,7 +277,20 @@ export function mount(panel: HTMLElement, ports: MatchupPorts): MatchupsFeature 
         reportError(r.reason, { operation: "matchup", userTriggered: true });
     const mine = mineResult.status === "fulfilled" ? mineResult.value : [];
     const opponents = oppResult.status === "fulfilled" ? oppResult.value : [];
-    state = withDecks({ ...state, progress: null }, mine, opponents);
+    const saved = sent && ports.savedAs(sent, mine);
+    if (sent && (choosing || state.mineId === sent.id)) {
+      const id = (saved ?? sent).id;
+      // Results on show belong to the deck that was chosen before.
+      if (choosing && id !== state.mineId)
+        state = { ...state, suggested: [], current: null, gauntlet: null };
+      state = { ...state, mineId: id };
+    }
+    choosing = false;
+    state = withDecks(
+      { ...state, progress: null },
+      sent && !saved ? [sent, ...mine] : mine,
+      opponents,
+    );
     if (mineResult.status === "rejected")
       state = { ...state, phase: "error", message: "Couldn't load your saved decks." };
     else if (oppResult.status === "rejected")
@@ -290,6 +310,13 @@ export function mount(panel: HTMLElement, ports: MatchupPorts): MatchupsFeature 
 
   return {
     refresh,
+    test(deck) {
+      sent = deck;
+      choosing = true;
+      // Opening the panel loads the decks; one already open has to be told.
+      if (details && !details.open) details.open = true;
+      else void refresh();
+    },
     destroy() {
       generation++;
       alive = false;

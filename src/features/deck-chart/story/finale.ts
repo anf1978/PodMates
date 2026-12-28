@@ -8,8 +8,8 @@ import { drawShareCard, loadArt, shareAltText, toPng, type ShareCard } from "./s
 import { artCredit } from "./title-card.ts";
 
 export interface FinalePorts {
-  /** Opens Matchup Lab, where two decks are played against each other. */
-  compare(): void;
+  /** Opens Matchup Lab with the charted deck chosen. */
+  compare(deck: { deckName: string; commanders: string[] }): void;
 }
 
 function fileName(card: ShareCard): string {
@@ -68,7 +68,7 @@ export function renderFinale(ports: FinalePorts, story: Omit<ShareCard, "credit"
           <button type="button" class="ghost" @click=${() => emit("decks:save", undefined)}>
             Save to my decks
           </button>
-          <button type="button" class="ghost" @click=${() => ports.compare()}>
+          <button type="button" class="ghost" @click=${() => ports.compare(story.story)}>
             Test it in Matchup Lab
           </button>
         </div>

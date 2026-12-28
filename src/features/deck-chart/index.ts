@@ -26,13 +26,14 @@ import { lastCentrality } from "./report.ts";
 import { AXES } from "./results/radar.ts";
 import { bindChartRedraw } from "./results/render.ts";
 import { runAnalysis, type ChartPorts, type ReportPorts } from "./run-analysis.ts";
+import type { FinalePorts } from "./story/finale.ts";
 
 export interface DeckChartPorts extends ChartPorts {
   cards(): CardRecord[];
   tags(): InteractionTags;
   loadKnowledge(): Promise<void>;
-  /** Opens Matchup Lab (the finale's button). */
-  compare(): void;
+  /** Opens Matchup Lab with the charted deck chosen (the finale's button). */
+  compare: FinalePorts["compare"];
   knowledge(): { json: KnowledgeJson; byName: Map<string, KnowCard> };
 }
 
@@ -62,7 +63,7 @@ const explainerPorts: ExplainerPorts = {
 export function mount(page: DeckChartPorts): { runAnalysis(): Promise<void> } {
   const data = (): InteractionData => ({ cards: page.cards(), tags: page.tags() });
   const panels: ReportPorts = {
-    finale: { compare: () => page.compare() },
+    finale: { compare: (deck) => page.compare(deck) },
     keyPieces: {
       comboCard: (name) => comboCardByName(pageContext(), name) ?? null,
       // The decoded snapshot carries its build date beside the typed fields.
