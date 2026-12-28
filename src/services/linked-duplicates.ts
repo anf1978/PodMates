@@ -7,6 +7,8 @@
 import { searchNorm } from "../cards/search";
 
 export interface DuplicateCandidate {
+  key?: string;
+  deckName?: string;
   commander?: string;
   list?: string;
   docId?: string;
@@ -71,6 +73,14 @@ function sameDeck(a: Probe, b: Probe): boolean {
   return shared / Math.min(A.size, B.size) >= (ca && cb ? 0.7 : 0.85);
 }
 
+/** A linked deck's own edited version ("Drakes (2)" beside a linked "Drakes"), saved to be a deck of its own. */
+function isOwnVersion(saved: DuplicateCandidate, mirror: DuplicateCandidate): boolean {
+  const name = (e: DuplicateCandidate) => e.deckName || e.key || "";
+  const linked = name(mirror);
+  const mine = name(saved);
+  return !!linked && mine.startsWith(linked) && /^ \(\d+\)$/.test(mine.slice(linked.length));
+}
+
 /** The list without duplicate mirrors. Kept decks get `linkedVia` set (and stale marks cleared). */
 export function dropLinkedDuplicates<T>(items: T[]): T[] {
   const entries = items.filter((e): e is T & DuplicateCandidate => !!e && typeof e === "object");
@@ -87,7 +97,9 @@ export function dropLinkedDuplicates<T>(items: T[]): T[] {
     if (!saved.length) return;
     group.filter(isLinkedMirror).forEach((m) => {
       const probe = { commander: m.commander, list: m.list };
-      const twin = saved.find((sv) => sameDeck(probe, { commander: sv.commander, list: sv.list }));
+      const twin = saved.find(
+        (sv) => !isOwnVersion(sv, m) && sameDeck(probe, { commander: sv.commander, list: sv.list }),
+      );
       if (twin) {
         drop.add(m);
         // The kept deck remembers it is linked.

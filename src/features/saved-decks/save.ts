@@ -7,6 +7,7 @@ import { getCurrentUser } from "../../services/cloud/session";
 import { setChartedDeck } from "../../services/deck-form";
 import { decklistProblem } from "../../services/decklist-limits";
 import { emit } from "../../services/events";
+import { isLinkedMirror, linkedSite } from "../../services/linked-duplicates";
 import { loadSavedDecks, refreshSavedDecks } from "../../services/saved-decks";
 import { html, render } from "../../ui/html";
 import { closeTryADeckModal, openTadOverlay } from "../../ui/tad-modal";
@@ -22,6 +23,7 @@ function performDeckSave(
   cmd: string,
   player: string,
   existingKeyToReuse: string | null,
+  savedNote = `Saved "${name}" to your account.`,
 ): void {
   const secretBox = field<HTMLInputElement>("deckSecretCheckbox");
   const entry = {
@@ -40,7 +42,7 @@ function performDeckSave(
       const uid = getCurrentUser()?.uid;
       if (uid) setChartedDeck({ uid, id, name });
       await refreshSavedDecks();
-      setDeckStatus(`Saved "${name}" to your account.`);
+      setDeckStatus(savedNote);
       emit("decks:saved", { name });
     })
     .catch((e: Error) => setDeckStatus("Could not save: " + e.message, true));
@@ -157,17 +159,34 @@ export function saveCurrentDeck(): void {
     performDeckSave(proposedName, raw, cmd, player, null);
     return;
   }
+  const saveAsNew = (note?: (name: string) => string) => {
+    const existingNames = new Set(Object.entries(decks).map(([k, e]) => nameOf(k, e)));
+    const uniqueName = uniqueDeckName(proposedName, existingNames);
+    if (nameInput) {
+      nameInput.value = uniqueName;
+      ports().nameChosen();
+    }
+    performDeckSave(uniqueName, raw, cmd, player, null, note?.(uniqueName));
+  };
+  // A linked deck is never overwritten: its next sync would replace the edits.
+  const matched = decks[matchedKey]!;
+  if (isLinkedMirror(matched)) {
+    const site = linkedSite(matched.docId);
+    if (matched.list.trim() === raw && (matched.commander || "").trim() === cmd) {
+      setDeckStatus(
+        `"${proposedName}" is already saved and linked to ${site}. Change a card to save your own version.`,
+      );
+      return;
+    }
+    saveAsNew(
+      (name) =>
+        `Saved your changes as a new deck, "${name}". "${proposedName}" stays linked to ${site}.`,
+    );
+    return;
+  }
   askOverwrite(
     proposedName,
     () => performDeckSave(proposedName, raw, cmd, player, matchedKey),
-    () => {
-      const existingNames = new Set(Object.entries(decks).map(([k, e]) => nameOf(k, e)));
-      const uniqueName = uniqueDeckName(proposedName, existingNames);
-      if (nameInput) {
-        nameInput.value = uniqueName;
-        ports().nameChosen();
-      }
-      performDeckSave(uniqueName, raw, cmd, player, null);
-    },
+    () => saveAsNew(),
   );
 }

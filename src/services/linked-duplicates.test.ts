@@ -43,3 +43,15 @@ it("names the linked site from the mirror id", () => {
   expect(isLinkedMirror({ docId: "x" })).toBe(false);
   expect(isLinkedMirror("linked-x-1")).toBe(false);
 });
+
+it("keeps a linked deck beside its owner's edited version of it", () => {
+  const list = "1 Sol Ring\n1 Opt\n1 Island\n1 Ponder";
+  const linked = { docId: "linked-moxfield-x", deckName: "Drakes", commander: "Talrand", list };
+  const version = { docId: "a", deckName: "Drakes (2)", commander: "Talrand", list };
+  const charted = { docId: "b", deckName: "Drakes, charted", commander: "Talrand", list };
+  expect(dropLinkedDuplicates([linked, version])).toEqual([linked, version]);
+  expect(dropLinkedDuplicates([linked, charted])).toEqual([charted]);
+  // Podmates' decks carry a key rather than a name.
+  const theirs = [linked, version].map(({ deckName, ...e }) => ({ ...e, key: deckName }));
+  expect(dropLinkedDuplicates(theirs)).toHaveLength(2);
+});

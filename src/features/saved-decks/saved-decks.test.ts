@@ -212,6 +212,30 @@ it("knows a deck saved with Keep synced, unless the form's list is different", a
   importedUrl = null;
 });
 
+it("saves changes to a linked deck as a new deck, and an unchanged one not at all", async () => {
+  cloud.decks.Drakes = {
+    ...cloud.decks.Talrand,
+    deckName: "Drakes",
+    docId: "linked-moxfield-x",
+  };
+  await refreshSavedDecks();
+  const status = () => document.querySelector("#deckMgmtStatus")!.textContent;
+  fill("1 Island", "Drakes");
+  emit("decks:save", undefined);
+  expect(status()).toContain("already saved and linked to Moxfield");
+  expect(cloud.saveDeck).not.toHaveBeenCalled();
+  fill("2 Island", "Drakes");
+  emit("decks:save", undefined);
+  expect(document.querySelector("#dnOverwriteBtn")).toBeNull();
+  await vi.waitFor(() => expect(status()).toContain('new deck, "Drakes (2)"'));
+  expect(cloud.saveDeck).toHaveBeenCalledWith(
+    "Drakes (2)",
+    expect.objectContaining({ list: "2 Island" }),
+    undefined,
+  );
+  expect(value("deckNameInput")).toBe("Drakes (2)");
+});
+
 it("explains what is missing before saving", () => {
   emit("decks:save", undefined);
   expect(document.querySelector("#deckMgmtStatus")!.textContent).toBe(
