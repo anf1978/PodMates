@@ -45,7 +45,7 @@ beforeEach(() => {
     fetchCardImageUrl: vi.fn(async () => null),
     openTadOverlay: () => ({ modal }),
     closeTryADeckModal: vi.fn(),
-    showActionConfirmModal: vi.fn(),
+    confirmOverProfile: vi.fn(),
     chartDeck: vi.fn(),
     podColors: [],
   };

@@ -11,12 +11,8 @@ export interface PublicProfileRuntime {
   fetchCardImageUrl(name: string, size: "normal"): Promise<string | null>;
   openTadOverlay(): { modal: HTMLElement };
   closeTryADeckModal(): void;
-  showActionConfirmModal(
-    message: string,
-    confirmLabel: string,
-    onConfirm: () => void,
-    onCancel: () => void,
-  ): void;
+  /** Asks on top of the open profile; cancelling leaves the profile as it was. */
+  confirmOverProfile(message: string, confirmLabel: string, onConfirm: () => void): void;
   /** Fill the deck form, reset its manual-name flag, select single mode and analyze. */
   chartDeck(deck: PublicProfileAnalysis): void;
   podColors: readonly string[];

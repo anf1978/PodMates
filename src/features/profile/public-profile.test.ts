@@ -23,6 +23,8 @@ import {
 } from "./public-data.ts";
 import { configurePublicProfileRuntime, type PublicProfileRuntime } from "./public-runtime.ts";
 import { openPodProfileOverlay, renderPlayerProfileContent } from "./public-view.ts";
+import { showStackedConfirmModal } from "../../ui/confirm.ts";
+import { openTadOverlay } from "../../ui/tad-modal.ts";
 import type { PublicProfileAnalysis, PublicProfileDeck } from "./public-types.ts";
 import type { ChronicleDoc } from "../../services/cloud/types.ts";
 
@@ -107,7 +109,7 @@ beforeEach(() => {
     fetchCardImageUrl: vi.fn(async () => null),
     openTadOverlay: () => ({ modal }),
     closeTryADeckModal: vi.fn(),
-    showActionConfirmModal: vi.fn(),
+    confirmOverProfile: vi.fn(showStackedConfirmModal),
     chartDeck: vi.fn(),
     podColors: ["red", "blue"],
   };
@@ -278,25 +280,46 @@ it("renders own secret-deck count without analyzing secrets or interpreting play
   expect(runtime.analyzeOneList).toHaveBeenCalledOnce();
 });
 
-it("confirms a scatter selection, charts the original source, and returns to the pod on cancel", async () => {
-  vi.mocked(loadPodMembers).mockResolvedValue([member("me", "Me")]);
-  saved = { one: { list: "1 Original", commander: "Source commander" } };
-  openPodProfileOverlay({ id: "pod", name: "My pod" });
-  await vi.waitFor(() => expect(modal.querySelector("circle[data-deck-idx]")).not.toBeNull());
-  modal.querySelector("circle[data-deck-idx]")!.dispatchEvent(new MouseEvent("click"));
-  const [message, label, confirm, cancel] = vi.mocked(runtime.showActionConfirmModal).mock.calls[0];
-  expect(message).toBe("Chart Commander? This loads it into Chart Deck.");
-  expect(label).toBe("Chart Deck");
-  confirm();
-  expect(runtime.chartDeck).toHaveBeenCalledWith(
-    expect.objectContaining({
-      _rawList: "1 Original",
-      _rawCommander: "Source commander",
-      _ownerName: "Me",
-    }),
-  );
-  cancel();
-  await vi.waitFor(() => expect(modal.textContent).toContain("My pod"));
-  modal.querySelector<HTMLButtonElement>("#tadCloseBtn")!.click();
-  expect(runtime.closeTryADeckModal).toHaveBeenCalledOnce();
+describe("tapping a dot in the pod's pace chart", () => {
+  const confirmBox = () => document.getElementById("stackedConfirmOverlay");
+  async function openAndTapDot() {
+    vi.mocked(loadPodMembers).mockResolvedValue([member("me", "Me")]);
+    saved = { one: { list: "1 Original", commander: "Source commander" } };
+    runtime.openTadOverlay = () => openTadOverlay();
+    openPodProfileOverlay({ id: "pod", name: "My pod" });
+    await vi.waitFor(() => expect(document.querySelector("circle[data-deck-idx]")).not.toBeNull());
+    const dot = document.querySelector("circle[data-deck-idx]")!;
+    dot.dispatchEvent(new MouseEvent("click"));
+    expect(confirmBox()?.textContent).toContain("Chart Commander? This loads it into Chart Deck.");
+    return dot;
+  }
+
+  it.each([
+    ["Cancel", () => document.getElementById("actionConfirmCancelBtn")!.click()],
+    ["a click outside", () => confirmBox()!.click()],
+    [
+      "Escape",
+      () => document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true })),
+    ],
+  ])("returns to the same, still open profile after %s", async (_name, dismiss) => {
+    const dot = await openAndTapDot();
+    dismiss();
+    expect(confirmBox()).toBeNull();
+    expect(dot.isConnected).toBe(true);
+    expect(loadPodMembers).toHaveBeenCalledOnce();
+    expect(runtime.chartDeck).not.toHaveBeenCalled();
+  });
+
+  it("closes both dialogs and charts the original source when confirmed", async () => {
+    await openAndTapDot();
+    document.getElementById("actionConfirmOkBtn")!.click();
+    expect(document.querySelector(".tad-overlay")).toBeNull();
+    expect(runtime.chartDeck).toHaveBeenCalledWith(
+      expect.objectContaining({
+        _rawList: "1 Original",
+        _rawCommander: "Source commander",
+        _ownerName: "Me",
+      }),
+    );
+  });
 });

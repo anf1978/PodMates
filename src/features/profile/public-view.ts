@@ -129,17 +129,11 @@ export function openPlayerProfileOverlay(
   );
 }
 
-export function confirmChartDeckFromPodProfile(
-  deck: PublicProfileAnalysis,
-  pod: PublicProfilePod,
-): void {
+export function confirmChartDeckFromPodProfile(deck: PublicProfileAnalysis): void {
   const runtime = publicProfileRuntime();
   const label = deck.commanderLabel || deck._rawCommander || "this deck";
-  runtime.showActionConfirmModal(
-    `Chart ${label}? This loads it into Chart Deck.`,
-    "Chart Deck",
-    () => runtime.chartDeck(deck),
-    () => openPodProfileOverlay(pod),
+  runtime.confirmOverProfile(`Chart ${label}? This loads it into Chart Deck.`, "Chart Deck", () =>
+    runtime.chartDeck(deck),
   );
 }
 
@@ -194,7 +188,7 @@ export async function renderPodProfileContent(
       <div>
         <div class="pp-label pp-chart-label">Pace &amp; Interaction, Across the Library</div>
         <div class="pp-owner-legend">${renderPlayerColorLegend(owners, colorMap)}</div>
-        ${renderPodPaceScatterSVG(analyzed, colorMap, (deck) => confirmChartDeckFromPodProfile(deck, pod))}
+        ${renderPodPaceScatterSVG(analyzed, colorMap, confirmChartDeckFromPodProfile)}
         <p class="pp-scatter-hint">Click a dot to load that deck into Chart Deck.</p>
       </div>
     `,
