@@ -7,6 +7,7 @@ const cloud = vi.hoisted(() => ({
   podmates: {} as Record<string, Record<string, unknown>>,
   saveDeck: vi.fn(),
   setSeatDeck: vi.fn(async () => {}),
+  addLinkedDeck: vi.fn(),
 }));
 vi.mock("../../services/cloud/session", () => ({
   getCurrentUser: () => ({ uid: "me" }),
@@ -25,7 +26,10 @@ vi.mock("../../services/cloud/members", () => ({
   loadPodMembers: async () => [{ uid: "me" }, { uid: "u2", displayLabel: "Bo" }],
 }));
 vi.mock("../../services/cloud/gatherings", () => ({ setSeatDeck: cloud.setSeatDeck }));
-vi.mock("../../services/cloud/linked-decks", () => ({ addLinkedDeck: vi.fn() }));
+vi.mock("../../services/cloud/linked-decks", () => ({
+  addLinkedDeck: cloud.addLinkedDeck,
+  linkedDeckMirrorId: (platform: string, id: string) => `linked-${platform}-${id}`,
+}));
 vi.mock("../../services/report-error", () => ({
   reportOperation: (fn: unknown) => fn,
   reportError: vi.fn(),
@@ -33,10 +37,12 @@ vi.mock("../../services/report-error", () => ({
 
 import { mount } from "./index";
 import { showLoadDeckModal } from "./load-deck";
+import { chartedDeck, setChartedDeck } from "../../services/deck-form";
 import { emit } from "../../services/events";
-import type { DeckPickTarget } from "../../services/saved-decks";
+import { refreshSavedDecks, type DeckPickTarget } from "../../services/saved-decks";
 
 const nameChosen = vi.fn();
+let importedUrl: string | null = null;
 const value = (id: string) => document.querySelector<HTMLInputElement>(`#${id}`)!.value;
 const rows = () =>
   [...document.querySelectorAll(".load-deck-row")].map((r) =>
@@ -50,7 +56,7 @@ beforeAll(() => {
     analyze: () => null,
     requireAccount: () => true,
     nameChosen,
-    importedUrl: () => null,
+    importedUrl: () => importedUrl,
   });
 });
 beforeEach(() => {
@@ -157,6 +163,53 @@ it("asks before reusing a deck name and can save under a fresh one", async () =>
     }),
     undefined,
   );
+});
+
+const fill = (list: string, name: string) => {
+  const set = (id: string, text: string) => {
+    document.querySelector<HTMLInputElement>(`#${id}`)!.value = text;
+  };
+  set("decklistInput", list);
+  set("commanderInput", "Talrand");
+  set("playerInput", "Al");
+  set("deckNameInput", name);
+};
+
+it("knows the overwritten deck by its document, not its name, so its Deck Log is found", async () => {
+  const name = "Talrand (Al)";
+  cloud.decks[name] = { ...cloud.decks.Talrand, deckName: name, docId: "Talrand%20(Al)" };
+  await refreshSavedDecks();
+  cloud.saveDeck.mockResolvedValue("Talrand%20(Al)");
+  setChartedDeck(null);
+  fill("1 Island", name);
+  emit("decks:save", undefined);
+  document.querySelector<HTMLElement>("#dnOverwriteBtn")!.click();
+  await settle();
+  expect(chartedDeck()).toEqual({ uid: "me", id: "Talrand%20(Al)", name });
+});
+
+it("knows a deck saved with Keep synced, unless the form's list is different", async () => {
+  importedUrl = "https://moxfield.com/decks/x";
+  document.body.insertAdjacentHTML(
+    "beforeend",
+    '<input type="checkbox" id="deckLinkSyncCheckbox" checked>',
+  );
+  cloud.addLinkedDeck.mockResolvedValue({
+    ok: true,
+    renamed: false,
+    deck: { platform: "moxfield", deckId: "x", name: "Drakes", decklistText: "1 Island\n" },
+  });
+  for (const [list, id] of [
+    ["1 Island", "linked-moxfield-x"],
+    ["2 Island", undefined],
+  ]) {
+    setChartedDeck(null);
+    fill(list!, "Drakes");
+    emit("decks:save", undefined);
+    await settle();
+    expect(chartedDeck()?.id).toBe(id);
+  }
+  importedUrl = null;
 });
 
 it("explains what is missing before saving", () => {

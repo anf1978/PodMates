@@ -221,7 +221,7 @@ export async function mergeSavedDecks(
     updated = 0,
     skipped = 0,
     overLimit = 0;
-  const writes: Promise<void>[] = [];
+  const writes: Promise<unknown>[] = [];
   // New decks only fit while the account is under its cap. Counted up front, because the writes
   // below all run at once and would each see the same "still room" answer.
   let room = Math.max(0, PM_LIMITS.maxSavedDecks - Object.keys(existing).length);

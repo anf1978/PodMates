@@ -44,12 +44,13 @@ async function readExistingDeck(
 // New, non-secret decks always tell the pod ("charted a new deck"). Overwrites tell it only when
 // the card list changed, as a "deck" notice with ref "updated" (the live rules accept only the
 // existing notice types); `updateNotice` says how (see deck-update-notice.ts).
+// Resolves with the id of the document written, which is not the deck's name (see safeDocId).
 export async function saveDeck(
   key: string,
   entry: DeckInput,
   docIdOverride?: string,
   options: { updateNotice?: UpdateNotice } = {},
-): Promise<void> {
+): Promise<string> {
   const user = requireUser();
   if (!key) throw new Error("Cannot save a deck with no name.");
   const L = PM_LIMITS;
@@ -95,7 +96,7 @@ export async function saveDeck(
       { list: existing.list, commander: existing.commander },
       { list: entry.list || "", commander: entry.commander || "" },
     );
-  if (entry.secret === true) return;
+  if (entry.secret === true) return deckId;
   if (!deckExisted) logActivity("deck", entry.deckName || key);
   else if (
     shouldAnnounceUpdate(options.updateNotice ?? "now", {
@@ -107,6 +108,7 @@ export async function saveDeck(
     })
   )
     logActivity("deck", entry.deckName || key, { ref: "updated" });
+  return deckId;
 }
 
 export async function setDeckSecret(key: string, secret: unknown): Promise<void> {

@@ -67,6 +67,18 @@ describe("deck notes", () => {
     await saveCardNote(mine, "Card 0", { roles: ["ramp"], text: "edit is fine" });
   });
 
+  it("finds notes left under the deck's name, and the next save puts them where they belong", async () => {
+    const deck = { uid: "u1", id: "Atraxa%20(Ann)" };
+    const lost = { primer: "Mine", cards: {}, shareForTuning: false, updatedAt: 1 };
+    fake.seed("users/u1/decks/Atraxa (Ann)/notes/current", lost);
+    expect((await loadDeckNotes(deck))?.primer).toBe("Mine");
+    await saveCardNote(deck, "Opt", { roles: ["draw"], text: "" });
+    expect(fake.get("users/u1/decks/Atraxa%20(Ann)/notes/current")).toMatchObject({
+      primer: "Mine",
+      cards: { Opt: { roles: ["draw"] } },
+    });
+  });
+
   it("only the owner writes", async () => {
     await expect(
       saveCardNote({ uid: "u2", id: "deck" }, "Opt", { roles: [], text: "hi" }),

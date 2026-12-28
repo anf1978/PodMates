@@ -75,11 +75,26 @@ function cleanNotes(data: Partial<DeckNotesDoc> | undefined): DeckNotesDoc {
   };
 }
 
+/** Until 136, notes added straight after overwriting a saved deck went under the deck's name instead of its
+ * document id (the name, encoded). Returns that misplaced document's ref, or null when the two are the same. */
+function misplaced(ref: DeckRef): DeckRef | null {
+  try {
+    const id = decodeURIComponent(ref.id);
+    return id === ref.id || id.includes("/") ? null : { ...ref, id };
+  } catch {
+    return null;
+  }
+}
+
 /** The deck's notes (empty when it has none), or null when they can't be read. */
 export async function loadDeckNotes(ref: DeckRef): Promise<DeckNotesDoc | null> {
-  requireUser();
+  const user = requireUser();
   const snap = await getDoc(notesDoc(ref));
-  return snap.exists() ? cleanNotes(snap.data() as Partial<DeckNotesDoc>) : emptyNotes();
+  if (snap.exists()) return cleanNotes(snap.data() as Partial<DeckNotesDoc>);
+  const other = user.uid === ref.uid ? misplaced(ref) : null;
+  // Best effort: the next note the owner saves writes them all to the right place.
+  const found = other ? await getDoc(notesDoc(other)).catch(() => null) : null;
+  return found?.exists() ? cleanNotes(found.data() as Partial<DeckNotesDoc>) : emptyNotes();
 }
 
 async function writeNotes(ref: DeckRef, next: DeckNotesDoc): Promise<DeckNotesDoc> {

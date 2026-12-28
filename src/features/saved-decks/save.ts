@@ -1,8 +1,8 @@
 // Save Deck: the form's decklist to this account, with the name-collision choice.
 import { action } from "../../services/cloud/operations";
 import { saveDeck } from "../../services/cloud/decks";
-import { addLinkedDeck } from "../../services/cloud/linked-decks";
-import { safeDocId, uniqueDeckName } from "../../services/cloud/shared";
+import { addLinkedDeck, linkedDeckMirrorId } from "../../services/cloud/linked-decks";
+import { uniqueDeckName } from "../../services/cloud/shared";
 import { getCurrentUser } from "../../services/cloud/session";
 import { setChartedDeck } from "../../services/deck-form";
 import { decklistProblem } from "../../services/decklist-limits";
@@ -35,10 +35,10 @@ function performDeckSave(
   setDeckStatus("Saving…");
   cloud
     .saveDeck(name, entry, existingKeyToReuse ?? undefined)
-    .then(async () => {
+    .then(async (id) => {
       // The form now holds this saved deck, so charting it counts in its Deck Log.
       const uid = getCurrentUser()?.uid;
-      if (uid) setChartedDeck({ uid, id: existingKeyToReuse ?? safeDocId(name), name });
+      if (uid) setChartedDeck({ uid, id, name });
       await refreshSavedDecks();
       setDeckStatus(`Saved "${name}" to your account.`);
       emit("decks:saved", { name });
@@ -55,7 +55,13 @@ function saveLinked(url: string): void {
         setDeckStatus("Could not link: " + result.error, true);
         return;
       }
+      // What was linked is the site's current list, so the form holds that deck only if it matches.
+      const { platform, deckId, name, decklistText } = result.deck;
+      const uid = getCurrentUser()?.uid;
+      if (uid && field<HTMLTextAreaElement>("decklistInput")?.value.trim() === decklistText?.trim())
+        setChartedDeck({ uid, id: linkedDeckMirrorId(platform, deckId), name });
       await refreshSavedDecks();
+      emit("decks:saved", { name });
       setDeckStatus(
         result.renamed
           ? `Saved and linked as "${result.deck.name}" — you already had a deck by that name, so this one got a distinguishing suffix.`

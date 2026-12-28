@@ -84,7 +84,8 @@ export function mount(panel: HTMLElement): DeckLogFeature {
     },
   };
 
-  async function refresh(): Promise<void> {
+  /** `counting` is false when the deck was only saved, which is not another chart. */
+  async function refresh(counting = true): Promise<void> {
     const request = ++generation;
     panel.hidden = false;
     const user = getCurrentUser();
@@ -95,7 +96,7 @@ export function mount(panel: HTMLElement): DeckLogFeature {
     draw();
     if (state.kind !== "loading" || !deck || !user) return;
     const ref = { uid: deck.uid, id: deck.id };
-    await recordDeckChart(ref);
+    if (counting) await recordDeckChart(ref);
     const log = await loadDeckLog(ref).catch((error: unknown) => {
       reportError(error, { operation: "cloud" });
       return null;
@@ -115,12 +116,18 @@ export function mount(panel: HTMLElement): DeckLogFeature {
     draw();
   }
 
-  const off = on("chart:done", () => void refresh());
+  const offs = [
+    on("chart:done", () => void refresh()),
+    // The chart on screen has just been saved: its log starts now.
+    on("decks:saved", () => {
+      if (!panel.hidden) void refresh(false);
+    }),
+  ];
   return {
-    refresh,
+    refresh: () => refresh(),
     destroy() {
       generation++;
-      off();
+      for (const off of offs) off();
     },
   };
 }

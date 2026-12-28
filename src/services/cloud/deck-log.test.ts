@@ -44,7 +44,9 @@ describe("diffCards", () => {
 
 describe("saving", () => {
   it("stamps the first save, keeps counters on re-save, and logs card changes with Spark", async () => {
-    await saveDeck("Atraxa (Ann)", { commander: "Atraxa", list: "1 Sol Ring" });
+    expect(await saveDeck("Atraxa (Ann)", { commander: "Atraxa", list: "1 Sol Ring" })).toBe(
+      "Atraxa%20(Ann)",
+    );
     expect(fake.get(`users/u1/decks/${mine.id}`)).toMatchObject({ firstSavedAt: 1_000 });
     await fb.updateDoc(fb.doc(fb.db, "users", "u1", "decks", mine.id), {
       chartCount: 4,

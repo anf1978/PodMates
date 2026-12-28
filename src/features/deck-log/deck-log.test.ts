@@ -132,6 +132,18 @@ describe("panel", () => {
     expect(text()).toContain("Atraxa (Ann)");
   });
 
+  it("shows the log once a charted deck is saved, without counting another chart", async () => {
+    emit("decks:saved", { name: "x" });
+    expect(fake.load).not.toHaveBeenCalled(); // nothing is charted yet
+    fake.charted = null;
+    await feature.refresh();
+    expect(text()).toContain("Save this deck");
+    fake.charted = { uid: "u1", id: "d1", name: "Atraxa (Ann)" };
+    emit("decks:saved", { name: "Atraxa (Ann)" });
+    await vi.waitFor(() => expect(rows().length).toBeGreaterThan(0));
+    expect(fake.record).not.toHaveBeenCalled();
+  });
+
   it("explains itself for signed-out visitors and unsaved decks, without writing", async () => {
     fake.user = null;
     await feature.refresh();
