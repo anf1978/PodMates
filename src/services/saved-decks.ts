@@ -11,6 +11,7 @@ import { PM_LIMITS } from "./cloud/limits";
 import { loadPodMembers } from "./cloud/members";
 import { loadMyPods } from "./cloud/pods";
 import { getCurrentUser, isCloudReady } from "./cloud/session";
+import { emit } from "./events";
 import type { DeckInput, PodmateDeck, SavedDeck } from "./cloud/types";
 
 /** Load a Deck opened for a Gathering seat (rather than the Deck Chart form). */
@@ -55,6 +56,7 @@ export function podmateSavedDecks(): Record<string, PodmateCacheEntry> {
 /** Drops one deck from the mirror at once, before the refresh that follows a delete. */
 export function forgetSavedDeck(key: string): void {
   delete savedDecks[key];
+  emit("decks:changed", undefined);
 }
 
 // Wait (briefly) for the cloud to finish checking who is signed in. When the app is opened from a
@@ -112,10 +114,12 @@ export function refreshSavedDecks(): Promise<boolean> {
     if (!ready) return false;
     if (!getCurrentUser()) {
       savedDecks = {}; // really signed out
+      emit("decks:changed", undefined);
       return true;
     }
     try {
       savedDecks = await retry(() => cloud.loadAllDecks(), 3);
+      emit("decks:changed", undefined);
       return true;
     } catch (e) {
       console.warn("Saved decks did not load", e);

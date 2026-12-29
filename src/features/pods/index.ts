@@ -36,6 +36,16 @@ export function mount(panel: HTMLElement, ui: PodIntegration): PodsFeature {
   let panelVersion = 0;
   let ownedModal: HTMLElement | null = null;
   let stopInvites = () => {};
+  /** The active pod the other panels were last told about. */
+  let announced: string | null = null;
+  const list = (pods: Pod[]) =>
+    emitAppEvent(
+      "pods:listed",
+      pods.map(({ id, name }) => ({ id, name })),
+    );
+  const announce = () => {
+    if (state.activePodId !== announced) emitAppEvent("pods:active", state.activePodId);
+  };
   const setActivePodId = (id: string | null) => {
     state = { ...state, activePodId: id };
   };
@@ -52,6 +62,7 @@ export function mount(panel: HTMLElement, ui: PodIntegration): PodsFeature {
   const refresh = async (container: HTMLElement, pods: Pod[]) => {
     if (disposed) return;
     state = selectPod(state, pods);
+    list(pods);
     if (!container.isConnected) {
       emitAppEvent("pods:active", state.activePodId);
       return;
@@ -150,6 +161,7 @@ export function mount(panel: HTMLElement, ui: PodIntegration): PodsFeature {
     const version = ++panelVersion;
     stopInvites();
     if (!getCurrentUser()) {
+      list([]);
       render(
         signedOutTemplate(() => emitAppEvent("auth:open", undefined)),
         area,
@@ -158,13 +170,20 @@ export function mount(panel: HTMLElement, ui: PodIntegration): PodsFeature {
     }
     render(loadingTemplate("Loading your pods…"), area);
     let pods: Pod[] = [];
+    let loaded = false;
     try {
       pods = await loadMyPods();
+      loaded = true;
     } catch (error) {
       reportError(error, { operation: "cloud" });
     }
     if (disposed || version !== panelVersion) return;
-    state = selectPod(state, pods, options?.focusPodId);
+    if (loaded) {
+      state = selectPod(state, pods, options?.focusPodId);
+      // Chronicles opens on this pod without anyone having to open it first.
+      list(pods);
+      announce();
+    }
     const crowds = new Map<string, PodCrowd>();
     const draw = () =>
       render(
@@ -194,6 +213,11 @@ export function mount(panel: HTMLElement, ui: PodIntegration): PodsFeature {
     }
   }
 
+  const offActive = on("pods:active", (id) => (announced = id));
+  const offChoose = on("pods:choose", (id) => {
+    setActivePodId(id);
+    announce();
+  });
   const offOpen = on("pods:open", ({ pod, pods }) => openDetail(pod, pods));
   onAuthChange((user) => {
     if (disposed || !state.pendingJoinCode) return;
@@ -236,6 +260,8 @@ export function mount(panel: HTMLElement, ui: PodIntegration): PodsFeature {
     destroy() {
       disposed = true;
       offOpen();
+      offActive();
+      offChoose();
       ++panelVersion;
       stopInvites();
       if (ownedModal?.isConnected) ui.closeOverlay();

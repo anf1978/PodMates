@@ -71,14 +71,19 @@
   font-size: 13.5px;
 }
 .df-again {
-  display: grid;
-  grid-auto-columns: minmax(0, 1fr);
-  grid-auto-flow: column;
-  gap: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
   margin-top: 8px;
 }
+/* Each as wide as its words, sharing what is left; with very large text a whole button moves down, never half its name. */
 .df-again button {
+  flex: 1 0 auto;
   min-height: 44px;
+  padding: 8px 6px;
+  font-size: 13px;
+  letter-spacing: 0;
+  white-space: nowrap;
 }
 .df-or {
   margin: 18px 0 0;

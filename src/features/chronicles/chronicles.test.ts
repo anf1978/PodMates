@@ -350,6 +350,38 @@ describe("journal interactions", () => {
     expect(document.querySelector("#matchLogArea")!.textContent).toContain("No chapters yet");
   });
 
+  it("offers a choice only between several pods, and never shows one pod's battles under another", async () => {
+    const area = () => document.querySelector("#matchLogArea")!.textContent;
+    const buttons = () => [...document.querySelectorAll<HTMLElement>("#chroniclesPods button")];
+    const chosen = vi.fn();
+    const off = on("pods:choose", chosen);
+    emit("pods:listed", [{ id: "pod-a", name: "Friday" }]);
+    expect(buttons()).toHaveLength(0);
+    vi.mocked(cloud.loadAllChronicles).mockResolvedValue([
+      entry({ gatheringTitle: "Friday game" }),
+    ]);
+    podId = "pod-a";
+    await refreshCloudChroniclesCache();
+    emit("pods:listed", [
+      { id: "pod-a", name: "Friday" },
+      { id: "pod-b", name: "<b>Sunday</b>" },
+    ]);
+    expect(buttons().map((b) => [b.textContent!.trim(), b.getAttribute("aria-pressed")])).toEqual([
+      ["Friday", "true"],
+      ["<b>Sunday</b>", "false"],
+    ]);
+    buttons()[1]!.click();
+    expect(chosen).toHaveBeenCalledWith("pod-b");
+    podId = "pod-b";
+    const slow = refreshCloudChroniclesCache();
+    expect(area()).toContain("Opening the Chronicles");
+    expect(area()).not.toContain("Friday game");
+    vi.mocked(cloud.loadAllChronicles).mockResolvedValue([]);
+    await slow;
+    expect(area()).not.toContain("Opening");
+    off();
+  });
+
   it("reports load failures and falls back to the existing empty journal", async () => {
     const error = new Error("offline");
     vi.mocked(cloud.loadAllChronicles).mockRejectedValueOnce(error);

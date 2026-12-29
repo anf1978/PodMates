@@ -25,6 +25,14 @@ it("jumps to a chapter and marks the one on screen", async () => {
   buttons[2]!.click();
   expect(jumped).toHaveBeenCalledWith("chapterWeak");
 
+  const top = document.createElement("button");
+  top.id = "backToTopBtn";
+  document.body.append(top);
+  mountResultsBar();
+  const scrolled = vi.spyOn(window, "scrollTo").mockImplementation(() => {});
+  top.click();
+  expect(scrolled).toHaveBeenCalledWith({ top: 0, behavior: "smooth" });
+
   const current = () => buttons.map((b) => b.getAttribute("aria-current"));
   window.dispatchEvent(new Event("scroll"));
   await vi.waitFor(() => expect(current()).toEqual([null, "true", null]));

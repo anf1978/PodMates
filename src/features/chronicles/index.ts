@@ -33,7 +33,7 @@ import {
   type ChronicleBattle,
   type ChronicleBattleDeck,
 } from "./state";
-import { historyTemplate, PAGE, panelTemplate } from "./view";
+import { historyTemplate, loadingTemplate, PAGE, panelTemplate, podsTemplate } from "./view";
 import { openBattlePicture } from "./battle-picture";
 import {
   loadSkipped,
@@ -60,7 +60,13 @@ let refreshVersion = 0;
 /** How many battles the journal shows; back to the first page when the pod changes. */
 let shown = PAGE;
 let shownPod: string | null = null;
+/** The player's pods, to choose between when there are several. */
+let myPods: { id: string; name: string }[] = [];
+/** Which account and pod `state` belongs to, and whether that journal is still on its way. */
+let journalOf = "";
+let loading = false;
 let offSurveys: (() => void) | undefined;
+let offPods: (() => void) | undefined;
 let clear: ClearActions;
 
 export function configureChronicles(value: ChroniclesRuntime): void {
@@ -100,36 +106,44 @@ export function renderMatchLog(): void {
   const surveys = document.getElementById("chroniclesSurveysArea");
   if (surveys)
     render(surveysPanelTemplate(pending, surveyActions(podId || "", renderAfterSurvey)), surveys);
+  const podsArea = document.getElementById("chroniclesPods");
+  if (podsArea)
+    render(
+      podsTemplate(myPods, podId, (id) => emit("pods:choose", id)),
+      podsArea,
+    );
   const area = document.getElementById("matchLogArea");
   if (area)
     render(
-      historyTemplate(
-        state,
-        {
-          edit: openChronicleNotesEditor,
-          remove: confirmDeleteChronicle,
-          winner: (id) => {
-            const active = runtime.podId();
-            if (active) void openWinnerPicker(active, id);
-          },
-          share: (id) => {
-            const entry = state.entries.find((item) => item.id === id);
-            if (entry) openBattlePicture(entry);
-          },
-          more: () => {
-            shown += PAGE;
-            renderMatchLog();
-          },
-        },
-        shown,
-      ),
+      loading
+        ? loadingTemplate()
+        : historyTemplate(
+            state,
+            {
+              edit: openChronicleNotesEditor,
+              remove: confirmDeleteChronicle,
+              winner: (id) => {
+                const active = runtime.podId();
+                if (active) void openWinnerPicker(active, id);
+              },
+              share: (id) => {
+                const entry = state.entries.find((item) => item.id === id);
+                if (entry) openBattlePicture(entry);
+              },
+              more: () => {
+                shown += PAGE;
+                renderMatchLog();
+              },
+            },
+            shown,
+          ),
       area,
     );
   const clearArea = document.getElementById("chroniclesClearArea");
   if (clearArea && clear) render(clearTemplate(state, clear), clearArea);
   // The bell keeps a standing "battles to rate" reminder for this pod (also for the host, who
   // never gets a notice about their own End Gathering).
-  if (state.uid && podId)
+  if (state.uid && podId && !loading)
     emit("chronicles:pending", {
       uid: state.uid,
       podId,
@@ -179,6 +193,14 @@ export async function refreshCloudChroniclesCache(): Promise<void> {
   const podId = runtime.podId();
   const uid = getCurrentUser()?.uid || null;
   const next = emptyState(uid);
+  const journal = `${uid}/${podId}`;
+  if (journal !== journalOf) {
+    // Never one pod's battles under another pod's name while the new ones load.
+    journalOf = journal;
+    state = emptyState(uid);
+    loading = !!uid && !!podId;
+    renderMatchLog();
+  }
   if (uid && podId) {
     try {
       next.entries = await chronicles.loadAllChronicles(podId);
@@ -207,6 +229,7 @@ export async function refreshCloudChroniclesCache(): Promise<void> {
   )
     return;
   state = next;
+  loading = false;
   renderMatchLog();
 }
 
@@ -414,6 +437,11 @@ export function mount(): void {
   if (!panel) return;
   render(panelTemplate(), panel);
   renderMatchLog();
+  offPods?.();
+  offPods = on("pods:listed", (pods) => {
+    myPods = pods;
+    renderMatchLog();
+  });
   offSurveys?.();
   offSurveys = on(
     "chronicles:surveys",

@@ -553,7 +553,10 @@ the purchase, sale and price-check screenshots are byte-identical to their pre-e
 
 Each battle is a story card (`story-view.ts`), six at a time, and `battle-picture.ts` draws one to share.
 
-`saved-decks/shelf.ts` shows the newest saved decks under the start buttons and behind the header's logo.
+MyPods announces its pods (`pods:listed`) and the active one (`pods:active`); Chronicles shows the active pod's journal
+and, with several pods, lets the player pick (`pods:choose`, 153).
+
+`saved-decks/shelf.ts` (redrawn on `decks:changed`) shows the newest saved decks under the start buttons and behind the header's logo.
 
 `deck-log` (prefix `dlog-`) is the Deck Log panel under Structure & Legality. On each `chart:done` it reads
 `chartedDeck()` from `services/deck-form.ts` (the saved deck the form holds: set by Load a Deck, Save, pod

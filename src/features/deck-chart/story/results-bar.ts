@@ -1,4 +1,4 @@
-// The bar at the bottom of the results: jumps to the three chapters (marking the one on screen), and Share. Save is
+// The bar at the bottom of the results: back to the top of the page, jumps to the three chapters (marking the one on screen), and Share. Save is
 // bound by Saved Decks. CSS keeps it in view only while the results are.
 import { shareDeckCard } from "./finale.ts";
 
@@ -9,6 +9,9 @@ export function mountResultsBar(): void {
     button.addEventListener("click", () =>
       chapter(button)?.scrollIntoView({ behavior: "smooth", block: "start" }),
     );
+  document
+    .getElementById("backToTopBtn")
+    ?.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
   document.getElementById("shareDeckBtn")?.addEventListener("click", shareDeckCard);
 
   let waiting = false;

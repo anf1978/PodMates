@@ -18,7 +18,7 @@ vi.mock("../../services/cloud/decks", () => ({
   loadAllDecks: async () => structuredClone(cloud.decks),
   loadPodmateDecksRaw: async (uid: string) => structuredClone(cloud.podmates[uid] ?? {}),
   saveDeck: cloud.saveDeck,
-  deleteDeck: vi.fn(),
+  deleteDeck: vi.fn(async (key: string) => void delete cloud.decks[key]),
   setDeckSecret: vi.fn(),
 }));
 vi.mock("../../services/cloud/pods", () => ({ loadMyPods: async () => [{ id: "p" }] }));
@@ -114,6 +114,26 @@ it("lists my decks and podmates' shared ones, filters, and loads one into the fo
   expect(value("deckNameInput")).toBe("Talrand");
   expect(nameChosen).toHaveBeenCalled();
   expect(document.querySelector("#deckMgmtStatus")!.textContent).toBe("Loaded “Talrand”.");
+});
+
+it("takes a deleted deck off the latest decks at once, and the form's copy counts as unsaved", async () => {
+  document.body.insertAdjacentHTML("beforeend", '<div id="deckShelf"></div>');
+  const shelf = () =>
+    [...document.querySelectorAll<HTMLElement>("[data-shelf-deck]")].map(
+      (b) => b.dataset.shelfDeck,
+    );
+  await refreshSavedDecks();
+  expect(shelf()).toEqual(["Talrand", "Omnath"]);
+  await openLoadDeck();
+  document.querySelector<HTMLElement>("[data-load-deck-key='Talrand']")!.click();
+  setChartedDeck({ uid: "me", id: "Talrand", name: "Talrand" });
+  await openLoadDeck();
+  document.querySelector<HTMLElement>("[data-delete-deck-key='Talrand']")!.click();
+  [...document.querySelectorAll<HTMLButtonElement>("[role=dialog] button")]
+    .find((b) => /yes|delete|confirm/i.test(b.textContent!) && !b.dataset.deleteDeckKey)!
+    .click();
+  await vi.waitFor(() => expect(shelf()).toEqual(["Omnath"]));
+  expect(chartedDeck()).toBeNull();
 });
 
 it("puts a picked deck into a gathering seat, pre-filtered to that podmate", async () => {

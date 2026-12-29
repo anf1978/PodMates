@@ -5,7 +5,7 @@ import { setSeatDeck } from "../../services/cloud/gatherings";
 import { getCurrentUser } from "../../services/cloud/session";
 import { searchNorm } from "../../cards/search";
 import { decklistProblem } from "../../services/decklist-limits";
-import { setChartedDeck } from "../../services/deck-form";
+import { chartedDeck, setChartedDeck } from "../../services/deck-form";
 import { emit } from "../../services/events";
 import { dropLinkedDuplicates } from "../../services/linked-duplicates";
 import {
@@ -248,6 +248,10 @@ function confirmDelete(button: Element): void {
   showConfirmModal(`Delete saved deck "${key}"?`, async () => {
     try {
       await cloud.deleteDeck(key, docId ?? undefined);
+      // The form's copy of it is the only one left: Start again must ask before throwing it away.
+      const charted = chartedDeck();
+      if (charted && charted.uid === getCurrentUser()?.uid && charted.id === (docId ?? key))
+        setChartedDeck(null);
       forgetSavedDeck(key); // gone from the screen at once, even if the refresh below is slow
       await refreshSavedDecks();
       renderPlayerChips();

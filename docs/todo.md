@@ -8,5 +8,5 @@ its change doc in the commit. Add items only when the owner asks.
 
 - `wip/setup-needs` (2026-12-07): checked 2026-12-17. Both its commits are on `main` (`098`, and `099` re-did the
   `[wip]` setup-needs commit with every file it adds), so nothing is lost. Sessions cannot delete it (the
-  GitHub proxy only lets a session push its own branch, tried 2026-12-17), so it stays until the owner deletes it in
+  GitHub proxy only lets a session push its own branch, tried 2026-12-17 and 2026-12-29), so it stays until the owner deletes it in
   GitHub → Branches; it is harmless meanwhile. Then remove this item. (PR #78 was closed when #80 replaced and merged it.)

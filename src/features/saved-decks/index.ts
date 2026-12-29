@@ -53,7 +53,7 @@ export function mount(ports: SavedDecksPorts): void {
   on("decks:pick", (target) => void showLoadDeckModal(target));
   // Fetches fresh for a signed-in user, clears back to empty after signing out.
   onAuthChange(() => void refreshSavedDecks().then(drawShelf));
-  on("decks:saved", drawShelf);
+  on("decks:changed", drawShelf);
   on("cards:ready", drawShelf); // the decks' colours come from the card data
   warmDeckCaches();
 }

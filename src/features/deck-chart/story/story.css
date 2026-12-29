@@ -432,7 +432,7 @@
   bottom: 0;
   z-index: 40;
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: 44px repeat(5, minmax(0, 1fr));
   gap: 6px;
   max-width: 640px;
   margin: 0 auto;
@@ -441,9 +441,15 @@
   border-top: 1px solid var(--gold);
 }
 .results-bar button {
+  letter-spacing: 0;
   min-height: 48px;
   padding: 4px 2px;
   font-size: 13px;
+}
+.results-bar svg {
+  width: 20px;
+  height: 20px;
+  vertical-align: middle;
 }
 .results-bar button[aria-current] {
   border-color: var(--gold);

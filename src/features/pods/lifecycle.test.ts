@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { CloudUserSummary } from "../../services/cloud/session";
 import type { PodMember } from "../../services/cloud/types";
 import type { Gathering } from "../../services/cloud/gatherings";
-import { on as onAppEvent } from "../../services/events";
+import { emit as emitAppEvent, on as onAppEvent } from "../../services/events";
 import { closeAllModals, closeModal, openModal } from "../../ui/modal";
 import { mount, type PodsFeature } from "./index";
 import type { PodIntegration } from "./integration";
@@ -108,6 +108,41 @@ function start() {
 }
 
 describe("pod lifecycle", () => {
+  it("tells the other panels about the first pod without opening it, and lets them choose another", async () => {
+    const other = { ...pod, id: "p2", name: "Sunday Table" };
+    mocks.loadMyPods.mockResolvedValue([pod, other]);
+    const active: unknown[] = [];
+    const listed: unknown[] = [];
+    disposers.push(
+      onAppEvent("pods:active", (id) => active.push(id)),
+      onAppEvent("pods:listed", (pods) => listed.push(pods)),
+    );
+    start();
+    await feature.renderPanel();
+    expect(active).toEqual(["p1"]);
+    expect(listed).toEqual([
+      [
+        { id: "p1", name: "Thursday Crew" },
+        { id: "p2", name: "Sunday Table" },
+      ],
+    ]);
+    emitAppEvent("pods:choose", "p2");
+    expect(active).toEqual(["p1", "p2"]);
+    // Coming back to the tab keeps the choice, and doesn't make every panel load again.
+    await feature.renderPanel();
+    expect(active).toEqual(["p1", "p2"]);
+    expect(feature.getActivePodId()).toBe("p2");
+    expect(document.getElementById("tadOverlay")).toBeNull();
+  });
+
+  it("keeps the active pod when the pods can't be read", async () => {
+    start();
+    await feature.renderPanel();
+    mocks.loadMyPods.mockRejectedValueOnce(new Error("offline"));
+    await feature.renderPanel();
+    expect(feature.getActivePodId()).toBe("p1");
+  });
+
   it("opens auth from the signed-out landing", async () => {
     mocks.signedIn = false;
     const auth = vi.fn();

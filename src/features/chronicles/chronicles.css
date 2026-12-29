@@ -8,6 +8,20 @@
   font-size: 13px;
   color: var(--text-soft);
 }
+.chron-pods {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.chron-pods button {
+  min-height: 44px;
+  overflow-wrap: anywhere;
+}
+.chron-pods button[aria-pressed="true"] {
+  border-color: var(--gold);
+  color: var(--gold-bright);
+}
 .chron-more {
   width: 100%;
 }

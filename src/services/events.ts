@@ -41,6 +41,8 @@ type AppEvents = {
   "samples:chosen": { key: string };
   /** The card database is loaded and searchable. */
   "cards:ready": undefined;
+  /** This account's saved decks were read again, or one was deleted: anything listing them should redraw. */
+  "decks:changed": undefined;
   /** A deck was saved to the signed-in account from the deck form. */
   "decks:saved": { name: string };
   /**
@@ -52,6 +54,10 @@ type AppEvents = {
   "chronicles:pending": { uid: string; podId: string; count: number; latestAt: number };
   "spoilers:open": WithId<PodDoc>;
   "pods:active": string | null;
+  /** The signed-in player's pods, whenever MyPods has read them. */
+  "pods:listed": { id: string; name: string }[];
+  /** Make this pod the active one without opening it. */
+  "pods:choose": string;
   "pods:navigate": undefined;
   "pods:refresh": undefined;
   "pods:membership": undefined;

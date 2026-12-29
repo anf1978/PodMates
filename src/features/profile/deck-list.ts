@@ -7,6 +7,7 @@ import { emptyNote, artCredits, deckFace, deckVars } from "../../ui/deck-art";
 import { html, nothing, render, styleMap } from "../../ui/html";
 import { showToast } from "../../ui/toast";
 import { loadAndMergeMyDecks } from "./decks";
+import { refreshSavedDecks } from "../../services/saved-decks";
 import { errorMessage } from "./account";
 import { profileRuntime } from "./runtime";
 import { myDecksSummaryCache, openDeckSummaryPopup } from "./summary";
@@ -96,6 +97,7 @@ async function refresh(event: Event, modal: HTMLElement, deck: ProfileDeck): Pro
     const result = await refreshLinkedDeck(deck.rawId!, deck.url!);
     if (result.ok) {
       myDecksSummaryCache.delete(deck.id);
+      void refreshSavedDecks(); // the latest decks on the front page follow
       const refreshed = await loadAndMergeMyDecks();
       if (modal.isConnected) renderMyDecksList(modal, refreshed);
       showToast(`“${deck.name}” refreshed.`);
@@ -118,6 +120,7 @@ function remove(event: Event, modal: HTMLElement, deck: ProfileDeck): void {
       if (deck.source === "saved") await deleteDeck(deck.rawKey);
       else await removeLinkedDeck(deck.rawId!);
       myDecksSummaryCache.delete(deck.id);
+      void refreshSavedDecks(); // the latest decks on the front page follow
       const refreshed = await loadAndMergeMyDecks();
       if (modal.isConnected) renderMyDecksList(modal, refreshed);
     } catch (error) {
