@@ -2,7 +2,7 @@
 // and name with a Change button each) and "edit" (the same with the box open, while a list is typed or edited). CSS shows each step's parts
 // from the panel's data-step.
 import { emit, on } from "../../services/events";
-import { playerName } from "../../services/deck-form";
+import { autoFillDeckName, playerName } from "../../services/deck-form";
 import { isLink } from "./link";
 import type { FormReading } from "./preview";
 
@@ -31,10 +31,22 @@ function openLine(id: LineField, open: boolean): void {
   if (row) row.hidden = !open;
 }
 
+/** The commander shown when the field itself is empty. */
+let found = "";
+
+/** Puts the commander PodMates found into its empty field, for Change and Deck crafter to start from. */
+export function keepFoundCommander(): void {
+  const field = byId("commanderInput");
+  if (!field || field.value.trim() || !found || !value("decklistInput")) return;
+  field.value = found;
+  autoFillDeckName();
+}
+
 /** Shows what the form reads: who leads the deck, how PodMates knows, and the name it will have. */
 export function showReading({ commanders, source }: FormReading): void {
   const typed = value("commanderInput");
   const names = commanders.map((card) => card.n).join(" / ") || typed;
+  found = names;
   const set = (id: string, text: string) => {
     const el = byId<HTMLElement>(id);
     if (el) el.textContent = text;
@@ -73,6 +85,7 @@ export function mountSteps(typing: () => boolean): void {
   });
   on("form:edit", (id) => {
     if (byId<HTMLElement>("deckPanel")?.dataset.step === "start") showStep("ready");
+    if (id === "commanderInput") keepFoundCommander();
     openLine(id, true);
     byId(id)?.focus();
   });

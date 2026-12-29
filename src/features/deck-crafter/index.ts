@@ -24,6 +24,8 @@ import { commanderTemplate, listTemplate } from "./panels";
 import { wireSearch } from "./search";
 import type { CrafterPorts } from "./ports";
 
+import { playerName } from "../../services/deck-form";
+
 export type { CrafterPorts } from "./ports";
 const state = createState();
 let ports: CrafterPorts;
@@ -48,7 +50,7 @@ function button(id: string, action: () => void): void {
 }
 
 function currentDeck() {
-  return fromDecklist(decklist().value, input("commanderInput").value, input("playerInput").value);
+  return fromDecklist(decklist().value, input("commanderInput").value, playerName());
 }
 
 function refreshList(): void {
@@ -129,7 +131,7 @@ export function openDeckBuilderOverlay(options?: { blank?: boolean }): void {
   }
   stopSearches();
   const current = options?.blank ? null : currentDeck();
-  const restored = restore(state, loadDraft(), current, input("playerInput").value.trim());
+  const restored = restore(state, loadDraft(), current, playerName());
   const { modal } = openTadOverlay({ modalStyle: "max-width:480px" });
   modal.classList.add("deck-crafter");
   render(crafterTemplate(state, restored, current), modal);
@@ -238,14 +240,9 @@ export function openDeckBuilderOverlay(options?: { blank?: boolean }): void {
       showToast("Set a commander before saving.");
       return;
     }
-    if (!state.player) {
-      showToast("Enter a player name before saving.");
-      input("dbPlayerInput").focus();
-      return;
-    }
     const sameDeck =
       input("commanderInput").value.trim() === state.commander.trim() &&
-      input("playerInput").value.trim() === state.player.trim();
+      playerName() === state.player.trim();
     decklist().value = deckText(state);
     input("commanderInput").value = state.commander;
     input("playerInput").value = state.player;

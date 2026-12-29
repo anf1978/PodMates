@@ -17,7 +17,7 @@ import { setStatusText } from "../../ui/status";
 import { keepForm, restoreForm } from "./draft";
 import { importLink, isLink, offerSync } from "./link";
 import { mountPreview } from "./preview";
-import { mountSteps, showReading } from "./steps";
+import { keepFoundCommander, mountSteps, showReading } from "./steps";
 
 export { forgetForm } from "./draft";
 
@@ -114,7 +114,10 @@ export function mount(): { refreshPreview(): void } {
   byId("commanderInput")?.addEventListener("input", autoFillDeckName);
   const name = byId("deckNameInput");
   name?.addEventListener("input", () => setDeckNameChosen(name.value.trim().length > 0));
-  byId("craftDeckBtn")?.addEventListener("click", () => byId("openDeckBuilderBtn")?.click());
+  byId("craftDeckBtn")?.addEventListener("click", () => {
+    keepFoundCommander();
+    byId("openDeckBuilderBtn")?.click();
+  });
   mountSteps(() => typing);
   mountListBox(byId<HTMLTextAreaElement>("decklistInput")!);
   if (restoreForm()) {

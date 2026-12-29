@@ -107,7 +107,7 @@ test("Escape closes only the top stacked layer, and cancels an action confirm", 
       JSON.stringify({ cards: { Island: 3 }, commander: "Talrand, Sky Summoner", player: "Sam" }),
     ),
   );
-  await page.locator("#openDeckBuilderBtn").click();
+  await page.locator("#craftDeckBtn").click();
   await page.locator("#dbStartNewBtn").click();
   await expect(page.getByRole("dialog")).toContainText("Start a new deck?");
   await page.keyboard.press("Escape");

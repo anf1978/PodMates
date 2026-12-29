@@ -18,6 +18,7 @@ The results have a bar that stays at the bottom of the screen.
   Typing a list by hand keeps the box open.
 - **A whole new list pasted over the old one** starts afresh: the last deck's commander, player and name go.
 - **The Player field is gone.** A saved deck takes the signed-in account's name. Decks that already name a player keep it.
+  Deck crafter fills in the account's name and no longer insists on one.
 - "Keep this deck secret from my pod" shows only when signed in.
 - **On the results:** a bar with **Wins**, **Runs**, **Weak**, **Share** and **Save**. The chapter on screen is marked.
   View deck and Export are under the title card. The bar replaces the title card's three jump buttons.

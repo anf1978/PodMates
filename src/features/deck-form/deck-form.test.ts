@@ -136,6 +136,9 @@ describe("the steps", () => {
     expect(text("commanderHow")).toContain("best guess");
     expect(text("commanderShown")).toBe("Kinnan");
     expect(text("deckNameShown")).toBe("Kinnan");
+    document.getElementById("craftDeckBtn")!.click();
+    expect(input("commanderInput").value).toBe("Kinnan");
+    input("commanderInput").value = "";
     showReading({ ...reading, commanders: [], source: null });
     expect(text("commanderShown")).toBe("Not found in your list");
     expect(text("commanderChangeBtn")).toBe("Add");
