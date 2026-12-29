@@ -60,4 +60,4 @@ None.
 
 `014` (profiles), `017` (Chronicles), `131` (Deck Card), `133` (Deck Log wins and losses), `138`.
 
-Later changes: 140, 141, 142
+Later changes: 140, 141, 142, 143

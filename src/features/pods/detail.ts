@@ -9,6 +9,7 @@ import {
 } from "../../services/cloud/pods";
 import { getCurrentUser } from "../../services/cloud/session";
 import { emit as emitAppEvent } from "../../services/events";
+import { podCrowd } from "../../services/pod-crowd";
 import { reportError } from "../../services/report-error";
 import { render } from "../../ui/html";
 import { showToast } from "../../ui/toast";
@@ -17,12 +18,16 @@ import { renderMembers, type DetailContext } from "./members";
 import { permissions, type Pod } from "./state";
 import { detailTemplate, loadingTemplate } from "./view";
 
+/** Which pod each open page shows. */
+const shown = new WeakMap<HTMLElement, Pod>();
+
 export async function renderDetail(
   container: HTMLElement,
   pod: Pod,
   pods: Pod[],
   context: DetailContext,
 ): Promise<void> {
+  shown.delete(container);
   context.setActive(pod.id);
   emitAppEvent("pods:active", pod.id);
   render(loadingTemplate("Loading members…"), container);
@@ -36,7 +41,15 @@ export async function renderDetail(
 
   const uid = getCurrentUser()?.uid ?? null;
   const { isLeader, canManage } = permissions(members, uid);
-  render(detailTemplate(pod, pods, members, uid), container);
+  const draw = (commanders: readonly string[]) =>
+    render(detailTemplate(pod, pods, members, uid, commanders), container);
+  draw([]);
+  shown.set(container, pod);
+  // The art follows when it is known, unless this page has moved on by then.
+  void podCrowd(pod).then((crowd) => {
+    if (crowd && shown.get(container) === pod && container.querySelector("#podLeaveLink"))
+      draw(crowd.commanders);
+  });
   const button = (id: string, handler: () => void) =>
     container.querySelector<HTMLButtonElement>(`#${id}`)?.addEventListener("click", handler);
   const refresh = async () => context.refresh(container, await loadMyPods());

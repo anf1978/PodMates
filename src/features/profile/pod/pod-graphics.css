@@ -1,48 +1,6 @@
 /* The pod profile's artwork and motion: banner, awards, map, radar, fans, podium and face-off.
  * Text over art always sits on a --bg-slot fade, so the themes' checked contrast holds. */
 
-/* Banner: one piece of art at a time, drifting and crossfading */
-.pod-banner-art {
-  position: absolute;
-  inset: 0;
-}
-.pod-banner-art::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(transparent 20%, var(--bg-slot) 74%);
-}
-.pod-banner-art img {
-  position: absolute;
-  inset: 0 0 auto;
-  width: 100%;
-  height: 210px;
-  object-fit: cover;
-  object-position: 50% 25%;
-  opacity: 0;
-}
-.pod-banner-art img:first-child {
-  opacity: 1;
-}
-.pod-reel-1 img {
-  animation: pod-drift 18s ease-in-out infinite alternate;
-}
-.pod-reel-2 img {
-  animation: pod-reel-2 24s linear -1.4s infinite backwards;
-}
-.pod-reel-2 img:nth-child(2) {
-  animation-delay: 10.6s;
-}
-.pod-reel-3 img {
-  animation: pod-reel-3 36s linear -1.4s infinite backwards;
-}
-.pod-reel-3 img:nth-child(2) {
-  animation-delay: 10.6s;
-}
-.pod-reel-3 img:nth-child(3) {
-  animation-delay: 22.6s;
-}
-
 /* Awards */
 .pod-awards {
   display: grid;
@@ -550,44 +508,6 @@
   animation-play-state: paused !important;
 }
 
-@keyframes pod-drift {
-  from {
-    transform: scale(1.03);
-  }
-  to {
-    transform: scale(1.14) translate(-2%, 1%);
-  }
-}
-@keyframes pod-reel-2 {
-  0% {
-    opacity: 0;
-    transform: scale(1.03);
-  }
-  6%,
-  50% {
-    opacity: 1;
-  }
-  56%,
-  100% {
-    opacity: 0;
-    transform: scale(1.14) translate(-2%, 1%);
-  }
-}
-@keyframes pod-reel-3 {
-  0% {
-    opacity: 0;
-    transform: scale(1.03);
-  }
-  4%,
-  33.3% {
-    opacity: 1;
-  }
-  37.3%,
-  100% {
-    opacity: 0;
-    transform: scale(1.14) translate(-2%, 1%);
-  }
-}
 @keyframes pod-fog {
   from {
     transform: translateX(-24px);

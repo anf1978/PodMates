@@ -7,6 +7,7 @@ import { buildProfileTable, type ProfileTableRuntime } from "../features/profile
 import { mount as mountDisplaySettings } from "../features/themes";
 import { cardDb, isDbReady, lookupIndexes, pageContext } from "../services/card-data";
 import { connectAvatarArt } from "../services/avatars";
+import { connectDeckArt } from "../services/deck-art";
 import { fetchCardImageUrl } from "../services/card-art";
 import { runChart } from "../services/current-chart";
 import { analyzeDeckRows } from "../services/deck-rows";
@@ -85,4 +86,5 @@ configurePublicProfileRuntime({
 });
 
 connectAvatarArt();
+connectDeckArt();
 mount();

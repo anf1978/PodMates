@@ -1,32 +1,46 @@
 // Comparison shell and table views; all deck/player text is escaped by lit.
-import { html, nothing, type TemplateResult } from "../../ui/html";
+import { playerAvatar } from "../../ui/avatar";
+import { bracketCrest, bracketParts } from "../../ui/bracket-crest";
+import { artCredits, deckArt, deckFace, deckVars } from "../../ui/deck-art";
+import { html, nothing, render, styleMap, type TemplateResult } from "../../ui/html";
+import { panelAnswers } from "./answers";
 import { AXES, bestTier, generatePodSummary, type ComparisonDeck, type TableState } from "./state";
 export function shellView(): TemplateResult {
-  return html`<div id="battleControlsArea"></div>
+  return html`<div id="podLineup"></div>
+    <div id="battleControlsArea"></div>
     <div id="maelstromLaunchArea"></div>
     <div id="guildsLaunchArea"></div>
     <div id="podSummaryBanner" class="pod-summary-banner" hidden></div>
     <div class="panel">
       <details class="panel-collapsible">
-        <summary class="panel-toggle">Table Alignment</summary>
+        <summary class="panel-toggle">
+          <span class="panel-title">Table Alignment</span><span class="pv" id="pvAlignment"></span>
+        </summary>
         <div id="podBalanceArea"></div>
       </details>
     </div>
     <div class="panel">
       <details class="panel-collapsible">
-        <summary class="panel-toggle">Seats at a Glance</summary>
+        <summary class="panel-toggle">
+          <span class="panel-title">Seats at a Glance</span><span class="pv" id="pvSeats"></span>
+        </summary>
         <div id="podRankArea"></div>
       </details>
     </div>
     <div class="panel">
       <details class="panel-collapsible">
-        <summary class="panel-toggle">How We Differ</summary>
+        <summary class="panel-toggle">
+          <span class="panel-title">How We Differ</span><span class="pv" id="pvDiffer"></span>
+        </summary>
         <div id="podAxisArea"></div>
       </details>
     </div>
     <div class="panel">
       <details class="panel-collapsible">
-        <summary class="panel-toggle">Archetype Matchup Radar</summary>
+        <summary class="panel-toggle">
+          <span class="panel-title">Archetype Matchup Radar</span
+          ><span class="pv" id="pvPace"></span>
+        </summary>
         <p class="comparison-radar-intro">
           Spark parity doesn't guarantee a close game — this checks whether these decks share a
           similar relationship to time and interaction, not just raw power.
@@ -36,32 +50,80 @@ export function shellView(): TemplateResult {
     </div>
     <div class="panel">
       <details class="panel-collapsible">
-        <summary class="panel-toggle">Each Deck’s Shape</summary>
+        <summary class="panel-toggle">
+          <span class="panel-title">Each Deck’s Shape</span><span class="pv" id="pvShapes"></span>
+        </summary>
         <div id="podChartsArea"></div>
       </details>
-    </div>`;
+    </div>
+    ${artCredits()}`;
 }
-export function summaryView(decks: ComparisonDeck[]): TemplateResult {
+/** A player's avatar in their seat's colour, or for a sample deck (nobody plays it) just the colour. */
+const seatMark = (d: ComparisonDeck): TemplateResult =>
+  d.uid === undefined
+    ? html`<i class="cmp-seat" style=${styleMap({ background: d.color ?? "" })}></i>`
+    : playerAvatar(d.uid, d.playerName || d.commanderLabel, "m", d.color);
+
+/** Every deck side by side as slanted strips of art. A picture: the cards below name them. */
+export function lineupView(decks: readonly ComparisonDeck[]): TemplateResult {
+  return html`<div class="cmp-lineup" aria-hidden="true">
+    ${decks.map(
+      (d) =>
+        html`<div class="cmp-slice">
+          ${deckArt(d.commanders[0] ?? "")}
+          <div class="cmp-slice-foot">${seatMark(d)}<b>${d.commandSpark.toFixed(1)}</b></div>
+        </div>`,
+    )}
+  </div>`;
+}
+
+const count = (n: number, word: string): string => `${n} ${word}${n === 1 ? "" : "s"}`;
+
+export function summaryView(
+  decks: ComparisonDeck[],
+  open: (index: number) => void = () => {},
+): TemplateResult {
   return html`<div class="pod-summary-label">Rule Zero Overview</div>
     <div class="pod-summary-text">${generatePodSummary(decks)}</div>
-    ${decks.map(ruleZeroView)}`;
+    <div class="deck-tiles">${decks.map((d, i) => ruleZeroView(d, () => open(i)))}</div>`;
 }
-function ruleZeroView(d: ComparisonDeck): TemplateResult {
-  const gc = d.agg.gameChangers || [],
-    combos = d.agg.detectedCombos || [];
-  const bits: string[] = [];
-  if (combos.length)
-    bits.push(
-      `a known combo (${combos[0]})${combos.length > 1 ? ` and ${combos.length - 1} more` : ""}`,
-    );
-  if (gc.length)
-    bits.push(
-      `${gc.length} Game Changer${gc.length === 1 ? "" : "s"}${gc.length <= 2 ? ` (${gc.join(", ")})` : ""}`,
-    );
-  return html`<div class="comparison-rule-zero">
-    <strong>${d.playerName || d.commanderLabel}</strong
-    >${` — Bracket ${d.bracket.bracket ?? "?"}, ${(d.style || "").toLowerCase()} built around ${d.commanderLabel}${bits.length ? " — runs " + bits.join(" and ") : ""}.`}
-  </div>`;
+function ruleZeroView(d: ComparisonDeck, open: () => void): TemplateResult {
+  const { number, name } = bracketParts(d.bracket.bracket ?? "?");
+  const combos = (d.agg.detectedCombos || []).length;
+  const changers = (d.agg.gameChangers || []).length;
+  const runs = [
+    combos ? count(combos, "known combo") : "",
+    changers ? count(changers, "Game Changer") : "",
+  ].filter(Boolean);
+  const title = d.playerName || d.commanderLabel;
+  return html`<button
+    type="button"
+    class="deck-tile cmp-card"
+    style=${styleMap(deckVars(...d.commanders))}
+    @click=${open}
+  >
+    ${deckFace(
+      d.commanders.join(" / "),
+      html`<b>${title}</b>
+        ${title === d.commanderLabel ? nothing : html`<span translate="no">${d.commanderLabel}</span>`}
+        <span class="cmp-bracket"
+          >${bracketCrest(number)}<span
+            >${`Bracket ${number}`}<br /><small>${name}</small></span
+          ></span
+        >
+        <span class="deck-soft">${[d.style, ...runs].join(" · ")}</span>`,
+      d.uid === undefined
+        ? null
+        : { uid: d.uid, name: d.playerName || d.commanderLabel, color: d.color },
+    )}
+    <i class="cmp-seat-line" style=${styleMap({ background: d.color ?? "" })}></i>
+  </button>`;
+}
+
+/** The answer beside each closed panel's heading. */
+export function renderAnswers(host: HTMLElement, state: TableState): void {
+  for (const [id, text] of Object.entries(panelAnswers(state)))
+    render(html`${text}`, host.querySelector<HTMLElement>(`#${id}`)!);
 }
 const deltaClass = (delta: number, threshold: number): string =>
   delta >= threshold ? "comparison-ahead" : delta <= -threshold ? "comparison-behind" : "";

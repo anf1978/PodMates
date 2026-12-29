@@ -43,7 +43,8 @@
   color: var(--bg-main);
 }
 #loadDeckListArea {
-  max-height: calc(50vh / var(--pm-zoom, 1));
+  max-height: calc(60vh / var(--pm-zoom, 1));
+  padding: 4px 2px;
   overflow-y: auto;
 }
 .load-deck-empty {
@@ -65,40 +66,14 @@
   font-size: 13px;
   cursor: pointer;
 }
-.load-deck-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 10px 0;
-  border-bottom: 1px solid var(--line);
-}
-.load-deck-pick {
-  cursor: pointer;
-  flex: 1;
-}
-.load-deck-name {
-  font-size: 14px;
-  color: var(--gold-bright);
-  font-weight: 600;
-}
-.load-deck-meta {
-  font-size: 12px;
-  color: var(--text-soft);
-}
 .load-deck-linked {
   display: inline-block;
-  margin-left: 4px;
   padding: 1px 8px;
   border: 1px solid var(--line-strong);
   border-radius: 10px;
   font-size: 11px;
   color: var(--cyan);
   white-space: nowrap;
-}
-.load-deck-actions {
-  display: flex;
-  gap: 6px;
 }
 #loadDeckListArea .load-deck-action {
   background: none;

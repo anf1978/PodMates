@@ -161,37 +161,118 @@
   border-bottom: 1px solid var(--line);
   font-size: 13px;
 }
-.g-seat,
-.g-empty-seat {
-  padding: 12px;
-  border: 1px solid var(--line);
-  border-radius: 4px;
-  margin-bottom: 10px;
+.g-seats {
+  margin-bottom: 12px;
 }
 .g-empty-seat {
-  border-style: dashed;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 12px;
+  border: 1px dashed var(--line-strong);
+  border-radius: 10px;
   color: var(--text-soft);
   font-size: 13px;
+  text-align: center;
+}
+/* No deck yet: a plain frame, so the seats that are ready stand out. */
+.g-seat.g-seat-open {
+  background: var(--slot-border-hi);
+}
+.g-seat-open .deck-face {
+  min-height: 118px;
+}
+.g-seat-open .deck-face > pm-art {
+  height: 60px;
+}
+.g-seat-open .deck-text {
+  padding-top: 52px;
 }
 .g-seat-declined {
-  border-color: rgba(200, 80, 80, 0.5);
-  opacity: 0.85;
+  opacity: 0.75;
 }
-.g-seat-heading {
+
+/* The table (table-view.ts) */
+.g-table {
+  position: relative;
+  max-width: 420px;
+  height: 252px;
+  margin: 0 auto 14px;
+}
+.g-table-top {
+  position: absolute;
+  inset: 23% 17%;
   display: flex;
-  justify-content: space-between;
-  gap: 8px;
-  align-items: baseline;
-  margin-bottom: 4px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 5px solid var(--bronze-dark);
+  border-radius: 50%;
+  outline: 1px solid var(--line-strong);
+  background: radial-gradient(ellipse, var(--bg-panel-raised), var(--bg-slot) 75%);
+  box-shadow:
+    inset 0 0 24px rgba(0, 0, 0, 0.7),
+    0 0 26px rgba(var(--gold-rgb), 0.14);
+}
+.g-table-top strong {
+  color: var(--gold-bright);
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 19px;
+}
+.g-table-top span {
+  color: var(--text-soft);
+  font-size: 12px;
+}
+.g-chair {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  box-sizing: border-box;
+  padding: 3px;
+  border-radius: 10px;
+  background: var(--slot-border);
+  transform: translate(-50%, -50%);
+}
+.g-chair-ready {
+  height: 74px;
+  background: var(--deck-gradient, var(--gold));
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.55);
+}
+.g-chair-waiting {
+  opacity: 0.5;
+}
+.g-chair-art,
+.g-chair-art pm-art {
+  width: 100%;
+  height: 100%;
+  border-radius: 8px;
+}
+.g-chair-art {
+  display: block;
+  overflow: hidden;
+  animation: g-deal 0.5s ease-out;
+}
+.g-chair pm-avatar {
+  margin: 0;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.7));
+}
+.g-chair-ready pm-avatar {
+  --av-size: 32px;
+  position: absolute;
+  bottom: -10px;
+}
+@keyframes g-deal {
+  from {
+    opacity: 0;
+    transform: translateY(-16px) rotate(-8deg);
+  }
 }
 .g-badge {
   font-size: 11.5px;
-  white-space: nowrap;
-}
-.g-deck-label {
-  font-size: 12.5px;
-  color: var(--text-soft);
-  margin-bottom: 8px;
 }
 .g-rsvp-box {
   border: 1.5px solid var(--gold);
@@ -260,36 +341,79 @@
   justify-content: flex-end;
   gap: 10px;
 }
-.g-live-card {
-  width: 100%;
-  margin-bottom: 10px;
+/* Game nights on MyPods (landing.ts) */
+.g-night {
+  margin-bottom: 14px;
+  padding-top: 98px;
+}
+.g-night > .art-reel {
+  height: 124px;
+}
+.g-night:has(.art-reel-0) {
+  padding-top: 16px;
+}
+.g-night-status,
+.g-night-details,
+.g-night-title {
+  margin: 0;
+}
+.g-night-status {
+  color: var(--gold);
+  font-size: 12.5px;
+  font-weight: 700;
+}
+.g-night-live {
+  border-color: var(--leaf);
+  box-shadow: 0 0 20px color-mix(in srgb, var(--leaf) 32%, transparent);
+}
+.g-night-live .g-night-status {
+  color: var(--success-text);
+}
+.g-night-live .g-night-status::before {
+  content: "";
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 7px;
+  border-radius: 50%;
   background: var(--leaf);
-  border-color: var(--leaf);
+  animation: g-live 1.8s ease-in-out infinite;
 }
-.g-live-card-pod {
-  opacity: 0.85;
-  font-size: 12px;
+.g-night .g-night-title {
+  color: var(--text-primary);
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 19px;
+  overflow-wrap: anywhere;
 }
-.g-wait-card.ghost,
-.g-accepted-card.ghost {
-  width: 100%;
-  margin-bottom: 10px;
-  border-color: var(--gold);
-  text-align: left;
-}
-.g-accepted-card.ghost {
-  border-color: var(--leaf);
-}
-.g-invited-card {
-  border: 1.5px solid var(--gold);
-  border-radius: 6px;
-  padding: 10px 12px;
-  margin-bottom: 10px;
-}
-.g-card-details {
-  font-size: 12px;
+.g-night-details {
   color: var(--text-soft);
-  margin: 2px 0 8px;
+  font-size: 12.5px;
+}
+.g-night-crowd {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: 10px 0 12px;
+}
+.g-night-crowd pm-avatar {
+  margin: 0;
+}
+.g-night-waiting {
+  opacity: 0.45;
+}
+.g-night button {
+  padding-inline: 8px;
+}
+@keyframes g-live {
+  50% {
+    opacity: 0.3;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .g-chair-art,
+  .g-night-status::before {
+    animation: none !important;
+  }
 }
 .g-clipboard {
   position: fixed;

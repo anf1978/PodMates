@@ -1,6 +1,7 @@
 // Proposed gatherings: replies, host edits, reminders and transition to live.
 import { html, render, nothing } from "../../ui/html";
 import { playerAvatar } from "../../ui/avatar";
+import { artCredits } from "../../ui/deck-art";
 import { closeTryADeckModal } from "../../ui/tad-modal";
 import { showToast } from "../../ui/toast";
 import { requireUser } from "../../services/cloud/session";
@@ -15,6 +16,7 @@ import { notify } from "../../services/cloud/activity";
 import { gatheringRuntime } from "./runtime";
 import { gatheringRsvpOf, gatheringWhenText, occupied } from "./state";
 import { copyInvite, inviteMessage, gatheringRsvp, errorMessage, inputValue } from "./controls";
+import { tableView } from "./table-view";
 import { availableMembers, seatViews, type TrayActions } from "./tray";
 
 export async function renderWaitingTray(
@@ -183,7 +185,7 @@ export async function renderWaitingTray(
       <p class="g-confirmed">
         ${`${inPlay.length - pending.length} of ${inPlay.length} confirmed${pending.length ? ` · ${pending.length} still to reply` : ""}`}
       </p>
-      ${myBlock}
+      ${myBlock} ${tableView(g)}
       <div id="gatheringSeatsArea">${seatViews(podId, g, members, isHost, actions, true)}</div>
       ${
         isHost
@@ -263,7 +265,8 @@ export async function renderWaitingTray(
           : html`<p class="g-waiting-message">
               ${`Waiting for ${host} to start the gathering.${mine ? " You can pick your deck now." : ""}`}
             </p>`
-      }`,
+      }
+      ${artCredits()}`,
     content,
   );
 }

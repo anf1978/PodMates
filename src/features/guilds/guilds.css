@@ -57,6 +57,10 @@
   border-color: var(--gold);
   background: linear-gradient(180deg, var(--wine-bright), var(--wine));
 }
+/* The page's gold hover would hide the pale label. */
+.wg-launch-btn:hover {
+  background: linear-gradient(180deg, var(--wine-bright), var(--wine));
+}
 .wg-launch-note {
   margin: 8px 0 0;
   font-size: 12px;

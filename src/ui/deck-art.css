@@ -1,0 +1,364 @@
+/* Decks by their commander's art (deck-art.ts): tiles, banners and credits, plus the bracket shield and the
+ * answer on a closed panel. Art fades into --bg-slot and text sits there, so the themes' checked contrast holds.
+ * --deck-gradient carries a deck's own colours (deck-colors.ts): lines and frames only, never text. */
+
+/* ---------- Art ---------- */
+pm-art {
+  display: block;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 30%, rgba(var(--gold-rgb), 0.16), transparent 70%), var(--bg-slot);
+}
+pm-art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 25%;
+  animation: art-appear 0.4s ease-out;
+}
+.art-credits {
+  margin-top: 14px;
+  color: var(--text-soft);
+  font-size: 11.5px;
+}
+.art-credits summary {
+  cursor: pointer;
+}
+
+/* ---------- Tiles ---------- */
+.deck-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(138px, 1fr));
+  gap: 10px;
+}
+/* Doubled to beat the page's button rules, hover included. */
+.deck-tile.deck-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 3px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--deck-gradient, linear-gradient(135deg, var(--gold), var(--bronze)));
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+  clip-path: none;
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-align: left;
+  text-transform: none;
+  transition: transform 0.2s ease-out;
+}
+button.deck-tile.deck-tile:hover {
+  transform: translateY(-3px);
+}
+.deck-face {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 172px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--bg-slot);
+}
+.deck-face > pm-art {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 128px;
+}
+.deck-face > pm-art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 38%, var(--bg-slot) 96%);
+}
+.deck-face > .deck-pips {
+  position: absolute;
+  top: 7px;
+  left: 7px;
+  padding: 3px;
+}
+.deck-pips {
+  display: inline-flex;
+  gap: 2px;
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--bg-slot) 82%, transparent);
+}
+.deck-face > pm-avatar {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  margin: 0;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.7));
+}
+.deck-text {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin-top: auto;
+  padding: 104px 10px 10px;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.deck-text > b {
+  color: var(--gold-bright);
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 13.5px;
+  line-height: 1.2;
+}
+.deck-soft {
+  color: var(--text-soft);
+  font-size: 12px;
+}
+/* A tile with room for a description: the art spans it and is taller. */
+.deck-tile-wide {
+  grid-column: 1 / -1;
+}
+.deck-tile-wide .deck-face > pm-art {
+  height: 180px;
+}
+.deck-tile-wide .deck-text {
+  padding-top: 138px;
+}
+/* Buttons under the picture, inside the frame. */
+.deck-tile-with-actions .deck-face {
+  border-radius: 8px 8px 0 0;
+}
+.deck-pick.deck-pick {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 8px 8px 0 0;
+  background: none;
+  box-shadow: none;
+  clip-path: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: 0;
+  text-align: left;
+  text-transform: none;
+}
+.deck-actions {
+  display: flex;
+  gap: 6px;
+  padding: 0 8px 8px;
+  border-radius: 0 0 8px 8px;
+  background: var(--bg-slot);
+}
+.deck-actions button {
+  flex: 1;
+  min-width: 0;
+  min-height: 36px;
+  padding: 5px 2px;
+  font-size: 12px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* ---------- Banner ---------- */
+.art-banner {
+  position: relative;
+  clear: both;
+  box-sizing: border-box;
+  overflow: hidden;
+  padding: 118px 14px 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--bg-slot);
+}
+.art-banner::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 4px;
+  background: var(--deck-gradient, var(--gold));
+}
+.art-banner > .art-reel {
+  bottom: auto;
+  height: 150px;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 20%, rgba(var(--gold-rgb), 0.16), transparent 70%);
+}
+.art-banner > .art-reel::after {
+  background: linear-gradient(transparent 18%, var(--bg-slot) 86%);
+}
+.art-banner > :not(.art-reel) {
+  position: relative;
+}
+/* One piece of art at a time, drifting and crossfading */
+.art-reel {
+  position: absolute;
+  inset: 0;
+}
+.art-reel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 20%, var(--bg-slot) 74%);
+}
+.art-reel > * {
+  position: absolute;
+  inset: 0 0 auto;
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+  object-position: 50% 25%;
+  opacity: 0;
+}
+.art-reel > :first-child {
+  opacity: 1;
+}
+.art-reel-1 > * {
+  animation: art-drift 18s ease-in-out infinite alternate;
+}
+.art-reel-2 > * {
+  animation: art-reel-2 24s linear -1.4s infinite backwards;
+}
+.art-reel-2 > :nth-child(2) {
+  animation-delay: 10.6s;
+}
+.art-reel-3 > * {
+  animation: art-reel-3 36s linear -1.4s infinite backwards;
+}
+.art-reel-3 > :nth-child(2) {
+  animation-delay: 10.6s;
+}
+.art-reel-3 > :nth-child(3) {
+  animation-delay: 22.6s;
+}
+
+@keyframes art-drift {
+  from {
+    transform: scale(1.03);
+  }
+  to {
+    transform: scale(1.14) translate(-2%, 1%);
+  }
+}
+@keyframes art-reel-2 {
+  0% {
+    opacity: 0;
+    transform: scale(1.03);
+  }
+  6%,
+  50% {
+    opacity: 1;
+  }
+  56%,
+  100% {
+    opacity: 0;
+    transform: scale(1.14) translate(-2%, 1%);
+  }
+}
+@keyframes art-reel-3 {
+  0% {
+    opacity: 0;
+    transform: scale(1.03);
+  }
+  4%,
+  33.3% {
+    opacity: 1;
+  }
+  37.3%,
+  100% {
+    opacity: 0;
+    transform: scale(1.14) translate(-2%, 1%);
+  }
+}
+@keyframes art-appear {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ---------- Bracket shield ---------- */
+.tc-crest {
+  --shield: polygon(0 6%, 50% 0, 100% 6%, 100% 58%, 84% 80%, 50% 100%, 16% 80%, 0 58%);
+  position: relative;
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 48px;
+  height: 54px;
+  clip-path: var(--shield);
+  background: linear-gradient(135deg, #fff3c4, #c9962e 38%, #6d4710 70%, #a8791f);
+  color: #2a1a05;
+  font-size: 23px;
+  line-height: 1;
+}
+.tc-crest::before {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  clip-path: var(--shield);
+  background:
+    linear-gradient(168deg, rgb(255 255 255 / 55%), rgb(255 255 255 / 8%) 42%, transparent 43%),
+    linear-gradient(90deg, transparent 49%, rgb(90 55 8 / 22%) 50%, transparent 53%),
+    linear-gradient(#f7d873, #dda936 55%, #b9821f);
+}
+.tc-crest b {
+  position: relative;
+  padding-bottom: 4%;
+  white-space: nowrap;
+  letter-spacing: -0.04em;
+  text-shadow: 0 1px 0 rgb(255 245 205 / 75%);
+}
+
+/* ---------- The answer on a closed panel ---------- */
+#resultsSection summary.panel-toggle,
+#podResultsSection summary.panel-toggle {
+  position: relative;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  padding-inline: 28px;
+  text-align: center;
+}
+#resultsSection summary.panel-toggle::after,
+#podResultsSection summary.panel-toggle::after {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  translate: 0 -50%;
+}
+.pv {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: Georgia, serif;
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  text-shadow: none;
+  color: var(--text-primary);
+}
+details[open] > summary > .pv {
+  display: none;
+}
+.pv .tc-crest {
+  width: 32px;
+  height: 36px;
+  font-size: 15px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  pm-art img,
+  .art-reel > *,
+  .deck-tile.deck-tile {
+    animation: none;
+    transition: none;
+  }
+}

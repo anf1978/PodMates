@@ -74,7 +74,7 @@ function podTemplate(state: PodState, actions: PodActions) {
   ].filter((name) => art.get(name));
   const credit = artCredit([...shown, ...avatarCards(state)]);
   return html`<div class="pp-header pod-banner">
-      <div class=${`pod-banner-art pod-reel-${banner.length}`} aria-hidden="true">
+      <div class=${`art-reel art-reel-${banner.length}`} aria-hidden="true">
         ${banner.map((url) => html`<img src=${url} alt="" />`)}
       </div>
       <h2 class="pp-pod-name">${state.pod.name}</h2>

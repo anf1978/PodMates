@@ -2,7 +2,9 @@
 import { deleteDeck } from "../../services/cloud/decks";
 import { refreshLinkedDeck, removeLinkedDeck } from "../../services/cloud/linked-decks";
 import { reportError } from "../../services/report-error";
-import { html, nothing, render } from "../../ui/html";
+import { getCurrentUser } from "../../services/cloud/session";
+import { artCredits, deckFace, deckVars } from "../../ui/deck-art";
+import { html, nothing, render, styleMap } from "../../ui/html";
 import { showToast } from "../../ui/toast";
 import { loadAndMergeMyDecks } from "./decks";
 import { errorMessage } from "./account";
@@ -24,49 +26,65 @@ export function renderMyDecksList(modal: HTMLElement, decks: ProfileDeck[]): voi
     );
     return;
   }
+  const uid = getCurrentUser()?.uid;
   render(
-    html`${decks.map((deck) => {
-      const source =
-        deck.source === "archidekt"
-          ? "Archidekt"
-          : deck.source === "moxfield"
-            ? "Moxfield"
-            : "Saved";
-      const bits = [source];
-      if (deck.commander) bits.push(deck.commander);
-      if (deck.source === "saved" && deck.player) bits.push(deck.player);
-      bits.push(`${deck.cardCount} cards`);
-      return html` <div class="profile-deck-row">
-        <div class="profile-deck-top">
-          <div class="profile-deck-title">
-            <div
-              class="pm-deck-name-link"
+    html`<div class="deck-tiles">
+        ${decks.map((deck) => {
+          const source = sourceName(deck);
+          const { commander } = deck;
+          const bits = [`${deck.cardCount} cards`];
+          if (deck.isLinked) bits.unshift(source);
+          return html`<div
+            class="deck-tile deck-tile-with-actions"
+            style=${styleMap(deckVars(commander || ""))}
+          >
+            <button
+              type="button"
+              class="deck-pick"
               data-action="view-summary"
               data-id=${deck.id}
               @click=${() => openDeckSummaryPopup(deck)}
             >
-              ${deck.name}
-            </div>
-            <div class="profile-deck-subtitle">${bits.join(" · ")}</div>
-            ${deck.isLinked ? html`<div class="profile-linked-hint">${`Linked to ${source} — Refresh pulls in whatever the deck looks like there right now.`}</div>` : nothing}
-          </div>
-          <div class="profile-deck-actions">
-            ${deck.url ? html`<button class="ghost profile-deck-action" data-action="refresh" data-id=${deck.id} @click=${(event: Event) => refresh(event, modal, deck)}>Refresh</button>` : nothing}
-            <button
-              class="ghost profile-deck-action profile-deck-remove"
-              data-action="remove"
-              data-id=${deck.id}
-              @click=${(event: Event) => remove(event, modal, deck)}
-            >
-              Remove
+              ${deckFace(
+                commander || "",
+                html`<b class="pm-deck-name-link">${deck.name}</b>
+                  ${
+                    commander && !deck.name.startsWith(commander)
+                      ? html`<span translate="no">${commander}</span>`
+                      : nothing
+                  }
+                  <span class="deck-soft">${bits.join(" · ")}</span>`,
+                deck.player ? { uid, name: deck.player } : null,
+              )}
             </button>
-          </div>
-        </div>
-      </div>`;
-    })}`,
+            <div class="deck-actions">
+              ${deck.url ? html`<button class="ghost" data-action="refresh" data-id=${deck.id} @click=${(event: Event) => refresh(event, modal, deck)}>Refresh</button>` : nothing}
+              <button
+                class="ghost profile-deck-remove"
+                data-action="remove"
+                data-id=${deck.id}
+                @click=${(event: Event) => remove(event, modal, deck)}
+              >
+                Remove
+              </button>
+            </div>
+          </div>`;
+        })}
+      </div>
+      ${
+        decks.some((deck) => deck.isLinked)
+          ? html`<p class="profile-linked-hint">
+              Refresh brings in what a linked deck looks like on its own site right now.
+            </p>`
+          : nothing
+      }
+      ${artCredits()}`,
     container,
   );
 }
+
+const sourceName = (deck: ProfileDeck): string =>
+  deck.source === "archidekt" ? "Archidekt" : deck.source === "moxfield" ? "Moxfield" : "Saved";
 
 async function refresh(event: Event, modal: HTMLElement, deck: ProfileDeck): Promise<void> {
   event.stopPropagation();

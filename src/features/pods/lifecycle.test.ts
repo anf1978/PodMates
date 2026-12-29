@@ -25,11 +25,13 @@ const mocks = vi.hoisted(() => ({
   transferLeadership: vi.fn(),
   removePodMember: vi.fn(),
   loadOpenGatherings: vi.fn(),
+  loadRecentChronicles: vi.fn(),
   watchOpenGatherings: vi.fn(),
   reportError: vi.fn(),
 }));
 vi.mock("../../services/cloud/pods", () => mocks);
 vi.mock("../../services/cloud/members", () => mocks);
+vi.mock("../../services/cloud/chronicles", () => mocks);
 vi.mock("../../services/cloud/gatherings", () => mocks);
 vi.mock("../../services/report-error", () => ({ reportError: mocks.reportError }));
 vi.mock("../../services/cloud/session", () => ({
@@ -78,6 +80,7 @@ beforeEach(() => {
   mocks.loadMyPods.mockResolvedValue([pod]);
   mocks.loadPodMembers.mockResolvedValue([member("me", "leader"), member("friend", "member")]);
   mocks.loadOpenGatherings.mockResolvedValue([]);
+  mocks.loadRecentChronicles.mockResolvedValue([]);
   mocks.watchOpenGatherings.mockReturnValue(vi.fn());
   history.replaceState({}, "", "/");
   panel = document.createElement("div");

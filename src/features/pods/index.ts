@@ -2,6 +2,7 @@
 import { createPod, joinPodByInviteCode, loadMyPods } from "../../services/cloud/pods";
 import { getCurrentUser, onAuthChange } from "../../services/cloud/session";
 import { emit as emitAppEvent, on } from "../../services/events";
+import { podCrowd, type PodCrowd } from "../../services/pod-crowd";
 import { reportError } from "../../services/report-error";
 import { nothing, render } from "../../ui/html";
 import { showToast } from "../../ui/toast";
@@ -164,16 +165,26 @@ export function mount(panel: HTMLElement, ui: PodIntegration): PodsFeature {
     }
     if (disposed || version !== panelVersion) return;
     state = selectPod(state, pods, options?.focusPodId);
-    render(
-      landingTemplate(
-        pods,
-        (pod) => openDetail(pod, pods),
-        () => openForm("create"),
-        () => openForm("join"),
-        () => emitAppEvent("gatherings:sample", undefined),
-      ),
-      area,
-    );
+    const crowds = new Map<string, PodCrowd>();
+    const draw = () =>
+      render(
+        landingTemplate(
+          pods,
+          (pod) => openDetail(pod, pods),
+          () => openForm("create"),
+          () => openForm("join"),
+          () => emitAppEvent("gatherings:sample", undefined),
+          crowds,
+        ),
+        area,
+      );
+    draw();
+    for (const pod of pods)
+      void podCrowd(pod).then((crowd) => {
+        if (!crowd || disposed || version !== panelVersion) return;
+        crowds.set(pod.id, crowd);
+        draw();
+      });
     const liveArea = area.querySelector<HTMLElement>("#myPodsLiveGatheringArea")!;
     const uid = getCurrentUser()?.uid ?? null;
     stopInvites = watchInvites(pods, liveArea, (all) => ui.paintOpenGatherings(liveArea, all, uid));

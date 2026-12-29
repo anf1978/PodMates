@@ -1,5 +1,6 @@
 // Escaped templates for every library screen; callbacks own navigation and deck selection.
-import { html, type TemplateResult } from "../../ui/html";
+import { artCredits, deckArt, deckFace, deckVars } from "../../ui/deck-art";
+import { html, nothing, styleMap, type TemplateResult } from "../../ui/html";
 import {
   ARCHETYPE_BLURBS,
   archetypes,
@@ -21,60 +22,80 @@ function countText(count: number, noun = "deck"): string {
   return `${count} ${noun}${count === 1 ? "" : "s"}`;
 }
 
+/** A door into the library: art of a deck behind it, then its name, what it holds and how much. */
+function door(
+  [title, text, count]: [string | TemplateResult, string, string],
+  art: SampleDeck | undefined,
+  name: string,
+  open: () => void,
+  extra = "",
+): TemplateResult {
+  return html`<button
+    class=${`tad-category-card deck-tile ${extra}`}
+    style=${styleMap(deckVars(art?.commander ?? ""))}
+    data-tad-action=${name}
+    @click=${open}
+  >
+    ${deckFace(
+      art?.commander ?? "",
+      html`<b>${title}</b> <span>${text}</span> <span class="deck-soft">${count}</span>`,
+    )}
+  </button>`;
+}
+
 function home(decks: readonly SampleDeck[], actions: Actions): TemplateResult {
-  const precons = decks.filter((deck) => deck.source === "precon").length;
-  const total = precons + decks.filter((deck) => deck.source === "curated").length;
+  const precons = decks.filter((deck) => deck.source === "precon");
+  const curated = decks.filter((deck) => deck.source === "curated");
+  const total = precons.length + curated.length;
   const archetypeCount = archetypes(decks).length;
-  const showcase = decks.filter((deck) => deck.showcase).length;
+  const showcase = decks.filter((deck) => deck.showcase);
+  const newest = precons.reduce<SampleDeck | undefined>(
+    (best, deck) => ((deck.year ?? 0) >= (best?.year ?? 0) ? deck : best),
+    undefined,
+  );
   return html`<div class="tad-category-grid">
     ${
-      showcase
-        ? html`<button
-            class="tad-category-card tad-category-card-showcase"
-            data-tad-action="goto-showcase"
-            @click=${() => actions.navigate({ view: "showcase-decks" })}
-          >
-            <div class="tad-cat-title">Showcase Decks</div>
-            <div class="tad-cat-desc">
-              Lists worth studying: tournament winners and combo references, charted like any other
-              deck.
-            </div>
-            <div class="tad-cat-count">${countText(showcase)}</div>
-          </button>`
-        : ""
+      showcase.length
+        ? door(
+            [
+              html`<span class="tad-category-card-showcase">Showcase Decks</span>`,
+              "Lists worth studying: tournament winners and combo references.",
+              countText(showcase.length),
+            ],
+            showcase[0],
+            "goto-showcase",
+            () => actions.navigate({ view: "showcase-decks" }),
+            "deck-tile-wide",
+          )
+        : nothing
     }
+    ${door(
+      [
+        "Browse by Archetype",
+        "Voltron, Aristocrats, Spellslinger and more: find the plan you want.",
+        `${total} decks across ${archetypeCount} archetypes`,
+      ],
+      curated.find((deck) => !deck.showcase),
+      "goto-archetype-list",
+      () => actions.navigate({ view: "archetype-list" }),
+    )}
+    ${door(
+      [
+        "Browse Precon Releases",
+        "Official Commander precons by year and set, from 2011.",
+        `${countText(precons.length, "precon")} so far`,
+      ],
+      newest,
+      "goto-year-list",
+      () => actions.navigate({ view: "year-list" }),
+    )}
     <button
-      class="tad-category-card"
-      data-tad-action="goto-archetype-list"
-      @click=${() => actions.navigate({ view: "archetype-list" })}
-    >
-      <div class="tad-cat-title">Browse by Archetype</div>
-      <div class="tad-cat-desc">
-        ${`Every deck sorted into one of ${archetypeCount} core strategy skeletons -- Voltron, Aristocrats, Spellslinger, and more -- so you can find the plan you want, not just the colors.`}
-      </div>
-      <div class="tad-cat-count">${`${total} decks across ${archetypeCount} archetypes`}</div>
-    </button>
-    <button
-      class="tad-category-card"
-      data-tad-action="goto-year-list"
-      @click=${() => actions.navigate({ view: "year-list" })}
-    >
-      <div class="tad-cat-title">Browse Precon Releases</div>
-      <div class="tad-cat-desc">
-        Official Commander precons, organized by release year and set -- starting from 2011.
-      </div>
-      <div class="tad-cat-count">${`${countText(precons, "precon")} so far`}</div>
-    </button>
-    <button
-      class="tad-category-card tad-category-card-minor"
+      class="tad-nav-row tad-style-door"
       data-tad-action="goto-style-list"
       @click=${() => actions.navigate({ view: "style-list" })}
     >
-      <div class="tad-cat-title">Browse by Exact Style</div>
-      <div class="tad-cat-desc">
-        Every deck's specific color-pair label, if you already know exactly what you're looking for.
-      </div>
-      <div class="tad-cat-count">${`${total} decks across ${styles(decks).length} styles`}</div>
+      <span class="tad-nav-label">Browse by Exact Style</span>
+      <span class="tad-nav-count">${`${styles(decks).length} styles`}</span>
     </button>
   </div>`;
 }
@@ -84,17 +105,28 @@ function deckButton(deck: SampleDeck, actions: Actions, hideArchetype = false, b
     ? `Primary: ${deck.archetype} · ${deck.style}`
     : `${hideArchetype ? "" : deck.archetype + " · "}${deck.style}${deck.source === "precon" ? " · " + deck.setName : deck.showcase ? " · showcase" : " · curated example"}`;
   return html`<button
-    class=${blend ? "tad-option tad-option-blend" : "tad-option"}
+    class=${`tad-option deck-tile${deck.showcase ? " deck-tile-wide" : ""}`}
+    style=${styleMap(deckVars(deck.commander))}
     data-tad-action="load"
     data-tad-key=${deck.key}
     @click=${() => actions.select(deck)}
   >
-    <div class="tad-name">${deck.flavorName}</div>
-    <div class="tad-style">${label}</div>
-    <div class="tad-tagline">${deck.tagline}</div>
-    <div class="tad-commander">${`Commander: ${deck.commander}`}</div>
+    ${deckFace(
+      deck.commander,
+      html`<b class="tad-name">${deck.flavorName}</b>
+        <span class="tad-commander" translate="no">${deck.commander}</span>
+        <span class="tad-tagline">${deck.tagline}</span>
+        <span class="tad-style deck-soft">${label}</span>`,
+    )}
   </button>`;
 }
+
+const deckTiles = (tiles: readonly TemplateResult[]): TemplateResult =>
+  html`<div class="deck-tiles">${tiles}</div>`;
+
+/** The picture at the end of a row: one deck standing for the whole group. */
+const rowArt = (deck: SampleDeck | undefined) =>
+  deck ? html`<span class="tad-row-art">${deckArt(deck.commander)}</span>` : nothing;
 
 function screen(
   decks: readonly SampleDeck[],
@@ -117,11 +149,12 @@ function screen(
               (deck) => deck.archetype !== name && deck.archetypeAlso?.includes(name),
             ).length;
             return html`<button
-              class="tad-nav-row tad-archetype-row"
+              class="tad-nav-row tad-art-row tad-archetype-row"
               data-tad-action="goto-archetype"
               data-tad-archetype=${name}
               @click=${() => actions.navigate({ view: "archetype-decks", archetype: name })}
             >
+              ${rowArt(decks.find((deck) => deck.archetype === name))}
               <span class="tad-nav-label">${name}</span>
               <span class="tad-archetype-blurb">${ARCHETYPE_BLURBS[name] || ""}</span>
               <span class="tad-nav-count"
@@ -164,11 +197,12 @@ function screen(
           ${preconYears(decks).map(
             (year) =>
               html`<button
-                class="tad-nav-row"
+                class="tad-nav-row tad-art-row"
                 data-tad-action="goto-year"
                 data-tad-year=${year}
                 @click=${() => actions.navigate({ view: "set-list", year })}
               >
+                ${rowArt(decks.find((deck) => deck.source === "precon" && deck.year === year))}
                 <span class="tad-nav-label">${year}</span>
                 <span class="tad-nav-count"
                   >${countText(decks.filter((deck) => deck.source === "precon" && deck.year === year).length)}</span
@@ -187,12 +221,13 @@ function screen(
           ${[...new Set(precons.map((deck) => deck.setName))].map(
             (setName) =>
               html`<button
-                class="tad-nav-row"
+                class="tad-nav-row tad-art-row"
                 data-tad-action="goto-set"
                 data-tad-year=${location.year}
                 data-tad-set=${setName}
                 @click=${() => actions.navigate({ view: "set-decks", year: location.year, setName: setName ?? "" })}
               >
+                ${rowArt(precons.find((deck) => deck.setName === setName))}
                 <span class="tad-nav-label">${setName}</span>
                 <span class="tad-nav-count"
                   >${countText(precons.filter((deck) => deck.setName === setName).length)}</span
@@ -209,13 +244,11 @@ function screen(
       );
       return {
         crumb: `By Archetype / ${location.archetype}`,
-        body: html`${decksAt(decks, location).map((deck) => deckButton(deck, actions, true))}
+        body: html`${deckTiles(decksAt(decks, location).map((deck) => deckButton(deck, actions, true)))}
         ${
           blends.length
             ? html`<div class="tad-blend-divider">Also blends this in</div>
-                <div class="tad-blend-list">
-                  ${blends.map((deck) => deckButton(deck, actions, false, true))}
-                </div>`
+                ${deckTiles(blends.map((deck) => deckButton(deck, actions, false, true)))}`
             : ""
         }`,
       };
@@ -223,7 +256,7 @@ function screen(
     case "showcase-decks":
       return {
         crumb: "Showcase",
-        body: decksAt(decks, location).map((deck) => deckButton(deck, actions)),
+        body: deckTiles(decksAt(decks, location).map((deck) => deckButton(deck, actions))),
       };
     case "style-decks":
     case "set-decks":
@@ -232,7 +265,7 @@ function screen(
           location.view === "style-decks"
             ? `By Style / ${location.style}`
             : `By Precon Release / ${location.year} / ${location.setName}`,
-        body: decksAt(decks, location).map((deck) => deckButton(deck, actions)),
+        body: deckTiles(decksAt(decks, location).map((deck) => deckButton(deck, actions))),
       };
   }
 }
@@ -258,9 +291,8 @@ export function libraryTemplate(
             <span class="tad-crumb">${crumb}</span>
           </div>`
         : html`<p class="tad-sub">
-            Pick a curated example to see how the app reads different archetypes, or browse real
-            precon decklists by release.
+            Pick an example to see how the app reads it, or browse real precon decklists.
           </p>`
     }
-    ${body}`;
+    ${body} ${artCredits()}`;
 }

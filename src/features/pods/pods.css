@@ -14,20 +14,133 @@
   color: var(--text-soft);
   font-size: 13px;
 }
-.pods-landing-intro {
-  font-size: 13px;
-  color: var(--text-soft);
-  margin: 0 0 16px;
-  line-height: 1.5;
-}
 .pods-list {
   margin-bottom: 18px;
 }
-.pods-list-item {
+.pods-card.pods-card {
+  display: block;
   width: 100%;
+  margin-bottom: 12px;
+  border-width: 1px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+  clip-path: none;
+  color: var(--text-primary);
+  font-family: inherit;
+  font-weight: 400;
+  letter-spacing: 0;
   text-align: left;
-  margin-bottom: 8px;
-  padding: 12px 14px;
+  text-transform: none;
+  background: var(--bg-slot);
+}
+.pods-card.pods-card:hover {
+  border-color: var(--gold);
+}
+.pods-card .pods-card-name {
+  display: block;
+  color: var(--gold-bright);
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 20px;
+  overflow-wrap: anywhere;
+}
+.pods-card-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 12px;
+  min-height: 38px;
+  margin-top: 8px;
+}
+.pods-crowd {
+  display: flex;
+  align-items: center;
+  padding-left: 8px;
+}
+.pods-crowd pm-avatar {
+  margin: 0 0 0 -8px;
+  filter: drop-shadow(0 0 2px #000);
+}
+.pods-crowd small {
+  margin-left: 6px;
+  font-size: 12.5px;
+}
+.pods-start {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.pods-start button {
+  padding-inline: 8px;
+}
+.tad-modal .pods-banner .pods-title {
+  font-size: 23px;
+  overflow-wrap: anywhere;
+}
+.pods-banner {
+  margin-bottom: 12px;
+}
+.pods-doors {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 20px;
+}
+.pods-door-first {
+  grid-column: 1 / -1;
+}
+.pods-door-face {
+  position: relative;
+  display: flex;
+  flex: 1;
+  align-items: flex-end;
+  min-height: 132px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--bg-slot);
+}
+.pods-door-face > pm-art {
+  position: absolute;
+  inset: 0;
+}
+.pods-door-face > pm-art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 12%, var(--bg-slot) 62%);
+}
+.pods-door-crest {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 1.5px solid var(--gold);
+  border-radius: 50%;
+  background: var(--bg-slot);
+}
+.pods-door-crest svg {
+  width: 24px;
+  height: 24px;
+  fill: var(--gold);
+}
+.pods-door-text {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px;
+  line-height: 1.3;
+}
+.pods-door-text b {
+  color: var(--gold-bright);
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 14px;
+}
+.pods-door-first .pods-door-text b {
+  font-size: 17px;
 }
 .pods-empty {
   font-size: 12.5px;
@@ -117,7 +230,7 @@ input.pods-input.pods-form-input {
 .pods-member-count {
   font-size: 11.5px;
   color: var(--text-soft);
-  margin: 0 0 16px;
+  margin: 0 0 8px;
 }
 input.pods-input.pods-invite-input {
   padding: 7px 9px;

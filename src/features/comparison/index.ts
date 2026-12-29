@@ -5,7 +5,15 @@ import { miniRadar, paceView } from "./charts";
 import { showDeckDetail, type DetailPorts } from "./detail";
 import { tableState, type ComparisonDeck, type TableState } from "./state";
 import { reveal } from "./vfx";
-import { axisView, miniCardView, rankView, shellView, summaryView } from "./view";
+import {
+  axisView,
+  lineupView,
+  miniCardView,
+  rankView,
+  renderAnswers,
+  shellView,
+  summaryView,
+} from "./view";
 export type { ComparisonDeck };
 
 export interface ComparisonView {
@@ -26,7 +34,9 @@ export function mount(host: HTMLElement, ports: DetailPorts): ComparisonView {
   return {
     show(decks) {
       state = tableState(decks);
-      render(summaryView(state.decks), area("podSummaryBanner"));
+      render(lineupView(state.decks), area("podLineup"));
+      renderAnswers(host, state);
+      render(summaryView(state.decks, open), area("podSummaryBanner"));
       area("podSummaryBanner").hidden = false;
       render(balanceView(state), area("podBalanceArea"));
       render(rankView(state, open), area("podRankArea"));

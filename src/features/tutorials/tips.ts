@@ -210,7 +210,7 @@ export const TIPS: readonly Tip[] = [
     id: "tip-comparison",
     when: "#podRankArea",
     title: "Pod Comparison",
-    text: "Decks ranked by Command Spark. Close Sparks make a fairer game. Tap a deck for its details.",
+    text: "Decks ranked by Command Spark. Close Sparks make a fairer game. Tap a deck here, or its card in Rule Zero, for its details.",
   },
   {
     id: "tip-chronicles",

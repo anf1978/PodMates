@@ -21,10 +21,105 @@
   line-height: 1.5;
   margin-bottom: 10px;
 }
-.comparison-rule-zero {
-  margin-bottom: 6px;
-  font-size: 13px;
-  line-height: 1.5;
+/* The line-up: slanted strips that overlap a little, so a thin gap runs between them. */
+.cmp-lineup {
+  display: flex;
+  height: 200px;
+  margin-bottom: 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--gold);
+}
+.cmp-slice {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  margin: 0 -10px;
+  background: var(--bg-slot);
+  clip-path: polygon(22px 0, 100% 0, calc(100% - 22px) 100%, 0 100%);
+}
+.cmp-slice:first-child {
+  margin-left: 0;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 22px) 100%, 0 100%);
+}
+.cmp-slice:last-child {
+  margin-right: 0;
+  clip-path: polygon(22px 0, 100% 0, 100% 100%, 0 100%);
+}
+.cmp-slice pm-art {
+  height: 100%;
+}
+.cmp-slice::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 40%, var(--bg-slot) 82%);
+}
+.cmp-slice-foot {
+  position: absolute;
+  z-index: 1;
+  inset: auto 14px 8px 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+.cmp-slice-foot pm-avatar {
+  margin: 0;
+}
+.cmp-slice-foot b {
+  color: var(--gold-bright);
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 17px;
+}
+.cmp-seat {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+.cmp-reveal .cmp-slice {
+  animation: cmp-slice-in 0.55s ease-out backwards;
+}
+.cmp-reveal .cmp-slice:nth-child(even) {
+  animation-name: cmp-slice-up;
+}
+@keyframes cmp-slice-in {
+  from {
+    transform: translateY(-100%);
+  }
+}
+@keyframes cmp-slice-up {
+  from {
+    transform: translateY(100%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cmp-reveal .cmp-slice {
+    animation: none;
+  }
+}
+/* Rule Zero cards. The line under each is its seat's colour, as in the charts below. */
+.cmp-bracket {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  line-height: 1.15;
+}
+.cmp-bracket small {
+  color: var(--text-soft);
+  font-size: 11.5px;
+}
+.cmp-bracket .tc-crest {
+  width: 30px;
+  height: 34px;
+  font-size: 14px;
+}
+.cmp-seat-line {
+  position: absolute;
+  inset: auto 3px 3px;
+  height: 4px;
+  border-radius: 0 0 8px 8px;
 }
 .comparison-radar-intro {
   font-size: 13px;

@@ -1,6 +1,7 @@
 // Gathering overlay lifecycle, live seats and handoff to the legacy chart.
 import { html, render, nothing, type TemplateResult } from "../../ui/html";
 import { playerAvatar } from "../../ui/avatar";
+import { artCredits } from "../../ui/deck-art";
 import { openTadOverlay, closeTryADeckModal } from "../../ui/tad-modal";
 import { showToast } from "../../ui/toast";
 import { getCurrentUser } from "../../services/cloud/session";
@@ -15,6 +16,7 @@ import { emit } from "../../services/events";
 import { occupied } from "./state";
 import { errorMessage } from "./controls";
 import { gatheringRuntime, type ChartDeck, type BattleContext } from "./runtime";
+import { tableView } from "./table-view";
 import { availableMembers, seatViews, type TrayActions } from "./tray";
 import { renderWaitingTray } from "./waiting";
 import { watchTray } from "./watch";
@@ -262,7 +264,7 @@ export async function renderLiveGatheringTray(
       <p class="g-live-subtitle">
         ${playerAvatar(g.hostUid, host)}${`Live Gathering — hosted by ${host}`}
       </p>
-      ${isHost ? html`<button id="endGatheringBtn" class="ghost g-full g-mb16 g-danger-button g-f125" @click=${end}>End Gathering</button>` : nothing}
+      ${tableView(g)}
       <div id="gatheringSeatsArea">${seatViews(podId, g, members, isHost, actions)}</div>
       ${
         isHost
@@ -275,7 +277,9 @@ export async function renderLiveGatheringTray(
       }
       <button id="gatheringRefreshBtn" class="ghost g-full g-mt6 g-f125" @click=${actions.refresh}>
         Refresh
-      </button>`,
+      </button>
+      ${isHost ? html`<button id="endGatheringBtn" class="ghost g-full g-mt6 g-danger-button g-f125" @click=${end}>End Gathering</button>` : nothing}
+      ${artCredits()}`,
     content,
   );
 }

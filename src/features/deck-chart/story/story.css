@@ -147,37 +147,6 @@
   color: var(--gold-bright);
 }
 /* A struck-metal shield: a rim lit from the upper left, and a face with a sheen across its top. */
-.tc-crest {
-  --shield: polygon(0 6%, 50% 0, 100% 6%, 100% 58%, 84% 80%, 50% 100%, 16% 80%, 0 58%);
-  position: relative;
-  flex: none;
-  display: inline-grid;
-  place-items: center;
-  width: 48px;
-  height: 54px;
-  clip-path: var(--shield);
-  background: linear-gradient(135deg, #fff3c4, #c9962e 38%, #6d4710 70%, #a8791f);
-  color: #2a1a05;
-  font-size: 23px;
-  line-height: 1;
-}
-.tc-crest::before {
-  content: "";
-  position: absolute;
-  inset: 3px;
-  clip-path: var(--shield);
-  background:
-    linear-gradient(168deg, rgb(255 255 255 / 55%), rgb(255 255 255 / 8%) 42%, transparent 43%),
-    linear-gradient(90deg, transparent 49%, rgb(90 55 8 / 22%) 50%, transparent 53%),
-    linear-gradient(#f7d873, #dda936 55%, #b9821f);
-}
-.tc-crest b {
-  position: relative;
-  padding-bottom: 4%;
-  white-space: nowrap;
-  letter-spacing: -0.04em;
-  text-shadow: 0 1px 0 rgb(255 245 205 / 75%);
-}
 .tc-jumps {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -287,20 +256,6 @@
 }
 
 /* ---------- The answer on a closed panel ---------- */
-#resultsSection summary.panel-toggle {
-  position: relative;
-  flex-direction: column;
-  justify-content: center;
-  gap: 8px;
-  padding-inline: 28px;
-  text-align: center;
-}
-#resultsSection summary.panel-toggle::after {
-  position: absolute;
-  right: 0;
-  top: 50%;
-  translate: 0 -50%;
-}
 #resultsSection #legalityBadge {
   margin: 0 !important;
 }
@@ -308,26 +263,6 @@
 #finalePanel h2 {
   justify-content: center;
   text-align: center;
-}
-.pv {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-family: Georgia, serif;
-  font-size: 14px;
-  font-weight: 400;
-  letter-spacing: 0;
-  text-transform: none;
-  text-shadow: none;
-  color: var(--text-primary);
-}
-details[open] > summary > .pv {
-  display: none;
-}
-.pv .tc-crest {
-  width: 32px;
-  height: 36px;
-  font-size: 15px;
 }
 .pv-spark {
   width: 60px;

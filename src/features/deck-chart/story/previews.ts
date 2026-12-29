@@ -13,7 +13,8 @@ import type { Centrality } from "../centrality/panel.ts";
 import { typeStrip } from "../panels/type-table.ts";
 import type { ManaBaseRow } from "../state.ts";
 import { themeLabel } from "../synergy/sections.ts";
-import { bracketCrest, bracketParts, type DeckStory } from "./title-card.ts";
+import { bracketCrest, bracketParts } from "../../../ui/bracket-crest.ts";
+import { type DeckStory } from "./title-card.ts";
 
 export interface PreviewInput {
   story: DeckStory;

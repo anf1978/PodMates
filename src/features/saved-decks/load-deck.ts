@@ -153,7 +153,10 @@ export function renderDeckList(notice: TemplateResult | typeof nothing = nothing
   const listArea = field("loadDeckListArea");
   if (!listArea) return;
   const shown = entries();
-  render(html`${notice}${shown.length ? listView(shown) : noMatchView()}`, listArea);
+  render(
+    html`${notice}${shown.length ? listView(shown, getCurrentUser()?.uid) : noMatchView()}`,
+    listArea,
+  );
 }
 
 export function redrawIfOpen(): void {

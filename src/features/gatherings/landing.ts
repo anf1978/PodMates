@@ -1,7 +1,10 @@
 // Gathering cards on My Pods; consumes pod data without importing the pods feature.
-import { html, render, nothing } from "../../ui/html";
+import { playerAvatar } from "../../ui/avatar";
+import { artReel, deckVars } from "../../ui/deck-art";
+import { html, render, nothing, styleMap, type TemplateResult } from "../../ui/html";
 import { showToast } from "../../ui/toast";
 import { gatheringRsvp, errorMessage } from "./controls";
+import { seatCommander } from "./table-view";
 import {
   gatheringRsvpOf,
   gatheringWhenText,
@@ -9,6 +12,35 @@ import {
   occupied,
   type LandingGathering,
 } from "./state";
+
+/** A game night as a banner: the decks picked so far, who is coming, and what to do about it. */
+function nightCard(
+  g: LandingGathering,
+  kind: "live" | "wait" | "invited" | "accepted",
+  [status, title, details]: [string, string, string],
+  buttons: TemplateResult,
+): TemplateResult {
+  const coming = occupied(g).filter(({ s }) => gatheringRsvpOf(s) !== "declined");
+  const commanders = [...new Set(coming.map(({ s }) => seatCommander(s)).filter(Boolean))];
+  return html`<section
+    class=${`art-banner g-night g-night-${kind}`}
+    style=${styleMap(deckVars(...commanders.slice(0, 3)))}
+  >
+    ${artReel(commanders)}
+    <p class="g-night-status">${status}</p>
+    <h3 class="g-night-title">${title}</h3>
+    ${details ? html`<p class="g-night-details">${details}</p>` : nothing}
+    <div class="g-night-crowd">
+      ${coming.map(({ s }) => {
+        const waiting = gatheringRsvpOf(s) === "invited";
+        return html`<span class=${waiting ? "g-night-waiting" : ""}
+          >${playerAvatar(s.guest ? null : s.uid, s.displayName || "Podmate", "m")}</span
+        >`;
+      })}
+    </div>
+    <div class="row g-gap8">${buttons}</div>
+  </section>`;
+}
 
 export function paintOpenGatherings(
   area: HTMLElement | null,
@@ -25,30 +57,33 @@ export function paintOpenGatherings(
         when = gatheringWhenText(g);
       const tag = `${g.podId}|${g.id}`;
       const join = (): Promise<void> => open(g.podId, g.id);
-      if (g.status === "live")
-        return html`<button
+      const pod = g.podName || "";
+      const line = (...parts: string[]) => parts.filter(Boolean).join(" · ");
+      const openButton = (label: string, ghost = true) =>
+        html`<button
           type="button"
+          class=${ghost ? "ghost g-flex g-f125" : "g-flex"}
           data-open-gathering=${tag}
-          class="g-live-card"
           @click=${join}
         >
-          ${`Join Gathering — ${title}`}
-          <span class="g-live-card-pod">${`(${g.podName || ""})`}</span>
+          ${label}
         </button>`;
+      if (g.status === "live")
+        return nightCard(g, "live", ["Live now", title, pod], openButton("Join Gathering", false));
       if (g.status !== "proposed" || gatheringIsStale(g)) return nothing;
       const seats = occupied(g).filter((r) => gatheringRsvpOf(r.s) !== "declined");
       const accepted = seats.filter((r) => gatheringRsvpOf(r.s) !== "invited").length;
       if (g.hostUid === uid)
-        return html`<button
-          type="button"
-          data-open-gathering=${tag}
-          class="ghost g-wait-card"
-          @click=${join}
-        >
-          ${`Waiting for replies — ${title}`}<br /><span class="g-f12 g-soft"
-            >${`${accepted} of ${seats.length} confirmed${when ? " · " + when : ""}`}</span
-          >
-        </button>`;
+        return nightCard(
+          g,
+          "wait",
+          [
+            "Waiting for replies",
+            title,
+            line(`${accepted} of ${seats.length} confirmed`, when, pod),
+          ],
+          openButton("Open"),
+        );
       const answer =
         (value: "accepted" | "declined") =>
         async (e: Event): Promise<void> => {
@@ -63,11 +98,11 @@ export function paintOpenGatherings(
           }
         };
       if (gatheringRsvpOf(mine) === "invited")
-        return html`<div class="g-invited-card">
-          <div class="g-f135"><strong>You're invited:</strong> ${title}</div>
-          <div class="g-card-details">${`${g.podName || ""}${when ? " · " + when : ""}`}</div>
-          <div class="row g-gap8">
-            <button
+        return nightCard(
+          g,
+          "invited",
+          ["You're invited", title, line(pod, when)],
+          html`<button
               type="button"
               data-rsvp=${`accepted|${tag}`}
               class="g-flex g-f125"
@@ -83,23 +118,15 @@ export function paintOpenGatherings(
             >
               Can't make it
             </button>
-            <button type="button" class="ghost g-f125" data-open-gathering=${tag} @click=${join}>
-              Details
-            </button>
-          </div>
-        </div>`;
+            ${openButton("Details")}`,
+        );
       if (gatheringRsvpOf(mine) === "accepted")
-        return html`<button
-          type="button"
-          data-open-gathering=${tag}
-          class="ghost g-accepted-card"
-          @click=${join}
-        >
-          ${`✓ You're in — ${title}`}<br />
-          <span class="g-f12 g-soft"
-            >${`${when ? when + " · " : ""}waiting for the host to start`}</span
-          >
-        </button>`;
+        return nightCard(
+          g,
+          "accepted",
+          ["✓ You're in", title, line(when, pod, "waiting for the host to start")],
+          openButton("Open"),
+        );
       return nothing;
     })}`,
     area,

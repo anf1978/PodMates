@@ -5,7 +5,8 @@ import { deckColors } from "../../../ui/deck-colors.ts";
 import { keyPiecesAnswer } from "./previews.ts";
 import { playReveal, shouldPlayReveal } from "./reveal.ts";
 import { shareAltText } from "./share-image.ts";
-import { bracketParts, renderTitleCard, type DeckStory } from "./title-card.ts";
+import { bracketParts } from "../../../ui/bracket-crest.ts";
+import { renderTitleCard, type DeckStory } from "./title-card.ts";
 
 vi.mock("../../../services/card-art.ts", () => ({
   fetchCardImageUrl: vi.fn(async (name: string) => (name === "No Art" ? null : "https://x/a.jpg")),

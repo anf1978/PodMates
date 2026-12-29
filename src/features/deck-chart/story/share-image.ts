@@ -5,7 +5,8 @@ import type { AxisScores } from "../../../services/current-chart.ts";
 import { deckAccents } from "../../../ui/deck-colors.ts";
 import { fitText, PICTURE_SERIF as SERIF } from "../../../ui/share-picture.ts";
 import { AXES } from "../results/radar.ts";
-import { bracketParts, type DeckStory } from "./title-card.ts";
+import { bracketParts } from "../../../ui/bracket-crest.ts";
+import { type DeckStory } from "./title-card.ts";
 
 export const CARD_W = 1080;
 export const CARD_H = 1350;

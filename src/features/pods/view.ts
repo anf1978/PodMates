@@ -1,7 +1,9 @@
 // Pod templates only: user/network values are text bindings, never trusted markup.
-import { playerAvatar } from "../../ui/avatar";
-import { html, nothing, type TemplateResult } from "../../ui/html";
+import { playerAvatar, symbolIcon } from "../../ui/avatar";
+import { artCredits, artReel, deckArt, deckVars } from "../../ui/deck-art";
+import { html, nothing, styleMap, type TemplateResult } from "../../ui/html";
 import type { PodMember } from "../../services/cloud/types";
+import type { PodCrowd } from "../../services/pod-crowd";
 import { inviteLink, permissions, roleDisplayLabel, type Pod } from "./state";
 
 export function shellTemplate(): TemplateResult {
@@ -28,49 +30,65 @@ export function loadingTemplate(message: string): TemplateResult {
   return html`<p class="pods-loading">${message}</p>`;
 }
 
+const memberCount = (count: number): string => `${count} member${count === 1 ? "" : "s"}`;
+
+/** Everyone in the pod, overlapping; a long pod ends in a count. */
+function crowdRow(members: PodCrowd["members"], most = 8): TemplateResult | typeof nothing {
+  if (!members.length) return nothing;
+  return html`<span class="pods-crowd"
+    >${members.slice(0, most).map((member) => playerAvatar(member.uid, member.name, "m"))}${
+      members.length > most ? html`<small>${`+${members.length - most}`}</small>` : nothing
+    }</span
+  >`;
+}
+
+function podCard(pod: Pod, crowd: PodCrowd | undefined, open: (pod: Pod) => void) {
+  const commanders = crowd?.commanders ?? [];
+  return html`<button
+    type="button"
+    data-pod-id=${pod.id}
+    class="pods-card art-banner"
+    style=${styleMap(deckVars(...commanders))}
+    @click=${() => open(pod)}
+  >
+    ${artReel(commanders)}
+    <strong class="pods-card-name">${pod.name}</strong>
+    <span class="pods-card-foot"
+      >${crowdRow(crowd?.members ?? [])}
+      <span class="deck-soft"
+        >${memberCount(crowd?.members.length || (pod.memberIds || []).length)}</span
+      ></span
+    >
+  </button>`;
+}
+
 export function landingTemplate(
   pods: Pod[],
   open: (pod: Pod) => void,
   create: () => void,
   join: () => void,
   sample: () => void,
+  crowds: ReadonlyMap<string, PodCrowd> = new Map(),
 ): TemplateResult {
   return html`
-    <p class="pods-landing-intro">
-      Your pods live here -- your regular groups, each with their own members, saved Table
-      Formations, and Chronicles. Open a pod to host a Gathering, invite people, or manage
-      membership.
-    </p>
     <div id="myPodsLiveGatheringArea"></div>
     <div id="myPodsList" class="pods-list">
       ${
         pods.length
-          ? pods.map(
-              (pod) => html`
-                <button
-                  type="button"
-                  data-pod-id=${pod.id}
-                  class="ghost pods-list-item"
-                  @click=${() => open(pod)}
-                >
-                  ${pod.name}
-                </button>
-              `,
-            )
+          ? pods.map((pod) => podCard(pod, crowds.get(pod.id), open))
           : html`<p class="pods-empty">
               You're not in a pod yet -- create one, or join with an invite link.
             </p>`
       }
     </div>
-    <button id="myPodsCreateBtn" class="pods-wide pods-gap-10" @click=${create}>
-      Create a Pod
-    </button>
-    <button id="myPodsJoinBtn" class="ghost pods-wide pods-gap-10" @click=${join}>
-      Join a Pod
-    </button>
+    <div class="pods-start">
+      <button id="myPodsCreateBtn" @click=${create}>Create a Pod</button>
+      <button id="myPodsJoinBtn" class="ghost" @click=${join}>Join a Pod</button>
+    </div>
     <button id="myPodsSampleBtn" class="ghost pods-wide" @click=${sample}>
       Sample a Gathering
     </button>
+    ${pods.length ? artCredits() : nothing}
   `;
 }
 
@@ -119,11 +137,35 @@ export function formTemplate(create: () => void, join: () => void): TemplateResu
   `;
 }
 
+/** One of the pod's main actions, as a picture with a symbol. */
+function door(
+  id: string,
+  symbol: string,
+  title: string,
+  text: string,
+  commander = "",
+  first = false,
+): TemplateResult {
+  return html`<button
+    type="button"
+    id=${id}
+    class=${`pods-door deck-tile${first ? " pods-door-first" : ""}`}
+    style=${styleMap(deckVars(commander))}
+  >
+    <span class="pods-door-face">
+      ${deckArt(commander)}
+      <span class="pods-door-crest" aria-hidden="true">${symbolIcon(symbol)}</span>
+      <span class="pods-door-text"><b>${title}</b> <span>${text}</span></span>
+    </span>
+  </button>`;
+}
+
 export function detailTemplate(
   pod: Pod,
   pods: Pod[],
   members: PodMember[],
   uid: string | null,
+  commanders: readonly string[] = [],
 ): TemplateResult {
   const { isLeader, isCoLeader, canManage } = permissions(members, uid);
   return html`
@@ -136,16 +178,20 @@ export function detailTemplate(
           `
         : nothing
     }
-    <h2 class="pods-title">${pod.name}</h2>
-    <p class="pods-member-count">
-      ${`${members.length} member${members.length === 1 ? "" : "s"} · you're ${isLeader ? "the Steward" : isCoLeader ? "a Co-Steward" : "a member"}`}
-    </p>
+    <div class="art-banner pods-banner" style=${styleMap(deckVars(...commanders))}>
+      ${artReel(commanders)}
+      <h2 class="pods-title">${pod.name}</h2>
+      <p class="pods-member-count">
+        ${`${memberCount(members.length)} · you're ${isLeader ? "the Steward" : isCoLeader ? "a Co-Steward" : "a member"}`}
+      </p>
+      ${crowdRow(members.map((m) => ({ uid: m.uid, name: m.displayLabel || m.displayName })))}
+    </div>
 
-    <button id="hostGatheringBtn" class="pods-wide pods-gap-10">Host a Gathering</button>
-    <button id="viewPodProfileBtn" class="ghost pods-wide pods-gap-10">View Pod Profile</button>
-    <button id="spoilerBaitBtn" class="ghost pods-wide pods-gap-18">
-      Spoiler Bait — swipe on this week’s new cards
-    </button>
+    <div class="pods-doors">
+      ${door("hostGatheringBtn", "die", "Host a Gathering", "Seat your podmates and pick decks", commanders[0], true)}
+      ${door("viewPodProfileBtn", "crown", "View Pod Profile", "Stats, battles and rivalries", commanders[1])}
+      ${door("spoilerBaitBtn", "eye", "Spoiler Bait", "Swipe on this week’s new cards", commanders[2])}
+    </div>
 
     <div class="pods-gap-18">
       <div class="pods-label">Invite Link</div>
@@ -198,6 +244,7 @@ export function detailTemplate(
     <p class="pods-leave">
       <a href="#" id="podLeaveLink" class="pods-leave-link">Leave this pod</a>
     </p>
+    ${artCredits()}
   `;
 }
 

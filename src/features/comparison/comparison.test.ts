@@ -110,3 +110,25 @@ it("frames the table by its balance and crowns only the top deck as Archmage", (
   expect(host.querySelector(".cmp-archmage-card")?.textContent).toContain("Top");
   view.destroy();
 });
+
+it("opens on the line-up, with a card per deck and an answer on every closed panel", async () => {
+  const host = document.createElement("div");
+  document.body.append(host);
+  const view = mount(host, { loadDatasets: () => Promise.resolve(), archetype: () => null });
+  view.show([
+    { ...deck("Low", 3), uid: "u1", playerName: "Bo" },
+    { ...deck("Top", 8), uid: null, playerName: "Guest" },
+  ]);
+  expect(host.firstElementChild!.querySelectorAll(".cmp-slice")).toHaveLength(2);
+  const cards = [...host.querySelectorAll<HTMLElement>("#podSummaryBanner .cmp-card")];
+  expect(cards.map((card) => card.querySelector("b")!.textContent)).toEqual(["Guest", "Bo"]);
+  expect(cards[1]!.querySelector("pm-avatar")!.getAttribute("uid")).toBe("u1");
+  expect(host.querySelector("#pvAlignment")!.textContent).toBe("High Variance · spread 5.0");
+  expect(host.querySelector("#pvSeats")!.textContent).toContain("Strongest: Guest");
+  for (const slot of host.querySelectorAll(".pv")) expect(slot.textContent, slot.id).not.toBe("");
+  cards[0]!.click();
+  await Promise.resolve();
+  await Promise.resolve();
+  expect(document.querySelector("#tadOverlay h2")?.textContent).toBe("Top");
+  view.destroy();
+});

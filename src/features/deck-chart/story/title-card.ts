@@ -7,6 +7,7 @@ import { artCredit, fetchCardImageUrl } from "../../../services/card-art.ts";
 import { cardNameLinkHtml } from "../../../ui/card-name.ts";
 import { html, nothing, render, trustedHtml } from "../../../ui/html.ts";
 import type { TemplateResult } from "../../../ui/html.ts";
+import { bracketCrest, bracketParts } from "../../../ui/bracket-crest.ts";
 import { manaSymbol } from "../../../ui/mana-symbol.ts";
 
 export interface DeckStory {
@@ -23,18 +24,6 @@ export const CHAPTERS = [
   { id: "chapterRuns", numeral: "II", label: "How it runs" },
   { id: "chapterWeak", numeral: "III", label: "Where it's weak" },
 ] as const;
-
-/** "3 (Clash)" → its number and its name. */
-export function bracketParts(bracket: string): { number: string; name: string } {
-  const m = /^(\S+)\s*(?:\((.*)\))?/.exec(bracket);
-  return { number: m?.[1] ?? bracket, name: m?.[2] ?? "" };
-}
-
-export function bracketCrest(bracket: string): TemplateResult {
-  return html`<span class="tc-crest" aria-hidden="true"
-    ><b>${bracketParts(bracket).number}</b></span
-  >`;
-}
 
 /** The four boxes beside and below the card art, which index.html places in the first corner. */
 export function titleCardTemplate(story: DeckStory): TemplateResult {

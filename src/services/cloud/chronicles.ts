@@ -1,5 +1,17 @@
 // pods/{podId}/chronicles: the pod's append-only match-history journal (auto-generated ids).
-import { arrayUnion, collection, db, deleteDoc, doc, getDocs, setDoc, updateDoc } from "./firebase";
+import {
+  arrayUnion,
+  collection,
+  db,
+  deleteDoc,
+  doc,
+  getDocs,
+  limit,
+  orderBy,
+  query,
+  setDoc,
+  updateDoc,
+} from "./firebase";
 import { PM_LIMITS } from "./limits";
 import { requireUser } from "./session";
 import { actorName, clampText, countDocs, requireText } from "./shared";
@@ -119,6 +131,15 @@ export async function loadAllChronicles(podId: string): Promise<Array<WithId<Chr
   const out: Array<WithId<ChronicleDoc>> = [];
   snap.forEach((docSnap) => out.push({ id: docSnap.id, ...(docSnap.data() as ChronicleDoc) }));
   out.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+  return out;
+}
+
+/** Only the newest battles, newest first: enough to show what a pod has been playing. */
+export async function loadRecentChronicles(podId: string, count: number): Promise<ChronicleDoc[]> {
+  requireUser();
+  const newest = query(chroniclesCol(podId), orderBy("createdAt", "desc"), limit(count));
+  const out: ChronicleDoc[] = [];
+  (await getDocs(newest)).forEach((docSnap) => out.push(docSnap.data() as ChronicleDoc));
   return out;
 }
 

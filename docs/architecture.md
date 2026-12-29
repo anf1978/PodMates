@@ -451,6 +451,14 @@ page while it is closed. `view.ts`, `turn-view.ts` and `panels.ts` render, `embl
 and `tests/golden/guild-tasks.test.ts` checks every sample deck has enough tasks. `src/app/guilds.ts` wires it. No Firestore.
 Both games share `src/services/table-turns.ts` (turn order and clocks) and `src/ui/turn-tracker.ts`/`.css`.
 
+### Decks shown by their art
+
+`src/ui/deck-art.ts` shows a deck by its commander: `deckFace()` inside a `.deck-tile`, `artReel()` inside an
+`.art-banner`, `deckArt()` alone, and `deckVars()` for a frame in the deck's colours. Pictures load once they are on
+screen. Put `artCredits()` at the end of any dialog or panel that shows them (Scryfall asks for the artist's name).
+`src/services/deck-art.ts` supplies colours and artists, `src/services/pod-crowd.ts` a pod's members and recent
+commanders. See [143](changes/143_change_deck-art-and-game-night-visuals.md).
+
 ### Player avatars
 
 Any screen shows a player with `playerAvatar(uid, name)` (`src/ui/avatar.ts`), a `<pm-avatar>` element that draws

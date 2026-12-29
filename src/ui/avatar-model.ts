@@ -19,11 +19,36 @@ export const AVATAR_COLORS = [
   { id: "jade", name: "Jade", hex: "#4FA98C" },
 ] as const;
 
+type FrameId =
+  | "round"
+  | "shield"
+  | "hexagon"
+  | "card"
+  | "diamond"
+  | "gem"
+  | "octagon"
+  | "crystal"
+  | "banner"
+  | "tower"
+  | "leaf"
+  | "scallop"
+  | "burst"
+  | "gear";
+type Points = readonly (readonly [number, number])[];
+
+/** `count` corners round the centre; `reach` gives how far out each one sits (50 touches the edge). */
+const around = (count: number, reach: (i: number) => number, turn = 0): Points =>
+  Array.from({ length: count }, (_, i) => {
+    const angle = ((i + turn) / count) * Math.PI * 2 - Math.PI / 2;
+    const at = (part: number) => Math.round((50 + reach(i) * part) * 10) / 10;
+    return [at(Math.cos(angle)), at(Math.sin(angle))] as const;
+  });
+
 /** Each frame's corners in percent of its square; a round frame has none. */
 export const AVATAR_FRAMES: readonly {
-  id: "round" | "shield" | "hexagon";
+  id: FrameId;
   name: string;
-  points: readonly (readonly [number, number])[];
+  points: Points;
 }[] = [
   { id: "round", name: "Round", points: [] },
   {
@@ -58,6 +83,108 @@ export const AVATAR_FRAMES: readonly {
       [6, 25],
     ],
   },
+  {
+    id: "card",
+    name: "Card",
+    points: [
+      [18, 0],
+      [82, 0],
+      [90, 8],
+      [90, 92],
+      [82, 100],
+      [18, 100],
+      [10, 92],
+      [10, 8],
+    ],
+  },
+  {
+    id: "diamond",
+    name: "Diamond",
+    points: [
+      [50, 0],
+      [100, 50],
+      [50, 100],
+      [0, 50],
+    ],
+  },
+  {
+    id: "gem",
+    name: "Gem",
+    points: [
+      [24, 4],
+      [76, 4],
+      [100, 36],
+      [50, 100],
+      [0, 36],
+    ],
+  },
+  { id: "octagon", name: "Octagon", points: around(8, () => 52, 0.5) },
+  {
+    id: "crystal",
+    name: "Crystal",
+    points: [
+      [50, 0],
+      [84, 18],
+      [84, 82],
+      [50, 100],
+      [16, 82],
+      [16, 18],
+    ],
+  },
+  {
+    id: "banner",
+    name: "Banner",
+    points: [
+      [10, 0],
+      [90, 0],
+      [90, 100],
+      [50, 82],
+      [10, 100],
+    ],
+  },
+  {
+    id: "tower",
+    name: "Tower",
+    points: [
+      [6, 0],
+      [24, 0],
+      [24, 12],
+      [40, 12],
+      [40, 0],
+      [60, 0],
+      [60, 12],
+      [76, 12],
+      [76, 0],
+      [94, 0],
+      [94, 100],
+      [6, 100],
+    ],
+  },
+  {
+    id: "leaf",
+    name: "Leaf",
+    points: [
+      [50, 0],
+      [72, 14],
+      [88, 34],
+      [93, 56],
+      [86, 76],
+      [70, 91],
+      [50, 100],
+      [30, 91],
+      [14, 76],
+      [7, 56],
+      [12, 34],
+      [28, 14],
+    ],
+  },
+  {
+    id: "scallop",
+    name: "Flower",
+    points: around(64, (i) => 43 + 7 * Math.abs(Math.sin((i / 64) * Math.PI * 8))),
+  },
+  { id: "burst", name: "Sunburst", points: around(32, (i) => (i % 2 ? 41 : 50)) },
+  { id: "gear", name: "Gear", points: around(32, (i) => (i % 4 < 2 ? 50 : 41), 0.5) },
 ];
 
 export type AvatarKind = "initials" | "symbol" | "art";

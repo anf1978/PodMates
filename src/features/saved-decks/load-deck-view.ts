@@ -1,14 +1,15 @@
 // Load a Deck templates: the dialog shell, player chips and the deck rows. Clicks are delegated
 // (see load-deck.ts) through the data-* attributes, as before.
 import { linkedSite } from "../../services/linked-duplicates";
-import { cardNameLink } from "../../ui/card-name";
-import { html, nothing, type TemplateResult } from "../../ui/html";
+import { artCredits, deckFace, deckVars } from "../../ui/deck-art";
+import { html, nothing, styleMap, type TemplateResult } from "../../ui/html";
 
 export interface ListEntry {
   key: string;
   mine: boolean;
   list?: string;
   commander?: string;
+  deckName?: string;
   player?: string;
   savedAt?: number;
   secret?: boolean;
@@ -28,7 +29,8 @@ export function shellView(title: string, onClose: () => void, onSearch: () => vo
       @input=${onSearch}
     />
     <div id="loadDeckPlayerChips"></div>
-    <div id="loadDeckListArea"></div>`;
+    <div id="loadDeckListArea"></div>
+    ${artCredits()}`;
 }
 
 export const loadingView = () => html`<div class="load-deck-empty">Loading…</div>`;
@@ -69,7 +71,13 @@ function linkedBadge(e: ListEntry) {
   >`;
 }
 
-function rowView(e: ListEntry): TemplateResult {
+/** The deck's own name, unless it only repeats the commander ("Talrand (Al)"). */
+function ownName(e: ListEntry): string {
+  const name = e.deckName || (e.mine ? e.key : "");
+  return e.commander && name.startsWith(e.commander) ? "" : name;
+}
+
+function rowView(e: ListEntry, ownUid: string): TemplateResult {
   const dateLabel = e.savedAt ? new Date(e.savedAt).toLocaleDateString() : "";
   const badge = linkedBadge(e);
   const meta =
@@ -95,17 +103,29 @@ function rowView(e: ListEntry): TemplateResult {
         data-delete-deck-key=${e.key}
         data-delete-doc-id=${e.docId || ""}
         title="Delete"
+        aria-label=${`Delete ${e.key}`}
       >
         ×
       </button>`
     : nothing;
-  return html`<div class="load-deck-row">
-    <div class="load-deck-pick" data-load-deck-key=${e.key}>
-      <div class="load-deck-name">${e.commander ? cardNameLink(e.commander) : e.key}</div>
-      <div class="load-deck-meta">${meta}${badge}</div>
-    </div>
-    <div class="load-deck-actions">${secret}${remove}</div>
+  const name = ownName(e);
+  const commander = e.commander || e.key;
+  return html`<div
+    class="load-deck-row deck-tile deck-tile-with-actions"
+    style=${styleMap(deckVars(e.commander || ""))}
+  >
+    <button type="button" class="deck-pick" data-load-deck-key=${e.key}>
+      ${deckFace(
+        e.commander || "",
+        html`<b translate="no">${commander}</b>
+          ${name && name !== commander ? html`<span>${name}</span>` : nothing}
+          <span class="deck-soft">${meta}${badge}</span>`,
+        { uid: e.mine ? ownUid : e.ownerUid, name: e.ownerName || e.player || "" },
+      )}
+    </button>
+    ${e.mine ? html`<div class="deck-actions">${secret}${remove}</div>` : nothing}
   </div>`;
 }
 
-export const listView = (entries: ListEntry[]) => entries.map(rowView);
+export const listView = (entries: ListEntry[], ownUid = "") =>
+  html`<div class="deck-tiles">${entries.map((entry) => rowView(entry, ownUid))}</div>`;
