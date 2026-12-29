@@ -26,6 +26,8 @@ test("Deck crafter restores drafts, edits quantities and charts the deck", async
     await page.screenshot({ path: `${process.env.PM_CRAFTER_SCREENSHOTS}\\populated.png` });
   }
   await page.locator("#tadCloseBtn").click();
+  // Closing takes the dialog's history entry off (150); a reload in the same instant would be cancelled by it.
+  await expect.poll(() => page.evaluate(() => history.state?.pmDepth ?? 0)).toBe(0);
   await page.reload();
   await expect(page.locator("#dbStatus")).toContainText(/^Ready .* cards.*loaded/);
   await page.locator("#openDeckBuilderBtn").click();

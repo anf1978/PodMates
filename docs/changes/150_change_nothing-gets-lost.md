@@ -34,6 +34,9 @@ in progress. All three now keep the player's place, and the screen stays on duri
 New tests: `back-close`, `draft`, `saved-games`, `wake-lock` and `resume-game`. Back, reload and the form were checked in
 Chromium at phone size; Back gestures and the screen lock have not been tried on a real phone.
 
+A browser spec that closes a dialog and reloads at once waits for the dialog's history entry to go first: one CI run had
+such a reload cancelled. The step back is the likely cause; it could not be reproduced locally.
+
 ## Risks and rollback
 
 A game that was open in a tab while this version arrived starts afresh once. The kept deck is readable by anyone using
