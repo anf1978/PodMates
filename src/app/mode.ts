@@ -16,7 +16,23 @@ const MODES = {
 
 const byId = (id: string) => document.getElementById(id);
 
+const MODE_KEY = "pm-mode";
+
+/** Opens the tab that was showing before a reload (kept for this browser tab only). */
+export function restoreMode(): void {
+  try {
+    if (sessionStorage.getItem(MODE_KEY) === "pod") setMode("pod");
+  } catch {
+    // Storage blocked: start on Deck Chart.
+  }
+}
+
 export function setMode(mode: Mode): void {
+  try {
+    sessionStorage.setItem(MODE_KEY, mode);
+  } catch {
+    // Storage blocked: a reload starts on Deck Chart.
+  }
   // CSS owns both button states (.mode-btn.active / :not(.active)); this only moves the class.
   selectTab(
     (Object.keys(MODES) as Mode[]).map((key) => ({

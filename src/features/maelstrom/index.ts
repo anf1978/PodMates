@@ -32,6 +32,18 @@ export async function openMaelstromGame(
   }
 }
 
+/** Reopens a game saved on this device; false when it is gone or can't be read. */
+export async function resumeMaelstromGame(key: string): Promise<boolean> {
+  try {
+    const { resumeMaelstrom } = await import("./maelstrom-screen");
+    return resumeMaelstrom(key);
+  } catch (error) {
+    reportError(error, { operation: "maelstrom", userTriggered: true });
+    showToast("Could not open Mana Maelstrom. Check your connection and try again.");
+    return true;
+  }
+}
+
 /** Renders the launch button into `host`; call the returned function whenever the battle changes. */
 export function mountLaunch(host: HTMLElement, ports: MaelstromPorts): () => void {
   const refresh = (): void => {

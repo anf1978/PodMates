@@ -1,5 +1,5 @@
 // Mana Maelstrom game state and pure transitions: seat order, each upkeep's mana entry, the Boon on
-// the stack and the game log. Saved per tab (sessionStorage) so a reload doesn't lose the game.
+// the stack and the game log. Saved on this device (localStorage) so closing the app doesn't lose the game.
 import { boonById, type BoonTier } from "../../data/maelstrom-boons";
 import {
   activeSeatOf,
@@ -242,6 +242,16 @@ export function clearGame(storage: Storage | null, key: string): void {
     storage?.removeItem(storageKey(key));
   } catch {
     // Nothing to clear.
+  }
+}
+
+/** The raw saved game, for its own seats; loadGame() is what checks it. */
+export function savedGame(storage: Storage | null, key: string): MaelstromGame | null {
+  try {
+    const game = JSON.parse(storage?.getItem(storageKey(key)) ?? "null") as MaelstromGame | null;
+    return Array.isArray(game?.seats) ? game : null;
+  } catch {
+    return null;
   }
 }
 

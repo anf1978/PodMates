@@ -7,24 +7,28 @@ import { cryptoRng, type Rng } from "./deal";
 import { report } from "./panels";
 import * as rules from "./state";
 import type { GuildGame, GuildSeat } from "./state";
-import { clearGame, loadGame, loadSeen, saveGame, saveSeen } from "./storage";
+import { deviceStore, forgetGame, rememberGame } from "../../services/saved-games";
+import { keepAwake } from "../../services/wake-lock";
+import { clearGame, loadGame, loadSeen, savedGame, saveGame, saveSeen } from "./storage";
 import { guildsView, type ViewState } from "./view";
 import type { GuildBattle } from "./index";
 
 const UNDO_MAX = 40;
 const CONFIRM_MS = 4000;
 
-function store(kind: "sessionStorage" | "localStorage"): Storage | null {
-  try {
-    return globalThis[kind];
-  } catch {
-    return null;
-  }
+/** Opens the game saved on this device with the decks it was started with; false when it can't be read. */
+export function resumeGuilds(key: string): boolean {
+  const storage = deviceStore();
+  const saved = savedGame(storage, key);
+  const game = saved && loadGame(storage, key, saved.seats);
+  if (!game) return false;
+  openGuilds({ key, title: game.title, isHost: true }, game.seats);
+  return true;
 }
 
 export interface GuildsOptions {
   rng?: Rng;
-  /** The saved game (this tab) and the tasks seen (this device); null keeps nothing. */
+  /** The saved game and the tasks seen (this device); null keeps nothing. */
   storage?: Storage | null;
   seen?: Storage | null;
 }
@@ -40,8 +44,8 @@ export function openGuilds(
   options: GuildsOptions = {},
 ): void {
   const rng = options.rng ?? cryptoRng;
-  const storage = options.storage === undefined ? store("sessionStorage") : options.storage;
-  const seenStore = options.seen === undefined ? store("localStorage") : options.seen;
+  const storage = options.storage === undefined ? deviceStore() : options.storage;
+  const seenStore = options.seen === undefined ? deviceStore() : options.seen;
   let game = loadGame(storage, battle.key, seats) ?? rules.newGame(battle.key, battle.title, seats);
   // This game's own tasks don't count as history.
   const current = new Set(dealtIn(game));
@@ -50,6 +54,7 @@ export function openGuilds(
   const ui: ViewState = { open: null, confirming: null, used: null, canUndo: false, copied: false };
   let confirmTimer: ReturnType<typeof setTimeout> | undefined;
   const { modal } = openTadOverlay({ modalClass: "tad-modal wg-modal" });
+  const letSleep = keepAwake();
   const clockTimer = setInterval(() => {
     if (modal.isConnected) tickClocks(modal);
     else stop();
@@ -62,6 +67,7 @@ export function openGuilds(
   };
   document.addEventListener("visibilitychange", hide);
   const stop = (): void => {
+    letSleep();
     clearInterval(clockTimer);
     clearTimeout(confirmTimer);
     document.removeEventListener("visibilitychange", hide);
@@ -73,6 +79,7 @@ export function openGuilds(
     ui.open = null;
     ui.canUndo = past.length > 0;
     saveGame(storage, game);
+    if (game.started) rememberGame({ kind: "guilds", key: game.key, title: game.title });
     paint();
     if (rules.phase(game) !== before) modal.scrollTo?.({ top: 0 });
   };
@@ -168,6 +175,7 @@ export function openGuilds(
         },
         leave: () => {
           clearGame(storage, game.key);
+          forgetGame("guilds", game.key);
           close();
         },
       }),

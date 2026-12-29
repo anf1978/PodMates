@@ -32,13 +32,17 @@ import "./app/chronicles-auth.ts";
 import "./app/pods.ts";
 import "./app/badges.ts";
 import "./app/ja-hint.ts";
+import "./app/resume-game.ts";
+import { restoreMode } from "./app/mode.ts";
 import { installGlobalErrorHandlers } from "./services/report-error";
+import { installBackClose } from "./ui/back-close";
 import { installStickyCloseNet } from "./ui/sticky-close";
 import { installCollapseFooters } from "./ui/collapse-footer";
 import { mount as mountNotifications } from "./features/notifications";
 import { mount as mountTutorials } from "./features/tutorials";
 
 installGlobalErrorHandlers();
+installBackClose();
 installStickyCloseNet();
 installCollapseFooters();
 const authBar = document.getElementById("authBar");
@@ -46,3 +50,4 @@ if (authBar) {
   mountNotifications(authBar);
   mountTutorials(authBar);
 }
+restoreMode();

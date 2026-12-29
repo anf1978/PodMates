@@ -130,7 +130,7 @@ export const TOUR_STEPS: readonly TourStep[] = [
     id: "tools",
     target: "#chartBtn",
     title: "Deck tools",
-    text: "The buttons next to Chart deck:",
+    text: "The buttons under Chart deck:",
     advance: "next",
     outlineParent: true,
     icons: [

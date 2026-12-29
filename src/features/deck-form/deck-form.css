@@ -1,0 +1,113 @@
+/* The Deck Chart form: its fields, and the labelled tools under Chart deck. */
+.df-row,
+.df-link {
+  align-items: center;
+  margin: 0 0 10px;
+}
+.df-row label {
+  min-width: 90px;
+  font-size: 13px;
+  letter-spacing: 0.05em;
+  color: var(--text-soft);
+}
+.df-row label.df-needed {
+  color: var(--gold);
+}
+.df-row input[type="text"],
+.df-link input[type="text"] {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 10px;
+  background: var(--bg-main);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  font-size: 13.5px;
+}
+.df-link {
+  gap: 8px;
+  margin-bottom: 14px;
+  padding: 10px;
+  background: var(--bg-main);
+  border: 1px dashed var(--line);
+  border-radius: 5px;
+}
+.df-link label {
+  font-size: 12.5px;
+  letter-spacing: 0.05em;
+  color: var(--text-soft);
+  white-space: nowrap;
+}
+.df-link input[type="text"] {
+  background: var(--bg-panel);
+}
+.df-link button {
+  padding: 7px 14px;
+  font-size: 12.5px;
+  white-space: nowrap;
+}
+.deck-tools {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+  max-width: 640px;
+  margin-top: 12px;
+}
+.deck-tool {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 56px;
+  padding: 6px 4px;
+  font-size: 13px;
+  letter-spacing: 0.02em;
+}
+.deck-tool svg {
+  width: 21px;
+  height: 21px;
+  flex-shrink: 0;
+}
+.icon-checkbox-label.deck-secret {
+  display: inline-flex;
+  justify-content: flex-start;
+  gap: 10px;
+  width: auto;
+  height: auto;
+  min-height: 44px;
+  margin-top: 10px;
+  background: none;
+  border: none;
+  box-shadow: none;
+  font-size: 13.5px;
+}
+.deck-secret:has(input:checked) {
+  color: var(--gold);
+}
+.deck-secret:has(input:focus-visible) {
+  outline: 2px solid var(--gold-bright);
+}
+@media (max-width: 600px) {
+  .deck-tools {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  #chartBtn {
+    width: 100%;
+  }
+}
+/* Fingers: 44px is the smallest comfortable target, and iPhones zoom in on fields with smaller text than 16px. */
+@media (pointer: coarse) {
+  .df-row input[type="text"],
+  .df-link input[type="text"] {
+    min-height: 44px;
+    font-size: 16px;
+  }
+  .df-link input[type="text"] {
+    flex-basis: 100%;
+  }
+  .df-link button,
+  #openDeckBuilderBtn,
+  #chartBtn {
+    min-height: 44px;
+  }
+}

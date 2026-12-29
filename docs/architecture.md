@@ -283,7 +283,7 @@ return raw markup on purpose: a list of names joined by `", "` must stay one tex
 text layout shifts by a hundredth of a pixel.
 
 Overlays open through `modal.ts`, which owns Escape, the Tab trap, focus restore, body scroll lock and
-stacking; looks come from the overlay's own classes. `src/ui/tad-modal.ts`'s `openTadOverlay(opts)` wraps it for every
+stacking; looks come from the overlay's own classes. `back-close.ts` gives each open layer a history entry, so Back closes it (150). `src/ui/tad-modal.ts`'s `openTadOverlay(opts)` wraps it for every
 `.tad-overlay`/`.tad-modal` dialog: a base layer (`#tadOverlay`) replaces the open one, `{ stacked: true, id }`
 layers on top, and `onDismiss` keeps the backdrop/Escape behaviour. Close with `closeTryADeckModal()` or
 `closeModal(el)`, not `el.remove()`. Set dialog width through `modalStyle`; assigning `style.cssText`
@@ -341,6 +341,7 @@ The deck form's own controls (Clear, which asks first when the form holds an uns
 auto-naming, the Archidekt/Moxfield link import) are `src/features/deck-form`; its shared state (whether Deck Name
 was typed by hand, the last imported link, the saved deck held, an untouched precon) is
 `src/services/deck-form.ts`, which Try-a-Deck, profiles, Deck Crafter and Saved Decks use through their ports.
+`draft.ts` keeps the form on this device across reloads until Clear or signing out (150).
 `preview.ts` draws the strip above Chart Deck (art, colours, count to 100, small curve); it redraws on typing, on
 `form:filled` (code changed the form) and on `chart:commanders`.
 
@@ -423,7 +424,7 @@ authentication.
 
 `maelstrom` (prefix `mm-`, `065`) is Mana Maelstrom: Boons at each upkeep for the host of a charted Gathering
 battle. `tiers.ts`, `draw.ts`, `dice.ts` and `state.ts` are pure (an injectable random source; the game is saved
-per tab in `sessionStorage`). `index.ts` renders only the launch button; `maelstrom-screen.ts`/`view.ts` and the Boon
+on this device in `localStorage`, listed by `services/saved-games.ts` for the Resume bars of `app/resume-game.ts`, 150). `index.ts` renders only the launch button; `maelstrom-screen.ts`/`view.ts` and the Boon
 catalogue (`src/data/maelstrom-boons.ts`) are a lazy chunk. `src/app/maelstrom.ts` supplies the battle and the
 charted decks from `src/app/battle.ts`, whose `onBattleChange()` re-renders the button into the Comparison
 shell's `#maelstromLaunchArea`. A Sample a Gathering table (`showPodResults(decks, { sample: true })`,

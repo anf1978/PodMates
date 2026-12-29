@@ -89,6 +89,8 @@ export default defineConfig({
           "./src/features/deck-chart/story/story.css",
           "./src/features/deck-chart/story/finale.css",
           "./src/features/deck-form/preview.css",
+          "./src/features/deck-form/deck-form.css",
+          "./src/ui/resume-bar.css",
           "./src/ui/tad-modal.css",
           "./src/ui/card-search.css",
           "./src/ui/decks-table.css",

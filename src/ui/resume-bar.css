@@ -1,0 +1,27 @@
+/* "Still going" bars above the page's tabs content (resume-bar.ts). */
+.resume-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+  padding: 12px 14px;
+  background: var(--bg-panel-raised);
+  border: 1px solid var(--gold);
+  border-radius: 6px;
+}
+.resume-text {
+  display: flex;
+  flex: 1 1 180px;
+  flex-direction: column;
+  gap: 2px;
+  color: var(--text-primary);
+  font-size: 15px;
+}
+.resume-text span {
+  color: var(--text-soft);
+  font-size: 13px;
+}
+.resume-bar button {
+  min-height: 44px;
+}

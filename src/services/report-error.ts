@@ -14,6 +14,7 @@ export interface ErrorContext {
     | "deck-export"
     | "card-scan"
     | "deck-crafter"
+    | "deck-form"
     | "gatherings"
     | "spoiler-bait"
     | "pricescry"

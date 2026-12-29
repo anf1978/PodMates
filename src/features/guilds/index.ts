@@ -32,6 +32,18 @@ export async function openGuildsGame(battle: GuildBattle, ports: GuildPorts): Pr
   }
 }
 
+/** Reopens a game saved on this device; false when it is gone or can't be read. */
+export async function resumeGuildsGame(key: string): Promise<boolean> {
+  try {
+    const { resumeGuilds } = await import("./guilds-screen");
+    return resumeGuilds(key);
+  } catch (error) {
+    reportError(error, { operation: "guilds", userTriggered: true });
+    showToast("Could not open War of the Guilds. Check your connection and try again.");
+    return true;
+  }
+}
+
 /** Renders the launch button into `host`; call the returned function whenever the battle changes. */
 export function mountLaunch(host: HTMLElement, ports: GuildPorts): () => void {
   const refresh = (): void => {

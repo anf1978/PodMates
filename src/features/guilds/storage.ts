@@ -1,5 +1,5 @@
-// War of the Guilds saves: the game in this tab (sessionStorage), and on this device the tasks dealt in earlier
-// games (localStorage), so a table that plays every week keeps getting new ones.
+// War of the Guilds saves: the open game and the tasks dealt in earlier games, both on this device
+// (localStorage), so closing the app doesn't lose the game and a table that plays every week keeps getting new ones.
 import { guildBoonById } from "../../data/guilds/boons";
 import { taskById } from "../../data/guilds/tasks";
 import type { GuildGame, GuildSeat } from "./state";
@@ -29,6 +29,16 @@ const names = (seats: readonly GuildSeat[]): string =>
     .map((s) => s.name)
     .sort()
     .join("\n");
+
+/** The raw saved game, for its own seats; loadGame() is what checks it. */
+export function savedGame(storage: Storage | null, key: string): GuildGame | null {
+  try {
+    const game = JSON.parse(storage?.getItem(gameKey(key)) ?? "null") as GuildGame | null;
+    return Array.isArray(game?.seats) ? game : null;
+  } catch {
+    return null;
+  }
+}
 
 /** A saved game for this battle, if it has the same decks in some order and every task still exists. */
 export function loadGame(

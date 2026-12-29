@@ -64,3 +64,32 @@ body {
   border: 1px solid var(--slot-border-hi);
   border-radius: 0.5rem;
 }
+
+/* Finger-sized targets on touch screens: the account bar, dialogs, panel headings and the small buttons in them. */
+@media (pointer: coarse) {
+  #authBar > button:not(#pmBellBtn) {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .tad-close,
+  .tad-modal button.ghost:not([class*="icon"]),
+  .tad-modal select,
+  .tad-modal
+    input:is([type="text"], [type="email"], [type="password"], [type="search"], [type="url"]),
+  .panel button.ghost:not([class*="icon"]),
+  .tc-jumps .tc-jump,
+  .cc-keybtn,
+  .syn-add-btn,
+  .panel-collapse-foot,
+  .fn-actions button,
+  .tut-actions button,
+  .panel summary,
+  .tad-modal summary {
+    min-height: 44px;
+  }
+  .panel summary:not(.panel-toggle),
+  .tad-modal summary {
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+}

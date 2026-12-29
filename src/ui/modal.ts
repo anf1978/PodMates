@@ -76,6 +76,7 @@ const FOCUSABLE = [
 const stack: Entry[] = [];
 const observedParents = new WeakSet<Node>();
 const listeningDocuments = new WeakSet<Document>();
+const watchers = new Set<() => void>();
 let scrollLock: ScrollLock | null = null;
 let headingId = 0;
 
@@ -139,6 +140,7 @@ export function openModal(options: ModalOptions = {}): ModalHandle {
   });
 
   stack.push(entry);
+  changed();
   parent.appendChild(overlay);
   if (role) {
     entry.contentObserver = new MutationObserver(() => {
@@ -181,6 +183,20 @@ export function openModals(): readonly ModalHandle[] {
   return stack.map((e) => e.handle);
 }
 
+/** Runs after a layer opens or closes; returns a function that stops it. */
+export function onModalsChange(listener: () => void): () => void {
+  watchers.add(listener);
+  return () => watchers.delete(listener);
+}
+
+const changed = (): void => watchers.forEach((listener) => listener());
+
+/** Dismisses the top layer as Escape does (its own Close behaviour included). */
+export function dismissTopModal(): void {
+  prune();
+  stack[stack.length - 1]?.handle.dismiss("escape");
+}
+
 /** Closes every open layer, top first. */
 export function closeAllModals(): void {
   for (const entry of [...stack].reverse()) entry.handle.close();
@@ -192,6 +208,7 @@ function finish(entry: Entry) {
   entry.contentObserver?.disconnect();
   const index = stack.indexOf(entry);
   if (index >= 0) stack.splice(index, 1);
+  changed();
   const doc = entry.handle.overlay.ownerDocument;
   updateScrollLock(doc);
   const active = activeElement(doc);

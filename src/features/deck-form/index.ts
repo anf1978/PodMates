@@ -5,6 +5,7 @@ import { fetchDeckByLink } from "../../services/cloud/linked-decks";
 import {
   autoFillDeckName,
   chartedDeck,
+  importedDeckUrl,
   sampleInForm,
   setChartedDeck,
   setDeckNameChosen,
@@ -13,7 +14,10 @@ import {
 } from "../../services/deck-form";
 import { showActionConfirmModal } from "../../ui/confirm";
 import { setStatusText } from "../../ui/status";
+import { keepForm, restoreForm } from "./draft";
 import { mountPreview } from "./preview";
+
+export { forgetForm } from "./draft";
 
 const byId = <T extends HTMLElement = HTMLInputElement>(id: string) =>
   document.getElementById(id) as T | null;
@@ -55,6 +59,17 @@ export function requestClear(): void {
     null,
     "Keep it",
   );
+}
+
+/** Shows "Keep this deck synced" for a list that came from this deck link. */
+function offerSync(url: string): void {
+  byId<HTMLElement>("deckLinkSyncPlatform")!.textContent = /moxfield/i.test(url)
+    ? "Moxfield"
+    : /archidekt/i.test(url)
+      ? "Archidekt"
+      : "the source";
+  byId("deckLinkSyncCheckbox")!.checked = false;
+  byId<HTMLElement>("deckLinkSyncOption")!.style.display = "";
 }
 
 async function importDeckLink(button: HTMLButtonElement): Promise<void> {
@@ -101,12 +116,7 @@ async function importDeckLink(button: HTMLButtonElement): Promise<void> {
   // An imported list is a new, unsaved deck (not the saved deck or precon the form held before).
   setChartedDeck(null);
   setSampleInForm(false);
-  const platform = d.platform
-    ? d.platform.charAt(0).toUpperCase() + d.platform.slice(1)
-    : "the source";
-  byId<HTMLElement>("deckLinkSyncPlatform")!.textContent = platform;
-  byId("deckLinkSyncCheckbox")!.checked = false;
-  byId<HTMLElement>("deckLinkSyncOption")!.style.display = "";
+  offerSync(url);
 }
 
 /** Returns a redraw of the deck preview, for when the card data arrives. */
@@ -125,5 +135,10 @@ export function mount(): { refreshPreview(): void } {
   name?.addEventListener("input", () => setDeckNameChosen(name.value.trim().length > 0));
   const importButton = byId<HTMLButtonElement>("deckLinkLoadBtn");
   importButton?.addEventListener("click", () => void importDeckLink(importButton));
+  if (restoreForm()) {
+    if (importedDeckUrl()) offerSync(importedDeckUrl()!);
+    setStatusText(byId("status"), "Your last deck is still here. Tap Chart deck to see it.");
+  }
+  keepForm();
   return { refreshPreview: mountPreview() };
 }

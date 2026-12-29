@@ -1,6 +1,8 @@
-// The Mana Maelstrom dialog (a lazy chunk): owns the open game, saves it per tab and re-renders.
+// The Mana Maelstrom dialog (a lazy chunk): owns the open game, saves it on this device and re-renders.
 import { render } from "../../ui/html";
 import { closeTryADeckModal, openTadOverlay } from "../../ui/tad-modal";
+import { deviceStore, forgetGame, rememberGame } from "../../services/saved-games";
+import { keepAwake } from "../../services/wake-lock";
 import { cryptoRng, type Rng } from "./dice";
 import {
   clearGame,
@@ -14,6 +16,7 @@ import {
   passTurn,
   phase,
   saveGame,
+  savedGame,
   start,
   summon,
   toggleOut,
@@ -25,12 +28,14 @@ import { tickClocks } from "./turn-tracker";
 import { maelstromView, type ViewState } from "./view";
 import type { MaelstromBattle } from "./index";
 
-function sessionStore(): Storage | null {
-  try {
-    return sessionStorage;
-  } catch {
-    return null;
-  }
+/** Opens the game saved on this device with the decks it was started with; false when it can't be read. */
+export function resumeMaelstrom(key: string): boolean {
+  const storage = deviceStore();
+  const saved = savedGame(storage, key);
+  const game = saved && loadGame(storage, key, saved.seats);
+  if (!game) return false;
+  openMaelstrom({ key, title: game.title, isHost: true }, game.seats);
+  return true;
 }
 
 export function openMaelstrom(
@@ -39,16 +44,20 @@ export function openMaelstrom(
   options: { rng?: Rng; storage?: Storage | null } = {},
 ): void {
   const rng = options.rng ?? cryptoRng;
-  const storage = options.storage === undefined ? sessionStore() : options.storage;
+  const storage = options.storage === undefined ? deviceStore() : options.storage;
   let game: MaelstromGame =
     loadGame(storage, battle.key, decks) ?? newGame(battle.key, battle.title, decks);
   const ui: ViewState = { mana: 0, confirmingEnd: false };
   let endTimer: ReturnType<typeof setTimeout> | undefined;
   const { modal } = openTadOverlay({ modalClass: "tad-modal mm-modal" });
+  const letSleep = keepAwake();
   // The turn clocks count every second while the game is open.
   const clockTimer = setInterval(() => {
     if (modal.isConnected) tickClocks(modal);
-    else clearInterval(clockTimer);
+    else {
+      clearInterval(clockTimer);
+      letSleep();
+    }
   }, 1000);
 
   // The mana stepper starts at what the next player entered at their last upkeep.
@@ -61,12 +70,14 @@ export function openMaelstrom(
     const turnsBefore = game.turns.length;
     game = next;
     saveGame(storage, game);
+    if (game.started) rememberGame({ kind: "maelstrom", key: game.key, title: game.title });
     if (nextSeat(game) !== before || game.turns.length !== turnsBefore) ui.mana = defaultMana();
     paint();
   };
   const close = (): void => {
     clearTimeout(endTimer);
     clearInterval(clockTimer);
+    letSleep();
     closeTryADeckModal();
   };
   const paint = (): void => {
@@ -103,6 +114,7 @@ export function openMaelstrom(
             return;
           }
           clearGame(storage, game.key);
+          forgetGame("maelstrom", game.key);
           close();
         },
       }),

@@ -33,6 +33,8 @@ type AppEvents = {
   "samples:preview": { key: string };
   /** Code (not typing) put another deck in the Deck Chart form, or emptied it. */
   "form:filled": undefined;
+  /** A game companion was saved or ended on this device (services/saved-games.ts). */
+  "games:changed": undefined;
   /** A Try-a-Deck deck was chosen and loaded into the deck form. */
   "samples:chosen": { key: string };
   /** The card database is loaded and searchable. */

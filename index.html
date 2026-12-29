@@ -19,6 +19,8 @@
 <link rel="stylesheet" href="./src/features/deck-chart/story/story.css">
 <link rel="stylesheet" href="./src/features/deck-chart/story/finale.css">
 <link rel="stylesheet" href="./src/features/deck-form/preview.css">
+<link rel="stylesheet" href="./src/features/deck-form/deck-form.css">
+<link rel="stylesheet" href="./src/ui/resume-bar.css">
 <link rel="stylesheet" href="./src/ui/tad-modal.css">
 <link rel="stylesheet" href="./src/ui/card-search.css">
 <link rel="stylesheet" href="./src/ui/avatar.css">
@@ -396,12 +398,16 @@
 
   .info-btn{
     display:inline-flex; align-items:center; justify-content:center;
-    width:18px; height:18px; padding:0; margin:0 0 0 2px;
+    width:18px; height:18px; min-height:0; padding:0; margin:0 0 0 2px; position:relative;
     border-radius:50%; border:1px solid var(--gold);
     background:var(--bg-panel-raised); color:var(--gold);
     font-family:'Crimson Pro', Georgia, serif; font-size:12px; font-weight:700;
     line-height:1; text-transform:none; letter-spacing:normal;
     cursor:pointer; vertical-align:middle;
+  }
+  @media (pointer: coarse){
+    .info-btn{width:26px; height:26px; margin:0 0 0 5px; font-size:14px; clip-path:none;}
+    .info-btn::after{content:""; position:absolute; inset:-9px;}
   }
   .info-btn:hover{background:var(--gold); color:var(--bg-main);}
 
@@ -1144,27 +1150,29 @@ h1 {
     </div>
   </div>
 
+  <div id="resumeGameArea"></div>
+
   <div id="singleMode">
   <div class="panel">
     <h2>Your decklist</h2>
     <div id="deckShelf"></div>
     <p style="font-size:13px; color:var(--text-soft); margin:0 0 10px;">Tip: start the paste with a <strong>Commander:</strong> line so detection is reliable.</p>
-    <div class="row" style="margin-bottom:10px; align-items:center;">
-      <label style="font-size:13px; letter-spacing:0.05em; color:var(--gold); min-width:90px;">Commander *</label>
-      <input id="commanderInput" type="text" placeholder="Required — e.g. The Lord of Pain  or  Tymna / Kraum" style="flex:1; background:var(--bg-main); border:1px solid var(--line); border-radius:3px; padding:8px 10px; color:var(--text-primary); font-family:inherit; font-size:13.5px;">
+    <div class="row df-row">
+      <label for="commanderInput" class="df-needed">Commander *</label>
+      <input id="commanderInput" type="text" placeholder="Required — e.g. The Lord of Pain  or  Tymna / Kraum">
     </div>
-    <div class="row" style="margin-bottom:10px; align-items:center;">
-      <label style="font-size:13px; letter-spacing:0.05em; color:var(--text-soft); min-width:90px;">Player</label>
-      <input id="playerInput" type="text" placeholder="Required — e.g. Alex" style="flex:1; background:var(--bg-main); border:1px solid var(--line); border-radius:3px; padding:8px 10px; color:var(--text-primary); font-family:inherit; font-size:13.5px;">
+    <div class="row df-row">
+      <label for="playerInput">Player</label>
+      <input id="playerInput" type="text" placeholder="Required — e.g. Alex">
     </div>
-    <div class="row" style="margin-bottom:10px; align-items:center;">
-      <label style="font-size:13px; letter-spacing:0.05em; color:var(--text-soft); min-width:90px;">Deck name</label>
-      <input id="deckNameInput" type="text" placeholder="Defaults to Commander (Player)" style="flex:1; background:var(--bg-main); border:1px solid var(--line); border-radius:3px; padding:8px 10px; color:var(--text-primary); font-family:inherit; font-size:13.5px;">
+    <div class="row df-row">
+      <label for="deckNameInput">Deck name</label>
+      <input id="deckNameInput" type="text" placeholder="Defaults to Commander (Player)">
     </div>
-    <div class="row" style="margin-bottom:14px; align-items:center; gap:8px; padding:10px; background:var(--bg-main); border:1px dashed var(--line); border-radius:5px;">
-      <label style="font-size:12.5px; letter-spacing:0.05em; color:var(--text-soft); white-space:nowrap;">Or paste a deck link</label>
-      <input id="deckLinkInput" type="text" placeholder="archidekt.com/decks/... or moxfield.com/decks/..." style="flex:1; background:var(--bg-panel); border:1px solid var(--line); border-radius:3px; padding:7px 9px; color:var(--text-primary); font-family:inherit; font-size:13px;">
-      <button id="deckLinkLoadBtn" class="ghost has-tooltip" data-tooltip="Fetches this deck's cards once, so you can chart or save it. Check 'keep synced' below to also have it stay updated automatically." style="padding:7px 14px; font-size:12.5px; white-space:nowrap;">Import deck</button>
+    <div class="row df-link">
+      <label for="deckLinkInput">Or paste a deck link</label>
+      <input id="deckLinkInput" type="text" placeholder="archidekt.com/decks/... or moxfield.com/decks/...">
+      <button id="deckLinkLoadBtn" class="ghost has-tooltip" data-tooltip="Fetches this deck's cards once, so you can chart or save it. Check 'keep synced' below to also have it stay updated automatically.">Import deck</button>
     </div>
     <div id="deckLinkSyncOption" style="display:none; margin-bottom:14px;">
       <label style="display:flex; align-items:center; gap:6px; font-size:12.5px; color:var(--text-soft); cursor:pointer;">
@@ -1187,31 +1195,32 @@ One card per line. Formats like &quot;1x Sol Ring&quot;, plain names, or Moxfiel
     <div class="row">
       <button id="chartBtn" disabled>Chart deck</button>
     </div>
-    <div class="row" style="margin-top:10px; align-items:center; flex-wrap:wrap;">
-      <button id="viewDeckBtn" class="icon-btn ghost" data-tooltip="View deck" aria-label="View deck">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg>
+    <div class="deck-tools">
+      <button id="sampleBtn" class="ghost deck-tool" aria-label="Try a deck">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3v6.5L4.2 19a1.5 1.5 0 0 0 1.3 2.2h13a1.5 1.5 0 0 0 1.3-2.2L15 9.5V3"/><line x1="8.5" y1="3" x2="15.5" y2="3"/><line x1="7.5" y1="15" x2="16.5" y2="15"/></svg><span>Try a deck</span>
       </button>
-      <button id="exportDeckBtn" class="icon-btn ghost" data-tooltip="Export for Archidekt/Moxfield" aria-label="Export for Archidekt/Moxfield">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+      <button id="loadDeckBtn" class="ghost deck-tool" aria-label="Load a deck">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg><span>Load</span>
       </button>
-      <button id="sampleBtn" class="icon-btn ghost" data-tooltip="Try a deck" aria-label="Try a deck">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3v6.5L4.2 19a1.5 1.5 0 0 0 1.3 2.2h13a1.5 1.5 0 0 0 1.3-2.2L15 9.5V3"/><line x1="8.5" y1="3" x2="15.5" y2="3"/><line x1="7.5" y1="15" x2="16.5" y2="15"/></svg>
+      <button id="saveDeckBtn" class="ghost deck-tool" aria-label="Save deck">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg><span>Save</span>
       </button>
-      <button id="saveDeckBtn" class="icon-btn ghost" data-tooltip="Save deck" aria-label="Save deck">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+      <button id="viewDeckBtn" class="ghost deck-tool" aria-label="View deck">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg><span>View</span>
       </button>
-      <label class="icon-checkbox-label" data-tooltip="Keep this deck secret from my pod (only you can load it)" aria-label="Keep this deck secret from my pod">
-        <input type="checkbox" id="deckSecretCheckbox">
-        <svg class="icon-locked" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M7.5 11V7.5a4.5 4.5 0 0 1 9 0V11"/><circle cx="12" cy="16" r="1.5" fill="currentColor" stroke="none"/></svg>
-        <svg class="icon-unlocked" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M7.5 11V7.5a4.5 4.5 0 0 1 8.6-1.8"/><circle cx="12" cy="16" r="1.5" fill="currentColor" stroke="none"/></svg>
-      </label>
-      <button id="loadDeckBtn" class="icon-btn ghost" data-tooltip="Load a deck" aria-label="Load a deck">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+      <button id="exportDeckBtn" class="ghost deck-tool" aria-label="Export for Archidekt/Moxfield">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg><span>Export</span>
       </button>
-      <button id="clearBtn" class="icon-btn ghost" data-tooltip="Clear form" aria-label="Clear form">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21"/><path d="M22 21H7"/><path d="m5 11 9 9"/></svg>
+      <button id="clearBtn" class="ghost deck-tool" aria-label="Clear form">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21"/><path d="M22 21H7"/><path d="m5 11 9 9"/></svg><span>Clear</span>
       </button>
     </div>
+    <label class="icon-checkbox-label deck-secret">
+      <input type="checkbox" id="deckSecretCheckbox">
+      <svg class="icon-locked" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M7.5 11V7.5a4.5 4.5 0 0 1 9 0V11"/><circle cx="12" cy="16" r="1.5" fill="currentColor" stroke="none"/></svg>
+      <svg class="icon-unlocked" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M7.5 11V7.5a4.5 4.5 0 0 1 8.6-1.8"/><circle cx="12" cy="16" r="1.5" fill="currentColor" stroke="none"/></svg>
+      <span>Keep this deck secret from my pod</span>
+    </label>
     <p style="font-size:12.5px; color:var(--text-soft); margin:8px 0 0;">Every saved deck needs a unique name — defaults to Commander (Player), but edit it freely to tell apart two builds of the same commander</p>
     <input type="file" id="scanCardsFileInput" accept="image/*" multiple style="display:none;">
     <div class="status" id="deckMgmtStatus"></div>
@@ -1254,6 +1263,7 @@ One card per line. Formats like &quot;1x Sol Ring&quot;, plain names, or Moxfiel
         <div id="commanderHeroArea"></div>
         <div class="tc-text" id="titleCardText"></div>
       </div>
+      <div class="tc-notes" id="titleCardNotes"></div>
       <div class="tc-jumps" id="titleCardJumps"></div>
       <div class="chart-area" id="chartArea"></div>
       <div class="tc-credit" id="titleCardCredit"></div>

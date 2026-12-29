@@ -214,7 +214,7 @@ indexes were checked against the console on 2026-11-13 and match (no composite i
 authorised domains are recorded in `firebase/console-settings.md`.
 
 Browser storage: `localStorage` (`podmates-theme`, `pm_ja_hint`, `pm_notif_prefs_*`, `pm_notif_seen_*`,
-`pm-sb-rarities`, `podmates_last_signin`) and `sessionStorage` (`pricescryUnlocked`). These hold only small
+`pm-sb-rarities`, `podmates_last_signin`, `pm-deck-form`, `pm-open-games` and the open games) and `sessionStorage` (`pricescryUnlocked`, `pm-mode`). These hold only small
 preferences. **Saved decks are cloud-only:** they are stored in Firestore (`users/{uid}/decks`), never in the browser,
 so saving needs a real (non-anonymous) account, decks are available on any device you sign in on, and there is no
 offline copy. The only local copy is one the user downloads via _My Data_ backup.
