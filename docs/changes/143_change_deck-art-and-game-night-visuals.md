@@ -54,4 +54,4 @@ Chronicles, Matchup Lab, Deck Log and a finishing pass over the smaller screens.
 [023](023_feature_comparison.md), [131](131_change_charting-journey-visuals.md),
 [141](141_feature_pod-profile-artwork.md), [142](142_feature_player-avatars.md)
 
-Later changes: 144, 145
+Later changes: 144, 145, 154

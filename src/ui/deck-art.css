@@ -152,6 +152,7 @@ button.deck-tile.deck-tile:hover {
 }
 .deck-actions {
   display: flex;
+  flex-wrap: wrap;
   gap: 6px;
   padding: 0 8px 8px;
   border-radius: 0 0 8px 8px;
@@ -159,7 +160,9 @@ button.deck-tile.deck-tile:hover {
 }
 .deck-actions button {
   flex: 1;
-  min-width: 0;
+  /* Never narrower than its longest word; a button that no longer fits moves to the next row. */
+  min-width: min-content;
+  overflow-wrap: normal;
   min-height: 36px;
   padding: 5px 2px;
   font-size: 12px;
