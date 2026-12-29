@@ -88,16 +88,15 @@ test("code update downloads changed chunks, keeps data, and waits for Reload", a
   const chunks = changed.filter(
     (transfer) => transfer.path.includes("/assets/") && transfer.path.endsWith(".js"),
   );
-  // main.ts changed. The lazy PriceScry, Mana Maelstrom and War of the Guilds chunks, and the turn tracker the two games
-  // share, import main's shared chunk by its hashed name, and Rollup keeps a small main entry facade beside that
-  // shared chunk, so all six re-download; no other chunk may.
+  // main.ts changed. The lazy PriceScry, Mana Maelstrom and War of the Guilds chunks import main's shared chunk by its
+  // hashed name, and Rollup keeps a small main entry facade beside that shared chunk, so all five re-download; no other
+  // chunk may. (The turn tracker is in main since Table mode uses it.)
   expect(chunks.map((chunk) => chunk.path.replace(/-[\w-]{8}\.js$/, "")).sort()).toEqual([
     "/PodMates/assets/guilds-screen",
     "/PodMates/assets/maelstrom-screen",
     "/PodMates/assets/main",
     "/PodMates/assets/main",
     "/PodMates/assets/pricescry-screen",
-    "/PodMates/assets/turn-tracker",
   ]);
   const main = chunks.filter((chunk) => /\/main-[\w-]+\.js$/.test(chunk.path));
   expect(changed.some((transfer) => transfer.path.includes("/data/"))).toBe(false);

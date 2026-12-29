@@ -14,7 +14,10 @@ test("battle controls ask who won before logging and keep post-battle choices ho
   await withModules(
     page,
     { battle: BATTLE, controls: CONTROLS },
-    `battle.setBattleContext({ podId: 'fixture-pod', gatheringId: 'fixture-battle',
+    `battle.provideComparisonView({ show: () => ({ avgSpark: 0, spread: 0 }), destroy() {} });
+    battle.showPodResults([{ name: 'Goblins', commanderLabel: 'Krenko, Mob Boss', commanders: ['Krenko, Mob Boss'],
+      playerName: 'Ana', commandSpark: 5, style: 'Aggro', scores: {} }]);
+    battle.setBattleContext({ podId: 'fixture-pod', gatheringId: 'fixture-battle',
       isHost: true, participants: [] });
     document.getElementById('podResultsSection').style.display = 'block';
     controls.renderBattleControls();`,
