@@ -33,11 +33,13 @@ export function awardCards(state: PodState, awards: readonly Superlative[], acti
         @click=${() => actions.openDeck(award.deck)}
       >
         <span class="pod-award-face">
-          ${url ? html`<img src=${url} alt="" loading="lazy" />` : nothing} ${crest(award.title)}
-          ${ownerBadge(state, award.deck.owner, award.deck.ownerName, "m")}
+          <span class="pod-award-art"
+            >${url ? html`<img src=${url} alt="" loading="lazy" />` : nothing}</span
+          >
+          ${crest(award.title)} ${ownerBadge(state, award.deck.owner, award.deck.ownerName, "m")}
           <span class="pod-award-text"
             ><b>${award.title}</b><span>${award.deck.label}</span
-            ><small>${`${award.deck.ownerName} · ${award.detail}`}</small></span
+            ><small>${award.deck.ownerName}</small><small>${award.detail}</small></span
           >
         </span>
       </button>`;

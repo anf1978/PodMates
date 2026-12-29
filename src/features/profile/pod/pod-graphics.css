@@ -30,37 +30,39 @@
 .pod-award-face {
   position: relative;
   display: flex;
-  align-items: flex-end;
-  aspect-ratio: 5 / 6.4;
+  flex-direction: column;
   height: 100%;
-  width: 100%;
   border-radius: 8px;
   overflow: hidden;
   background: var(--bg-slot);
 }
-.pod-award-face > img {
+/* The words stand below the picture and set the card's height, so long names never climb over the art. */
+.pod-award-art {
+  position: relative;
+  flex: none;
+  aspect-ratio: 4 / 3;
+}
+.pod-award-art > img {
   position: absolute;
   inset: 0;
   width: 100%;
-  height: 78%;
+  height: 100%;
   object-fit: cover;
   object-position: 50% 30%;
 }
-.pod-award-face::after {
+.pod-award-art::after {
   content: "";
   position: absolute;
-  inset: 0;
-  background: linear-gradient(transparent 34%, var(--bg-slot) 68%);
+  inset: 60% 0 0;
+  background: linear-gradient(transparent, var(--bg-slot));
 }
 .pod-award-text {
-  position: relative;
-  z-index: 1;
   min-width: 0;
-  padding: 10px;
+  padding: 4px 10px 11px;
 }
 .pod-award-text > * {
   display: block;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 .pod-award-text b {
   color: var(--gold);
@@ -99,11 +101,16 @@
 .pod-award:first-child:nth-last-child(odd) {
   grid-column: 1 / -1;
 }
-.pod-award:first-child:nth-last-child(odd) .pod-award-face {
-  aspect-ratio: 16 / 10;
+.pod-award:first-child:nth-last-child(odd) .pod-award-art {
+  aspect-ratio: 16 / 9;
 }
-.pod-award:first-child:nth-last-child(odd) .pod-award-face > img {
-  height: 100%;
+@media (max-width: 359px) {
+  .pod-awards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pod-award .pod-award-art {
+    aspect-ratio: 16 / 9;
+  }
 }
 @media (min-width: 760px) {
   .pod-awards {
@@ -115,11 +122,8 @@
   .pod-award:nth-child(-n + 2) {
     grid-column: span 3 !important;
   }
-  .pod-award:nth-child(-n + 2) .pod-award-face {
-    aspect-ratio: 16 / 10 !important;
-  }
-  .pod-award:nth-child(-n + 2) .pod-award-face > img {
-    height: 100%;
+  .pod-award:nth-child(-n + 2) .pod-award-art {
+    aspect-ratio: 16 / 9;
   }
 }
 
