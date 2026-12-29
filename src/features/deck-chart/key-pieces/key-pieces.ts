@@ -52,13 +52,13 @@ export function keyPiecesTemplate(ports: KeyPiecesPorts, agg: KeyPiecesAgg): Tem
   const combos = combosSection(ports, agg);
   if (combos) sections.push(combos);
   if (agg.fastManaCards.length)
-    sections.push(group("Fast Mana", links([...new Set(agg.fastManaCards)], ", ")));
+    sections.push(group("Fast mana", links([...new Set(agg.fastManaCards)], ", ")));
   if (agg.tutorCards.length)
     sections.push(group("Tutors", links([...new Set(agg.tutorCards)], ", ")));
   if (agg.mldCards.length)
-    sections.push(group("Mass Land Denial", links([...new Set(agg.mldCards)], ", "), true));
+    sections.push(group("Mass land denial", links([...new Set(agg.mldCards)], ", "), true));
   if (agg.staxCards.length) sections.push(group("Stax / Tax", capped(agg.staxCards, 12)));
-  if (agg.counterCards.length) sections.push(group("Counter Magic", capped(agg.counterCards, 10)));
+  if (agg.counterCards.length) sections.push(group("Counter magic", capped(agg.counterCards, 10)));
   if (!sections.length) return null;
   return html`<div class="kp-body">${sections}</div>`;
 }

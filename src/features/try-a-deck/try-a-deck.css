@@ -49,9 +49,8 @@
   background: rgba(var(--glow-a-rgb), 0.08);
 }
 .tad-crumb {
-  font-size: 12px;
+  font-size: 13px;
   color: var(--text-soft);
-  text-transform: uppercase;
   letter-spacing: 0.05em;
 }
 .tad-list {
@@ -152,10 +151,9 @@
 }
 .tad-blend-divider {
   margin: 18px 0 8px;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--text-soft);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
   border-top: 1px solid var(--line);
   padding-top: 12px;
 }

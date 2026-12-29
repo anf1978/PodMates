@@ -46,7 +46,7 @@ export function headerTemplate(mode: HeaderMode, actions: HeaderActions): Templa
   return html`<section class="dn-head" aria-label="Deck notes">
     ${
       primer
-        ? html`<h3 class="dn-primer-title">Deck Primer</h3>
+        ? html`<h3 class="dn-primer-title">Deck primer</h3>
             <div class=${`dn-primer-text${long && !expanded ? " dn-clamped" : ""}`}>${primer}</div>
             ${
               long
@@ -231,7 +231,7 @@ export function primerTemplate(
   return html`<button class="tad-close" id="tadNoteCloseBtn" @click=${actions.close}>
       Close ×
     </button>
-    <h2 class="dn-title">Deck Primer</h2>
+    <h2 class="dn-title">Deck primer</h2>
     ${saveStatusTemplate(status, error, actions.retry)}
     <p class="dn-sub">
       How the deck plays, what it's trying to do and how it wins. Podmates who can see the deck can

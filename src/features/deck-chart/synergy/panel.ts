@@ -65,7 +65,7 @@ function interactionBlocks(reading: InteractionReading | null, ctx: SuggestionCo
   );
   // prettier-ignore
   const pk = html`<div class="syn-block">
-      ${head("Key Interactions", TIPS.keyInteractions)}
+      ${head("Key interactions", TIPS.keyInteractions)}
       ${described}
       <div class="syn-add-row">      <button type="button" data-show-ix-suggestions class="syn-add-btn">Cards you could add ›</button>${thinText ? html`<div class="syn-thin">${thinText}</div>` : nothing}</div>
       <div class="syn-small-note">Pilot: these are the things to find. Opponent: these are what to be wary of or answer first. Builder: cards that feed or repeat them are worth keeping.</div>
@@ -74,7 +74,7 @@ function interactionBlocks(reading: InteractionReading | null, ctx: SuggestionCo
     reading.conditional && reading.conditional.length
       ? // prettier-ignore
         html`<div class="syn-block">
-      <div class="syn-h syn-h-6">Cards That Depend On Your Creatures</div>
+      <div class="syn-h syn-h-6">Cards that depend on your creatures</div>
       ${reading.conditional.map((c) => html`<div class="syn-cond">${nameLinks([c.name])} <span class="syn-cond-why">${"– " + c.why + "."}</span></div>`)}
     </div>`
       : nothing;
@@ -82,7 +82,7 @@ function interactionBlocks(reading: InteractionReading | null, ctx: SuggestionCo
     reading.idle && reading.idle.length
       ? // prettier-ignore
         html`<div class="syn-block">
-      <div class="syn-h syn-h-6">Not Understood Yet</div>
+      <div class="syn-h syn-h-6">Not understood yet</div>
       <div>${reading.idle.slice(0, 12).map((n, i) => html`${i ? " " : ""}<span class="gc-chip">${nameLinks([n])}</span>`)}</div>
       <div class="syn-idle-note">This reading found no link to the plan or commander and no everyday job such as ramp, draw or removal. That means the reading may be missing something, not that the card is weak; check each one before judging it.</div>
     </div>`
@@ -145,7 +145,7 @@ export function synergyTemplate(
   // prettier-ignore
   return html`
     <div class="syn-block-12">
-      ${head("Top Themes", TIPS.topThemes, " syn-h-6")}
+      ${head("Top themes", TIPS.topThemes, " syn-h-6")}
       <div>${themes.length ? themes : html`<span class="syn-soft">No strong theme concentration detected.</span>`}</div>
     </div>
     <div class="syn-stats">
@@ -156,13 +156,13 @@ export function synergyTemplate(
     </div>
     ${pk}${cond}${idle}
     ${more(html`<div class="syn-block">
-      ${head("Strongest Interactions", TIPS.strongest)}
+      ${head("Strongest interactions", TIPS.strongest)}
       ${strongestPairs(agg.synergyEdges || [])}
     </div>`)}
     ${knownPairs(agg.detectedSynergies, agg.detectedSynergyDetails)}
     ${staples}
     ${engine ? more(html`<div class="syn-block">
-      <div class="syn-h syn-h-6 syn-h-help" title=${TIPS.engine}>Engine Cards <span class="syn-h-note">(repeatable value or 2+ meaningful interactions)</span></div>
+      <div class="syn-h syn-h-6 syn-h-help" title=${TIPS.engine}>Engine cards <span class="syn-h-note">(repeatable value or 2+ meaningful interactions)</span></div>
       <div>${engine.chips}</div>
       ${engine.legend}
     </div>`) : ""}

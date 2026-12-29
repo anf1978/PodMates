@@ -21,9 +21,9 @@ beforeEach(() => {
   localStorage.clear();
   sessionStorage.clear();
   document.body.innerHTML = `<div id="authBar"></div>
-    <div class="row" id="toolRow"><button id="chartBtn">Chart Deck</button>
-    <button id="viewDeckBtn" aria-label="View Deck"><svg id="vdIcon"><path d="M0 0"/></svg></button>
-    <button id="sampleBtn">Try a Deck</button></div>
+    <div class="row" id="toolRow"><button id="chartBtn">Chart deck</button>
+    <button id="viewDeckBtn" aria-label="View deck"><svg id="vdIcon"><path d="M0 0"/></svg></button>
+    <button id="sampleBtn">Try a deck</button></div>
     <div class="panel"><div id="chartArea"></div></div>
     <div class="panel"><div id="bracketArea"></div></div>
     <div class="panel"><div id="archetypeMatchCallout"></div></div>
@@ -117,7 +117,7 @@ describe("first-chart tour", () => {
       "Bracket",
       "Closest match",
       "Structure and legality",
-      "Deck Log",
+      "Deck log",
       "Deck tools",
       "That's the tour",
     ]);

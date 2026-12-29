@@ -93,7 +93,7 @@ export async function createGathering(
   const status: GatheringStatus =
     opts.status === "proposed" ? "proposed" : opts.status === "live" ? "live" : "setup";
   const cleanTitle = clampText(
-    (title || "").trim() || "Untitled Gathering",
+    (title || "").trim() || "Untitled gathering",
     PM_LIMITS.gatheringTitle,
   );
   const data: GatheringDoc = {
@@ -377,7 +377,7 @@ export async function updateGatheringDetails(
   requireUser();
   const up: Record<string, unknown> = { updatedAt: serverTimestamp() };
   if (d.title != null)
-    up.title = clampText((d.title || "").trim() || "Untitled Gathering", PM_LIMITS.gatheringTitle);
+    up.title = clampText((d.title || "").trim() || "Untitled gathering", PM_LIMITS.gatheringTitle);
   if (d.whenDate != null) up.whenDate = clampText(d.whenDate, 10);
   if (d.whenTime != null) up.whenTime = clampText(d.whenTime, 5);
   if (d.place != null) up.place = clampText(String(d.place).trim(), 120);

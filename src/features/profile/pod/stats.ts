@@ -7,7 +7,7 @@ export const POD_AXES = [
   { key: "consistency", label: "Consistency", short: "Consist." },
   { key: "versatility", label: "Versatility", short: "Versat." },
   { key: "disruption", label: "Venom", short: "Venom" },
-  { key: "powerLevel", label: "Power Level", short: "Power" },
+  { key: "powerLevel", label: "Power level", short: "Power" },
 ] as const;
 export type AxisKey = (typeof POD_AXES)[number]["key"];
 export type AxisValues = Record<AxisKey, number>;

@@ -5,12 +5,12 @@ import { playerAvatar } from "../../ui/avatar";
 export function profileTemplate(welcome: boolean, name: string, uid = ""): TemplateResult {
   return html`
     <button class="tad-close" id="tadCloseBtn">Close ×</button>
-    <h2 class="profile-title">${welcome ? "Welcome! Set up your profile" : "My Profile"}</h2>
+    <h2 class="profile-title">${welcome ? "Welcome! Set up your profile" : "My profile"}</h2>
     <p class="profile-intro">
       ${
         welcome
-          ? 'Optional — paste links to your Archidekt or Moxfield decks to add them here, ready to load anytime. Skip this and come back anytime from "My Profile."'
-          : "All your decks live here — anything saved from Chart Deck, plus anything linked from Archidekt or Moxfield below."
+          ? 'Optional — paste links to your Archidekt or Moxfield decks to add them here, ready to load anytime. Skip this and come back anytime from "My profile."'
+          : "All your decks live here — anything saved from Chart deck, plus anything linked from Archidekt or Moxfield below."
       }
     </p>
     ${
@@ -42,7 +42,7 @@ export function profileTemplate(welcome: boolean, name: string, uid = ""): Templ
           .value=${name}
           placeholder="e.g. Alex"
         />
-        <button id="profileSaveNameBtn" class="ghost profile-nowrap">Save Name</button>
+        <button id="profileSaveNameBtn" class="ghost profile-nowrap">Save name</button>
       </div>
       <div id="profileNameStatus" class="profile-small-status"></div>
     </div>
@@ -67,9 +67,9 @@ export function profileTemplate(welcome: boolean, name: string, uid = ""): Templ
       <button
         id="profileAddDeckBtn"
         class="ghost has-tooltip profile-nowrap"
-        data-tooltip="Creates a deck that stays synced with Archidekt/Moxfield going forward. For a one-time import instead, use Import Deck on the Deck Chart tab."
+        data-tooltip="Creates a deck that stays synced with Archidekt/Moxfield going forward. For a one-time import instead, use Import deck on the Deck chart tab."
       >
-        Add Deck
+        Add deck
       </button>
     </div>
     <div id="profileSyncStatus" class="profile-sync-status"></div>
@@ -99,14 +99,14 @@ export function profileTemplate(welcome: boolean, name: string, uid = ""): Templ
               <div id="profileDisplayArea" class="profile-gap12"></div>
             </details>
             <details class="profile-lower-section">
-              <summary class="profile-summary">Backup &amp; Restore</summary>
+              <summary class="profile-summary">Backup and restore</summary>
               <div class="profile-gap12">
                 <p class="profile-backup-hint">
                   A personal safety-net copy of your saved decks — not needed for normal use, since
                   everything here is already saved to your account.
                 </p>
                 <button id="profileDownloadBackupBtn" class="ghost profile-backup-button">
-                  Download My Data
+                  Download my data
                 </button>
                 <label class="profile-label">Restore from a downloaded backup file:</label>
                 <input

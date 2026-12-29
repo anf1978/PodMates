@@ -49,12 +49,12 @@ export const COMMANDER_RULES = [
   },
   {
     key: "identity",
-    rule: "The commander's color identity defines which cards the deck may run.",
+    rule: "The commander's colour identity defines which cards the deck may run.",
     effect: "The commander is always a deck-wide constraint, even when its ability barely matters.",
   },
   {
     key: "pairs",
-    rule: "Partner, Partner with, Friends forever, Background and Doctor's companion allow two commanders; both count toward color identity.",
+    rule: "Partner, Partner with, Friends forever, Background and Doctor's companion allow two commanders; both count toward colour identity.",
     effect: "With two commanders, the score looks at the pair together.",
   },
 ];

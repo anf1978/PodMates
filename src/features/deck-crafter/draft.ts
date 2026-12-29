@@ -41,7 +41,7 @@ export function loadDraft(): Draft | null {
       !("player" in draft) ||
       typeof draft.player !== "string"
     ) {
-      throw new Error("Invalid Deck Crafter draft");
+      throw new Error("Invalid Deck crafter draft");
     }
     return {
       cards: draft.cards as Record<string, number>,

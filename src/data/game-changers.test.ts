@@ -20,13 +20,13 @@ describe("Game Changer reasons", () => {
     expect(sizes).toEqual({
       Disruption: 17,
       Tutors: 15,
-      "Resource Advantage": 11,
-      "Permanent Fast Mana": 12,
-      "Combo Pieces": 4,
+      "Resource advantage": 11,
+      "Permanent fast mana": 12,
+      "Combo pieces": 4,
     });
   });
 
-  it("lists the twelve Permanent Fast Mana cards", () => {
+  it("lists the twelve Permanent fast mana cards", () => {
     expect([...PERMANENT_FAST_MANA].sort()).toEqual(
       [
         "Ancient Tomb",

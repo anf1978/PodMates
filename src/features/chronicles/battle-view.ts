@@ -28,9 +28,9 @@ export function battleTemplate(
         <p class="pm-battle-logged-pop chronicles-battle-heading">Battle logged. What's next?</p>
         <div class="row chronicles-battle-buttons">
           <button id="battleWinnerBtn" @click=${actions.winner}>Who won?</button>
-          <button id="repeatBattleBtn" class="ghost" @click=${actions.repeat}>Repeat Battle</button>
+          <button id="repeatBattleBtn" class="ghost" @click=${actions.repeat}>Repeat battle</button>
           <button id="startNewBattleBtn" class="ghost" @click=${actions.startNew}>
-            Start New Battle
+            Start new battle
           </button>
         </div>
         <button
@@ -38,7 +38,7 @@ export function battleTemplate(
           class="ghost chronicles-battle-end"
           @click=${actions.end}
         >
-          End Gathering
+          End gathering
         </button>
       </div>
     `;
@@ -48,6 +48,6 @@ export function battleTemplate(
       ${`Waiting for ${context.hostName || "the host"} to log this battle.`}
     </p>`;
   return html`<button id="logBattleBtn" class="ghost chronicles-battle-log" @click=${actions.log}>
-    Log Battle
+    Log battle
   </button>`;
 }

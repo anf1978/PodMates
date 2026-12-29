@@ -70,7 +70,7 @@ export function deckTemplate(
   const summary =
     plural(lines, "card line") + (missing ? ` · ${plural(missing, "card")} shown without art` : "");
   return html`<button class="tad-close" id="tadCloseBtn" @click=${close}>Close ×</button>
-    <h2 class="cv-title">View Deck</h2>
+    <h2 class="cv-title">View deck</h2>
     <p class="cv-summary">${summary}</p>
     ${extras ? extras.header() : nothing}
     ${groups.map(

@@ -67,7 +67,7 @@ it("orders deck colours and gives colourless decks their own", () => {
   expect(deckColors(["", null])).toEqual(["C"]);
 });
 
-it("answers Key Pieces with its most telling count", () => {
+it("answers Key pieces with its most telling count", () => {
   const agg = { detectedCombos: [], infiniteLoopTwoCard: [], comboNear: [], gameChangers: [] };
   type Agg = Parameters<typeof keyPiecesAnswer>[0];
   const near = [{}] as unknown as Agg["comboNear"];
@@ -80,7 +80,7 @@ it("answers Key Pieces with its most telling count", () => {
 it("describes the deck card for screen readers", () => {
   const scores = { speed: 1, consistency: 2, versatility: 3, disruption: 4, powerLevel: 5 };
   expect(shareAltText({ story: story(), scores, credit: "", date: new Date(2026, 11, 27) })).toBe(
-    "Deck card for Bears <i>: Bracket 3 (Clash), Spark 4.6. Speed 1.0, Consistency 2.0, Versatility 3.0, Venom 4.0, Power Level 5.0. Charted 27 Dec 2026.",
+    "Deck card for Bears <i>: Bracket 3 (Clash), Spark 4.6. Speed 1.0, Consistency 2.0, Versatility 3.0, Venom 4.0, Power level 5.0. Charted 27 Dec 2026.",
   );
 });
 

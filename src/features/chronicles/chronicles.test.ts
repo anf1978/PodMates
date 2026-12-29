@@ -489,7 +489,7 @@ describe("journal interactions", () => {
     vi.restoreAllMocks();
   });
 
-  it("after End Gathering opens the list only when something is left to rate", async () => {
+  it("after End gathering opens the list only when something is left to rate", async () => {
     vi.mocked(cloud.loadAllChronicles).mockResolvedValue([]);
     emit("chronicles:surveys", { podId: "pod-a", heading: "Friday", onlyIfPending: true });
     await vi.waitFor(() => expect(cloud.loadAllChronicles).toHaveBeenLastCalledWith("pod-a"));

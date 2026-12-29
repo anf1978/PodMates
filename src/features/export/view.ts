@@ -14,7 +14,7 @@ export function exportTemplate(
     </p>
     <textarea readonly class="export-text" .value=${text}></textarea>
     <div class="row export-actions">
-      <button id="exportCopyBtn" @click=${copy}>Copy to Clipboard</button>
+      <button id="exportCopyBtn" @click=${copy}>Copy to clipboard</button>
     </div>
     <div id="exportCopyStatus" class="export-status"></div>`;
 }

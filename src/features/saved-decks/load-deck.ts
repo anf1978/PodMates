@@ -179,7 +179,7 @@ export async function showLoadDeckModal(to?: DeckPickTarget | Event): Promise<vo
     ? ` — Seat ${(Number(seat.seatIndex) || 0) + 1} (${seat.seatDisplayName}${seat.seatIsGuest ? ", guest" : ""})`
     : "";
   render(
-    shellView("Load a Deck" + suffix, closeTryADeckModal, () => renderDeckList()),
+    shellView("Load a deck" + suffix, closeTryADeckModal, () => renderDeckList()),
     modal,
   );
   render(loadingView(), field("loadDeckListArea")!);
@@ -209,7 +209,7 @@ export async function showLoadDeckModal(to?: DeckPickTarget | Event): Promise<vo
     }
     closeTryADeckModal();
     if (seat)
-      showToast("No saved decks in this pod yet -- save one from the Deck Chart tab first.");
+      showToast("No saved decks in this pod yet -- save one from the Deck chart tab first.");
     else setDeckStatus("No saved decks yet — save one first.", true);
     return;
   }

@@ -61,7 +61,7 @@ export async function createPod(
 ): Promise<{ ok: true; podId: string; inviteCode: string }> {
   const user = requireUser();
   const L = PM_LIMITS;
-  const podName = (name || "").trim() || "Our Pod";
+  const podName = (name || "").trim() || "Our pod";
   requireText(podName, L.podName, "Pod name");
   if (L.maxPodsPerUser) {
     const inPods = await countDocs(myPodsQuery(user.uid));
@@ -186,7 +186,7 @@ export async function removePodMember(podId: string, uid: string): Promise<void>
 
 export async function renamePod(podId: string, newName: string | null | undefined): Promise<void> {
   requireUser();
-  const renamed = (newName || "").trim() || "Our Pod";
+  const renamed = (newName || "").trim() || "Our pod";
   requireText(renamed, PM_LIMITS.podName, "Pod name");
   await setDoc(podRef(podId), { name: renamed }, { merge: true });
 }

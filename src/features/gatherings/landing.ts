@@ -69,7 +69,7 @@ export function paintOpenGatherings(
           ${label}
         </button>`;
       if (g.status === "live")
-        return nightCard(g, "live", ["Live now", title, pod], openButton("Join Gathering", false));
+        return nightCard(g, "live", ["Live now", title, pod], openButton("Join gathering", false));
       if (g.status !== "proposed" || gatheringIsStale(g)) return nothing;
       const seats = occupied(g).filter((r) => gatheringRsvpOf(r.s) !== "declined");
       const accepted = seats.filter((r) => gatheringRsvpOf(r.s) !== "invited").length;

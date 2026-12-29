@@ -89,7 +89,7 @@ export function seatViews(
         gatheringRuntime().confirm(
           waiting
             ? `Remove ${name} from the gathering? Their seat will be cleared.`
-            : `Remove ${name} from the Gathering? Their seat will be cleared, including any deck they'd already picked.`,
+            : `Remove ${name} from the gathering? Their seat will be cleared, including any deck they'd already picked.`,
           "Remove",
           async () => {
             try {
@@ -136,7 +136,7 @@ export function seatViews(
                   data-gathering-seat=${k}
                   @click=${() => actions.pick(k, g)}
                 >
-                  ${s.deck ? "Change deck" : "Load a Deck"}
+                  ${s.deck ? "Change deck" : "Load a deck"}
                 </button>`
           }
           ${

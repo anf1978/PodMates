@@ -40,7 +40,7 @@ export function listTemplate(
     const card = find(name);
     const fits = !card || fitsIdentity(card, identity);
     return html`<div class="db-card-row">
-      ${!fits ? html`<span title=${`Outside ${state.commander}'s color identity`} class="db-color-warning">⚠</span>` : nothing}
+      ${!fits ? html`<span title=${`Outside ${state.commander}'s colour identity`} class="db-color-warning">⚠</span>` : nothing}
       <span class="db-card-name">${name}</span>
       <input
         type="number"

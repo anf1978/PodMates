@@ -7,7 +7,7 @@ export const AXES: { key: Axis; label: string; mini: string }[] = [
   { key: "consistency", label: "Consistency", mini: "Consist." },
   { key: "versatility", label: "Versatility", mini: "Versat." },
   { key: "disruption", label: "Venom", mini: "Venom" },
-  { key: "powerLevel", label: "Power Level", mini: "Power" },
+  { key: "powerLevel", label: "Power level", mini: "Power" },
 ];
 export const tierOrder: Record<string, number> = { S: 0, A: 1, B: 2, C: 3, D: 4 };
 export const bestTier = (deck: ComparisonDeck) =>
@@ -25,14 +25,14 @@ export function tableState(input: readonly ComparisonDeck[]) {
   const spread = Math.max(...sparks) - Math.min(...sparks);
   const label =
     spread <= 0.8 && std <= 0.4
-      ? "Well Balanced"
+      ? "Well balanced"
       : spread <= 1.6 && std <= 0.7
-        ? "Moderate Spread"
-        : "High Variance";
+        ? "Moderate spread"
+        : "High variance";
   const detail =
-    label === "Well Balanced"
+    label === "Well balanced"
       ? `The ${decks.length} decks sit close together (spread ${spread.toFixed(1)}). Expect relatively even games.`
-      : label === "Moderate Spread"
+      : label === "Moderate spread"
         ? `Noticeable power differences (spread ${spread.toFixed(1)}). Games can still be fun, but the higher decks have an edge.`
         : `Large power gap (spread ${spread.toFixed(1)}). Consider swapping the strongest or weakest list for a fairer table.`;
   const outliers: Note[] = [];

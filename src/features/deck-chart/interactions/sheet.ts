@@ -54,14 +54,14 @@ function gcNote(bracket: BracketHeld, name: string): TemplateResult {
   const warn = (txt: string) =>
     html` <span class="ix-gc-warn" title="Game Changer">${"⚠ " + txt}</span>`;
   if ((key === "1-2" || key === "3") && fast)
-    return warn("Permanent Fast Mana Game Changer: adding it lifts this deck to Bracket 4");
+    return warn("Permanent fast mana Game Changer: adding it lifts this deck to Bracket 4");
   if (key === "1-2") return warn("Game Changer: adding it lifts this deck to Bracket 3");
   if (key === "3" && held >= 3)
     return warn("Game Changer: would be your 4th, over the Bracket 3 limit of 3");
   if (key === "4" && held >= 6)
     return warn("Game Changer: would be your 7th, over the Bracket 4 limit of 6");
   if (key === "4" && fast && fastHeld >= 3)
-    return warn("Permanent Fast Mana: would be your 4th, over the Bracket 4 limit of 3");
+    return warn("Permanent fast mana: would be your 4th, over the Bracket 4 limit of 3");
   return html` <span class="ix-gc">(Game Changer)</span>`;
 }
 

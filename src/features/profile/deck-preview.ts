@@ -29,7 +29,7 @@ const AXES = [
   ["consistency", "Consistency"],
   ["versatility", "Versatility"],
   ["disruption", "Venom"],
-  ["powerLevel", "Power Level"],
+  ["powerLevel", "Power level"],
 ] as const;
 
 const score = (value: number | undefined): string =>
@@ -221,7 +221,7 @@ export function openDeckPreviewOverlay(request: DeckPreviewRequest): Promise<voi
 /** A Try-a-Deck deck, from a "new in Try a Deck" notice. */
 export function openSamplePreviewOverlay({ key }: { key: string }): Promise<void> {
   return showPreview(
-    { title: "New in Try a Deck", byline: "New in Try a Deck" },
+    { title: "New in Try a deck", byline: "New in Try a deck" },
     async () => {
       await loadDeckLibrary();
       const sample = deckLibrary()?.find((deck) => deck.key === key);
@@ -236,6 +236,6 @@ export function openSamplePreviewOverlay({ key }: { key: string }): Promise<void
         byline: tagline,
       };
     },
-    "This deck isn't in Try a Deck right now.",
+    "This deck isn't in Try a deck right now.",
   );
 }

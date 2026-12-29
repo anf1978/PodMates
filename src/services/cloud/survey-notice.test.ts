@@ -23,7 +23,7 @@ beforeEach(() => {
 afterEach(() => vi.restoreAllMocks());
 
 describe("survey recipients", () => {
-  it("lists this Gathering's players who still have a battle to rate, never the host or guests", () => {
+  it("lists this gathering's players who still have a battle to rate, never the host or guests", () => {
     const entries = [
       {
         gatheringId: "g1",
@@ -39,7 +39,7 @@ describe("survey recipients", () => {
   });
 });
 
-describe("ending a Gathering", () => {
+describe("ending a gathering", () => {
   it("sends one addressed survey notice, stored as a gathering activity with the survey ref", async () => {
     fake.seed("pods/p1/chronicles/c1", {
       gatheringId: "g1",

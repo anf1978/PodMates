@@ -130,8 +130,7 @@
 }
 .mm-kicker {
   margin: 0;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.05em;
 }
 .mm-intro {
   font-size: 13px;

@@ -49,7 +49,7 @@ export function typeStrip(typeFrequency: Record<string, number>): TemplateResult
 function curveTemplate(manaCurve: Record<string, number>): TemplateResult {
   const maxBucket = Math.max(...Object.values(manaCurve), 1);
   return html`<div class="mana-curve dc-buckets">
-    <div class="dc-buckets-title">Mana Curve (nonlands)</div>
+    <div class="dc-buckets-title">Mana curve (nonlands)</div>
     <div class="dc-buckets-row">
       ${CURVE_BUCKETS.map((b) => {
         const count = manaCurve[b] || 0;
@@ -68,7 +68,7 @@ export function typeTableTemplate(input: TypeTableInput): TemplateResult {
   const { typeFrequency, totalCards, avgCmc, manaCurve } = input;
   const entries = Object.entries(typeFrequency).sort((a, b) => b[1] - a[1]);
   return html`<div class="stats-strip dc-stats-strip">
-      ${stat(totalCards, "Total Cards")}${stat(avgCmc.toFixed(2), "Avg. CMC (nonland)")}
+      ${stat(totalCards, "Total cards")}${stat(avgCmc.toFixed(2), "Avg. CMC (nonland)")}
     </div>
     ${manaCurve ? curveTemplate(manaCurve) : nothing} ${typeStrip(typeFrequency)}
     <table class="type-table">

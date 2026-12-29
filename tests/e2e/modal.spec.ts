@@ -11,12 +11,12 @@ declare global {
 async function chartSample(page: Page) {
   await page.goto("/");
   await expect(page.locator("#dbStatus")).toContainText(/^Ready .* cards.*loaded/);
-  await page.getByRole("button", { name: "Try a Deck", exact: true }).click();
-  await page.getByRole("button", { name: /Browse by Archetype/ }).click();
+  await page.getByRole("button", { name: "Try a deck", exact: true }).click();
+  await page.getByRole("button", { name: /Browse by archetype/ }).click();
   await page.getByRole("button", { name: /^Voltron\b/ }).click();
   await page.getByRole("button", { name: /Uril, the Miststalker/ }).click();
   await expect(page.getByRole("dialog")).toHaveCount(0);
-  await page.getByRole("button", { name: "Chart Deck", exact: true }).click();
+  await page.getByRole("button", { name: "Chart deck", exact: true }).click();
   await expect(page.locator("#status")).toContainText(/^Charted \d+ cards/);
 }
 
@@ -60,13 +60,13 @@ test("a dialog traps focus, locks scroll, and closes on Escape, backdrop and Clo
   expect(await bodyOverflow(page)).toBe("");
 });
 
-test("Try a Deck closes on Escape and returns focus to its button", async ({ page }) => {
+test("Try a deck closes on Escape and returns focus to its button", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator("#dbStatus")).toContainText(/^Ready .* cards.*loaded/);
-  const opener = page.getByRole("button", { name: "Try a Deck", exact: true });
+  const opener = page.getByRole("button", { name: "Try a deck", exact: true });
   await opener.click();
   const dialog = page.getByRole("dialog");
-  await expect(dialog.getByRole("heading", { name: "Try a Deck", exact: true })).toBeVisible();
+  await expect(dialog.getByRole("heading", { name: "Try a deck", exact: true })).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(dialog).toHaveCount(0);
   await expect(opener).toBeFocused();
@@ -112,7 +112,7 @@ test("Escape closes only the top stacked layer, and cancels an action confirm", 
   await expect(page.getByRole("dialog")).toContainText("Start a new deck?");
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(1);
-  await expect(page.getByRole("heading", { name: "Deck Crafter", exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Deck crafter", exact: true })).toBeVisible();
 });
 
 test("the full-screen PriceScry overlay locks scroll and closes on Escape", async ({ page }) => {

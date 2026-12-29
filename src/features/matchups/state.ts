@@ -143,7 +143,7 @@ export function withDecks(
     opponentId: valid(state.opponentId, sortedOpp),
     message: sortedMine.length
       ? null
-      : "Save a deck to your account first (Deck Chart → Save), then test it here.",
+      : "Save a deck to your account first (Deck chart → Save), then test it here.",
   };
 }
 

@@ -37,7 +37,7 @@ export function battlesTab(state: PodState): TemplateResult {
     </p>`;
   if (!stats.total)
     return html`<p class="pp-empty">
-      No battles yet. Host a Gathering, chart the battle and press Log Battle, and your pod's story
+      No battles yet. Host a gathering, chart the battle and press Log battle, and your pod's story
       starts here.
     </p>`;
   const standings = podStandings(stats);
@@ -74,7 +74,7 @@ export function battlesTab(state: PodState): TemplateResult {
               : nothing
           }`
         : html`<p class="pp-empty">
-            No winners recorded yet. Open a battle in Chronicles &amp; Stories and press Who won?
+            No winners recorded yet. Open a battle in Chronicles and stories and press Who won?
           </p>`,
       standings.length
         ? `From the ${plural(stats.decided, "battle")} with a recorded result, out of ${stats.total}. In a four-player game, 25% is an even share.`

@@ -59,7 +59,7 @@ export function winnerTemplate(
     <h2 class="chronicles-dialog-heading">Who won?</h2>
     <p class="tad-sub chronicles-dialog-sub">
       ${entry.date ? `${entry.date}. ` : ""}Counts in your pod's standings, not in a deck's own Deck
-      Log.
+      log.
     </p>
     <div class="chronicles-winners">
       ${(entry.decks || []).map((value, index) => {

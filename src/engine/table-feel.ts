@@ -157,7 +157,7 @@ export function detectTableFeel(
       label: "Blorbo",
       you: "You're not here to win, you're here because you like your little guy.",
       pod: "A relaxed, low-stakes table where nobody's sweating — probably the best game of the night.",
-      why: `Power Level sits at ${powerLevel.toFixed(1)} with only ${engineDensity} synergy engine card(s) detected — no specific win plan and minimal card-to-card interaction.`,
+      why: `Power level sits at ${powerLevel.toFixed(1)} with only ${engineDensity} synergy engine card(s) detected — no specific win plan and minimal card-to-card interaction.`,
     };
   }
 
@@ -165,7 +165,7 @@ export function detectTableFeel(
     label: "The honest generalist",
     you: "You just brought good cards and let them be good cards.",
     pod: "A normal game of Magic. Refreshing, honestly.",
-    why: `No archetype-specific win condition or heavy stax signal detected, and Power Level (${powerLevel.toFixed(1)}) is high enough that this doesn't read as a low-effort pile either.`,
+    why: `No archetype-specific win condition or heavy stax signal detected, and power level (${powerLevel.toFixed(1)}) is high enough that this doesn't read as a low-effort pile either.`,
   };
 }
 

@@ -43,10 +43,9 @@
 }
 .kp-tag {
   display: inline-block;
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: 0.05em;
   border-radius: 5px;
   padding: 1px 6px;
   margin-right: 5px;
@@ -95,10 +94,9 @@
   line-height: 1.45;
 }
 .kp-how-label {
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  letter-spacing: 0.05em;
   color: var(--text-soft);
 }
 .kp-how-cards {
@@ -184,10 +182,9 @@
 }
 .kp-sub {
   margin-top: 16px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  letter-spacing: 0.05em;
   color: var(--gold);
 }
 .kp-near-intro {
@@ -283,9 +280,8 @@
 }
 .syn-h {
   font-family: "Cinzel", Georgia, serif;
-  font-size: 11px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 12px;
+  letter-spacing: 0.05em;
   color: var(--gold);
   margin-bottom: 8px;
 }
@@ -511,8 +507,7 @@
 }
 .tr-disc-label {
   color: var(--text-primary);
-  text-transform: uppercase;
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.05em;
 }
 
@@ -548,9 +543,8 @@
 }
 .cc-key-h {
   font-family: Cinzel, Georgia, serif;
-  font-size: 12px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-size: 13px;
+  letter-spacing: 0.05em;
   color: var(--gold);
   margin: 12px 0 4px;
 }
@@ -591,9 +585,8 @@
 }
 .ex-section-title {
   font-family: "Cinzel", Georgia, serif;
-  font-size: 12px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-size: 13px;
+  letter-spacing: 0.05em;
   color: var(--gold);
   margin-bottom: 4px;
 }

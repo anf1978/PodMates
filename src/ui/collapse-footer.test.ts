@@ -13,7 +13,7 @@ function panel(height: number): HTMLDetailsElement {
   details.className = "panel-collapsible";
   const summary = document.createElement("summary");
   summary.className = "panel-toggle";
-  summary.textContent = "Key Pieces & Combos";
+  summary.textContent = "Key pieces and combos";
   const body = document.createElement("div");
   body.textContent = "A long list";
   details.append(summary, body);
@@ -36,7 +36,7 @@ describe("installCollapseFooters", () => {
     expect(foot.className).toBe("panel-collapse-foot");
     expect(foot.hidden).toBe(false);
     expect(foot.textContent).toBe("Collapse");
-    expect(foot.getAttribute("aria-label")).toBe("Collapse Key Pieces & Combos");
+    expect(foot.getAttribute("aria-label")).toBe("Collapse Key pieces and combos");
     // Reopening doesn't add a second one.
     long.open = false;
     open(long);

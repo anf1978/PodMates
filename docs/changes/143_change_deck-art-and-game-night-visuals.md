@@ -53,3 +53,5 @@ Chronicles, Matchup Lab, Deck Log and a finishing pass over the smaller screens.
 [007](007_feature_try-a-deck.md), [015](015_feature_pods.md), [016](016_feature_gatherings.md),
 [023](023_feature_comparison.md), [131](131_change_charting-journey-visuals.md),
 [141](141_feature_pod-profile-artwork.md), [142](142_feature_player-avatars.md)
+
+Later changes: 144

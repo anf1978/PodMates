@@ -206,11 +206,11 @@ export function checkLegality({
     }
     if (offenders.length) {
       const idLabel = identitySet.size ? [...identitySet].join("") : "colorless";
-      const msg = `Outside commander color identity (${idLabel}): ${offenders.slice(0, 8).join(", ")}${offenders.length > 8 ? "…" : ""}`;
+      const msg = `Outside commander colour identity (${idLabel}): ${offenders.slice(0, 8).join(", ")}${offenders.length > 8 ? "…" : ""}`;
       issues.push(msg);
       hardViolations.push(msg);
     } else {
-      notes.push("All matched cards fit the commander's color identity.");
+      notes.push("All matched cards fit the commander's colour identity.");
     }
   }
 

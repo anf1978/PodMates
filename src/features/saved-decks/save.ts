@@ -90,7 +90,7 @@ function askOverwrite(proposedName: string, onOverwrite: () => void, onSaveNew: 
             onOverwrite();
           }}
         >
-          Overwrite Existing
+          Overwrite existing
         </button>
         <button
           id="dnSaveNewBtn"
@@ -99,7 +99,7 @@ function askOverwrite(proposedName: string, onOverwrite: () => void, onSaveNew: 
             onSaveNew();
           }}
         >
-          Save as New Deck
+          Save as New deck
         </button>
       </div>`,
     modal,

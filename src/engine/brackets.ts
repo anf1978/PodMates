@@ -96,7 +96,7 @@ export function detectBracket(agg: DeckAnalysis, commandSpark: number): BracketR
     commandSpark >= CEDH_CAPABLE_MIN_SPARK &&
     power >= CEDH_CAPABLE_MIN_POWER &&
     sig >= CEDH_CAPABLE_MIN_SIGNALS;
-  const numbers = `Command Spark ${commandSpark.toFixed(1)}, Power Level ${power.toFixed(1)}, ${sig} tuning signals`;
+  const numbers = `Command Spark ${commandSpark.toFixed(1)}, power level ${power.toFixed(1)}, ${sig} tuning signals`;
   r.cedhNote = !r.cedhCapable
     ? null
     : r.bracketKey === "5"
@@ -153,7 +153,7 @@ export function detectBracketCore(agg: DeckAnalysis, commandSpark: number): Brac
     ? `Contains ${gcCount} ${plural(gcCount, "Game Changer", "Game Changers")}: ${gameChangers.join(", ")}.`
     : null;
   const fastManaLine = fastMana.length
-    ? `${fastMana.length} of them ${plural(fastMana.length, "is", "are")} Permanent Fast Mana (${fastMana.join(", ")}).`
+    ? `${fastMana.length} of them ${plural(fastMana.length, "is", "are")} permanent fast mana (${fastMana.join(", ")}).`
     : null;
   const twoCardLine = twoCard.length
     ? `Contains ${twoCard.length} two-card ${plural(twoCard.length, "combo", "combos")}: ${twoCard.join("; ")}.`
@@ -162,7 +162,7 @@ export function detectBracketCore(agg: DeckAnalysis, commandSpark: number): Brac
   const extraTurnVerdict = readExtraTurnVerdict(agg, B3_MAX_EXTRA_TURN_CARDS);
   const extraTurnLine = extraTurnVerdict.lines.length ? extraTurnVerdict.lines.join(" ") : null;
   const multiPieceLine = multiPiece.length
-    ? `Also contains ${multiPiece.length} combo ${plural(multiPiece.length, "line", "lines")} of three or more cards (${multiPiece.join("; ")}); the brackets set no limit on these, but see the Spirit Band.`
+    ? `Also contains ${multiPiece.length} combo ${plural(multiPiece.length, "line", "lines")} of three or more cards (${multiPiece.join("; ")}); the brackets set no limit on these, but see the Spirit band.`
     : null;
   const result = (key: string, reasoning: (string | null)[], note: string | null) => ({
     bracket: bracketName(key),
@@ -183,7 +183,7 @@ export function detectBracketCore(agg: DeckAnalysis, commandSpark: number): Brac
           ? `Contains ${gcCount} Game Changers, over the Bracket 4 limit of ${B4_MAX_GAME_CHANGERS}: ${gameChangers.join(", ")}.`
           : gcLine,
         fastMana.length > B4_MAX_FAST_MANA
-          ? `${fastMana.length} of them are Permanent Fast Mana, over the Bracket 4 limit of ${B4_MAX_FAST_MANA} (${fastMana.join(", ")}).`
+          ? `${fastMana.length} of them are permanent fast mana, over the Bracket 4 limit of ${B4_MAX_FAST_MANA} (${fastMana.join(", ")}).`
           : fastManaLine,
         twoCardLine,
         multiPieceLine,
@@ -206,7 +206,7 @@ export function detectBracketCore(agg: DeckAnalysis, commandSpark: number): Brac
           ? `Contains ${gcCount} Game Changers, over the Bracket 3 limit of ${B3_MAX_GAME_CHANGERS} (Bracket 4 allows up to ${B4_MAX_GAME_CHANGERS}): ${gameChangers.join(", ")}.`
           : gcLine,
         b4.fastMana
-          ? `${fastMana.length} ${plural(fastMana.length, "is", "are")} Permanent Fast Mana (${fastMana.join(", ")}): none are allowed in Bracket 3, up to ${B4_MAX_FAST_MANA} in Bracket 4.`
+          ? `${fastMana.length} ${plural(fastMana.length, "is", "are")} permanent fast mana (${fastMana.join(", ")}): none are allowed in Bracket 3, up to ${B4_MAX_FAST_MANA} in Bracket 4.`
           : null,
         b4.twoCard
           ? `${twoCardLine} Brackets 1–3 allow no two-card combos at all; Bracket 4 allows them.`
@@ -226,7 +226,7 @@ export function detectBracketCore(agg: DeckAnalysis, commandSpark: number): Brac
         extraTurnLine,
         multiPieceLine,
         !extraTurnLine && !multiPieceLine
-          ? "No Permanent Fast Mana, two-card combos, extra-turn chains or mass land denial detected."
+          ? "No permanent fast mana, two-card combos, extra-turn chains or mass land denial detected."
           : null,
       ],
       null,
@@ -240,6 +240,6 @@ export function detectBracketCore(agg: DeckAnalysis, commandSpark: number): Brac
       extraTurnLine,
       multiPieceLine,
     ],
-    "Brackets 1 (Exhibition) and 2 (Battlecruiser) share every card rule and differ only in intent: Exhibition decks put a theme first, Battlecruiser decks a strategy. See Deck Craft in the Table Vibe box for a finer read.",
+    "Brackets 1 (Exhibition) and 2 (Battlecruiser) share every card rule and differ only in intent: Exhibition decks put a theme first, Battlecruiser decks a strategy. See Deck craft in the Table vibe box for a finer read.",
   );
 }

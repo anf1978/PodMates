@@ -44,7 +44,7 @@ export function renderFinale(ports: FinalePorts, story: Omit<ShareCard, "credit"
             Save to my decks
           </button>
           <button type="button" class="ghost" @click=${() => ports.compare(story.story)}>
-            Test it in Matchup Lab
+            Test it in Matchup lab
           </button>
         </div>
       </div>

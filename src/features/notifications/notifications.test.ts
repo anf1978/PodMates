@@ -100,15 +100,15 @@ it("adds recently added Try-a-Deck decks, with their own switch and no pod filte
   state.feeds.set("pod", [item("forged", { type: "tryADeck" })]);
   const shown = visible(state, now);
   expect(shown.map((i) => [i.id, i.type, i.ref])).toEqual([["try-a-deck-new", "tryADeck", "new"]]);
-  expect(TYPES.tryADeck.text("Try a Deck", shown[0]?.subject)).toBe(
-    "New in Try a Deck: Fresh (Legend)",
+  expect(TYPES.tryADeck.text("Try a deck", shown[0]?.subject)).toBe(
+    "New in Try a deck: Fresh (Legend)",
   );
   expect(opensGathering(shown[0] as NotificationItem)).toBe(false);
   state.prefs.types.tryADeck = false;
   expect(visible(state, now)).toEqual([]);
 });
 
-it("reads a gathering activity with the survey ref as a survey notice that opens no Gathering", () => {
+it("reads a gathering activity with the survey ref as a survey notice that opens no gathering", () => {
   const survey = item("s", { type: "gathering", ref: "survey", subject: "Friday", to: ["me"] });
   expect(kindOf(survey)).toBe("survey");
   expect(kindOf(item("g", { type: "gathering", ref: "g1" }))).toBe("gathering");

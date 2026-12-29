@@ -61,7 +61,7 @@ export function analyzeList(
   else if ((agg.engineRatio || 0) > 0.18) style = "Engine Midrange";
   else if (agg.altWinCards.length > 0) style = "Alt-Win Toolbox";
   else if (agg.ramp + agg.draw >= 18) style = "Value Midrange";
-  const commanderLabel = commanders.length ? commanders.join(" / ") : "Unknown Commander";
+  const commanderLabel = commanders.length ? commanders.join(" / ") : "Unknown commander";
   return {
     name: playerName?.trim() ? `${commanderLabel} (${playerName.trim()})` : commanderLabel,
     playerName: (playerName || "").trim(),

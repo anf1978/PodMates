@@ -40,7 +40,7 @@ export const TIPS: readonly Tip[] = [
     id: "tip-showcase",
     when: ".tad-category-card-showcase",
     title: "Showcase decks",
-    text: "Lists worth studying, like tournament winners and combo references. Pick one and Chart Deck to see how PodMates reads it.",
+    text: "Lists worth studying, like tournament winners and combo references. Pick one and Chart deck to see how PodMates reads it.",
   },
   {
     id: "tip-fill-in",
@@ -51,7 +51,7 @@ export const TIPS: readonly Tip[] = [
   {
     id: "tip-stress-test",
     when: ".dc-st-cards",
-    title: "Stress Test",
+    title: "Stress test",
     text: "These are your deck's answers to one kind of problem. The percentage is your chance of having drawn one by turn 8. Few or None marks a blind spot.",
   },
   {
@@ -63,7 +63,7 @@ export const TIPS: readonly Tip[] = [
   {
     id: "tip-crafter",
     when: ".db-heading",
-    title: "Deck Crafter",
+    title: "Deck crafter",
     text: "Search for cards and add them. Pick your commander first and searches stay in its colours. Your draft is kept on this device.",
   },
   {
@@ -81,9 +81,9 @@ export const TIPS: readonly Tip[] = [
   },
   {
     id: "tip-view-deck",
-    icons: [{ from: "#viewDeckBtn", label: "View Deck" }],
+    icons: [{ from: "#viewDeckBtn", label: "View deck" }],
     when: ".cv-title",
-    title: "View Deck",
+    title: "View deck",
     text: "Every card in the deck with its art. Tap a card to see it larger.",
   },
   {
@@ -100,50 +100,50 @@ export const TIPS: readonly Tip[] = [
   },
   {
     id: "tip-load",
-    icons: [{ from: "#loadDeckBtn", label: "Load a Deck" }],
+    icons: [{ from: "#loadDeckBtn", label: "Load a deck" }],
     when: "#loadDeckListArea",
-    title: "Load a Deck",
-    text: "Your saved decks and your podmates' shared ones. Tap a deck to load it, then Chart Deck.",
+    title: "Load a deck",
+    text: "Your saved decks and your podmates' shared ones. Tap a deck to load it, then Chart deck.",
   },
   {
     id: "tip-account",
     when: ".auth-title",
     title: "Why an account?",
-    text: "An account keeps your saved decks, pods and Deck Logs on any device. Charting stays free without one.",
+    text: "An account keeps your saved decks, pods and Deck logs on any device. Charting stays free without one.",
   },
   {
     id: "tip-saved",
     icons: [
-      { from: "#loadDeckBtn", label: "Load a Deck" },
+      { from: "#loadDeckBtn", label: "Load a deck" },
       { from: ".icon-checkbox-label .icon-locked", label: "Keep secret" },
     ],
     event: "decks:saved",
     target: "#loadDeckBtn",
     title: "Saved",
-    text: "Load a Deck brings it back on any device, and the Deck Log under the chart keeps its history. Tick the lock before saving to hide a deck from your pod.",
+    text: "Load a deck brings it back on any device, and the Deck log under the chart keeps its history. Tick the lock before saving to hide a deck from your pod.",
   },
   {
     id: "tip-profile",
     when: ".profile-title",
-    title: "My Profile",
-    text: "Choose an avatar and display name, link Moxfield or Archidekt decks to keep them in sync, and download a backup of your decks under My Data.",
+    title: "My profile",
+    text: "Choose an avatar and display name, link Moxfield or Archidekt decks to keep them in sync, and download a backup of your decks under My data.",
   },
   {
     id: "tip-mypods",
     when: "#podMode",
     title: "MyPods",
-    text: "Your playgroups. Create a pod or join one with an invite link. No pod yet? Try Sample a Gathering.",
+    text: "Your playgroups. Create a pod or join one with an invite link. No pod yet? Try Sample a gathering.",
   },
   {
     id: "tip-pod",
     when: ".pods-title",
     title: "Your pod",
-    text: "Members, the invite link and game nights. The Full Ledger lists every deck your pod shares.",
+    text: "Members, the invite link and game nights. The full ledger lists every deck your pod shares.",
   },
   {
     id: "tip-host",
     when: "#hostSeatsArea",
-    title: "Host a Gathering",
+    title: "Host a gathering",
     text: "Pick a time, invite podmates and add guests. Everyone chooses a deck for their seat.",
   },
   {
@@ -156,13 +156,13 @@ export const TIPS: readonly Tip[] = [
     id: "tip-maelstrom-launch",
     when: "#maelstromLaunchBtn",
     title: "Unleash the Storm",
-    text: "For a Gathering's host, or any sample table. Mana Maelstrom gives each player a Boon at their upkeep. Decks that trail the table have better odds of bigger Boons.",
+    text: "For a gathering's host, or any sample table. Mana Maelstrom gives each player a Boon at their upkeep. Decks that trail the table have better odds of bigger Boons.",
   },
   {
     id: "tip-guilds-launch",
     when: "#guildsLaunchBtn",
     title: "War of the Guilds",
-    text: "For a Gathering's host, or any sample table. Each deck pledges to a guild and gets secret tasks. Complete them for Boons and promotions; a fifth-rank task wins the game.",
+    text: "For a gathering's host, or any sample table. Each deck pledges to a guild and gets secret tasks. Complete them for Boons and promotions; a fifth-rank task wins the game.",
   },
   {
     id: "tip-guilds-rumour",
@@ -209,7 +209,7 @@ export const TIPS: readonly Tip[] = [
   {
     id: "tip-comparison",
     when: "#podRankArea",
-    title: "Pod Comparison",
+    title: "Pod comparison",
     text: "Decks ranked by Command Spark. Close Sparks make a fairer game. Tap a deck here, or its card in Rule Zero, for its details.",
   },
   {
@@ -270,7 +270,7 @@ export const TIPS: readonly Tip[] = [
   {
     id: "tip-matchups",
     when: "#muRunBtn",
-    title: "Matchup Lab",
+    title: "Matchup lab",
     text: "Pick one of your decks and an opponent, then run 400 simulated games. It is a model, so use it to compare decks and changes rather than to predict one game.",
   },
 ];

@@ -10,7 +10,7 @@ test("MyPods keeps the signed-out sign-in entry and returns to the landing", asy
   const opener = page.locator("#ourPodSignUpBtn");
   await opener.click();
   await expect(page.getByRole("dialog")).toBeVisible();
-  await expect(page.locator("#authSubmitBtn")).toHaveText("Create Account");
+  await expect(page.locator("#authSubmitBtn")).toHaveText("Create account");
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
   await expect(opener).toBeFocused();

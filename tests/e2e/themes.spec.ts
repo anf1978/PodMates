@@ -11,10 +11,10 @@ test("display settings apply a theme and text size that survive a reload before 
   page,
 }) => {
   await page.goto("/");
-  await expect(page.getByRole("button", { name: "Sign In", exact: true })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Sign in", exact: true })).toBeVisible();
   await expect(page.locator("html")).toHaveAttribute("data-pm-theme", "classic");
   await page.locator("#authProfileBtn").evaluate((button: HTMLButtonElement) => button.click());
-  const dialog = page.getByRole("dialog", { name: "My Profile", exact: true });
+  const dialog = page.getByRole("dialog", { name: "My profile", exact: true });
   await expect(dialog).toBeVisible();
   await page.locator("#profileDisplayDetails > summary").click();
   const tray = page.locator("#profileDisplayArea");

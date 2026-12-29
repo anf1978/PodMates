@@ -110,7 +110,7 @@ export function mount(panel: HTMLElement, ui: PodIntegration): PodsFeature {
           const result = await createPod(input.value);
           setActivePodId(result.podId);
           await refresh(container, await loadMyPods());
-          showToast(`"${input.value.trim() || "Our Pod"}" created.`);
+          showToast(`"${input.value.trim() || "Our pod"}" created.`);
         } else {
           const result = await joinPodByInviteCode(inviteCode(input.value));
           if (!result.ok) {

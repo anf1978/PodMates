@@ -106,7 +106,7 @@ describe("combo text", () => {
   });
 });
 
-describe("Key Pieces & Combos", () => {
+describe("Key pieces and combos", () => {
   it("is hidden when the deck has nothing to show", () => {
     expect(keyPiecesTemplate(ports, emptyAgg)).toBeNull();
   });

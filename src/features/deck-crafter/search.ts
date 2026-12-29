@@ -73,7 +73,7 @@ export function wireSearch(
       if (!cards.length) {
         let message = "No card found. Check the spelling, or try fewer letters.";
         if (!commanderPicker && opts?.commanderCard && (await ports.search(q, 1)).length) {
-          message = `No cards in ${opts.commanderCard.n}'s colors match that. Untick the filter below to see all cards.`;
+          message = `No cards in ${opts.commanderCard.n}'s colours match that. Untick the filter below to see all cards.`;
         }
         if (disposed || current !== generation || input.value !== q || !input.isConnected) return;
         show(html`<div class="pm-sr-note">${message}</div>`, `empty:${message}`);

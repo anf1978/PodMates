@@ -35,7 +35,7 @@ export const TYPES = {
     label: "You are invited to a gathering",
     tag: "Invite",
     text: (n: string, s?: string) =>
-      n + ' invited you to "' + (s || "a gathering") + '" — reply in My Pods',
+      n + ' invited you to "' + (s || "a gathering") + '" — reply in MyPods',
   },
   rsvp: {
     label: "Someone replies to your invite",
@@ -64,9 +64,9 @@ export const TYPES = {
   },
   // Not a Firestore activity: built on the device from Try-a-Deck decks with an `addedAt` date.
   tryADeck: {
-    label: "A deck is added to Try a Deck",
+    label: "A deck is added to Try a deck",
     tag: "New deck",
-    text: (_n: string, s?: string) => "New in Try a Deck: " + (s || "a deck"),
+    text: (_n: string, s?: string) => "New in Try a deck: " + (s || "a deck"),
   },
   joined: {
     label: "Someone joins a pod",
@@ -168,7 +168,7 @@ export function sampleItem(deck: {
     podId: "",
     type: "tryADeck",
     by: "",
-    byName: "Try a Deck",
+    byName: "Try a deck",
     subject: deck.name + (deck.commander ? " (" + deck.commander + ")" : ""),
     ref: deck.key,
     createdAt: deck.addedAt,

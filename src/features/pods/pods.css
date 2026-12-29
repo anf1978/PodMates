@@ -169,8 +169,7 @@
   margin-bottom: 20px;
 }
 .pods-label {
-  font-size: 11.5px;
-  text-transform: uppercase;
+  font-size: 12.5px;
   letter-spacing: 0.05em;
   color: var(--gold);
   margin-bottom: 8px;
@@ -308,9 +307,8 @@ button.ghost.pods-danger:hover {
   color: var(--text-soft);
 }
 .pods-role {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--gold);
-  text-transform: uppercase;
   letter-spacing: 0.04em;
   margin-top: 1px;
 }

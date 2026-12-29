@@ -14,7 +14,7 @@ export function shellView(): TemplateResult {
     <div class="panel">
       <details class="panel-collapsible">
         <summary class="panel-toggle">
-          <span class="panel-title">Table Alignment</span><span class="pv" id="pvAlignment"></span>
+          <span class="panel-title">Table alignment</span><span class="pv" id="pvAlignment"></span>
         </summary>
         <div id="podBalanceArea"></div>
       </details>
@@ -22,7 +22,7 @@ export function shellView(): TemplateResult {
     <div class="panel">
       <details class="panel-collapsible">
         <summary class="panel-toggle">
-          <span class="panel-title">Seats at a Glance</span><span class="pv" id="pvSeats"></span>
+          <span class="panel-title">Seats at a glance</span><span class="pv" id="pvSeats"></span>
         </summary>
         <div id="podRankArea"></div>
       </details>
@@ -30,7 +30,7 @@ export function shellView(): TemplateResult {
     <div class="panel">
       <details class="panel-collapsible">
         <summary class="panel-toggle">
-          <span class="panel-title">How We Differ</span><span class="pv" id="pvDiffer"></span>
+          <span class="panel-title">How we differ</span><span class="pv" id="pvDiffer"></span>
         </summary>
         <div id="podAxisArea"></div>
       </details>
@@ -38,7 +38,7 @@ export function shellView(): TemplateResult {
     <div class="panel">
       <details class="panel-collapsible">
         <summary class="panel-toggle">
-          <span class="panel-title">Archetype Matchup Radar</span
+          <span class="panel-title">Archetype matchup radar</span
           ><span class="pv" id="pvPace"></span>
         </summary>
         <p class="comparison-radar-intro">
@@ -51,7 +51,7 @@ export function shellView(): TemplateResult {
     <div class="panel">
       <details class="panel-collapsible">
         <summary class="panel-toggle">
-          <span class="panel-title">Each Deck’s Shape</span><span class="pv" id="pvShapes"></span>
+          <span class="panel-title">Each deck’s shape</span><span class="pv" id="pvShapes"></span>
         </summary>
         <div id="podChartsArea"></div>
       </details>
@@ -83,7 +83,7 @@ export function summaryView(
   decks: ComparisonDeck[],
   open: (index: number) => void = () => {},
 ): TemplateResult {
-  return html`<div class="pod-summary-label">Rule Zero Overview</div>
+  return html`<div class="pod-summary-label">Rule Zero overview</div>
     <div class="pod-summary-text">${generatePodSummary(decks)}</div>
     <div class="deck-tiles">${decks.map((d, i) => ruleZeroView(d, () => open(i)))}</div>`;
 }
@@ -133,8 +133,8 @@ export function rankView(state: TableState, open: (index: number) => void): Temp
         <tr>
           <th>Deck</th>
           <th>Spark</th>
-          <th>vs Avg</th>
-          <th>Cmdr Tier</th>
+          <th>vs average</th>
+          <th>Cmdr tier</th>
           <th>Spirit</th>
           <th>Style</th>
           <th>Bracket signals</th>
@@ -170,8 +170,8 @@ export function rankView(state: TableState, open: (index: number) => void): Temp
       </tbody>
     </table>
     <p class="comparison-caption comparison-rank-caption">
-      Spark is a weighted average of all five axes — Power Level and Venom count for more, since
-      they're what most directly predicts whether a deck will dominate a table. Cmdr Tier is real
+      Spark is a weighted average of all five axes — Power level and Venom count for more, since
+      they're what most directly predicts whether a deck will dominate a table. Cmdr tier is real
       win-rate data from Playgroup.gg (S=35%+, A=30-35%, B=23-30%, C=18-23%, D=below 18%), shown
       only when the commander has enough tracked games — a different kind of evidence than
       everything else in this table. Tap a deck's name for the full breakdown behind these numbers.
@@ -200,7 +200,7 @@ export function axisView(decks: ComparisonDeck[]): TemplateResult {
       </table>
     </div>
     <p class="comparison-caption">
-      Values notably above average are highlighted. Use this to see *why* one deck sits higher (e.g.
+      Values notably above average are highlighted. Use this to see why one deck sits higher (e.g.
       much more Venom or Speed).
     </p>`;
 }

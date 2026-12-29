@@ -1,10 +1,10 @@
 import { test, expect } from "./offline";
 
-test("Deck Crafter restores drafts, edits quantities and charts the deck", async ({ page }) => {
+test("Deck crafter restores drafts, edits quantities and charts the deck", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator("#dbStatus")).toContainText(/^Ready .* cards.*loaded/);
   await page.locator("#openDeckBuilderBtn").click();
-  await expect(page.getByRole("heading", { name: "Deck Crafter", exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Deck crafter", exact: true })).toBeVisible();
   if (process.env.PM_CRAFTER_SCREENSHOTS) {
     await page.screenshot({ path: `${process.env.PM_CRAFTER_SCREENSHOTS}\\empty.png` });
   }
@@ -42,7 +42,7 @@ test("Deck Crafter restores drafts, edits quantities and charts the deck", async
   await expect(page.locator("#status")).toContainText("Charted 4 cards (3 unique)");
 });
 
-test("drafts win until Load Current or Start New is explicitly chosen", async ({ page }) => {
+test("drafts win until Load current or Start new is explicitly chosen", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator("#dbStatus")).toContainText(/^Ready /);
   await page.evaluate(() =>
@@ -93,7 +93,7 @@ test("identity filtering can be disabled and Save preserves the current deck nam
   await page.locator("#dbIdentityToggle").uncheck();
   await page.locator("#dbCardResults [data-pm-card='Lightning Bolt']").click();
   await expect(
-    page.locator('#dbDeckList [title="Outside Talrand, Sky Summoner\'s color identity"]'),
+    page.locator('#dbDeckList [title="Outside Talrand, Sky Summoner\'s colour identity"]'),
   ).toHaveCount(1);
   await page.locator("#dbSaveBtn").click();
   await expect(page.locator("#deckNameInput")).toHaveValue("My custom name");

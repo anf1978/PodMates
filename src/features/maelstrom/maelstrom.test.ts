@@ -347,7 +347,7 @@ describe("game", () => {
 });
 
 describe("screens", () => {
-  it("shows the launch button to the host of a charted Gathering only", () => {
+  it("shows the launch button to the host of a charted gathering only", () => {
     const host = document.createElement("div");
     let isHost = false;
     const refresh = mountLaunch(host, {

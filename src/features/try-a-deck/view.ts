@@ -3,6 +3,7 @@ import { artCredits, deckArt, deckFace, deckVars } from "../../ui/deck-art";
 import { html, nothing, styleMap, type TemplateResult } from "../../ui/html";
 import {
   ARCHETYPE_BLURBS,
+  archetypeLabel,
   archetypes,
   decksAt,
   preconYears,
@@ -58,7 +59,7 @@ function home(decks: readonly SampleDeck[], actions: Actions): TemplateResult {
       showcase.length
         ? door(
             [
-              html`<span class="tad-category-card-showcase">Showcase Decks</span>`,
+              html`<span class="tad-category-card-showcase">Showcase decks</span>`,
               "Lists worth studying: tournament winners and combo references.",
               countText(showcase.length),
             ],
@@ -71,7 +72,7 @@ function home(decks: readonly SampleDeck[], actions: Actions): TemplateResult {
     }
     ${door(
       [
-        "Browse by Archetype",
+        "Browse by archetype",
         "Voltron, Aristocrats, Spellslinger and more: find the plan you want.",
         `${total} decks across ${archetypeCount} archetypes`,
       ],
@@ -81,7 +82,7 @@ function home(decks: readonly SampleDeck[], actions: Actions): TemplateResult {
     )}
     ${door(
       [
-        "Browse Precon Releases",
+        "Browse precon releases",
         "Official Commander precons by year and set, from 2011.",
         `${countText(precons.length, "precon")} so far`,
       ],
@@ -94,7 +95,7 @@ function home(decks: readonly SampleDeck[], actions: Actions): TemplateResult {
       data-tad-action="goto-style-list"
       @click=${() => actions.navigate({ view: "style-list" })}
     >
-      <span class="tad-nav-label">Browse by Exact Style</span>
+      <span class="tad-nav-label">Browse by exact style</span>
       <span class="tad-nav-count">${`${styles(decks).length} styles`}</span>
     </button>
   </div>`;
@@ -102,8 +103,8 @@ function home(decks: readonly SampleDeck[], actions: Actions): TemplateResult {
 
 function deckButton(deck: SampleDeck, actions: Actions, hideArchetype = false, blend = false) {
   const label = blend
-    ? `Primary: ${deck.archetype} · ${deck.style}`
-    : `${hideArchetype ? "" : deck.archetype + " · "}${deck.style}${deck.source === "precon" ? " · " + deck.setName : deck.showcase ? " · showcase" : " · curated example"}`;
+    ? `Primary: ${archetypeLabel(deck.archetype)} · ${deck.style}`
+    : `${hideArchetype ? "" : archetypeLabel(deck.archetype) + " · "}${deck.style}${deck.source === "precon" ? " · " + deck.setName : deck.showcase ? " · showcase" : " · curated example"}`;
   return html`<button
     class=${`tad-option deck-tile${deck.showcase ? " deck-tile-wide" : ""}`}
     style=${styleMap(deckVars(deck.commander))}
@@ -141,7 +142,7 @@ function screen(
       return { crumb: "", body: home(decks, actions) };
     case "archetype-list":
       return {
-        crumb: "By Archetype",
+        crumb: "By archetype",
         body: html`<div class="tad-list">
           ${archetypes(decks).map((name) => {
             const count = decks.filter((deck) => deck.archetype === name).length;
@@ -155,7 +156,7 @@ function screen(
               @click=${() => actions.navigate({ view: "archetype-decks", archetype: name })}
             >
               ${rowArt(decks.find((deck) => deck.archetype === name))}
-              <span class="tad-nav-label">${name}</span>
+              <span class="tad-nav-label">${archetypeLabel(name)}</span>
               <span class="tad-archetype-blurb">${ARCHETYPE_BLURBS[name] || ""}</span>
               <span class="tad-nav-count"
                 >${countText(count)}${
@@ -172,7 +173,7 @@ function screen(
       };
     case "style-list":
       return {
-        crumb: "By Style",
+        crumb: "By style",
         body: html`<div class="tad-list">
           ${styles(decks).map(
             (style) =>
@@ -192,7 +193,7 @@ function screen(
       };
     case "year-list":
       return {
-        crumb: "By Precon Release",
+        crumb: "By precon release",
         body: html`<div class="tad-list">
           ${preconYears(decks).map(
             (year) =>
@@ -216,7 +217,7 @@ function screen(
         (deck) => deck.source === "precon" && deck.year === location.year,
       );
       return {
-        crumb: `By Precon Release / ${location.year}`,
+        crumb: `By precon release / ${location.year}`,
         body: html`<div class="tad-list">
           ${[...new Set(precons.map((deck) => deck.setName))].map(
             (setName) =>
@@ -243,7 +244,7 @@ function screen(
           deck.archetype !== location.archetype && deck.archetypeAlso?.includes(location.archetype),
       );
       return {
-        crumb: `By Archetype / ${location.archetype}`,
+        crumb: `By archetype / ${archetypeLabel(location.archetype)}`,
         body: html`${deckTiles(decksAt(decks, location).map((deck) => deckButton(deck, actions, true)))}
         ${
           blends.length
@@ -263,8 +264,8 @@ function screen(
       return {
         crumb:
           location.view === "style-decks"
-            ? `By Style / ${location.style}`
-            : `By Precon Release / ${location.year} / ${location.setName}`,
+            ? `By style / ${location.style}`
+            : `By precon release / ${location.year} / ${location.setName}`,
         body: deckTiles(decksAt(decks, location).map((deck) => deckButton(deck, actions))),
       };
   }
@@ -272,7 +273,7 @@ function screen(
 
 export function loadingTemplate(close: () => void, message = "Loading..."): TemplateResult {
   return html`<button class="tad-close" id="tadCloseBtn" @click=${close}>Close ×</button>
-    <h2>Try a Deck</h2>
+    <h2>Try a deck</h2>
     <p class="tad-loading">${message}</p>`;
 }
 
@@ -283,7 +284,7 @@ export function libraryTemplate(
 ): TemplateResult {
   const { crumb, body } = screen(decks, location, actions);
   return html`<button class="tad-close" id="tadCloseBtn" @click=${actions.close}>Close ×</button>
-    <h2>Try a Deck</h2>
+    <h2>Try a deck</h2>
     ${
       crumb
         ? html`<div class="tad-breadcrumb">

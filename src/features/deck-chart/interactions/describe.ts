@@ -93,7 +93,7 @@ export function ixDescribePackage(pk: IxPackage, link: (name: string) => string)
         .join(", ")}.`,
     );
   return `<div style="margin-bottom:10px; padding-bottom:10px; border-bottom:1px dashed var(--line);">
-    <div style="font-size:14px; color:var(--text-primary);">${pk.isCmd ? '<span style="font-size:10.5px; letter-spacing:0.06em; text-transform:uppercase; color:var(--gold); border:1px solid var(--line-strong); border-radius:8px; padding:1px 7px; margin-right:6px; white-space:nowrap;">Commander</span>' : ""}${head}</div>
+    <div style="font-size:14px; color:var(--text-primary);">${pk.isCmd ? '<span style="font-size:10.5px; letter-spacing:0.06em; color:var(--gold); border:1px solid var(--line-strong); border-radius:8px; padding:1px 7px; margin-right:6px; white-space:nowrap;">Commander</span>' : ""}${head}</div>
     ${lines.map((x) => `<div style="font-size:12.5px; color:var(--text-soft); margin-top:3px;">${x}</div>`).join("")}
   </div>`;
 }

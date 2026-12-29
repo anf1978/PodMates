@@ -4,7 +4,7 @@ import { manaSymbol, MANA_COLOR_STYLE } from "../../ui/mana-symbol.ts";
 import { PROFILE_TYPE_COLORS, renderProfileRingSVG } from "./public-charts.ts";
 import type { ColorBreakdown, TypeBreakdown } from "./public-types.ts";
 
-export function renderProfileType(trait: string | null, label: "Player Type" | "Pod Type") {
+export function renderProfileType(trait: string | null, label: "Player type" | "Pod type") {
   return trait
     ? html`<div class="panel pp-type-panel">
         <div class="pp-label">${label}</div>
@@ -27,7 +27,7 @@ export function renderProfileBreakdowns(
   }));
   return html`<div class="pp-breakdowns">
     <div class="pp-breakdown">
-      <div class="pp-label pp-chart-label">Colors</div>
+      <div class="pp-label pp-chart-label">Colours</div>
       <div class="pp-ring-box">
         ${renderProfileRingSVG(colorSlices)}
         ${colors[0] ? html`<span class="pp-ring-centre">${manaSymbol(colors[0].color, 34)}</span>` : null}
@@ -44,7 +44,7 @@ export function renderProfileBreakdowns(
       </div>
     </div>
     <div class="pp-breakdown">
-      <div class="pp-label pp-chart-label">Card Types</div>
+      <div class="pp-label pp-chart-label">Card types</div>
       <div class="pp-ring-box">
         ${renderProfileRingSVG(typeSlices)}
         ${types[0] ? html`<span class="pp-ring-centre">${types[0].type}</span>` : null}

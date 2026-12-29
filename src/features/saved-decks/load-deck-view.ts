@@ -66,7 +66,7 @@ function linkedBadge(e: ListEntry) {
   const name = e.linkedVia || linkedSite(e.docId);
   return html`<span
     class="load-deck-linked"
-    title=${`Linked to a deck on ${name} and kept in sync from My Profile`}
+    title=${`Linked to a deck on ${name} and kept in sync from My profile`}
     >${`\u{1F517} ${name}`}</span
   >`;
 }

@@ -10,7 +10,7 @@ async function chart(page: import("@playwright/test").Page): Promise<void> {
   await expect(page.locator("#dbStatus")).toContainText(/^Ready /);
   await page.locator("#decklistInput").fill(`${sample.decklist}\n1 City of Traitors`);
   await page.locator("#commanderInput").fill(sample.commander);
-  await page.getByRole("button", { name: "Chart Deck", exact: true }).click();
+  await page.getByRole("button", { name: "Chart deck", exact: true }).click();
   await expect(page.locator("#status")).toContainText(/^Charted /);
 }
 

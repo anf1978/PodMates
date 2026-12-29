@@ -40,6 +40,12 @@ export function back(state: Navigation): Navigation {
   return current ? { current, history: state.history.slice(0, -1) } : state;
 }
 
+/** "Goodstuff & Multicolor Value" in the data reads "Goodstuff and multicolour value" on screen. */
+export function archetypeLabel(name: string): string {
+  const words = name.replaceAll("&", "and").replace("Multicolor", "multicolour").split(" ");
+  return words.map((w, i) => (i && w !== w.toUpperCase() ? w.toLowerCase() : w)).join(" ");
+}
+
 export const ARCHETYPE_BLURBS: Record<string, string> = {
   Voltron: "Load one creature down with counters, Auras, or Equipment and swing for the win.",
   Aristocrats:
@@ -51,10 +57,10 @@ export const ARCHETYPE_BLURBS: Record<string, string> = {
   "Reanimator & Graveyard":
     "Fill the graveyard fast, then cheat your biggest threats into play early.",
   "Artifacts Matter":
-    "Build around artifact synergies, cost reducers, and colorless value engines.",
+    "Build around artifact synergies, cost reducers, and colourless value engines.",
   "Tokens & Go-Wide": "Flood the board with token creatures and finish with anthems or mass pump.",
   "Goodstuff & Multicolor Value":
-    "A high-power pile of efficient, on-color staples without a single tight theme.",
+    "A high-power pile of efficient, on-colour staples without a single tight theme.",
   "Land Matters & Landfall":
     "Trigger landfall and land-based payoffs by playing extra lands each turn.",
   "Enchantments Matter": "Stack Auras and enchantments for constellation-style triggers and buffs.",

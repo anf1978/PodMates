@@ -115,7 +115,7 @@ describe("checkLegality", () => {
     expect(report.banned).toEqual(["Black Lotus"]);
     expect(report.hardViolations.some((v) => v.includes("Banned in Commander"))).toBe(true);
     expect(
-      report.hardViolations.some((v) => v.includes("color identity (RGW): Counterspell")),
+      report.hardViolations.some((v) => v.includes("colour identity (RGW): Counterspell")),
     ).toBe(true);
   });
 

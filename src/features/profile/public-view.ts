@@ -88,7 +88,7 @@ export async function renderPlayerProfileContent(
         </div>
         ${credit ? html`<div class="pp-avatar-credit">${`Avatar: ${credit}`}</div>` : null}
       </div>
-      ${renderProfileType(vibe, "Player Type")} ${renderProfileBreakdowns(colors, types)}
+      ${renderProfileType(vibe, "Player type")} ${renderProfileBreakdowns(colors, types)}
       <details>
         <summary class="pp-label pp-archetype-summary">
           Show archetypes <span class="pp-archetype-count">${`(${archetypes.length})`}</span>

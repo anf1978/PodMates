@@ -46,10 +46,10 @@ it("sorts without mutating input and preserves alignment/nudge thresholds", () =
   const state = tableState(original);
   expect(original).toEqual([a, b]);
   expect(state.decks).toEqual([b, a]);
-  expect(state.label).toBe("Well Balanced");
+  expect(state.label).toBe("Well balanced");
   expect(buildBalanceNudges([a, deck("Close", 4.69)])?.skipReason).toContain("already close");
   expect(buildBalanceNudges(original)?.high?.label).toBe("B");
-  expect(tableState([a, deck("High", 6)]).label).toBe("High Variance");
+  expect(tableState([a, deck("High", 6)]).label).toBe("High variance");
 });
 it("identifies sudden and low-agency tables without changing any score", () => {
   const fast = deck("Fast", 5),
@@ -94,9 +94,9 @@ it("escapes player/deck text, opens the sorted deck and cancels dismissed async 
 });
 
 it("frames the table by its balance and crowns only the top deck as Archmage", () => {
-  expect(frameTier("Well Balanced")).toBe("calm");
-  expect(frameTier("Moderate Spread")).toBe("gilded");
-  expect(frameTier("High Variance")).toBe("storm");
+  expect(frameTier("Well balanced")).toBe("calm");
+  expect(frameTier("Moderate spread")).toBe("gilded");
+  expect(frameTier("High variance")).toBe("storm");
   const host = document.createElement("div");
   document.body.append(host);
   const view = mount(host, { loadDatasets: () => Promise.resolve(), archetype: () => null });
@@ -123,7 +123,7 @@ it("opens on the line-up, with a card per deck and an answer on every closed pan
   const cards = [...host.querySelectorAll<HTMLElement>("#podSummaryBanner .cmp-card")];
   expect(cards.map((card) => card.querySelector("b")!.textContent)).toEqual(["Guest", "Bo"]);
   expect(cards[1]!.querySelector("pm-avatar")!.getAttribute("uid")).toBe("u1");
-  expect(host.querySelector("#pvAlignment")!.textContent).toBe("High Variance · spread 5.0");
+  expect(host.querySelector("#pvAlignment")!.textContent).toBe("High variance · spread 5.0");
   expect(host.querySelector("#pvSeats")!.textContent).toContain("Strongest: Guest");
   for (const slot of host.querySelectorAll(".pv")) expect(slot.textContent, slot.id).not.toBe("");
   cards[0]!.click();

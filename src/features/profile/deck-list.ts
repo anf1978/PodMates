@@ -20,7 +20,7 @@ export function renderMyDecksList(modal: HTMLElement, decks: ProfileDeck[]): voi
   if (!decks.length) {
     render(
       html`<div class="profile-empty">
-        No decks saved yet — use "Save Deck" on the Chart Deck page, or add a link above.
+        No decks saved yet — use "Save deck" on the Chart deck page, or add a link above.
       </div>`,
       container,
     );

@@ -153,7 +153,7 @@ export async function openHostGatheringOverlay(
     } catch (error) {
       reportError(error, { operation: "gatherings" });
       status(
-        (mode === "invite" ? "Could not send the invites: " : "Could not start the Gathering: ") +
+        (mode === "invite" ? "Could not send the invites: " : "Could not start the gathering: ") +
           errorMessage(error),
       );
       busy(false);
@@ -194,7 +194,7 @@ export async function openHostGatheringOverlay(
   };
   render(
     html` <button class="tad-close" id="tadCloseBtn" @click=${closeTryADeckModal}>Close ×</button>
-      <h2 class="g-mb10">Host a Gathering</h2>
+      <h2 class="g-mb10">Host a gathering</h2>
       ${
         names.length
           ? html`<div class="row g-gap8 g-mb14">
@@ -219,7 +219,7 @@ export async function openHostGatheringOverlay(
           : nothing
       }
       <div class="g-mb14">
-        <label class="g-label">Name the Gathering</label>
+        <label class="g-label">Name the gathering</label>
         <input
           id="gatheringTitleInput"
           type="text"
@@ -252,7 +252,7 @@ export async function openHostGatheringOverlay(
           placeholder="Save this lineup as…"
           class="g-input g-flex g-input-small"
         />
-        <button id="saveLineupBtn" class="ghost g-nowrap g-f12" @click=${save}>Save Lineup</button>
+        <button id="saveLineupBtn" class="ghost g-nowrap g-f12" @click=${save}>Save line-up</button>
       </div>
       <button id="sendInvitesBtn" class="g-full" @click=${() => start("invite")}>
         Send invites &amp; wait for replies
@@ -261,7 +261,7 @@ export async function openHostGatheringOverlay(
         Start now (everyone is already here)
       </button>
       <p class="g-host-note">
-        Invites show up in each podmate's bell and on their My Pods page. Guests are not sent
+        Invites show up in each podmate's bell and on their MyPods page. Guests are not sent
         anything: you load their deck yourself.
       </p>
       <div id="hostGatheringStatus" class="g-host-status"></div>`,
@@ -302,7 +302,7 @@ function invitesSent(
         ${seats.guestNames.map((n) => html`<div class="g-invite-row">${playerAvatar(null, n)}${n} <span class="g-f12 g-soft">— guest, no invite needed</span></div>`)}
       </div>
       <p class="g-invite-note">
-        Invites appear in each podmate's bell and as a card on their My Pods page. Email and phone
+        Invites appear in each podmate's bell and as a card on their MyPods page. Email and phone
         alerts are not built yet, so it is worth messaging them as well:
       </p>
       <button

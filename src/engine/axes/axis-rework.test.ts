@@ -58,7 +58,7 @@ describe("Venom", () => {
   });
 });
 
-describe("Power Level", () => {
+describe("Power level", () => {
   const withGameChangers = (n: number) =>
     scorePowerLevel(deck({ gameChangers: Array.from({ length: n }, (_, i) => `GC ${i}`) }));
   it("still separates decks with very many Game Changers, below 10", () => {

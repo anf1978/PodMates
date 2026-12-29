@@ -5,12 +5,12 @@ import type { CrafterState, Draft } from "./state";
 export function crafterTemplate(state: CrafterState, restored: boolean, current: Draft | null) {
   return html`
     <button class="tad-close" id="tadCloseBtn">Close ×</button>
-    <h2 class="db-heading">Deck Crafter</h2>
+    <h2 class="db-heading">Deck crafter</h2>
     <p class="tad-sub">
       Search for cards to add them. Set a commander first and search will only show cards that fit
-      its colors (you can switch that off).
+      its colours (you can switch that off).
     </p>
-    ${restored ? html`<p id="dbDraftNotice" class="db-notice">Picked up where you left off. <button type="button" id="dbStartNewBtn" class="ghost db-notice-button">Start New Deck</button>${current ? html` <button type="button" id="dbLoadCurrentBtn" class="ghost db-notice-button">${`Load ${current.commander || "current decklist"} instead`}</button>` : nothing}</p>` : current ? html`<p class="db-notice">${`Editing ${current.commander || "the current decklist"} from Deck Chart.`}</p>` : nothing}
+    ${restored ? html`<p id="dbDraftNotice" class="db-notice">Picked up where you left off. <button type="button" id="dbStartNewBtn" class="ghost db-notice-button">Start new deck</button>${current ? html` <button type="button" id="dbLoadCurrentBtn" class="ghost db-notice-button">${`Load ${current.commander || "current decklist"} instead`}</button>` : nothing}</p>` : current ? html`<p class="db-notice">${`Editing ${current.commander || "the current decklist"} from Deck chart.`}</p>` : nothing}
     <div class="db-field">
       <label class="db-label">Commander</label>
       <div id="dbCommanderDisplay"></div>
@@ -38,8 +38,8 @@ export function crafterTemplate(state: CrafterState, restored: boolean, current:
       <label id="dbIdentityRow" class="db-identity-row">
         <input type="checkbox" id="dbIdentityToggle" checked />
         <span
-          >Only show cards that fit <span id="dbIdentityName" class="db-gold"></span>'s colors (plus
-          colorless)</span
+          >Only show cards that fit <span id="dbIdentityName" class="db-gold"></span>'s colours
+          (plus colorless)</span
         >
       </label>
       <div id="dbCardResults"></div>
@@ -48,8 +48,8 @@ export function crafterTemplate(state: CrafterState, restored: boolean, current:
     <div class="db-count">Your deck (<span id="dbCardCount">0</span> cards)</div>
     <div id="dbDeckList" class="db-deck-list"></div>
     <div class="row db-actions">
-      <button id="dbSaveBtn" class="ghost">Save Deck</button>
-      <button id="dbChartBtn">Chart This Deck</button>
+      <button id="dbSaveBtn" class="ghost">Save deck</button>
+      <button id="dbChartBtn">Chart this deck</button>
     </div>
   `;
 }

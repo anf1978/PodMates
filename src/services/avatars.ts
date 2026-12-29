@@ -14,7 +14,7 @@ async function avatarArtUrl(card: string): Promise<string | null> {
       names,
       result: new Promise((resolve) => setTimeout(resolve, 0)).then(() => {
         batch = null;
-        return fetchCardImagesBatch([...names], "art_crop");
+        return fetchCardImagesBatch([...names], "art_crop", false);
       }),
     };
   }

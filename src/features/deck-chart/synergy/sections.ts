@@ -137,7 +137,7 @@ export function knownPairs(
   if (!synergies || !synergies.length) return nothing;
   // prettier-ignore
   return html`<div class="syn-block">
-        <div class="syn-h">Known Synergy Pairs <span class="syn-h-note">(documented, not auto-detected)</span></div>
+        <div class="syn-h">Known synergy pairs <span class="syn-h-note">(documented, not auto-detected)</span></div>
         ${synergies.map((s, i) => html`<div class="syn-known">${linked(s, ((details || [])[i] || { cards: [] }).cards)}</div>`)}
       </div>`;
 }
@@ -169,7 +169,7 @@ export function staplesCheck(archetype: string, result: StaplesResult): Template
   const title = `Median raw counts across real ${archetype} precons in this app's corpus, for 12 mechanical categories. Only categories where this deck sits at half the baseline or below, or 1.75x or more above it, are shown.`;
   // prettier-ignore
   return html`<div class="syn-block">
-        <div class="syn-h syn-h-help" title=${title}>Staples Check <span class="syn-h-note">${`(vs. ${archetype}, n=${sampleSize})`}</span>${explainerButton("staplesBaseline")}</div>
+        <div class="syn-h syn-h-help" title=${title}>Staples check <span class="syn-h-note">${`(vs. ${archetype}, n=${sampleSize})`}</span>${explainerButton("staplesBaseline")}</div>
         ${rows}
       </div>`;
 }

@@ -24,7 +24,7 @@ afterEach(() => {
   document.body.replaceChildren();
 });
 
-describe("View Deck grouping", () => {
+describe("View deck grouping", () => {
   it("puts each card in exactly one bucket, commanders first, by priority", () => {
     expect(viewerCategory("Artifact Creature — Golem")).toBe("Creature");
     expect(viewerCategory("Enchantment — Aura")).toBe("Enchantment");
@@ -93,7 +93,7 @@ describe("card art", () => {
 });
 
 describe("views", () => {
-  it("renders View Deck groups with art, quantities and a placeholder for missing art", async () => {
+  it("renders View deck groups with art, quantities and a placeholder for missing art", async () => {
     stubCollection((names) => names.filter((n) => n !== "Bear").map(art));
     await showDeckViewer(
       [
@@ -104,7 +104,7 @@ describe("views", () => {
       new Set(["Zur"]),
     );
     const modal = document.querySelector(".tad-modal")!;
-    expect(modal.querySelector("h2")?.textContent).toBe("View Deck");
+    expect(modal.querySelector("h2")?.textContent).toBe("View deck");
     expect(modal.querySelector(".cv-summary")?.textContent).toBe(
       "3 card lines · 1 card shown without art",
     );

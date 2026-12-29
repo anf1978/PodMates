@@ -70,7 +70,7 @@ export function computeQuickSummary(deck: ProfileDeck): QuickSummary | { error: 
     return summary;
   } catch (error) {
     reportError(error, { operation: "global-error" });
-    return { error: "Could not analyze this deck: " + errorMessage(error) };
+    return { error: "Could not analyse this deck: " + errorMessage(error) };
   }
 }
 
@@ -90,7 +90,7 @@ export function renderMyDeckSummary(deck: ProfileDeck): TemplateResult {
       <strong>Commander:</strong> ${cardNameLink(summary.commander)}
     </div>
     <div class="profile-summary-win">
-      <strong>Win Condition:</strong>${` ${summary.winConditionLabel} · `}
+      <strong>Win condition:</strong>${` ${summary.winConditionLabel} · `}
       <strong>Bracket:</strong>${` ${String(summary.bracket)}`}
     </div>
     <div class="profile-scores">
@@ -103,7 +103,7 @@ export function renderMyDeckSummary(deck: ProfileDeck): TemplateResult {
       </div>
     </div>
     <button class="ghost profile-price-button" data-action="open-chart" data-id=${deck.id}>
-      Open in Deck Chart →
+      Open in Deck chart →
     </button>
     ${href ? html`<div class="profile-original"><a href=${href} target="_blank" rel="noopener">${`View original on ${source} ↗`}</a></div>` : nothing}
   </div>`;

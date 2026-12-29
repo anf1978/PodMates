@@ -24,7 +24,7 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-describe("two-Steward Clear Chronicles", () => {
+describe("two-Steward Clear chronicles", () => {
   it("drops a request whose Steward stepped down", () => {
     const request = { byUid: "u2", byName: "Bo", at: NOW };
     expect(

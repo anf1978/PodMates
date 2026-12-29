@@ -15,10 +15,10 @@ export function panelTemplate(): TemplateResult {
   return html`
     <div id="chroniclesSurveysArea"></div>
     <details class="panel-collapsible">
-      <summary class="panel-toggle">Chronicles &amp; Stories</summary>
+      <summary class="panel-toggle">Chronicles and stories</summary>
       <div id="matchHistoryBody">
         <p class="chronicles-intro">
-          Your active pod's shared nights, grouped by Gathering, visible to every member. Capture
+          Your active pod's shared nights, grouped by gathering, visible to every member. Capture
           lessons and fun — not just who won.
         </p>
         <div id="matchLogArea" class="chronicles-log"></div>
@@ -36,7 +36,7 @@ export function historyTemplate(
 ): TemplateResult {
   if (!state.entries.length)
     return html`<em
-      >No chapters yet -- host a Gathering, chart a battle, and Log Battle to start your
+      >No chapters yet -- host a gathering, chart a battle, and Log battle to start your
       Chronicles.</em
     >`;
   return html`${[...groupChronicles(state.entries)].map(

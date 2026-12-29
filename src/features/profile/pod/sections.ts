@@ -108,7 +108,7 @@ export function overviewTab(state: PodState, decks: PodDeck[], actions: PodActio
   const sources = decks.map((deck) => deck.source);
   const awards = superlatives(decks);
   return html`
-    ${renderProfileType(computeProfileVibeTrait(sources), "Pod Type")} ${recap(state, actions)}
+    ${renderProfileType(computeProfileVibeTrait(sources), "Pod type")} ${recap(state, actions)}
     ${awards.length ? section("Pod superlatives", awardCards(state, awards, actions)) : nothing}
     ${section(
       "What we play",

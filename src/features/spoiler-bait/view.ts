@@ -161,7 +161,7 @@ export function listView(state: SpoilerState, kind: Vote, actions: Actions): Tem
             data-sb-to=${to}
             @click=${() => actions.move(vote, to)}
           >
-            ${kind === "like" ? "Move to Binned" : "Move to Bangers"}</button
+            ${kind === "like" ? "Move to binned" : "Move to bangers"}</button
           ><button
             type="button"
             class="ghost"

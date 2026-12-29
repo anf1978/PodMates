@@ -3,9 +3,8 @@
    so these rules outrank the global button styles, as the former inline styles did. */
 
 .tad-modal .pm-display-label {
-  font-size: 12px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-size: 13px;
+  letter-spacing: 0.05em;
   color: var(--text-soft);
   margin: 12px 0 6px;
 }

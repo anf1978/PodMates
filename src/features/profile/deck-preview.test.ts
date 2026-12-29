@@ -85,7 +85,7 @@ it("shows the deck's stats, then charts it on request", async () => {
     ["Consistency", "6.0"],
     ["Versatility", "7.5"],
     ["Venom", "4.0"],
-    ["Power Level", "6.8"],
+    ["Power level", "6.8"],
   ]);
   modal.querySelector<HTMLButtonElement>("#deckPreviewChartBtn")!.click();
   expect(runtime.closeTryADeckModal).toHaveBeenCalled();
@@ -123,7 +123,7 @@ it("waits for the card database and reports load failures", async () => {
   expect(text()).toContain("Couldn't load this deck");
 });
 
-it("previews a deck newly added to Try a Deck and charts it", async () => {
+it("previews a deck newly added to Try a deck and charts it", async () => {
   library.load.mockResolvedValue(undefined);
   library.decks = [
     {
@@ -149,6 +149,6 @@ it("says so when the Try-a-Deck deck is not available", async () => {
   library.load.mockResolvedValue(undefined);
   library.decks = [];
   await openSamplePreviewOverlay({ key: "gone" });
-  expect(text()).toContain("isn't in Try a Deck right now");
+  expect(text()).toContain("isn't in Try a deck right now");
   expect(modal.querySelector("#deckPreviewProfileBtn")).toBeNull();
 });

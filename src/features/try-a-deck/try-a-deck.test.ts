@@ -1,6 +1,13 @@
 // @vitest-environment happy-dom
 import { afterEach, expect, it } from "vitest";
-import { back, decksAt, initialNavigation, navigate, type SampleDeck } from "./state";
+import {
+  archetypeLabel,
+  back,
+  decksAt,
+  initialNavigation,
+  navigate,
+  type SampleDeck,
+} from "./state";
 import { showTryADeck } from "./index";
 import { closeAllModals } from "../../ui/modal";
 
@@ -55,7 +62,7 @@ it("does not render a completed library into a newer dialog after the first clos
   await first;
   expect(original?.isConnected).toBe(false);
   expect(document.getElementById("tadOverlay")).toBe(replacement);
-  expect(replacement?.textContent).toContain("Browse by Archetype");
+  expect(replacement?.textContent).toContain("Browse by archetype");
 });
 
 it("lists showcase decks under their own home card, and shows the card only when there are some", async () => {
@@ -80,4 +87,10 @@ it("lists showcase decks under their own home card, and shows the card only when
   const names = [...document.querySelectorAll(".tad-name")].map((el) => el.textContent);
   expect(names).toEqual(["Siege Winner"]);
   expect(document.querySelector(".tad-style")!.textContent).toContain("showcase");
+});
+
+it("shows archetype names in UK English sentence case", () => {
+  expect(archetypeLabel("Goodstuff & Multicolor Value")).toBe("Goodstuff and multicolour value");
+  expect(archetypeLabel("Blink & ETB Value")).toBe("Blink and ETB value");
+  expect(archetypeLabel("Voltron")).toBe("Voltron");
 });

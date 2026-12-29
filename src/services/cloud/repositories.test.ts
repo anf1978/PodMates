@@ -228,7 +228,7 @@ describe("pods and members", () => {
       inviteCode: expect.stringMatching(/^[A-HJ-NP-Z2-9]{8}$/),
     });
     expect(fake.get("pods/auto-1")).toEqual({
-      name: "Our Pod",
+      name: "Our pod",
       leaderId: "u1",
       coLeaderIds: [],
       memberIds: ["u1"],
@@ -447,7 +447,7 @@ describe("gatherings", () => {
     });
     const empty = { uid: null, displayName: null, deck: null };
     expect(fake.get(`pods/p1/gatherings/${id}`)).toEqual({
-      title: "Untitled Gathering",
+      title: "Untitled gathering",
       hostUid: "u1",
       status: "proposed",
       seats: {

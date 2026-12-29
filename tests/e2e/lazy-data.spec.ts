@@ -84,7 +84,7 @@ test("pasted analysis loads only fingerprints/metadata; suggestions load knowled
     await expect(page.locator("#dbStatus")).toContainText(/^Ready /);
     await page.locator("#decklistInput").fill(sample.decklist);
     await page.locator("#commanderInput").fill(sample.commander);
-    await page.getByRole("button", { name: "Chart Deck", exact: true }).click();
+    await page.getByRole("button", { name: "Chart deck", exact: true }).click();
     await expect(page.locator("#status")).toContainText(/^Charted /);
     await expect(page.locator("#archetypeMatchCallout")).toContainText("Voltron");
     expect(requested).toContain("/data/PRECON_FINGERPRINTS.json");
@@ -128,7 +128,7 @@ test("Impact and sample-table entry points await their data without boot-time re
   const sample = decks.find((deck) => deck.key === "uril")!;
   await page.locator("#decklistInput").fill(sample.decklist);
   await page.locator("#commanderInput").fill(sample.commander);
-  await page.getByRole("button", { name: "Chart Deck", exact: true }).click();
+  await page.getByRole("button", { name: "Chart deck", exact: true }).click();
   await expect(page.locator("#status")).toContainText(/^Charted /);
   expect(requested).not.toContain("/data/IMPACT_CANDS.json");
   await page.locator("#impactCardsBtn").click();

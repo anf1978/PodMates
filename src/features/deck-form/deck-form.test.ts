@@ -74,7 +74,7 @@ describe("Clear", () => {
   });
 });
 
-describe("Import Deck", () => {
+describe("Import deck", () => {
   it("reports every copy, not the number of different cards", async () => {
     vi.mocked(fetchDeckByLink).mockResolvedValue({
       ok: true,

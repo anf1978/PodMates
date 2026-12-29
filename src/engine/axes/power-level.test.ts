@@ -15,7 +15,7 @@ function deck(names: string[], gameChangers: string[] = []): DeckAnalysis {
   } as DeckAnalysis;
 }
 
-describe("Power Level impact credit", () => {
+describe("Power level impact credit", () => {
   it("gives a default impact card its impact credit", () => {
     const base = scorePowerLevel(deck([]));
     expect(scorePowerLevel(deck(["Pact of Negation"])) - base).toBeCloseTo(IMPACT_PTS_PER_CARD, 0);

@@ -32,7 +32,7 @@ let cleanSearches: (() => void)[] = [];
 function input(id: string): HTMLInputElement {
   const element = document.getElementById(id);
   if (!(element instanceof HTMLInputElement)) {
-    throw new Error(`Missing Deck Crafter input: ${id}`);
+    throw new Error(`Missing Deck crafter input: ${id}`);
   }
   return element;
 }
@@ -155,7 +155,7 @@ export function openDeckBuilderOverlay(options?: { blank?: boolean }): void {
   button("dbStartNewBtn", () => {
     ports.confirm(
       "Start a new deck? This clears everything currently in the builder — there’s no way back to it after this.",
-      "Start New",
+      "Start new",
       () => {
         clearDraft();
         state.addingPartner = false;
@@ -199,7 +199,7 @@ export function openDeckBuilderOverlay(options?: { blank?: boolean }): void {
       },
       (card) => {
         if (!addCard(state, card.n)) {
-          showToast(`Deck Crafter holds up to ${PM_LIMITS.builderMaxCards} different cards.`);
+          showToast(`Deck crafter holds up to ${PM_LIMITS.builderMaxCards} different cards.`);
           return;
         }
         refreshList();

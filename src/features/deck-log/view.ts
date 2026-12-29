@@ -131,16 +131,16 @@ function resultButtons(
 export function panelView(state: PanelState, actions: DeckLogActions, now: number): TemplateResult {
   switch (state.kind) {
     case "signed-out":
-      return message("Sign in and save this deck to keep its Deck Log.");
+      return message("Sign in and save this deck to keep its Deck log.");
     case "unsaved":
       return message(
-        "Deck Log follows saved decks. Save this deck, or open one with Load a Deck, to see its history here.",
+        "Deck log follows saved decks. Save this deck, or open one with Load a deck, to see its history here.",
       );
     case "loading":
-      return message(`Loading the Deck Log for ${state.name}…`);
+      return message(`Loading the Deck log for ${state.name}…`);
     case "missing":
       return message(
-        `The Deck Log for ${state.name} isn't available. It may have been deleted or made secret.`,
+        `The Deck log for ${state.name} isn't available. It may have been deleted or made secret.`,
       );
   }
   const { deck, battles, changes } = state.log;
@@ -155,7 +155,7 @@ export function panelView(state: PanelState, actions: DeckLogActions, now: numbe
   return html`<div class="dlog">
     <div class="dlog-title">${state.name}</div>
     <dl class="dlog-grid">
-      ${row("First Charted", firstCharted(deck))}
+      ${row("First charted", firstCharted(deck))}
       ${row(state.mine ? "Charted by you" : "Charted by its owner", String(Number(deck.chartCount) || 0))}
       ${row("Viewed by podmates", String(Number(deck.podViewCount) || 0))}
       ${row("Last charted", last)}
@@ -175,7 +175,7 @@ export function panelView(state: PanelState, actions: DeckLogActions, now: numbe
         : nothing
     }
     ${state.error ? html`<p class="dlog-error" role="alert">${state.error}</p>` : nothing}
-    <div class="dlog-changes-title">${`Change Log (${changes.length})`}</div>
+    <div class="dlog-changes-title">${`Change log (${changes.length})`}</div>
     ${
       changes.length
         ? changes.map((change) => changeEntry(change, state, actions))

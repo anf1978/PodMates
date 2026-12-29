@@ -116,7 +116,7 @@ it("lists my decks and podmates' shared ones, filters, and loads one into the fo
   expect(document.querySelector("#deckMgmtStatus")!.textContent).toBe("Loaded “Talrand”.");
 });
 
-it("puts a picked deck into a Gathering seat, pre-filtered to that podmate", async () => {
+it("puts a picked deck into a gathering seat, pre-filtered to that podmate", async () => {
   await openLoadDeck({
     gatheringSeat: {
       podId: "p",
@@ -127,7 +127,7 @@ it("puts a picked deck into a Gathering seat, pre-filtered to that podmate", asy
       seatDisplayName: "Bo",
     },
   });
-  expect(document.querySelector("h2")!.textContent).toBe("Load a Deck — Seat 2 (Bo)");
+  expect(document.querySelector("h2")!.textContent).toBe("Load a deck — Seat 2 (Bo)");
   expect(rows()).toEqual([expect.stringMatching(/^Kenrith Bo/)]);
   document.querySelector<HTMLElement>("[data-load-deck-key='pm:u2:Kenrith']")!.click();
   expect(cloud.setSeatDeck).toHaveBeenCalledWith("p", "g", 1, {
@@ -175,7 +175,7 @@ const fill = (list: string, name: string) => {
   set("deckNameInput", name);
 };
 
-it("knows the overwritten deck by its document, not its name, so its Deck Log is found", async () => {
+it("knows the overwritten deck by its document, not its name, so its Deck log is found", async () => {
   const name = "Talrand (Al)";
   cloud.decks[name] = { ...cloud.decks.Talrand, deckName: name, docId: "Talrand%20(Al)" };
   await refreshSavedDecks();

@@ -321,7 +321,7 @@ export function maelstromView(game: MaelstromGame, s: ViewState, a: ViewActions)
         ? nothing
         : html`${tableView(game, a)} ${logView(game, (t) => boonCard(game, t, t.boon))}
             <button type="button" id="mmEndBtn" class="ghost mm-end" @click=${a.end}>
-              ${s.confirmingEnd ? "Tap again to end the Storm" : "End the Storm"}
+              ${s.confirmingEnd ? "Tap again to end the Storm" : "End the storm"}
             </button>`
     }`;
 }

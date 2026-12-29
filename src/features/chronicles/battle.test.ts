@@ -104,7 +104,7 @@ it("repeats seated decks, excluding guest identities and ignoring the previous C
   expect(cloud.watchGathering).toHaveBeenCalledOnce();
 });
 
-it("clears decks only after the new-battle write succeeds and returns to the Gathering", async () => {
+it("clears decks only after the new-battle write succeeds and returns to the gathering", async () => {
   click("#startNewBattleBtn");
   await vi.waitFor(() => expect(openGathering).toHaveBeenCalledWith("pod-a", "g1"));
   expect(cloud.resetGatheringDecks).toHaveBeenCalledWith("pod-a", "g1");
@@ -113,7 +113,7 @@ it("clears decks only after the new-battle write succeeds and returns to the Gat
   expect(document.querySelector("#battleControlsArea")!.textContent).toBe("");
 });
 
-it("requires confirmation for End Gathering and Log Battle", async () => {
+it("requires confirmation for End gathering and Log battle", async () => {
   click("#endGatheringFromResultsBtn");
   expect(cloud.endGathering).not.toHaveBeenCalled();
   await confirm.mock.calls[0][2]();
@@ -122,7 +122,7 @@ it("requires confirmation for End Gathering and Log Battle", async () => {
   renderBattleControls();
   click("#logBattleBtn");
   expect(log).not.toHaveBeenCalled();
-  expect(confirm.mock.calls[1][1]).toBe("Log Battle");
+  expect(confirm.mock.calls[1][1]).toBe("Log battle");
   await confirm.mock.calls[1][2]();
   expect(log).toHaveBeenCalledOnce();
 });

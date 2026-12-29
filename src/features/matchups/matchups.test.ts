@@ -65,7 +65,7 @@ const entry = (opp: string, rate: number): MatchupEntry => ({
   result: result(rate, 1 - rate),
 });
 
-describe("Matchup Lab state", () => {
+describe("Matchup lab state", () => {
   it("reads decks with missing or odd fields instead of failing", () => {
     const colors = (c: string) =>
       c === "Boom"
@@ -199,7 +199,7 @@ describe("Matchup Lab state", () => {
   });
 });
 
-describe("Matchup Lab panel", () => {
+describe("Matchup lab panel", () => {
   const forest = {
     n: "Forest",
     t: "Basic Land — Forest",
@@ -242,7 +242,7 @@ describe("Matchup Lab panel", () => {
   });
 
   function setup(over: Partial<MatchupPorts> = {}) {
-    document.body.innerHTML = `<div id="matchupsPanel"><details><summary>Matchup Lab</summary><div id="matchupsArea"></div></details></div>`;
+    document.body.innerHTML = `<div id="matchupsPanel"><details><summary>Matchup lab</summary><div id="matchupsArea"></div></details></div>`;
     const ports: MatchupPorts = {
       ready: () => true,
       signedIn: () => true,
@@ -326,7 +326,7 @@ describe("Matchup Lab panel", () => {
     feature.destroy();
   });
 
-  it("chooses the deck sent from Deck Chart, saved or not, over the first saved deck", async () => {
+  it("chooses the deck sent from Deck chart, saved or not, over the first saved deck", async () => {
     const saved = [option("m1", "mine", "Aardvarks"), option("m2", "mine", "Zebras")];
     const chosen = (area: HTMLElement) =>
       area.querySelector(".mu-tile.is-mine .mu-tile-name")?.textContent;

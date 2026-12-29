@@ -19,18 +19,18 @@ test("Try-a-Deck navigates releases, styles and blends and loads a deck", async 
   await page.goto("/");
   await expect(page.locator("#dbStatus")).toContainText(/^Ready /);
   await page.locator("#sampleBtn").click();
-  await expect(page.getByRole("button", { name: /Browse by Archetype/ })).toBeVisible();
+  await expect(page.getByRole("button", { name: /Browse by archetype/ })).toBeVisible();
   await screenshot(page, info, "try-home");
-  await page.getByRole("button", { name: /Browse Precon Releases/ }).click();
+  await page.getByRole("button", { name: /Browse precon releases/ }).click();
   await page.locator('[data-tad-action="goto-year"]').first().click();
   await page.locator('[data-tad-action="goto-set"]').first().click();
   await expect(page.locator(".tad-option").first()).toBeVisible();
   for (let i = 0; i < 3; i++) await page.locator("#tadBackBtn").click();
-  await page.getByRole("button", { name: /Browse by Exact Style/ }).click();
+  await page.getByRole("button", { name: /Browse by exact style/ }).click();
   await page.locator('[data-tad-action="goto-style"]').first().click();
   await expect(page.locator(".tad-option").first()).toBeVisible();
   for (let i = 0; i < 2; i++) await page.locator("#tadBackBtn").click();
-  await page.getByRole("button", { name: /Browse by Archetype/ }).click();
+  await page.getByRole("button", { name: /Browse by archetype/ }).click();
   await screenshot(page, info, "try-archetypes");
   await page.getByRole("button", { name: /^Voltron\b/ }).click();
   await screenshot(page, info, "try-decks");
@@ -79,7 +79,7 @@ test("scan accumulates matches, respects selection and rescans the same photo", 
   await expect(page.locator("#dbStatus")).toContainText(/^Ready /);
   await page.locator("#openDeckBuilderBtn").click();
   await page.locator("#dbScanBtn").click();
-  await expect(page.getByRole("heading", { name: "Scan Cards from Photo" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Scan cards from a photo" })).toBeVisible();
   await screenshot(page, info, "scan");
   await page.locator("#scanCardsFileInput").setInputFiles({
     name: "cards.png",

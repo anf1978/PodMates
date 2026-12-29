@@ -66,9 +66,8 @@
   border-top-color: var(--cyan);
 }
 .mu-tile-role {
-  font-size: 11px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 12px;
+  letter-spacing: 0.05em;
   color: var(--text-soft);
 }
 .mu-tile-name {
@@ -183,9 +182,8 @@ button.mu-tile.is-empty:hover {
 }
 .mu-badge {
   font-family: "Cinzel", Georgia, serif;
-  font-size: 12px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-size: 13px;
+  letter-spacing: 0.05em;
   padding: 5px 10px;
   border-radius: 3px;
   border: 1px solid currentColor;
@@ -313,9 +311,8 @@ button.mu-tile.is-empty:hover {
   margin: 0 0 10px;
 }
 .mu-stat dt {
-  font-size: 10.5px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-size: 11.5px;
+  letter-spacing: 0.05em;
   color: var(--text-soft);
 }
 .mu-stat dd {
@@ -324,9 +321,8 @@ button.mu-tile.is-empty:hover {
 }
 .mu-methods-label {
   display: block;
-  font-size: 10.5px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-size: 11.5px;
+  letter-spacing: 0.05em;
   color: var(--text-soft);
   margin-bottom: 4px;
 }

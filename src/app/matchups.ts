@@ -141,7 +141,7 @@ if (panel) {
         label: name,
         list,
         commander,
-        meta: "From your Deck Chart",
+        meta: "From your Deck chart",
       },
       colorsOf,
     );

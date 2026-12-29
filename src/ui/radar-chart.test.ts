@@ -7,7 +7,7 @@ const AXES = [
   { key: "consistency", label: "Consistency", short: "Consist." },
   { key: "versatility", label: "Versatility", short: "Versat." },
   { key: "disruption", label: "Venom", short: "Venom" },
-  { key: "powerLevel", label: "Power Level", short: "Power" },
+  { key: "powerLevel", label: "Power level", short: "Power" },
 ];
 const SCORES = { speed: 6.2, consistency: 7.45, versatility: 5, disruption: 0, powerLevel: 9.9 };
 
@@ -77,7 +77,7 @@ describe("radarChartSvg", () => {
     expect(svg.querySelectorAll("polygon.grid-ring-outer")).toHaveLength(1);
     expect(svg.querySelectorAll("polygon.ring-flow")).toHaveLength(3);
     // Power Level (9.9) is the strongest axis: its label glows and its point wears the crystal.
-    expect(svg.querySelector(".axis-label-top")?.textContent).toBe("Power Level ⓘ");
+    expect(svg.querySelector(".axis-label-top")?.textContent).toBe("Power level ⓘ");
     const top = svg.querySelector("circle.deck-point-top")!;
     expect(top.classList.contains("axis-n4")).toBe(true);
     expect(svg.querySelector(".deck-crystal")?.getAttribute("transform")).toBe(

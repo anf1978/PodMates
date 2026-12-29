@@ -9,7 +9,7 @@ import { explainerButton, howBuilt } from "../view.ts";
 import type { ManaBaseRow } from "../state.ts";
 
 const HOW_BUILT =
-  'Cost counts every colored mana symbol in your nonland spells\' casting costs (hybrid and Phyrexian symbols count as half a pip toward each eligible color). Production counts permanent sources of each color — lands, rocks, dorks, and similar — by source count, not by output amount, matching the standard "how many sources of a color do you need" approach used in most mana-base guides. Cost and Production are shown as two separate bars per color (matching how sites like Archidekt present it) rather than folded into one verdict, so you can read the actual gap yourself. A color where Cost clearly outpaces Production gets a specific point-gap called out — not necessarily broken, but worth a look.';
+  'Cost counts every colored mana symbol in your nonland spells\' casting costs (hybrid and Phyrexian symbols count as half a pip toward each eligible color). Production counts permanent sources of each color — lands, rocks, dorks, and similar — by source count, not by output amount, matching the standard "how many sources of a color do you need" approach used in most mana-base guides. Cost and production are shown as two separate bars per color (matching how sites like Archidekt present it) rather than folded into one verdict, so you can read the actual gap yourself. A color where Cost clearly outpaces Production gets a specific point-gap called out — not necessarily broken, but worth a look.';
 
 /** The fixing-quality figures the app computes alongside the tallies. */
 export interface ManaBaseBenchmark {
@@ -100,12 +100,12 @@ function benchmarkTemplate(benchmark: ManaBaseBenchmark): TemplateResult | typeo
   const medianLabel = `${benchmark.bucketLabel} median (n=${benchmark.bucketSampleSize})`;
   const note =
     `${benchmark.nonbasicCount} nonbasic land${benchmark.nonbasicCount === 1 ? "" : "s"} ` +
-    `in a ${benchmark.numColors}-color (${benchmark.identity}) deck, vs. a median of ` +
+    `in a ${benchmark.numColors}-colour (${benchmark.identity}) deck, vs. a median of ` +
     `${baseline.medianNonbasicCount} nonbasics across ${benchmark.bucketSampleSize} real ` +
     `${benchmark.bucketLabel} precons in this app's corpus.`;
 
   return html`<div class="dc-mb-benchmark">
-    <div class="dc-mb-benchmark-title">Fixing Quality ${explainerButton("manaBaseBenchmark")}</div>
+    <div class="dc-mb-benchmark-title">Fixing quality ${explainerButton("manaBaseBenchmark")}</div>
     <div class="dc-mb-benchmark-stats">
       <div class="stat">
         <span class="num">${`${pct}%`}</span><span class="lbl">This deck's fixing ratio</span>

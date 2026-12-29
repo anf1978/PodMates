@@ -230,7 +230,7 @@ it("initializes each account independently and reports corrupt storage and repos
   expect(fake.report).toHaveBeenCalledWith(failure, { operation: "cloud" });
 });
 
-it("lists decks newly added to Try a Deck and opens their preview", async () => {
+it("lists decks newly added to Try a deck and opens their preview", async () => {
   const preview = vi.fn();
   disposers.push(on("samples:preview", preview));
   fake.watch.mockImplementation(() => vi.fn());
@@ -245,8 +245,8 @@ it("lists decks newly added to Try a Deck and opens their preview", async () => 
   feature.open();
   await settle();
   const row = query<HTMLButtonElement>("[data-n]");
-  expect(row.textContent).toContain("New in Try a Deck: New <Deck> (Some Legend)");
-  expect(row.textContent).toContain("Try a Deck ·");
+  expect(row.textContent).toContain("New in Try a deck: New <Deck> (Some Legend)");
+  expect(row.textContent).toContain("Try a deck ·");
   expect(row.innerHTML).not.toContain("<Deck>");
   row.click();
   expect(preview).toHaveBeenCalledWith({ key: "cmd2027-new" });

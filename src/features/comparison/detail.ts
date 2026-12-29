@@ -59,7 +59,7 @@ function detailView(d: ComparisonDeck, ports: DetailPorts): TemplateResult {
       ${`Spark ${d.commandSpark.toFixed(1)} · Bracket ${d.bracket.bracket}`}
     </p>
     <div class="comparison-detail-section">
-      <div class="comparison-detail-label">Win Condition</div>
+      <div class="comparison-detail-label">Win condition</div>
       <div class="comparison-detail-value">
         ${primary?.label || "Combat damage (creature-based)"}
       </div>
@@ -67,20 +67,20 @@ function detailView(d: ComparisonDeck, ports: DetailPorts): TemplateResult {
       ${others.length ? html`<div class="comparison-detail-others">${"Also detected: " + others.map((w) => w.label).join(", ")}</div>` : nothing}
     </div>
     <div class="comparison-detail-section">
-      <div class="comparison-detail-label">Table Vibe</div>
+      <div class="comparison-detail-label">Table vibe</div>
       <div class="comparison-detail-value">${d.tableFeel.label}</div>
       <div class="comparison-detail-text">${d.tableFeel.you}</div>
       <div class="comparison-detail-pod"><strong>Your pod:</strong> ${d.tableFeel.pod}</div>
     </div>
     <div class="comparison-detail-section">
-      <div class="comparison-detail-label">Deck Craft</div>
+      <div class="comparison-detail-label">Deck craft</div>
       <div class="comparison-detail-value">${d.bracket.spirit.band}</div>
       <div class="comparison-detail-text">${d.bracket.spirit.why || d.bracket.spirit.detail}</div>
     </div>
     ${
       discrepancy
         ? html`<div>
-            <div class="comparison-detail-label">Commander Track Record</div>
+            <div class="comparison-detail-label">Commander track record</div>
             <div class=${`comparison-discrepancy comparison-${discrepancy.direction}`}>
               ${labels[discrepancy.direction]}
             </div>

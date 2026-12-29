@@ -20,7 +20,7 @@ export function registerDeckEditor(next: DeckEditor): () => void {
 }
 
 export function deckEditor(): DeckEditor {
-  if (!editor) throw new Error("Deck Crafter is not mounted");
+  if (!editor) throw new Error("Deck crafter is not mounted");
   return editor;
 }
 

@@ -7,9 +7,9 @@
 export const GAME_CHANGER_CATEGORIES = [
   "Disruption",
   "Tutors",
-  "Resource Advantage",
-  "Permanent Fast Mana",
-  "Combo Pieces",
+  "Resource advantage",
+  "Permanent fast mana",
+  "Combo pieces",
 ] as const;
 
 export type GameChangerCategory = (typeof GAME_CHANGER_CATEGORIES)[number];
@@ -149,113 +149,113 @@ export const GAME_CHANGER_REASONS: Readonly<
   },
   // ---- Resource Advantage (11) ----
   "Smothering Tithe": {
-    cat: "Resource Advantage",
+    cat: "Resource advantage",
     why: "Generates a steady stream of Treasure every time an opponent draws, unless they pay a tax most can't sustain.",
   },
   "Mana Drain": {
-    cat: "Resource Advantage",
+    cat: "Resource advantage",
     why: "Counters any spell for two mana and hands you that much colorless mana next turn, so stopping a big threat also ramps you.",
   },
   "Rhystic Study": {
-    cat: "Resource Advantage",
+    cat: "Resource advantage",
     why: "Free card every time an opponent casts a spell, unless they pay a tax most tables can't afford to pay every turn.",
   },
   "Bolas's Citadel": {
-    cat: "Resource Advantage",
+    cat: "Resource advantage",
     why: "Lets you cast straight off the top of your library, often chaining into an explosive turn.",
   },
   Griselbrand: {
-    cat: "Resource Advantage",
+    cat: "Resource advantage",
     why: "Pay 7 life to draw 7 cards, again and again: from 40 life it refills your hand several times, and lifelink pays some of it back.",
   },
   Necropotence: {
-    cat: "Resource Advantage",
+    cat: "Resource advantage",
     why: "Converts life total directly into a huge hand of cards, often refilling to full grip in one turn.",
   },
   "Jeska's Will": {
-    cat: "Resource Advantage",
+    cat: "Resource advantage",
     why: "Explosive burst of red mana plus card selection, doubled if you control your commander.",
   },
   "Seedborn Muse": {
-    cat: "Resource Advantage",
+    cat: "Resource advantage",
     why: "Untaps all your permanents on every other player's turn, effectively doubling your available mana and blockers.",
   },
   "Sylvan Primordial": {
-    cat: "Resource Advantage",
+    cat: "Resource advantage",
     why: "Destroys a noncreature permanent of each opponent as it enters and puts that many lands onto your battlefield: removal and ramp in one card.",
   },
   "Field of the Dead": {
-    cat: "Resource Advantage",
+    cat: "Resource advantage",
     why: "Passively generates a 2/2 army out of an ordinary land base once your land count builds up.",
   },
   "The One Ring": {
-    cat: "Resource Advantage",
+    cat: "Resource advantage",
     why: "Total protection for a turn plus a snowballing card-draw engine that's brutally hard to remove in time.",
   },
   // ---- Permanent Fast Mana (12) ----
   "Serra's Sanctum": {
-    cat: "Permanent Fast Mana",
+    cat: "Permanent fast mana",
     why: "Mana output scales with enchantment count — can produce enormous white mana in the right deck.",
   },
   "Gaea's Cradle": {
-    cat: "Permanent Fast Mana",
+    cat: "Permanent fast mana",
     why: "Mana output scales directly with your board — can produce enormous amounts of green mana in a wide deck.",
   },
   "Ancient Tomb": {
-    cat: "Permanent Fast Mana",
+    cat: "Permanent fast mana",
     why: "Two colorless mana from a land a turn early — classic fast-mana acceleration.",
   },
   "Chrome Mox": {
-    cat: "Permanent Fast Mana",
+    cat: "Permanent fast mana",
     why: "Free mana rock at the cost of exiling a card from hand — pure acceleration.",
   },
   "Gemstone Caverns": {
-    cat: "Permanent Fast Mana",
+    cat: "Permanent fast mana",
     why: "When you don't go first it starts the game on the battlefield as an extra mana source, which in a four-player pod is most games.",
   },
   "Grim Monolith": {
-    cat: "Permanent Fast Mana",
+    cat: "Permanent fast mana",
     why: "Three colorless mana well ahead of curve, refillable for more later.",
   },
   "Lion's Eye Diamond": {
-    cat: "Permanent Fast Mana",
+    cat: "Permanent fast mana",
     why: "Converts your whole hand into three mana instantly — a classic storm-combo enabler.",
   },
   "Mana Vault": {
-    cat: "Permanent Fast Mana",
+    cat: "Permanent fast mana",
     why: "Three colorless mana a turn early, well before your land count could otherwise produce it.",
   },
   "Mishra's Workshop": {
-    cat: "Permanent Fast Mana",
+    cat: "Permanent fast mana",
     why: "Three mana from one land for artifacts — the backbone of the fastest artifact-based starts.",
   },
   "Mox Amber": {
-    cat: "Permanent Fast Mana",
+    cat: "Permanent fast mana",
     why: "A free mana source whenever you control a legendary creature or planeswalker, which your commander usually is.",
   },
   "Mox Diamond": {
-    cat: "Permanent Fast Mana",
+    cat: "Permanent fast mana",
     why: "Turn-one mana rock at the cost of a land card from hand — explosive early acceleration.",
   },
   "Mox Opal": {
-    cat: "Permanent Fast Mana",
+    cat: "Permanent fast mana",
     why: "A free mana source from turn one in any deck with a few cheap artifacts.",
   },
   // ---- Combo Pieces (4) ----
   "Displacer Kitten": {
-    cat: "Combo Pieces",
+    cat: "Combo pieces",
     why: "Flickers a permanent each time you cast a noncreature spell, turning cheap artifacts and mana rocks into infinite loops.",
   },
   "Thassa's Oracle": {
-    cat: "Combo Pieces",
+    cat: "Combo pieces",
     why: "Wins the game outright if your library is empty or small enough — a core combo finisher.",
   },
   "Ad Nauseam": {
-    cat: "Combo Pieces",
+    cat: "Combo pieces",
     why: "Draws cards until you choose to stop, often chaining into a combo kill the same turn.",
   },
   "Underworld Breach": {
-    cat: "Combo Pieces",
+    cat: "Combo pieces",
     why: "Turns your graveyard into a reusable spell engine, the backbone of many storm/combo kills.",
   },
 };
@@ -263,6 +263,6 @@ export const GAME_CHANGER_REASONS: Readonly<
 /** The Game Changers in the Permanent Fast Mana category (Brackets update, Dec 14, 2026). */
 export const PERMANENT_FAST_MANA: ReadonlySet<string> = new Set(
   Object.entries(GAME_CHANGER_REASONS)
-    .filter(([, r]) => r.cat === "Permanent Fast Mana")
+    .filter(([, r]) => r.cat === "Permanent fast mana")
     .map(([name]) => name),
 );

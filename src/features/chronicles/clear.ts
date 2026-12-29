@@ -84,7 +84,7 @@ export function clearTemplate(state: ChroniclesState, actions: ClearActions): Te
   const request = state.clearRequest;
   if (!request)
     return html`<button id="clearMatchHistoryBtn" class="ghost" @click=${actions.ask}>
-      Clear Chronicles
+      Clear chronicles
     </button>`;
   const when = new Date(request.at).toLocaleDateString();
   const mine = request.byUid === state.uid;

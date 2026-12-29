@@ -21,15 +21,15 @@ test("first visit: welcome card, then the first-chart tour through to the end", 
   await expect(tip.getByRole("heading", { name: "Pick a deck" })).toBeVisible();
 
   // Closing Try a Deck without choosing leaves the step waiting; nothing navigates away.
-  await page.getByRole("button", { name: "Try a Deck", exact: true }).click();
-  await expect(page.getByRole("heading", { name: "Try a Deck", exact: true })).toBeVisible();
+  await page.getByRole("button", { name: "Try a deck", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "Try a deck", exact: true })).toBeVisible();
   await expect(page.locator("#pmTutorial")).toBeHidden();
-  await page.getByRole("button", { name: /Browse by Archetype/ }).click();
+  await page.getByRole("button", { name: /Browse by archetype/ }).click();
   await page.getByRole("button", { name: /^Voltron\b/ }).click();
   await page.getByRole("button", { name: /Uril, the Miststalker/ }).click();
 
   await expect(tip.getByRole("heading", { name: "Chart it" })).toBeVisible();
-  await page.getByRole("button", { name: "Chart Deck", exact: true }).click();
+  await page.getByRole("button", { name: "Chart deck", exact: true }).click();
   await expect(tip.getByRole("heading", { name: "The deck's profile" })).toBeVisible();
   await expect(page.locator("#chartArea").locator("xpath=..")).toHaveClass(/tut-target/);
 

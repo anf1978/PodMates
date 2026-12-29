@@ -103,7 +103,7 @@ export async function gatheringRsvp(
 
 export function inviteMessage(title: string, g: GatheringDetails, host: string): string {
   const when = gatheringWhenText(g);
-  return `${host} has invited you to "${title}"${when ? " — " + when : ""}. Open PodMates and look for the invite on My Pods to accept or decline: ${location.origin}${location.pathname}`;
+  return `${host} has invited you to "${title}"${when ? " — " + when : ""}. Open PodMates and look for the invite on MyPods to accept or decline: ${location.origin}${location.pathname}`;
 }
 
 export function copyInvite(text: string): void {

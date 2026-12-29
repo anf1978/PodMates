@@ -34,13 +34,13 @@ export function winConditionTemplate(winCons: readonly WinCondition[]): Template
       )}</div>`
     : nothing;
   // prettier-ignore
-  return html`<div class="label">Win Condition ${explainerButton("winCondition")}</div><div class="value">${primary.label}<span class=${`confidence-tag confidence-${primary.confidence}`}>${confidenceLabel(primary)}</span></div><div class="detail">${linkedDetail(primary)}</div>${also}`;
+  return html`<div class="label">Win condition ${explainerButton("winCondition")}</div><div class="value">${primary.label}<span class=${`confidence-tag confidence-${primary.confidence}`}>${confidenceLabel(primary)}</span></div><div class="detail">${linkedDetail(primary)}</div>${also}`;
 }
 
 export function archetypeMatchTemplate(match: ArchetypeMatch<SampleDeck> | null): TemplateResult {
   if (!match) {
     // prettier-ignore
-    return html`<div class="label">Closest Match</div><div class="value">No strong signal</div><div class="detail">This deck doesn't lean hard enough on any single detected theme or mechanic to call a confident match against the precon corpus.</div>`;
+    return html`<div class="label">Closest match</div><div class="value">No strong signal</div><div class="detail">This deck doesn't lean hard enough on any single detected theme or mechanic to call a confident match against the precon corpus.</div>`;
   }
   const { top, runnersUp } = match;
   const pct = Math.round(top.sim * 100);
@@ -54,7 +54,7 @@ export function archetypeMatchTemplate(match: ArchetypeMatch<SampleDeck> | null)
       )}</div>`
     : nothing;
   // prettier-ignore
-  return html`<div class="label">Closest Match ${explainerButton("archetypeMatch")}</div><div class="value">${top.deck.archetype}<span class="confidence-tag confidence-medium">${`${pct}% overlap`}</span></div><div class="detail">Closest to <strong class="rs-gold">${top.deck.flavorName}</strong> (${cardNameLink(top.deck.commander)}${where}</div>${also}`;
+  return html`<div class="label">Closest match ${explainerButton("archetypeMatch")}</div><div class="value">${top.deck.archetype}<span class="confidence-tag confidence-medium">${`${pct}% overlap`}</span></div><div class="detail">Closest to <strong class="rs-gold">${top.deck.flavorName}</strong> (${cardNameLink(top.deck.commander)}${where}</div>${also}`;
 }
 
 function forThisDeck(why: string | undefined) {
@@ -68,12 +68,12 @@ export function tableFeelTemplate(
 ): TemplateResult {
   const craft = deckCraft
     ? // prettier-ignore
-      html`<div class="rs-craft"><div class="label">Deck Craft</div><div class="value">${deckCraft.band}</div><div class="detail">${deckCraft.detail}</div></div>`
+      html`<div class="rs-craft"><div class="label">Deck craft</div><div class="value">${deckCraft.band}</div><div class="detail">${deckCraft.detail}</div></div>`
     : nothing;
   const craftHow = deckCraft
     ? // prettier-ignore
-      html`<br><br><strong class="rs-primary">Deck Craft</strong> measures how much time and attention went into the 99, using seven signals: 5+ tutors, 3+ fast mana sources, an engine ratio of 18%+, 2+ free interaction spells, 12+ card draw sources, 8+ stax effects, and any Game Changer — plus overall Command Spark as a cross-check when the individual counts stay under threshold.${forThisDeck(deckCraft.why)}`
+      html`<br><br><strong class="rs-primary">Deck craft</strong> measures how much time and attention went into the 99, using seven signals: 5+ tutors, 3+ fast mana sources, an engine ratio of 18%+, 2+ free interaction spells, 12+ card draw sources, 8+ stax effects, and any Game Changer — plus overall Command Spark as a cross-check when the individual counts stay under threshold.${forThisDeck(deckCraft.why)}`
     : nothing;
   // prettier-ignore
-  return html`<div class="label">Table Vibe <span class="rs-estimate">(estimate)</span></div><div class="value">${tableFeel.label}</div><div class="detail">${tableFeel.you}</div><div class="detail rs-pod"><strong>Your pod:</strong>${` ${tableFeel.pod}`}</div>${craft}<details class="rs-how"><summary>How did we build this?</summary><div class="rs-how-body"><strong class="rs-primary">Table Vibe</strong> maps your deck's primary win condition onto the classic Timmy/Johnny/Spike player psychographics (Mark Rosewater's framework for what motivates a player to play — Timmy: big, memorable plays; Johnny: winning on your own terms; Spike: playing to win). Heavy stax gets its own callout — Rosewater has confirmed "griefer" is technically a Timmy subtype. Very low-power decks with no real synergy plan get "Blorbo" instead, an unofficial community term for playing because you like your commander, not because you're trying to win.${forThisDeck(tableFeel.why)}${craftHow}</div></details>`;
+  return html`<div class="label">Table vibe <span class="rs-estimate">(estimate)</span></div><div class="value">${tableFeel.label}</div><div class="detail">${tableFeel.you}</div><div class="detail rs-pod"><strong>Your pod:</strong>${` ${tableFeel.pod}`}</div>${craft}<details class="rs-how"><summary>How did we build this?</summary><div class="rs-how-body"><strong class="rs-primary">Table vibe</strong> maps your deck's primary win condition onto the classic Timmy/Johnny/Spike player psychographics (Mark Rosewater's framework for what motivates a player to play — Timmy: big, memorable plays; Johnny: winning on your own terms; Spike: playing to win). Heavy stax gets its own callout — Rosewater has confirmed "griefer" is technically a Timmy subtype. Very low-power decks with no real synergy plan get "Blorbo" instead, an unofficial community term for playing because you like your commander, not because you're trying to win.${forThisDeck(tableFeel.why)}${craftHow}</div></details>`;
 }

@@ -26,9 +26,8 @@
   padding: 12px 14px;
 }
 .tut-progress {
-  font-size: 11px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 12px;
+  letter-spacing: 0.05em;
   color: var(--text-soft);
 }
 .tut-title {

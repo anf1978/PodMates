@@ -89,7 +89,7 @@ afterEach(() => {
   vi.clearAllMocks();
 });
 
-describe("deck notes in View Deck", () => {
+describe("deck notes in View deck", () => {
   it("lets the owner add a card note with roles", async () => {
     show(deckNotesExtras({ ...target, ref: deck, me: "ann" }));
     await settle();

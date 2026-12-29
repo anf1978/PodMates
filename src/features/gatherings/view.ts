@@ -35,10 +35,10 @@ export function endGatheringConfirmation(battle: boolean): TemplateResult {
       ${
         battle
           ? html`<strong
-                >Ending this Gathering will stop the current battle from being logged</strong
+                >Ending this gathering will stop the current battle from being logged</strong
               >, so it won't be recorded or rated. To keep it, go back and tap
-              <strong>Log Battle</strong> first.<br /><br />End the Gathering anyway?`
-          : html`End this Gathering? Everyone still seated will see it's over next time they check,
+              <strong>Log battle</strong> first.<br /><br />End the gathering anyway?`
+          : html`End this gathering? Everyone still seated will see it's over next time they check,
             and it'll move out of "live" -- this doesn't delete anything, it just closes it out.`
       }
     </p>
@@ -47,7 +47,7 @@ export function endGatheringConfirmation(battle: boolean): TemplateResult {
         ${battle ? "Go back" : "Cancel"}
       </button>
       <button id="endGatheringConfirmBtn" class="ghost g-danger-button">
-        ${battle ? "End anyway" : "End Gathering"}
+        ${battle ? "End anyway" : "End gathering"}
       </button>
     </div>`;
 }
@@ -162,7 +162,7 @@ export async function renderLiveGatheringTray(
     reportError(error, { operation: "gatherings" });
     if (current())
       render(
-        html`<p class="g-error">${"Could not load this Gathering: " + errorMessage(error)}</p>`,
+        html`<p class="g-error">${"Could not load this gathering: " + errorMessage(error)}</p>`,
         content,
       );
     return;
@@ -170,7 +170,7 @@ export async function renderLiveGatheringTray(
   if (!current()) return;
   if (!g) {
     render(
-      html`<p class="g-error">This Gathering couldn't be found — it may have ended.</p>`,
+      html`<p class="g-error">This gathering couldn't be found — it may have ended.</p>`,
       content,
     );
     return;
@@ -179,7 +179,7 @@ export async function renderLiveGatheringTray(
     stopGatheringPolling();
     render(
       html`<p class="g-ended">
-        ${g.status === "ended" ? "This Gathering has ended. Thanks for joining!" : "This gathering was cancelled by the host."}
+        ${g.status === "ended" ? "This gathering has ended. Thanks for joining!" : "This gathering was cancelled by the host."}
       </p>`,
       content,
     );
@@ -249,11 +249,11 @@ export async function renderLiveGatheringTray(
           // The night is over: now is the time to rate its battles (Chronicles answers).
           emit("chronicles:surveys", {
             podId,
-            heading: gathering.title || "This Gathering",
+            heading: gathering.title || "This gathering",
             onlyIfPending: true,
           });
         } catch (error) {
-          showToast("Could not end the Gathering: " + errorMessage(error));
+          showToast("Could not end the gathering: " + errorMessage(error));
           await actions.refresh();
         }
       })();
@@ -262,14 +262,14 @@ export async function renderLiveGatheringTray(
   render(
     html` <h2 class="g-mb4">${g.title}</h2>
       <p class="g-live-subtitle">
-        ${playerAvatar(g.hostUid, host)}${`Live Gathering — hosted by ${host}`}
+        ${playerAvatar(g.hostUid, host)}${`Live gathering — hosted by ${host}`}
       </p>
       ${tableView(g)}
       <div id="gatheringSeatsArea">${seatViews(podId, g, members, isHost, actions)}</div>
       ${
         isHost
           ? html`<button id="chartBattleBtn" class="g-full g-mt8" @click=${chart}>
-              Chart the Battle
+              Chart the battle
             </button>`
           : html`<p class="g-waiting-message">
               ${`Waiting for ${host} to chart the battle once everyone's picked a deck.`}
@@ -278,7 +278,7 @@ export async function renderLiveGatheringTray(
       <button id="gatheringRefreshBtn" class="ghost g-full g-mt6 g-f125" @click=${actions.refresh}>
         Refresh
       </button>
-      ${isHost ? html`<button id="endGatheringBtn" class="ghost g-full g-mt6 g-danger-button g-f125" @click=${end}>End Gathering</button>` : nothing}
+      ${isHost ? html`<button id="endGatheringBtn" class="ghost g-full g-mt6 g-danger-button g-f125" @click=${end}>End gathering</button>` : nothing}
       ${artCredits()}`,
     content,
   );

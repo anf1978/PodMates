@@ -19,7 +19,7 @@ afterEach(() => {
   document.body.innerHTML = "";
 });
 
-describe("Stress Test panel", () => {
+describe("Stress test panel", () => {
   it("names the blind spots", () => {
     expect(blindSpotSummary(readAnswers(deck, [boss.n]))).toBe(
       "Nothing in this deck answers wide boards, artifacts, enchantments, planeswalkers, graveyards or spells on the stack.",

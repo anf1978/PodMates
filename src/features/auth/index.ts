@@ -159,7 +159,7 @@ export function mount(): void {
   document.getElementById("authSignOutBtn")?.addEventListener("click", () => {
     runtime.confirm(
       "Sign out? You’ll keep using PodMates as a guest, and anything already saved to the cloud stays there for next time you sign in.",
-      "Sign Out",
+      "Sign out",
       async () => {
         try {
           await auth.signOutUser();

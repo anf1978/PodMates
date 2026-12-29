@@ -59,6 +59,6 @@ export function setChartRunner(run: () => Promise<void>): void {
 
 /** Charts the deck in the Deck Chart form (as the Chart Deck button does). */
 export function runChart(): Promise<void> {
-  if (!runner) return Promise.reject(new Error("Deck Chart is not mounted."));
+  if (!runner) return Promise.reject(new Error("Deck chart is not mounted."));
   return runner();
 }

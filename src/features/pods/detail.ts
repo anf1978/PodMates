@@ -80,7 +80,7 @@ export async function renderDetail(
     event.preventDefault();
     if (isLeader && members.length > 1) {
       showToast(
-        "As Steward, hand off Stewardship to someone else before leaving -- see Pod Settings.",
+        "As Steward, hand off Stewardship to someone else before leaving -- see Pod settings.",
       );
       return;
     }

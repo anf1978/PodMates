@@ -253,7 +253,7 @@ export function ixWalkerPlans(all: IxEntry[], _nonland: IxEntry[], used: Set<str
       walkers.length +
       " planeswalkers</strong>" +
       (withUlt.length ? ", " + withUlt.length + " with an ultimate" : "") +
-      ": the deck plays a Super Friends game, where the walkers are the engine rather than the commander.",
+      ": the deck plays a Super friends game, where the walkers are the engine rather than the commander.",
     lines,
   );
   walkers

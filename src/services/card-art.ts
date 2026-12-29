@@ -148,10 +148,12 @@ export function cachedOtherFaceUrl(cardName: string, size: CardImageSize = "norm
  * Many cards at once through /cards/collection (at most 75 names per request, sent in parallel).
  * Each requested name is matched against the card's own name or a face name rather than trusting
  * Scryfall to echo it exactly; unmatched "A // B" names get one retry under their front face.
+ * Pass userTriggered false for decoration: a picture that can't load is then no message to the player.
  */
 export async function fetchCardImagesBatch(
   cardNames: string[],
   size: CardImageSize = "normal",
+  userTriggered = true,
 ): Promise<{ urlMap: CardImageMap; notFound: string[] }> {
   const urls = new Map<string, string>();
   const others = new Map<string, string>();
@@ -170,7 +172,7 @@ export async function fetchCardImagesBatch(
               headers: { "Content-Type": "application/json" },
               body: JSON.stringify({ identifiers: chunk.map((name) => ({ name })) }),
             },
-            { userTriggered: true },
+            { userTriggered },
           )) as { data?: ScryfallCard[] } | null;
           const results = (data && data.data) || [];
           for (const name of chunk) {

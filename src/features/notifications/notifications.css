@@ -83,8 +83,7 @@
   color: var(--notif-tag);
   font-weight: 700;
   letter-spacing: 0.05em;
-  text-transform: uppercase;
-  font-size: 10.5px;
+  font-size: 11.5px;
 }
 .pm-notif-empty {
   color: var(--text-soft);
@@ -96,9 +95,8 @@
 }
 .pm-notif-settings summary {
   cursor: pointer;
-  font-size: 12px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-size: 13px;
+  letter-spacing: 0.05em;
   color: var(--gold);
 }
 .pm-notif-options {

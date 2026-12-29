@@ -98,7 +98,7 @@ function drawFact(ctx: Ctx, label: string, value: string, y: number, width = 260
   ctx.textAlign = "left";
   ctx.font = `26px ${SERIF}`;
   ctx.fillStyle = SOFT;
-  ctx.fillText(label.toUpperCase(), 72, y);
+  ctx.fillText(label, 72, y);
   ctx.fillStyle = INK;
   ctx.fillText(fitText(ctx, value, size, width), 72, y + size + 4);
 }

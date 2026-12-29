@@ -43,7 +43,7 @@ export function renderProfileSignInBox(): void {
       <div class="profile-signin-method">
         ${`Signs in with: ${signInMethod(providers)}.${
           (google || yahoo) && !password
-            ? ` There is no PodMates password to forget: use "Continue with ${google ? "Google" : "Yahoo"}" on the Log In window.`
+            ? ` There is no PodMates password to forget: use "Continue with ${google ? "Google" : "Yahoo"}" on the Log in window.`
             : ""
         }`}
       </div>
@@ -122,7 +122,7 @@ export async function renderProfileLinksSection(container: HTMLElement): Promise
     html`
       ${link("Archidekt", archidekt, "archidekt.com/u/yourname")}
       ${link("Moxfield", moxfield, "moxfield.com/users/yourname")}
-      <button id="profileSaveLinksBtn" class="ghost profile-reset-button">Save Links</button>
+      <button id="profileSaveLinksBtn" class="ghost profile-reset-button">Save links</button>
       <div id="profileLinksStatus" class="profile-small-status"></div>
     `,
     container,
@@ -146,7 +146,7 @@ export async function renderProfileLinksSection(container: HTMLElement): Promise
       status.className = "status err";
     } finally {
       save.disabled = false;
-      save.textContent = "Save Links";
+      save.textContent = "Save links";
     }
   });
 }

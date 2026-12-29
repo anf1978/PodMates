@@ -22,7 +22,7 @@ export function signedOutTemplate(onSignIn: () => void): TemplateResult {
     <p class="pods-signed-out">
       Sign up or log in to create or join a pod -- your regular group, shared across everyone in it.
     </p>
-    <button id="ourPodSignUpBtn" @click=${onSignIn}>Sign Up / Log In</button>
+    <button id="ourPodSignUpBtn" @click=${onSignIn}>Sign up / Log in</button>
   `;
 }
 
@@ -82,11 +82,11 @@ export function landingTemplate(
       }
     </div>
     <div class="pods-start">
-      <button id="myPodsCreateBtn" @click=${create}>Create a Pod</button>
-      <button id="myPodsJoinBtn" class="ghost" @click=${join}>Join a Pod</button>
+      <button id="myPodsCreateBtn" @click=${create}>Create a pod</button>
+      <button id="myPodsJoinBtn" class="ghost" @click=${join}>Join a pod</button>
     </div>
     <button id="myPodsSampleBtn" class="ghost pods-wide" @click=${sample}>
-      Sample a Gathering
+      Sample a gathering
     </button>
     ${pods.length ? artCredits() : nothing}
   `;
@@ -105,7 +105,7 @@ export function formTemplate(create: () => void, join: () => void): TemplateResu
       You're not in a pod yet. Start one, or join one with an invite link.
     </p>
     <div class="pods-create-section">
-      <div class="pods-label">Create a Pod</div>
+      <div class="pods-label">Create a pod</div>
       <div class="row pods-row">
         <input
           id="podCreateNameInput"
@@ -122,7 +122,7 @@ export function formTemplate(create: () => void, join: () => void): TemplateResu
       <div class="pods-divider-line"></div>
     </div>
     <div>
-      <div class="pods-label">Join a Pod</div>
+      <div class="pods-label">Join a pod</div>
       <div class="row pods-row">
         <input
           id="podJoinCodeInput"
@@ -188,13 +188,13 @@ export function detailTemplate(
     </div>
 
     <div class="pods-doors">
-      ${door("hostGatheringBtn", "die", "Host a Gathering", "Seat your podmates and pick decks", commanders[0], true)}
-      ${door("viewPodProfileBtn", "crown", "View Pod Profile", "Stats, battles and rivalries", commanders[1])}
+      ${door("hostGatheringBtn", "die", "Host a gathering", "Seat your podmates and pick decks", commanders[0], true)}
+      ${door("viewPodProfileBtn", "crown", "View pod profile", "Stats, battles and rivalries", commanders[1])}
       ${door("spoilerBaitBtn", "eye", "Spoiler Bait", "Swipe on this week’s new cards", commanders[2])}
     </div>
 
     <div class="pods-gap-18">
-      <div class="pods-label">Invite Link</div>
+      <div class="pods-label">Invite link</div>
       <div class="row pods-row">
         <input
           id="podInviteLinkField"
@@ -216,7 +216,7 @@ export function detailTemplate(
       canManage
         ? html`
             <details class="pods-settings">
-              <summary class="pods-settings-summary">Pod Settings</summary>
+              <summary class="pods-settings-summary">Pod settings</summary>
               <div class="pods-settings-body">
                 <div class="row pods-row pods-gap-10">
                   <input
@@ -232,9 +232,9 @@ export function detailTemplate(
                   id="podRegenerateBtn"
                   class="ghost pods-wide pods-gap-10 pods-setting-button"
                 >
-                  Regenerate Invite Link
+                  Regenerate invite link
                 </button>
-                ${isLeader ? html`<button id="podDeleteBtn" class="ghost pods-wide pods-danger pods-setting-button">Delete Pod</button>` : nothing}
+                ${isLeader ? html`<button id="podDeleteBtn" class="ghost pods-wide pods-danger pods-setting-button">Delete pod</button>` : nothing}
               </div>
             </details>
           `
@@ -279,7 +279,7 @@ export function membersTemplate(
               type="button"
               class="ghost icon-btn pods-profile-button"
               data-view-profile=${m.uid}
-              data-tooltip="View Profile"
+              data-tooltip="View profile"
               aria-label=${`View ${m.displayName || "Player"}'s Profile`}
             >
               <svg

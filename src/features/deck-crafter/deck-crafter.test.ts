@@ -15,8 +15,8 @@ import {
 import { PM_LIMITS } from "../../services/cloud/limits";
 import type { CardRecord } from "../../cards/tuple";
 
-describe("Deck Crafter", () => {
-  it("prefers an unfinished draft over Deck Chart and keeps Start New empty", () => {
+describe("Deck crafter", () => {
+  it("prefers an unfinished draft over Deck chart and keeps Start new empty", () => {
     const state = createState();
     const current = fromDecklist("2 Forest (M21) 274 *F*", "Old commander", "Alex");
     const draft = { cards: { Island: 3 }, commander: "Draft commander", player: "" };

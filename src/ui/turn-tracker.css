@@ -37,9 +37,8 @@
 }
 .mm-turn-label {
   margin: 0 0 6px;
-  font-size: 12px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 13px;
+  letter-spacing: 0.05em;
   color: var(--gold-bright);
 }
 .mm-turn-num {

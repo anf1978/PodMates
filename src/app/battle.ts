@@ -47,7 +47,7 @@ export function showPodResults(
   results: ComparisonDeck[],
   options: { sample?: boolean } = {},
 ): { avgSpark: number; spread: number } {
-  if (!view) throw new Error("Pod Comparison is not mounted.");
+  if (!view) throw new Error("Pod comparison is not mounted.");
   results.sort((a, b) => b.commandSpark - a.commandSpark);
   decks = results;
   sample = !!options.sample;

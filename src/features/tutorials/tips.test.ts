@@ -40,7 +40,7 @@ beforeEach(() => {
   localStorage.setItem(STORAGE_KEY, JSON.stringify({ seen: ["welcome"], off: false }));
   document.body.innerHTML = `<div id="authBar"></div><textarea id="decklistInput"></textarea>
     <input id="deckLinkInput" /><button id="deckLinkLoadBtn">Load</button>
-    <button id="loadDeckBtn">Load a Deck</button>`;
+    <button id="loadDeckBtn">Load a deck</button>`;
   vi.spyOn(Element.prototype, "getClientRects").mockImplementation(function (this: Element) {
     return ((this as HTMLElement).style.display === "none" ? [] : [{}]) as unknown as DOMRectList;
   });
@@ -83,16 +83,16 @@ describe("first-use tips", () => {
 
   it("shows a dialog's tip on top of it, and closes it (as seen) with the dialog", async () => {
     start();
-    const dialog = openDialog(["cv-title", "View Deck"]);
+    const dialog = openDialog(["cv-title", "View deck"]);
     await settle();
-    expect(title()).toBe("View Deck");
+    expect(title()).toBe("View deck");
     expect(host().hidden).toBe(false);
     expect(host().classList.contains("tut-over")).toBe(true);
     dialog.remove();
     await settle();
     expect(title()).toBeUndefined();
     expect(stored().seen).toContain("tip-view-deck");
-    openDialog(["cv-title", "View Deck"]);
+    openDialog(["cv-title", "View deck"]);
     await settle();
     expect(title()).toBeUndefined();
   });
@@ -145,7 +145,7 @@ describe("tip list", () => {
   });
 
   it("skips tips already seen", () => {
-    openDialog(["export-title", "Export"], ["cv-title", "View Deck"]);
+    openDialog(["export-title", "Export"], ["cv-title", "View deck"]);
     expect(findTip([])?.tip.id).toBe("tip-export");
     expect(findTip(["tip-export"])?.tip.id).toBe("tip-view-deck");
   });

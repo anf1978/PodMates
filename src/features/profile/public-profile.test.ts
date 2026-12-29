@@ -215,7 +215,7 @@ describe("public profile data boundaries", () => {
     expect(await computeMostUsedCommander("pod", "Alex", [], null, "me")).toBe("Mine");
   });
 
-  it("breaks battle-count ties using commander color identity and falls back to unique old names", async () => {
+  it("breaks battle-count ties using commander colour identity and falls back to unique old names", async () => {
     runtime.getIndexes = () =>
       buildLookupIndexes([card("White commander", "W"), card("Blue commander", "U")]);
     vi.mocked(loadPodMembers).mockResolvedValue([member("me", "Alex")]);

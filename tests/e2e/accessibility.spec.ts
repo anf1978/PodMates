@@ -46,14 +46,14 @@ test("main views have no serious or critical axe violations", async ({ page }) =
   await expect(page.locator("#dbStatus")).toContainText(/^Ready /);
   await expectAccessible(page, "deck-form");
 
-  await page.getByRole("button", { name: "Try a Deck", exact: true }).click();
-  await expect(page.getByRole("dialog", { name: "Try a Deck", exact: true })).toBeVisible();
+  await page.getByRole("button", { name: "Try a deck", exact: true }).click();
+  await expect(page.getByRole("dialog", { name: "Try a deck", exact: true })).toBeVisible();
   await expectAccessible(page, "try-a-deck-home");
-  await page.getByRole("button", { name: /Browse by Archetype/ }).click();
+  await page.getByRole("button", { name: /Browse by archetype/ }).click();
   await expectAccessible(page, "try-a-deck");
   await page.getByRole("button", { name: /^Voltron\b/ }).click();
   await page.getByRole("button", { name: /Uril, the Miststalker/ }).click();
-  await page.getByRole("button", { name: "Chart Deck", exact: true }).click();
+  await page.getByRole("button", { name: "Chart deck", exact: true }).click();
   await expect(page.locator("#status")).toContainText(/^Charted /);
   for (const details of await page.locator("#resultsSection details").all()) {
     if ((await details.getAttribute("open")) === null) {
@@ -66,10 +66,10 @@ test("main views have no serious or critical axe violations", async ({ page }) =
   await expectAccessible(page, "info-dialog");
   await page.keyboard.press("Escape");
 
-  await page.getByRole("button", { name: "Sign In", exact: true }).click();
-  await expect(page.getByRole("dialog", { name: "Create an Account" })).toBeVisible();
+  await page.getByRole("button", { name: "Sign in", exact: true }).click();
+  await expect(page.getByRole("dialog", { name: "Create an account" })).toBeVisible();
   await expectAccessible(page, "sign-in");
   await page.getByRole("link", { name: "Log in", exact: true }).click();
-  await expect(page.getByRole("dialog", { name: "Log In", exact: true })).toBeFocused();
+  await expect(page.getByRole("dialog", { name: "Log in", exact: true })).toBeFocused();
   await expectAccessible(page, "log-in");
 });

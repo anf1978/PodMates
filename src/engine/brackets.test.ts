@@ -62,10 +62,10 @@ describe("detectBracketCore (Dec 14, 2026 rules)", () => {
     expect(key(gcs("Rhystic Study", "Entomb", "Griselbrand"))).toBe("3");
   });
 
-  it("puts any Permanent Fast Mana Game Changer in Bracket 4", () => {
+  it("puts any permanent fast mana Game Changer in Bracket 4", () => {
     const r = detectBracketCore(deck(gcs("Mana Vault")), 5);
     expect(r.bracketKey).toBe("4");
-    expect(r.reasoning.join(" ")).toMatch(/Permanent Fast Mana \(Mana Vault\)/);
+    expect(r.reasoning.join(" ")).toMatch(/permanent fast mana \(Mana Vault\)/);
   });
 
   it("allows four to six Game Changers, at most three of them fast mana, in Bracket 4", () => {

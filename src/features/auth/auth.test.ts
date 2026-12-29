@@ -48,7 +48,7 @@ describe("optional account form", () => {
   it("opens sign-in through the shared pod navigation event", () => {
     mount();
     emit("auth:open", undefined);
-    expect(modal.querySelector("h2")?.textContent).toBe("Create an Account");
+    expect(modal.querySelector("h2")?.textContent).toBe("Create an account");
   });
 
   it("preserves email but clears passwords on validation and mode changes", () => {
@@ -61,7 +61,7 @@ describe("optional account form", () => {
     );
     fill("authPassword", "secret-password");
     click("authToggleModeLink");
-    expect(modal.querySelector("h2")!.textContent).toBe("Log In");
+    expect(modal.querySelector("h2")!.textContent).toBe("Log in");
     expect(modal.querySelector<HTMLInputElement>("#authPassword")!.value).toBe("");
     expect(modal.querySelector<HTMLInputElement>("#authEmail")!.value).toBe(
       "<player>@example.test",

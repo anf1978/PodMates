@@ -292,5 +292,5 @@ function walkerSuggestions(pool: readonly CardRecord[], by2: By, out: IxSuggesti
     { label: "More walkers that can ultimate fast", list: g.walk.sort(by2).slice(0, 6) },
   ]);
   if (groups.length)
-    out.push({ title: "Super Friends", sub: "a deck full of planeswalkers", groups });
+    out.push({ title: "Super friends", sub: "a deck full of planeswalkers", groups });
 }

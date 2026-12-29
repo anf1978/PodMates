@@ -25,7 +25,7 @@ describe("openModal", () => {
   it("labels legacy dialogs from their heading and keeps focus inside after navigation", async () => {
     const modal = openModal();
     const heading = document.createElement("h2");
-    heading.textContent = "Try a Deck";
+    heading.textContent = "Try a deck";
     modal.dialog.appendChild(heading);
     await Promise.resolve();
     expect(modal.dialog.getAttribute("aria-labelledby")).toBe(heading.id);
@@ -33,7 +33,7 @@ describe("openModal", () => {
 
     button("Browse", modal.dialog).focus();
     const replacement = document.createElement("h2");
-    replacement.textContent = "By Archetype";
+    replacement.textContent = "By archetype";
     modal.dialog.replaceChildren(replacement);
     await Promise.resolve();
     expect(modal.dialog.getAttribute("aria-labelledby")).toBe(replacement.id);

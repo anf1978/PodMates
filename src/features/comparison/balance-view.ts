@@ -27,8 +27,8 @@ function linked(note: Note): unknown[] {
 /** The table's balance sets how stormy its frame is: calm, gilded or a full storm. */
 export type FrameTier = "calm" | "gilded" | "storm";
 export function frameTier(label: string): FrameTier {
-  if (label === "Well Balanced") return "calm";
-  return label === "Moderate Spread" ? "gilded" : "storm";
+  if (label === "Well balanced") return "calm";
+  return label === "Moderate spread" ? "gilded" : "storm";
 }
 
 /** Decorative layers (corner studs, sparks); styled in comparison-vfx.css. */
@@ -55,7 +55,7 @@ export function balanceView(state: TableState): TemplateResult {
     <div class=${`comparison-alignment cmp-frame cmp-frame-${frameTier(label)}`}>
       ${frameLayers(frameTier(label))}
       <div class="comparison-alignment-copy">
-        <div class="comparison-label">Table Alignment</div>
+        <div class="comparison-label">Table alignment</div>
         <div class="comparison-balance-label">${label}</div>
         <div class="comparison-detail">${detail}</div>
       </div>
@@ -91,7 +91,7 @@ export function balanceView(state: TableState): TemplateResult {
     ${
       nudges
         ? html`<div class="comparison-nudges">
-            <div class="comparison-label">A Few Gentle Tweaks For Tonight</div>
+            <div class="comparison-label">A few gentle tweaks for tonight</div>
             <p class="comparison-nudge-intro">
               Optional nudges for us as a pod — not homework. Small tweaks beat rebuilds. What we
               own and what we enjoy always come first.

@@ -17,7 +17,7 @@ test("battle controls confirm logging and keep post-battle choices host-only", a
     document.getElementById('podResultsSection').style.display = 'block';
     controls.renderBattleControls();`,
   );
-  await page.getByRole("button", { name: "Log Battle", exact: true }).click();
+  await page.getByRole("button", { name: "Log battle", exact: true }).click();
   await expect(page.getByRole("dialog")).toContainText("This can’t be undone.");
   await page.getByRole("button", { name: "Cancel", exact: true }).click();
   await expect(page.locator("#logBattleBtn")).toBeFocused();

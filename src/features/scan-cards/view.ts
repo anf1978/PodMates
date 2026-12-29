@@ -24,11 +24,11 @@ export function scanTemplate(
   colour: TextColour,
 ): TemplateResult {
   return html`<div class="scan-head">
-      <h2 class="scan-title">Scan Cards from Photo</h2>
+      <h2 class="scan-title">Scan cards from a photo</h2>
       <button class="tad-close" id="tadCloseBtn" @click=${actions.close}>Close ×</button>
     </div>
     <p class="scan-subtitle">
-      Reads card <strong>names only</strong>, not quantities. Cards you tick go to Deck Crafter.
+      Reads card <strong>names only</strong>, not quantities. Cards you tick go to Deck crafter.
     </p>
     <fieldset class="scan-colour">
       <legend>Names:</legend>
@@ -46,9 +46,9 @@ export function scanTemplate(
       )}
     </fieldset>
     <div class="row scan-photo-actions">
-      <button id="scanCardsAddPhotoBtn" @click=${actions.photo}>Add a Photo…</button>
+      <button id="scanCardsAddPhotoBtn" @click=${actions.photo}>Add a photo…</button>
       <button id="scanCardsRescanBtn" class="ghost" ?disabled=${!hasFiles} @click=${actions.rescan}>
-        Rescan Same Photo(s)
+        Rescan same photo(s)
       </button>
     </div>
     <details class="scan-instructions">
@@ -60,7 +60,7 @@ export function scanTemplate(
           <strong>White text</strong>. Each choice tunes the photo for that colour.
           <strong>Mixed</strong> reads both, but takes longer
         </li>
-        <li>Missed some? Switch the colour and tap <strong>Rescan Same Photo(s)</strong></li>
+        <li>Missed some? Switch the colour and tap <strong>Rescan same photo(s)</strong></li>
         <li>Fan or stack cards so every name is fully visible and not overlapped</li>
         <li>Good, even lighting — avoid glare, especially on foils</li>
         <li>About 10–15 cards per photo works better than cramming in more</li>
@@ -70,7 +70,7 @@ export function scanTemplate(
           or catch a stray name: check the list (tap a name to see its art)
         </li>
         <li>
-          OCR reads a photo a little differently each time: <strong>Rescan Same Photo(s)</strong>
+          OCR reads a photo a little differently each time: <strong>Rescan same photo(s)</strong>
           often finds cards a first pass missed, and skips anything already found or in your deck
         </li>
       </ul>
@@ -79,7 +79,7 @@ export function scanTemplate(
     <div id="scanCardsResultsArea" class="scan-results"></div>
     <div id="scanCardsActionRow" class="scan-actions" hidden>
       <button id="scanCardsAddToDeckBtn" @click=${actions.add}>
-        Add Checked Cards to Deck Crafter
+        Add checked cards to Deck crafter
       </button>
     </div>`;
 }

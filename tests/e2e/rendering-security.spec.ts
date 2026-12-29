@@ -58,7 +58,7 @@ test("an invite URL can be dismissed before authentication or sharing decks", as
   await expect(page.locator("#podmatesToast")).toContainText(
     "Sign in or create an account to join this pod.",
   );
-  await expect(page.locator("#authSubmitBtn")).toHaveText("Create Account");
+  await expect(page.locator("#authSubmitBtn")).toHaveText("Create account");
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
   // Signed-in consent/acceptance lives in the pod lifecycle tests, using repository mocks

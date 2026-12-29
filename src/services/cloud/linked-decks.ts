@@ -72,7 +72,7 @@ export async function fetchDeckByLink(deckUrl: string): Promise<FetchDeckResult>
 // "undefined" become a storage key.
 function sourceDeckName(d: FetchedDeck): string {
   return clampText(
-    (d.name && d.name.trim()) || (d.commander ? `${d.commander} (Linked)` : "Untitled Linked Deck"),
+    (d.name && d.name.trim()) || (d.commander ? `${d.commander} (Linked)` : "Untitled linked deck"),
     PM_LIMITS.deckName,
   );
 }

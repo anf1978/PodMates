@@ -67,7 +67,7 @@ export function renderBattleControls(): void {
       log: () =>
         runtime.confirmAction(
           "End the current battle and log it to your pod’s Chronicles? This can’t be undone.",
-          "Log Battle",
+          "Log battle",
           log,
         ),
       winner: () => {
@@ -80,8 +80,8 @@ export function renderBattleControls(): void {
         const context = runtime.context();
         if (!context) return;
         runtime.confirmAction(
-          "End this Gathering? Everyone still seated will see it’s over next time they check -- this doesn’t delete anything, it just closes it out.",
-          "End Gathering",
+          "End this gathering? Everyone still seated will see it’s over next time they check -- this doesn’t delete anything, it just closes it out.",
+          "End gathering",
           async () => {
             try {
               await cloud.endGathering(context.podId, context.gatheringId);
@@ -94,12 +94,12 @@ export function renderBattleControls(): void {
               // The night is over: now is the time to rate its battles.
               emit("chronicles:surveys", {
                 podId: context.podId,
-                heading: context.gatheringTitle || "This Gathering",
+                heading: context.gatheringTitle || "This gathering",
                 onlyIfPending: true,
               });
             } catch (error) {
               reportError(error, { operation: "cloud", userTriggered: true });
-              showToast("Could not end the Gathering: " + message(error));
+              showToast("Could not end the gathering: " + message(error));
             }
           },
         );
@@ -122,7 +122,7 @@ async function runRepeatBattle(): Promise<void> {
   }
   if (runtime.context() !== context) return;
   if (!gathering) {
-    showToast("This Gathering could not be found.");
+    showToast("This gathering could not be found.");
     return;
   }
   const decks: ChronicleBattleDeck[] = [];

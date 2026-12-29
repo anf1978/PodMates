@@ -154,7 +154,7 @@ export async function showProfileModal(options: ProfileOptions = {}): Promise<vo
       status.className = "status err";
     } finally {
       button.disabled = false;
-      button.textContent = "Add Deck";
+      button.textContent = "Add deck";
     }
   });
   renderProfileSignInBox();

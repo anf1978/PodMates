@@ -5,7 +5,7 @@ import { test, expect } from "./offline";
 // through the lookup indexes the card DB built.
 async function expectViewDeck(page: Page, decklist: string, cards: string[]) {
   await page.locator("#decklistInput").fill(decklist);
-  await page.getByRole("button", { name: "View Deck", exact: true }).click();
+  await page.getByRole("button", { name: "View deck", exact: true }).click();
   const gallery = page.getByRole("dialog");
   for (const name of cards)
     await expect(gallery.getByAltText(name, { exact: true })).toHaveCount(1);
@@ -26,7 +26,7 @@ for (const mode of ["worker", "main-thread fallback"] as const) {
 
     await page.goto("/");
     await expect(page.locator("#dbStatus")).toContainText(/^Ready .* cards.*loaded/);
-    await expect(page.getByRole("button", { name: "Chart Deck", exact: true })).toBeEnabled();
+    await expect(page.getByRole("button", { name: "Chart deck", exact: true })).toBeEnabled();
     expect(workers).toHaveLength(mode === "worker" ? 1 : 0);
     // The core file before Ready's search, the card text before charting; never the whole file (119).
     expect(cardRequests.sort()).toEqual(["cards-core", "cards-text"]);
@@ -48,6 +48,6 @@ test("an invalid optional Spellbook snapshot keeps card analysis available", asy
   await expect(page.locator("#dbStatus")).toContainText(
     "The combo snapshot could not be loaded, so only the built-in combo list is used.",
   );
-  await expect(page.getByRole("button", { name: "Chart Deck", exact: true })).toBeEnabled();
+  await expect(page.getByRole("button", { name: "Chart deck", exact: true })).toBeEnabled();
   await expectViewDeck(page, "1 Sol Ring", ["Sol Ring"]);
 });

@@ -49,7 +49,7 @@ export function winRate(wins: number, losses: number, battles: number): string |
 /** "First Charted" text: the first save. Decks saved before Deck Logs have no record of it
  * (their savedAt is the latest save, not the first). */
 export function firstCharted(deck: { firstSavedAt?: number }): string {
-  return deck.firstSavedAt ? formatDate(deck.firstSavedAt) : "Before Deck Logs";
+  return deck.firstSavedAt ? formatDate(deck.firstSavedAt) : "Before Deck logs";
 }
 
 /** "2 Island" -> { qty: 2, name: "Island" }. */

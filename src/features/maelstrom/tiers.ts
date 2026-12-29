@@ -17,7 +17,7 @@ export const AXIS_LABEL: Record<Axis, string> = {
   consistency: "Consistency",
   versatility: "Versatility",
   disruption: "Venom",
-  powerLevel: "Power Level",
+  powerLevel: "Power level",
 };
 
 /** Families a deck is more likely to draw when this is its weakest axis against the leader. */

@@ -75,7 +75,7 @@ async function importDeckLink(button: HTMLButtonElement): Promise<void> {
   const result = await fetchDeckByLink(url);
 
   button.disabled = false;
-  button.textContent = "Import Deck";
+  button.textContent = "Import deck";
   if (!result.ok) {
     status.textContent = result.error;
     status.className = "status err";

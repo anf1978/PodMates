@@ -5,9 +5,9 @@ import type { AuthMode, RememberedSignIn } from "./state";
 export function authBarTemplate(): TemplateResult {
   return html`
     <span id="authStatusText"></span>
-    <button id="authOpenBtn" class="ghost auth-hidden">Sign In</button>
-    <button id="authProfileBtn" class="ghost auth-hidden">My Profile</button>
-    <button id="authSignOutBtn" class="ghost auth-hidden">Sign Out</button>
+    <button id="authOpenBtn" class="ghost auth-hidden">Sign in</button>
+    <button id="authProfileBtn" class="ghost auth-hidden">My profile</button>
+    <button id="authSignOutBtn" class="ghost auth-hidden">Sign out</button>
   `;
 }
 
@@ -29,7 +29,7 @@ export function authTemplate(view: AuthView): TemplateResult {
   const signup = view.mode === "signup";
   return html`
     <button class="tad-close" id="tadCloseBtn" @click=${view.close}>Close ×</button>
-    <h2 class="auth-title">${signup ? "Create an Account" : "Log In"}</h2>
+    <h2 class="auth-title">${signup ? "Create an account" : "Log in"}</h2>
     <p class="auth-intro">
       ${
         signup
@@ -86,13 +86,13 @@ export function authTemplate(view: AuthView): TemplateResult {
                 ${view.remembered.email ? html`Last signed in on this browser: <strong>${view.remembered.email}</strong>${` (${view.remembered.via}). `}` : nothing}Not
                 sure which email you used? Try "Continue with Google" below, or enter each address
                 you might have used and click "Forgot password?". After you sign in,
-                <em>My Profile</em> shows the email on your account.
+                <em>My profile</em> shows the email on your account.
               </div>
             `
       }
     </div>
     <button id="authSubmitBtn" class="auth-submit" @click=${view.submit}>
-      ${signup ? "Create Account" : "Log In"}
+      ${signup ? "Create account" : "Log in"}
     </button>
     <div class="auth-divider">
       <div></div>

@@ -25,7 +25,7 @@ test("second visit charts offline without caching workers or cloud requests", as
     .toBe(true);
   const firstBoot = deployment.transfers.reduce((sum, transfer) => sum + transfer.bytes, 0);
   await page.locator("#decklistInput").fill("1 Sol Ring\n1 Arcane Signet\n4 Forest");
-  await page.getByRole("button", { name: "Chart Deck", exact: true }).click();
+  await page.getByRole("button", { name: "Chart deck", exact: true }).click();
   await expect(page.locator("#status")).toContainText("Charted 6 cards");
   await expect(page.locator("#chartArea svg polygon.deck-shape")).toBeVisible();
   // Wait for chart-only runtime cache writes before taking the connection away.
@@ -50,7 +50,7 @@ test("second visit charts offline without caching workers or cloud requests", as
   await page.reload();
   await expect(page.locator("#dbStatus")).toContainText(/^Ready .* cards.*loaded/);
   await page.locator("#decklistInput").fill("1 Sol Ring\n1 Arcane Signet\n4 Forest");
-  await page.getByRole("button", { name: "Chart Deck", exact: true }).click();
+  await page.getByRole("button", { name: "Chart deck", exact: true }).click();
   await expect(page.locator("#status")).toContainText("Charted 6 cards");
   await expect(page.locator("#chartArea svg polygon.deck-shape")).toBeVisible();
   expect(workers).toEqual([]);

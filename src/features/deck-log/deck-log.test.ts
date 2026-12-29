@@ -83,7 +83,7 @@ beforeEach(() => {
   fake.record.mockResolvedValue(undefined);
   fake.load.mockResolvedValue(log());
   document.body.innerHTML = `<div class="panel" id="deckLogPanel" hidden><details class="panel-collapsible">
-    <summary class="panel-toggle">Deck Log</summary><div id="deckLogArea"></div></details></div>`;
+    <summary class="panel-toggle">Deck log</summary><div id="deckLogArea"></div></details></div>`;
   panel = document.getElementById("deckLogPanel")!;
   feature?.destroy();
   feature = mount(panel);
@@ -106,7 +106,7 @@ describe("panel", () => {
     expect(fake.record).toHaveBeenCalledWith({ uid: "u1", id: "d1" });
     expect(fake.load).toHaveBeenCalledWith({ uid: "u1", id: "d1" });
     expect(rows()).toEqual([
-      ["First Charted", "1 Nov 2026"],
+      ["First charted", "1 Nov 2026"],
       ["Charted by you", "4"],
       ["Viewed by podmates", "2"],
       ["Last charted", "2 h ago by Bo"],
@@ -151,7 +151,7 @@ describe("panel", () => {
     fake.user = { uid: "u1", isAnonymous: false };
     fake.charted = null;
     await feature.refresh();
-    expect(text()).toContain("Deck Log follows saved decks");
+    expect(text()).toContain("Deck log follows saved decks");
     expect(fake.record).not.toHaveBeenCalled();
   });
 
@@ -244,7 +244,7 @@ describe("state helpers", () => {
     expect(winRate(3, 1, 10)).toBe("30%"); // battles with no mark still count
     expect(cardLine("12 Relentless Rats")).toEqual({ qty: 12, name: "Relentless Rats" });
     expect(cardLine("Sol Ring")).toEqual({ qty: 1, name: "Sol Ring" });
-    expect(firstCharted({})).toBe("Before Deck Logs");
+    expect(firstCharted({})).toBe("Before Deck logs");
     expect(
       changeSummary({ added: ["2 Island"], removed: [], sparkBefore: null, sparkAfter: 6 }),
     ).toBe("+2 −0 · Spark – → 6.0");

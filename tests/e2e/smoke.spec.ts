@@ -2,7 +2,7 @@ import type { Page } from "@playwright/test";
 import { test, expect } from "./offline";
 
 async function expectAnalysis(page: Page) {
-  await expect(page.getByRole("heading", { name: /Deck Profile$/ })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /Deck profile$/ })).toBeVisible();
   const chart = page.locator("#chartArea");
   await expect(chart.locator("svg.radar")).toBeVisible();
   await expect(chart.locator("svg polygon.deck-shape")).toBeVisible();
@@ -12,20 +12,20 @@ async function expectAnalysis(page: Page) {
     /Consistency/,
     /Versatility/,
     /Venom/,
-    /Power Level/,
+    /Power level/,
   ]);
 
   for (const [heading, content] of [
-    ["Key Pieces & Combos", "#keyPiecesArea"],
-    ["Mana Curve", "#manaCurveArea"],
-    ["Win Condition & Table Vibe", "#winConCallout"],
-    ["Official Bracket Signals", "#bracketArea"],
-    ["Card Type Frequency & Curve", "#typeTableArea"],
-    ["Stress Test", "#stressTestArea"],
-    ["Mana Base: Cost vs. Production", "#manaBaseArea"],
-    ["Synergy Profile", "#synergyArea"],
-    ["Commander Centrality", "#centralityArea"],
-    ["Structure & Legality", "#legalityArea"],
+    ["Key pieces and combos", "#keyPiecesArea"],
+    ["Mana curve", "#manaCurveArea"],
+    ["Win condition and table vibe", "#winConCallout"],
+    ["Official Bracket signals", "#bracketArea"],
+    ["Card type frequency and curve", "#typeTableArea"],
+    ["Stress test", "#stressTestArea"],
+    ["Mana base: cost vs production", "#manaBaseArea"],
+    ["Synergy profile", "#synergyArea"],
+    ["Commander centrality", "#centralityArea"],
+    ["Structure and legality", "#legalityArea"],
   ]) {
     const summary = page.locator("summary").filter({ hasText: heading });
     await expect(summary).toBeVisible();
@@ -51,12 +51,12 @@ test("card DB loads, a sample deck charts, and a pasted decklist analyses", asyn
   await expect(page.locator("#dataFreshness")).toContainText(
     /Card data as of \d{4}-\d{2}-\d{2} · Win-rates as of \d{4}-\d{2}-\d{2}/,
   );
-  const chartButton = page.getByRole("button", { name: "Chart Deck", exact: true });
+  const chartButton = page.getByRole("button", { name: "Chart deck", exact: true });
   await expect(chartButton).toBeEnabled();
 
-  await page.getByRole("button", { name: "Try a Deck", exact: true }).click();
-  await expect(page.getByRole("heading", { name: "Try a Deck", exact: true })).toBeVisible();
-  await page.getByRole("button", { name: /Browse by Archetype/ }).click();
+  await page.getByRole("button", { name: "Try a deck", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "Try a deck", exact: true })).toBeVisible();
+  await page.getByRole("button", { name: /Browse by archetype/ }).click();
   await page.getByRole("button", { name: /^Voltron\b/ }).click();
   await page.getByRole("button", { name: /Uril, the Miststalker/ }).click();
   await expect(page.locator("#decklistInput")).not.toHaveValue("");
@@ -100,17 +100,17 @@ test("Try-a-Deck shows loading without blocking DB-ready, and closing cancels re
   });
   try {
     await page.goto("/");
-    await page.getByRole("button", { name: "Try a Deck", exact: true }).click();
-    await expect(page.getByRole("heading", { name: "Try a Deck", exact: true })).toBeVisible();
+    await page.getByRole("button", { name: "Try a deck", exact: true }).click();
+    await expect(page.getByRole("heading", { name: "Try a deck", exact: true })).toBeVisible();
     await expect(page.locator("#tadModal")).toContainText("Loading...");
     await expect(page.locator("#dbStatus")).toContainText(/^Ready .* cards.*loaded/);
-    await expect(page.getByRole("button", { name: "Chart Deck", exact: true })).toBeEnabled();
+    await expect(page.getByRole("button", { name: "Chart deck", exact: true })).toBeEnabled();
     await page.locator("#tadCloseBtn").click();
     releaseDataset();
     await expect(page.locator("#tadOverlay")).toHaveCount(0);
-    await page.getByRole("button", { name: "Try a Deck", exact: true }).click();
-    await expect(page.getByRole("heading", { name: "Try a Deck", exact: true })).toBeVisible();
-    await page.getByRole("button", { name: /Browse by Archetype/ }).click();
+    await page.getByRole("button", { name: "Try a deck", exact: true }).click();
+    await expect(page.getByRole("heading", { name: "Try a deck", exact: true })).toBeVisible();
+    await page.getByRole("button", { name: /Browse by archetype/ }).click();
     await expect(page.getByRole("button", { name: /^Voltron\b/ })).toBeVisible();
   } finally {
     releaseDataset();
@@ -128,11 +128,11 @@ test("DB-ready waits for the bot-published win-rate dataset", async ({ page }) =
   });
   try {
     await page.goto("/");
-    await expect(page.getByRole("button", { name: "Chart Deck", exact: true })).toBeDisabled();
+    await expect(page.getByRole("button", { name: "Chart deck", exact: true })).toBeDisabled();
     await expect(page.locator("#dbStatus")).not.toContainText(/^Ready /);
     releaseDataset();
     await expect(page.locator("#dbStatus")).toContainText(/^Ready .* cards.*loaded/);
-    await expect(page.getByRole("button", { name: "Chart Deck", exact: true })).toBeEnabled();
+    await expect(page.getByRole("button", { name: "Chart deck", exact: true })).toBeEnabled();
     // The loaded win-rates and tags themselves: card-data.modules.spec.ts.
   } finally {
     releaseDataset();
