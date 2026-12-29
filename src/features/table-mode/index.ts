@@ -4,12 +4,13 @@ import { html, nothing, render } from "../../ui/html";
 import { closeTryADeckModal, openTadOverlay } from "../../ui/tad-modal";
 import { tickClocks } from "../../ui/turn-tracker";
 import { deviceStore, rememberGame } from "../../services/saved-games";
+import type { GameLength } from "../../services/table-turns";
 import { keepAwake } from "../../services/wake-lock";
 import {
   begin,
   endTurn,
   hasStarted,
-  lengthLabel,
+  gameLength,
   loadGame,
   newGame,
   saveGame,
@@ -23,7 +24,7 @@ import { tableModeView, type TableUi } from "./view";
 export type { TableSeat, TableStart } from "./state";
 
 /** The table says the battle is over; `back` returns to the game as it was. */
-export type TableOver = (battle: unknown, detail: string, back: () => void) => void;
+export type TableOver = (battle: unknown, length: GameLength, back: () => void) => void;
 
 export function openTableMode(from: TableStart, over: TableOver): void {
   const storage = deviceStore();
@@ -80,7 +81,7 @@ export function openTableMode(from: TableStart, over: TableOver): void {
         },
         over: () => {
           close();
-          over(game.battle, lengthLabel(game), () => openTableMode(game, over));
+          over(game.battle, gameLength(game), () => openTableMode(game, over));
         },
       }),
       modal,

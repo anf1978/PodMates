@@ -8,6 +8,8 @@ import type {
   WithId,
 } from "../../services/cloud/types";
 
+import { lengthLabel } from "../../services/table-turns";
+
 export type Chronicle = WithId<ChronicleDoc>;
 
 export interface ChronicleDeck {
@@ -147,6 +149,14 @@ export function winnerLabel(entry: Pick<Chronicle, "decks" | "winnerDeck">): str
   if (value === undefined) return null;
   const deck = chronicleDeck(value);
   return `Won by ${deck.commander || deck.name || "?"}${deck.player ? ` (${deck.player})` : ""}`;
+}
+
+/** "9 turns · 1 h 02 min", or "" for a battle that wasn't run in Table mode. */
+export function playedLabel(entry: Pick<Chronicle, "gameTurns" | "gameMinutes">): string {
+  const { gameTurns: turns, gameMinutes: minutes } = entry;
+  return typeof turns === "number" && typeof minutes === "number"
+    ? lengthLabel({ turns, minutes })
+    : "";
 }
 
 /** How long a logged battle stays on a player's "Battles to rate" list. */

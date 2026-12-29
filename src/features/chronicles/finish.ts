@@ -5,6 +5,7 @@ import { html, nothing, render, styleMap, type TemplateResult } from "../../ui/h
 import { closeTryADeckModal, openTadOverlay } from "../../ui/tad-modal";
 import { showToast } from "../../ui/toast";
 import { reportError } from "../../services/report-error";
+import { lengthLabel, type GameLength } from "../../services/table-turns";
 import { ratingTemplate, winnerChoices } from "./dialogs";
 import {
   battleEntry,
@@ -18,7 +19,7 @@ export interface FinishedBattle {
   context: ChronicleBattle | null;
   decks: ChronicleBattleDeck[];
   /** How long it took, from Table mode. */
-  detail?: string;
+  length?: GameLength;
   /** Not over after all. */
   back?(): void;
   /** Who won has been settled. */
@@ -32,6 +33,7 @@ export interface FinishPorts {
     context: ChronicleBattle,
     decks: ChronicleBattleDeck[],
     winnerDeck: number | null,
+    length?: GameLength,
   ): Promise<string>;
   rate(podId: string, chronicleId: string, fun: number): Promise<void>;
   /** The full survey, starting from this fun rating. */
@@ -66,7 +68,7 @@ export function openFinish(battle: FinishedBattle, ports: FinishPorts): void {
     status.className = "status";
     status.textContent = context ? "Saving…" : "";
     try {
-      if (context) saved = await ports.save(context, battle.decks, value);
+      if (context) saved = await ports.save(context, battle.decks, value, battle.length);
       winner = value;
       battle.settled?.();
       if (modal.isConnected) paintNext();
@@ -149,7 +151,7 @@ export function openFinish(battle: FinishedBattle, ports: FinishPorts): void {
       <p class="finish-step">${context ? "Saved to Chronicles" : "Sample table"}</p>
       <h2 class="finish-title">${title}</h2>
       <p class="finish-detail">
-        ${[deck?.player ? commander : "", battle.detail].filter(Boolean).join(" · ")}
+        ${[deck?.player ? commander : "", battle.length ? lengthLabel(battle.length) : ""].filter(Boolean).join(" · ")}
       </p>
     </div>`;
   }

@@ -23,6 +23,16 @@ const chronicleRef = (podId: string, chronicleId: string) =>
 
 const isNotFound = (e: unknown) => !!e && (e as { code?: string }).code === "not-found";
 
+/** Longer than this and the table forgot to end the game: the clock says nothing about it. */
+const LONGEST_GAME_MINUTES = 12 * 60;
+function lengthFields(
+  length: ChronicleInput["length"],
+): Pick<ChronicleDoc, "gameTurns" | "gameMinutes"> {
+  return length && length.minutes <= LONGEST_GAME_MINUTES
+    ? { gameTurns: length.turns, gameMinutes: length.minutes }
+    : {};
+}
+
 export async function addChronicleEntry(podId: string, entry: ChronicleInput): Promise<string> {
   const user = requireUser();
   if (!podId) throw new Error("No pod selected");
@@ -48,6 +58,7 @@ export async function addChronicleEntry(podId: string, entry: ChronicleInput): P
     participants: (entry.participants || []).slice(0, L.chronicleParticipants || 12),
     feedbackResponses: [],
     ...(typeof entry.winnerDeck === "number" ? { winnerDeck: entry.winnerDeck } : {}),
+    ...lengthFields(entry.length),
   };
   await setDoc(ref, data);
   return ref.id;

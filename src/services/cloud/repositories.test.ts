@@ -413,6 +413,13 @@ describe("chronicles", () => {
     ]);
   });
 
+  it("keeps a Table mode game's length, unless the clock was left running", async () => {
+    const id = await addChronicleEntry("p1", { winnerDeck: 0, length: { turns: 9, minutes: 62 } });
+    expect(fake.get(`pods/p1/chronicles/${id}`)).toMatchObject({ gameTurns: 9, gameMinutes: 62 });
+    const long = await addChronicleEntry("p1", { length: { turns: 9, minutes: 900 } });
+    expect(fake.get(`pods/p1/chronicles/${long}`)).not.toHaveProperty("gameMinutes");
+  });
+
   it("records, changes and clears the winner without touching the rest of the entry", async () => {
     const id = await addChronicleEntry("p1", { notes: "Close game", decks: [1, 2] });
     const entry = () => fake.get(`pods/p1/chronicles/${id}`);

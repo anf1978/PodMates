@@ -51,7 +51,7 @@ function currentTable(): TableStart | null {
   };
 }
 
-const over: TableOver = (value, detail, back) => {
+const over: TableOver = (value, length, back) => {
   const battle = value as SavedBattle;
   const now = battleContext();
   // The page's own copy of the battle knows whether it has been logged since.
@@ -61,7 +61,7 @@ const over: TableOver = (value, detail, back) => {
   finishBattle({
     context,
     decks: battle.decks,
-    detail,
+    length,
     back,
     settled: () => forgetGame("table", context?.gatheringId ?? "sample"),
     again: () => {

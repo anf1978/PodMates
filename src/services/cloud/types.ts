@@ -296,6 +296,9 @@ export interface ChronicleDoc {
   notesEditedBy?: string;
   /** Who won: the position in `decks`, -1 for a draw, null or missing when not recorded (139). */
   winnerDeck?: number | null;
+  /** The last game turn and the minutes played, for a battle run in Table mode (157). */
+  gameTurns?: number;
+  gameMinutes?: number;
 }
 
 export interface ChronicleInput {
@@ -308,6 +311,8 @@ export interface ChronicleInput {
   participants?: unknown[];
   /** The winner, when it is known as the battle is logged: a position in `decks`, or -1 for a draw. */
   winnerDeck?: number | null;
+  /** How long it was, from Table mode. */
+  length?: { turns: number; minutes: number };
 }
 
 export type GatheringStatus = "setup" | "proposed" | "live" | "ended" | "cancelled";

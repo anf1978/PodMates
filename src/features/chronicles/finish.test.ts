@@ -53,17 +53,22 @@ it("saves the battle with its winner in one tap, and sends the fun rating on the
   vi.mocked(logBattle).mockResolvedValueOnce("new-battle");
   const settled = vi.fn();
   const { context, decks } = battle();
-  finishBattle({ context, decks, detail: "Turn 9 · 48 min", settled });
+  finishBattle({ context, decks, length: { turns: 9, minutes: 48 }, settled });
   expect(logBattle).not.toHaveBeenCalled();
   click('[data-winner="0"]');
   await vi.waitFor(() => expect(settled).toHaveBeenCalledOnce());
   expect(logBattle).toHaveBeenCalledWith(
     "pod-a",
     "g1",
-    expect.objectContaining({ gatheringId: "g1", participants: ["me"], winnerDeck: 0 }),
+    expect.objectContaining({
+      gatheringId: "g1",
+      participants: ["me"],
+      winnerDeck: 0,
+      length: { turns: 9, minutes: 48 },
+    }),
   );
   expect(battleLogged).toHaveBeenCalledWith(context, "new-battle");
-  expect(document.querySelector("#tadOverlay")!.textContent).toContain("Turn 9 · 48 min");
+  expect(document.querySelector("#tadOverlay")!.textContent).toContain("9 turns · 48 min");
   click('[data-rate="2"]');
   click('[data-rate="4"]');
   expect(cloud.addChronicleFeedback).not.toHaveBeenCalled();

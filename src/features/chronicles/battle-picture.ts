@@ -13,7 +13,7 @@ import {
   sharePicture,
 } from "../../ui/share-picture";
 import { openTadOverlay } from "../../ui/tad-modal";
-import { chronicleDeck, feedbackSummary, winnerLabel, type Chronicle } from "./state";
+import { chronicleDeck, feedbackSummary, playedLabel, winnerLabel, type Chronicle } from "./state";
 import { deckTitle } from "./story-view";
 
 const [W, H, ART_H, EDGE] = [1080, 1350, 560, 72];
@@ -35,7 +35,7 @@ export function pictureText(entry: Chronicle) {
     byline: champion
       ? [champion.player, entry.gatheringTitle].filter(Boolean).join(" · ")
       : (entry.date ?? ""),
-    fun: fun ? `Fun: ${fun} out of 5` : "",
+    fun: [fun ? `Fun: ${fun} out of 5` : "", playedLabel(entry)].filter(Boolean).join(" · "),
     quote: moments[0] ? `“${moments[0]}”` : "",
     date: entry.date || "",
   };

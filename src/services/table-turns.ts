@@ -98,6 +98,21 @@ export function gameTimeOf(table: Table): TurnTime {
   };
 }
 
+/** A finished game's length, as Table mode counts it and Chronicles keeps it. */
+export interface GameLength {
+  turns: number;
+  minutes: number;
+}
+
+/** "9 turns · 1 h 02 min". */
+export function lengthLabel({ turns, minutes }: GameLength): string {
+  const time =
+    minutes < 60
+      ? `${minutes} min`
+      : `${Math.floor(minutes / 60)} h ${String(minutes % 60).padStart(2, "0")} min`;
+  return `${turns} turn${turns === 1 ? "" : "s"} · ${time}`;
+}
+
 /** `list` with the items at `index` and `index + delta` swapped, or `list` itself at either end. */
 export function swapped<T>(list: readonly T[], index: number, delta: -1 | 1): readonly T[] {
   const target = index + delta;

@@ -11,6 +11,7 @@ import { render } from "../../ui/html";
 import { emit, on } from "../../services/events";
 import { openTadOverlay, closeTryADeckModal } from "../../ui/tad-modal";
 import { showToast } from "../../ui/toast";
+import type { GameLength } from "../../services/table-turns";
 import { saveSparkCheck } from "../../services/cloud/deck-notes";
 import type { DeckRef } from "../../services/cloud/deck-log";
 import type { SparkVerdict } from "../../services/cloud/types";
@@ -350,6 +351,7 @@ export async function saveResult(
   context: ChronicleBattle,
   decks: ChronicleBattleDeck[],
   winnerDeck: number | null,
+  length?: GameLength,
 ): Promise<string> {
   let id = context.loggedChronicleId;
   if (id) await chronicles.setChronicleWinner(context.podId, id, winnerDeck);
@@ -357,6 +359,7 @@ export async function saveResult(
     id = await logBattle(context.podId, context.gatheringId, {
       ...battleEntry(context, decks),
       winnerDeck,
+      length,
     });
     runtime.battleLogged(context, id);
   }

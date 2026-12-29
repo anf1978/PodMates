@@ -39,6 +39,13 @@ it("gives the winner the picture and lists the others below it", () => {
   expect(page.querySelector(".chronicles-won b")!.textContent).toBe("Won by Riku (Bea)");
   const others = [...page.querySelectorAll(".chron-decks strong")].map((el) => el.textContent);
   expect(others).toEqual(["Uril", "Nahiri"]);
+  expect(page.querySelector(".chronicles-date")!.textContent!.trim()).toBe(
+    "27 December 2026, 21:14",
+  );
+  const timed = battle({ winnerDeck: 1, gameTurns: 9, gameMinutes: 62 });
+  show([timed]);
+  expect(page.querySelector(".chronicles-date")!.textContent).toContain("9 turns · 1 h 02 min");
+  expect(pictureText(timed).fun).toBe("9 turns · 1 h 02 min");
   // Podmates' names are text, never markup.
   expect(page.querySelector(".chron-decks small")!.textContent).toBe("<b>Ann</b> · Spark 5.0");
 });

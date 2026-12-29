@@ -8,6 +8,7 @@ import {
   canEditChronicle,
   chronicleDeck,
   feedbackSummary,
+  playedLabel,
   winnerLabel,
   type Chronicle,
   type ChronicleDeck,
@@ -89,7 +90,9 @@ export function storyCard(
       ${art.map((deck) => deckArt(deck.commander || ""))}
     </div>
     <div class="chron-page">
-      <div class="chronicles-date">${entry.date || ""}</div>
+      <div class="chronicles-date">
+        ${[entry.date, playedLabel(entry)].filter(Boolean).join(" · ")}
+      </div>
       ${
         won
           ? html`<div class="chronicles-won">

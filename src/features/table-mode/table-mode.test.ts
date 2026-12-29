@@ -11,7 +11,7 @@ import {
   canUndo,
   endTurn,
   gameTurn,
-  lengthLabel,
+  gameLength,
   loadGame,
   newGame,
   saveGame,
@@ -46,7 +46,7 @@ it("goes round in the chosen order and counts each player's time", () => {
   game = endTurn(game, 6 * MIN);
   expect([activeSeat(game), gameTurn(game)]).toEqual([0, 2]);
   expect(turnTimeOf(game, 1)).toEqual({ spent: 3 * MIN, since: null });
-  expect(lengthLabel(game, 62 * MIN)).toBe("Turn 2 · 1 h 02 min");
+  expect(gameLength(game, 62 * MIN)).toEqual({ turns: 2, minutes: 62 });
 });
 
 it("undoes an early End turn without losing the time", () => {
@@ -108,7 +108,7 @@ it("plays from the launch button to Battle over, and resumes after closing", () 
   click("#tmOutDoneBtn");
   expect(document.querySelector(".tm-out")!.textContent).toContain("Ana");
   click("#tmOverBtn");
-  expect(over).toHaveBeenCalledWith({ id: 7 }, "Turn 1 · 0 min", expect.any(Function));
+  expect(over).toHaveBeenCalledWith({ id: 7 }, { turns: 1, minutes: 0 }, expect.any(Function));
   expect(document.querySelector("#tadOverlay")).toBeNull();
   over.mock.calls[0][2]();
   expect(document.querySelector(".tm-who")!.textContent!.trim()).toBe("Cy's turn");
