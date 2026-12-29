@@ -119,3 +119,32 @@ it("reports an update action failure with one safe toast instead of throwing", a
     "Something went wrong. Please try again.",
   );
 });
+
+it("looks for a new version on returning to an app left open, and offers a postponed one again", async () => {
+  vi.stubEnv("PROD", true);
+  const registration = Object.assign(new EventTarget(), {
+    waiting: { postMessage: vi.fn() },
+    update: vi.fn().mockRejectedValue(new TypeError("offline")),
+  });
+  vi.stubGlobal("navigator", {
+    serviceWorker: Object.assign(new EventTarget(), {
+      controller: {},
+      register: vi.fn().mockResolvedValue(registration),
+    }),
+  });
+  const now = vi.spyOn(Date, "now").mockReturnValue(0);
+  const { prepareOffline } = await import("./pwa");
+  await prepareOffline();
+  await vi.waitFor(() => expect(document.getElementById("pmUpdate")).not.toBeNull());
+  document.querySelector<HTMLButtonElement>('[aria-label="Dismiss update"]')!.click();
+
+  now.mockReturnValue(60_000);
+  document.dispatchEvent(new Event("visibilitychange"));
+  expect(registration.update).not.toHaveBeenCalled();
+
+  now.mockReturnValue(6 * 60_000);
+  document.dispatchEvent(new Event("visibilitychange"));
+  expect(registration.update).toHaveBeenCalledOnce();
+  await vi.waitFor(() => expect(document.getElementById("pmUpdate")).not.toBeNull());
+  expect(registration.waiting.postMessage).not.toHaveBeenCalled();
+});

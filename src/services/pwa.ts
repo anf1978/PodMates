@@ -1,6 +1,8 @@
 import { reportError } from "./report-error";
 
 let ready: Promise<void> | undefined;
+/** How long the app may have been away before a return looks for a new version. */
+const RECHECK_MS = 5 * 60_000;
 
 /** Bound first-install waiting: a broken SW must not block ordinary online boot. */
 export function prepareOffline(): Promise<void> {
@@ -47,6 +49,16 @@ export function prepareOffline(): Promise<void> {
             }
             prompt();
           });
+        });
+        // Phones keep the app open for days, and a browser only looks for a new version when a page loads.
+        // So look again on each return, and offer a version put off with Later once more.
+        let looked = Date.now();
+        document.addEventListener("visibilitychange", () => {
+          if (document.visibilityState !== "visible" || Date.now() - looked < RECHECK_MS) return;
+          looked = Date.now();
+          prompt();
+          // Offline is normal here; the next return tries again.
+          void registration.update().catch(() => {});
         });
         if (navigator.serviceWorker.controller) finish();
       })

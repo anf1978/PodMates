@@ -201,6 +201,8 @@ request waits for initial SW control (at most five seconds); registration errors
 ordinary online boot instead of blocking the site. No SW is installed in development. Existing sessions
 show a dismissible **New version available / Reload / Later** banner; only clicking Reload sends
 `SKIP_WAITING` and reloads that tab. Normal updates never reload a session automatically.
+Returning to an app left open looks for a new version again (at most every five minutes) and repeats an offer that
+was put off with Later (146).
 
 The manifest uses NetworkFirst with a three-second timeout and offline fallback, so a weekly hash is seen
 on the next online visit. Dataset URLs use StaleWhileRevalidate with the full `?v=<sha256>` as the cache
