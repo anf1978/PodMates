@@ -94,8 +94,13 @@
 .pod-chips {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 6px;
-  margin-bottom: 16px;
+  margin-bottom: 12px;
+}
+.pod-chips-label {
+  color: var(--text-soft);
+  font-size: 12.5px;
 }
 .pod-profile .pod-chip {
   padding: 6px 11px;
@@ -544,6 +549,10 @@
 .pod-deck-chart {
   width: 100%;
   margin: 16px 0 8px;
+}
+.pod-deck-highlight {
+  width: 100%;
+  margin-bottom: 8px;
 }
 .pod-card-canvas {
   display: block;

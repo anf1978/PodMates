@@ -147,6 +147,7 @@ export function overviewTab(state: PodState, decks: PodDeck[], actions: PodActio
 function playerChips(state: PodState, actions: PodActions) {
   if (state.players.length < 2) return nothing;
   return html`<div class="pod-chips" role="group" aria-label="Highlight a player">
+    <span class="pod-chips-label">Highlight</span>
     ${state.players.map((player) => {
       const on = state.highlighted === player.key;
       return html`<button
@@ -252,25 +253,25 @@ export function decksTab(state: PodState, decks: PodDeck[], actions: PodActions)
       values: axisAverages(decks.filter((deck) => deck.owner === chosen.key)),
     });
   return html`
-    ${playerChips(state, actions)}
     ${section(
       "Pace and Venom",
-      paceChart(
+      html`${playerChips(state, actions)}
+      ${paceChart(
         decks,
         (owner) => playerColor(state, owner),
         (commander) => state.art.get(commander),
         state.highlighted,
         (deck) => actions.openDeck(deck),
-      ),
+      )}`,
       "Tap a deck to see it. Decks that would overlap are moved slightly apart.",
     )}
     ${section(
       "The pod's shape",
-      podRadar(series),
+      html`${playerChips(state, actions)} ${podRadar(series)}`,
       chosen
         ? `The pod's average, then ${chosen.name}'s.`
         : state.players.length > 1
-          ? "The average of every deck. Tap a player above to lay theirs over it."
+          ? "The average of every deck. Choose a player to lay theirs over it."
           : "The average of every deck.",
     )}
     ${ladder(state, decks, actions)} ${brackets(state, decks)}

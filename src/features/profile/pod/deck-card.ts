@@ -8,7 +8,8 @@ import { publicProfileRuntime } from "../public-runtime.ts";
 import { barRows } from "./charts.ts";
 import { POD_AXES, type PodDeck } from "./stats.ts";
 
-export function openDeckCard(deck: PodDeck, art: string | undefined): void {
+/** `highlight` shows this player's decks on the Decks tab; left out when the pod has one player. */
+export function openDeckCard(deck: PodDeck, art: string | undefined, highlight?: () => void): void {
   const { modal, handle } = openTadOverlay({
     stacked: true,
     id: "podDeckOverlay",
@@ -65,6 +66,21 @@ export function openDeckCard(deck: PodDeck, art: string | undefined): void {
       >
         Chart this deck
       </button>
+      ${
+        highlight
+          ? html`<button
+              type="button"
+              id="podDeckHighlightBtn"
+              class="ghost pod-deck-highlight"
+              @click=${() => {
+                handle.close();
+                highlight();
+              }}
+            >
+              ${`Highlight ${deck.ownerName}'s decks`}
+            </button>`
+          : nothing
+      }
       ${art && credit ? html`<p class="pod-credit">${credit}</p>` : nothing}`,
     modal,
   );

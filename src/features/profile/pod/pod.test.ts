@@ -165,6 +165,15 @@ it.each([
   expect(runtime.chartDeck).not.toHaveBeenCalled();
 });
 
+it("highlights the owner's decks from the deck card, back on the same chart", async () => {
+  await openDot();
+  document.getElementById("podDeckHighlightBtn")!.click();
+  expect(card()).toBeNull();
+  expect(page().querySelectorAll(".pod-dot.pod-dim")).toHaveLength(1);
+  // The same choice shows on both rows of player buttons.
+  expect(page().querySelectorAll('.pod-chip[aria-pressed="true"]')).toHaveLength(2);
+});
+
 it("charts the deck's original list and closes the profile", async () => {
   await openDot();
   document.getElementById("podDeckChartBtn")!.click();

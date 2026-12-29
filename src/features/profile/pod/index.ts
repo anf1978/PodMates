@@ -145,7 +145,14 @@ export async function renderPodProfileContent(
   };
   const actions: PodActions = {
     update,
-    openDeck: (deck) => openDeckCard(deck, state.art.get(deck.commander)),
+    openDeck: (deck) =>
+      openDeckCard(
+        deck,
+        state.art.get(deck.commander),
+        state.players.length > 1
+          ? () => update({ tab: "decks", highlighted: deck.owner })
+          : undefined,
+      ),
     share: () =>
       openPodCard({
         name: pod.name,
