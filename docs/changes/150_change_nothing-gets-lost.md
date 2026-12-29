@@ -50,4 +50,4 @@ None.
 
 [006](006_feature_deck-form.md), [065](065_feature_maelstrom.md), [130](130_feature_guilds.md)
 
-Later changes: 153
+Later changes: 153, 156

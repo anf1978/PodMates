@@ -98,9 +98,9 @@ Fallback Refresh** (manual) copies the published card database into the committe
   `panels/`, `<name>.css`, `*.test.ts`. Features: `deck-chart`, `deck-form`, `try-a-deck`, `export`, `scan-cards`,
   `deck-crafter`, `card-viewer`, `saved-decks`, `deck-log`, `deck-notes`, `auth`, `profile`, `pods`, `gatherings`, `chronicles`, `impact`, `matchups`,
   `spoiler-bait`, `trades`, `ledger`, `comparison`, `maelstrom` (Mana Maelstrom; game screen and Boon catalogue are a lazy
-  chunk), `guilds` (War of the Guilds; game screen and content are a lazy chunk), `notifications`, `tutorials`, `themes`, `pricescry` (lazy chunk; read
+  chunk), `guilds` (War of the Guilds; game screen and content are a lazy chunk), `table-mode` (turn clocks on one phone, 156), `notifications`, `tutorials`, `themes`, `pricescry` (lazy chunk; read
   [src/features/pricescry/CLAUDE.md](src/features/pricescry/CLAUDE.md)). What each owns: `docs/architecture.md`.
-  `chronicles/story-view.ts` draws a battle as a story card and `battle-picture.ts` as a picture to share; `saved-decks/shelf.ts` is the front page's newest decks (145).
+  `chronicles/finish.ts` ends a battle (who won, how fun, 156); `chronicles/story-view.ts` draws a battle as a story card and `battle-picture.ts` as a picture to share; `saved-decks/shelf.ts` is the front page's newest decks (145).
   `profile/avatar-picker.ts` is the Your avatar dialog (142). `profile/pod/` is the pod profile: statistics from decks (`stats.ts`) and Chronicles (`battles.ts`), tabs, deck card, pod card (139) and its artwork (141).
   `deck-chart/story/` is the results' title card, closed-panel answers, charting moment, shareable deck card (131) and results bar (152); `deck-form/steps.ts` runs the form's steps, `deck-form/link.ts` its deck links (152).
 - `public/data/` — committed dataset snapshots (generated); `public/` — icons and manifest.

@@ -45,7 +45,7 @@ function gathering(overrides: Partial<cloud.Gathering> = {}): cloud.Gathering {
 
 let context: ChronicleBattle | null;
 const unsubscribe = vi.fn();
-const log = vi.fn<() => Promise<void>>();
+const log = vi.fn<() => void>();
 const results = vi.fn<(decks: ChronicleBattleDeck[]) => void>();
 const clearDecks = vi.fn();
 const openGathering = vi.fn();
@@ -113,7 +113,7 @@ it("clears decks only after the new-battle write succeeds and returns to the gat
   expect(document.querySelector("#battleControlsArea")!.textContent).toBe("");
 });
 
-it("requires confirmation for End gathering and Log battle", async () => {
+it("requires confirmation for End gathering, and Battle over asks who won", async () => {
   click("#endGatheringFromResultsBtn");
   expect(cloud.endGathering).not.toHaveBeenCalled();
   await confirm.mock.calls[0][2]();
@@ -121,9 +121,6 @@ it("requires confirmation for End gathering and Log battle", async () => {
   context = { podId: "pod-a", gatheringId: "g1", participants: [], isHost: true };
   renderBattleControls();
   click("#logBattleBtn");
-  expect(log).not.toHaveBeenCalled();
-  expect(confirm.mock.calls[1][1]).toBe("Log battle");
-  await confirm.mock.calls[1][2]();
   expect(log).toHaveBeenCalledOnce();
 });
 
@@ -186,11 +183,10 @@ it("does not apply an old new-battle completion to a replacement context", async
   expect(openGathering).not.toHaveBeenCalled();
 });
 
-it("asks who won right after logging, for the host and the other players", () => {
+it("lets only the host change the winner after logging", () => {
   click("#battleWinnerBtn");
   expect(pickWinner).toHaveBeenLastCalledWith("pod-a", "old");
   context!.isHost = false;
   renderBattleControls();
-  click("#battleWinnerBtn");
-  expect(pickWinner).toHaveBeenCalledTimes(2);
+  expect(document.querySelector("#battleWinnerBtn")).toBeNull();
 });

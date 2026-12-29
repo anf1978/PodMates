@@ -37,7 +37,7 @@ export function endGatheringConfirmation(battle: boolean): TemplateResult {
           ? html`<strong
                 >Ending this gathering will stop the current battle from being logged</strong
               >, so it won't be recorded or rated. To keep it, go back and tap
-              <strong>Log battle</strong> first.<br /><br />End the gathering anyway?`
+              <strong>Battle over</strong> first.<br /><br />End the gathering anyway?`
           : html`End this gathering? Everyone still seated will see it's over next time they check,
             and it'll move out of "live" -- this doesn't delete anything, it just closes it out.`
       }

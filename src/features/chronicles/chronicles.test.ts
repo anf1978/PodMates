@@ -9,7 +9,6 @@ import {
   cancelChronicleClear,
   requestChronicleClear,
 } from "../../services/cloud/chronicle-clear";
-import { logBattle } from "../../services/cloud/gatherings";
 import { saveSparkCheck } from "../../services/cloud/deck-notes";
 import { reportError } from "../../services/report-error";
 import { closeTryADeckModal } from "../../ui/tad-modal";
@@ -18,7 +17,6 @@ import {
   configureChronicles,
   mount,
   refreshCloudChroniclesCache,
-  runLogBattle,
   showFeedbackSurvey,
 } from "./index";
 import {
@@ -139,11 +137,6 @@ describe("journal interactions", () => {
   const confirm = vi.fn<(message: string, action: () => Promise<void>) => void>();
   const confirmDelete = vi.fn<(message: string, action: () => Promise<void>) => void>();
   const requireAccount = vi.fn(() => true);
-  const battle = vi.fn(() => ({
-    context: { podId: "pod-a", gatheringId: "g1", participants: [{ uid: "me" }] },
-    decks: [{ commanderLabel: "Atraxa", commandSpark: 6.3, style: "Engine" }],
-  }));
-  const battleLogged = vi.fn(() => true);
   const click = (selector: string): void =>
     document.querySelector<HTMLButtonElement>(selector)!.click();
 
@@ -158,8 +151,8 @@ describe("journal interactions", () => {
       confirm,
       confirmDelete,
       requireAccount,
-      battle,
-      battleLogged,
+      battle: () => null,
+      battleLogged: () => true,
       context: () => null,
       setContext: vi.fn(),
       clearDecks: vi.fn(),
@@ -176,26 +169,6 @@ describe("journal interactions", () => {
     await refreshCloudChroniclesCache();
   });
   afterEach(closeTryADeckModal);
-
-  it("logs the captured battle through the repository and updates controls without a mid-game survey", async () => {
-    vi.mocked(logBattle).mockResolvedValueOnce("new-battle");
-    await runLogBattle();
-    expect(logBattle).toHaveBeenCalledWith(
-      "pod-a",
-      "g1",
-      expect.objectContaining({ gatheringId: "g1", participants: ["me"] }),
-    );
-    expect(battleLogged).toHaveBeenCalledWith(battle.mock.results[0].value.context, "new-battle");
-    expect(document.querySelector("#feedbackStatus")).toBeNull();
-    await vi.waitFor(() => expect(cloud.loadAllChronicles).toHaveBeenCalledTimes(2));
-  });
-
-  it("does not replace another dialog when a logged battle is no longer active", async () => {
-    vi.mocked(logBattle).mockResolvedValueOnce("old-battle");
-    battleLogged.mockReturnValueOnce(false);
-    await runLogBattle();
-    expect(document.querySelector("#tadOverlay")).toBeNull();
-  });
 
   it("escapes journal content and saves notes to the pod that opened the editor", async () => {
     vi.mocked(cloud.loadAllChronicles).mockResolvedValue([

@@ -1,8 +1,9 @@
-// Which game companions (Mana Maelstrom, War of the Guilds) are still going on this device, so the page can offer
+// Which game companions (Mana Maelstrom, War of the Guilds, Table mode) are still going on this device, so the page can offer
 // to resume one after the app was closed. Each game saves itself; this keeps the list and clears out old ones.
 import { emit } from "./events";
 
-export type GameKind = "maelstrom" | "guilds";
+export type GameKind = "maelstrom" | "guilds" | "table";
+const KINDS: readonly string[] = ["maelstrom", "guilds", "table"] satisfies GameKind[];
 export interface SavedGame {
   kind: GameKind;
   /** The Gathering id, or "sample". */
@@ -29,10 +30,7 @@ function read(): SavedGame[] {
     const list = JSON.parse(deviceStore()?.getItem(LIST_KEY) ?? "[]") as SavedGame[];
     return Array.isArray(list)
       ? list.filter(
-          (g) =>
-            (g?.kind === "maelstrom" || g?.kind === "guilds") &&
-            typeof g.key === "string" &&
-            typeof g.at === "number",
+          (g) => KINDS.includes(g?.kind) && typeof g.key === "string" && typeof g.at === "number",
         )
       : [];
   } catch {

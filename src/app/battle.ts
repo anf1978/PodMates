@@ -16,7 +16,8 @@ const listeners: (() => void)[] = [];
 export function onBattleChange(listener: () => void): void {
   listeners.push(listener);
 }
-const changed = (): void => listeners.forEach((listener) => listener());
+export const battleChanged = (): void => listeners.forEach((listener) => listener());
+const changed = battleChanged;
 
 /** Set right before the results show; null whenever they have no Gathering behind them. */
 export const battleContext = (): ChronicleBattle | null => context;

@@ -15,8 +15,9 @@ These describe current behaviour, not promises about the refactored architecture
 | Boon                     | A Mana Maelstrom effect written like card text; Lesser, Generous or Extravagant. It goes on the stack as a triggered ability.         |
 | Still in effect          | Mana Maelstrom Boons from earlier turns that last until (or through) their player's next turn, listed under the tracker.              |
 | Archmage                 | The opponent a Boon measures against or targets: the strongest deck (Spark) or the one with the most mana last upkeep.                |
-| Game turn                | A Mana Maelstrom round: it goes up by one once every player still in the game has ended their turn.                                   |
-| Turn clock               | A Mana Maelstrom player's total time on their turns, from their Boon being summoned to End turn.                                      |
+| Table mode               | One phone in the middle of the table showing whose turn it is, turn clocks and game turns, for a gathering's host or a sample table.  |
+| Game turn                | A round: it goes up by one once every player still in the game has ended their turn.                                                  |
+| Turn clock               | A player's total time on their turns (in Mana Maelstrom, from their Boon being summoned to End turn).                                 |
 | War of the Guilds        | In-game companion for a charted table: each deck pledges to a guild and completes secret tasks; a fifth-rank task wins the game.      |
 | Pledge                   | The guild a deck plays for in War of the Guilds, chosen at setup from its colours; a colourless deck is Gateless.                     |
 | Task (War of the Guilds) | A secret thing to do within one of your own turns. Each guild has its own word for it (an Act, an Edict, a Harvest).                  |

@@ -1,4 +1,4 @@
-// Offers to resume a Mana Maelstrom or War of the Guilds game that was going when the app was closed.
+// Offers to resume a Mana Maelstrom, War of the Guilds or Table mode game that was going when the app was closed.
 import { resumeGuildsGame } from "../features/guilds";
 import { resumeMaelstromGame } from "../features/maelstrom";
 import { on } from "../services/events";
@@ -7,10 +7,12 @@ import { showActionConfirmModal } from "../ui/confirm";
 import { render } from "../ui/html";
 import { resumeBars } from "../ui/resume-bar";
 import { showToast } from "../ui/toast";
+import { resumeTable } from "./table-mode";
 
 const GAMES: Record<GameKind, { name: string; open: (key: string) => Promise<boolean> }> = {
   maelstrom: { name: "Mana Maelstrom", open: resumeMaelstromGame },
   guilds: { name: "War of the Guilds", open: resumeGuildsGame },
+  table: { name: "Table mode", open: resumeTable },
 };
 
 async function resume(game: SavedGame): Promise<void> {

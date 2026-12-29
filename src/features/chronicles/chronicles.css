@@ -388,3 +388,63 @@
 .chronicles-surveys-buttons {
   gap: 8px;
 }
+/* The end of a battle (finish.ts): who won, how fun it was, what next. */
+.finish-step {
+  margin: 0 0 2px;
+  color: var(--gold);
+  font-size: 13px;
+}
+.tad-modal .finish-title {
+  color: var(--text-primary);
+  font-size: 25px;
+  overflow-wrap: anywhere;
+}
+.finish-detail {
+  margin: 0;
+  color: var(--text-soft);
+  font-size: 14px;
+}
+.finish-result {
+  margin-bottom: 10px;
+}
+.finish-question {
+  margin: 18px 0 8px;
+  color: var(--text-primary);
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 19px;
+}
+.finish-fun button {
+  flex: 1;
+  min-width: 0;
+  min-height: 56px;
+  padding: 4px;
+  font-size: 20px;
+}
+.finish-scale {
+  display: flex;
+  justify-content: space-between;
+  margin: 6px 0 12px;
+  color: var(--text-soft);
+  font-size: 13px;
+}
+.finish-main {
+  width: 100%;
+  min-height: 56px;
+  margin: 18px 0 10px;
+  font-size: 17px;
+}
+.finish-two,
+.finish-more {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.finish-two button,
+.finish-more button {
+  flex: 1 0 auto;
+  min-height: 44px;
+  padding-inline: 10px;
+}
+.finish-more {
+  margin-top: 12px;
+}

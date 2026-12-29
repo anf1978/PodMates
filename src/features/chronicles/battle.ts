@@ -6,7 +6,7 @@ import { showToast } from "../../ui/toast";
 import { emit } from "../../services/events";
 import { battleTemplate } from "./battle-view";
 import { watchBattleResults } from "./watch";
-import type { ChronicleBattle, ChronicleBattleDeck } from "./state";
+import { chronicleDeck, type ChronicleBattle, type ChronicleBattleDeck } from "./state";
 
 export interface BattleRuntime {
   context: () => ChronicleBattle | null;
@@ -21,7 +21,7 @@ export interface BattleRuntime {
 }
 
 let runtime: BattleRuntime;
-let log: () => Promise<void>;
+let log: () => void;
 let pickWinner: (podId: string, chronicleId: string) => void = () => {};
 let stopWatching: (() => void) | undefined;
 
@@ -64,66 +64,68 @@ export function renderBattleControls(): void {
   if (!area) return;
   render(
     battleTemplate(runtime.context(), {
-      log: () =>
-        runtime.confirmAction(
-          "End the current battle and log it to your pod’s Chronicles? This can’t be undone.",
-          "Log battle",
-          log,
-        ),
+      log,
       winner: () => {
         const context = runtime.context();
         if (context?.loggedChronicleId) pickWinner(context.podId, context.loggedChronicleId);
       },
-      repeat: runRepeatBattle,
-      startNew: runStartNewBattle,
-      end: () => {
-        const context = runtime.context();
-        if (!context) return;
-        runtime.confirmAction(
-          "End this gathering? Everyone still seated will see it’s over next time they check -- this doesn’t delete anything, it just closes it out.",
-          "End gathering",
-          async () => {
-            try {
-              await cloud.endGathering(context.podId, context.gatheringId);
-              if (runtime.context() === context) {
-                runtime.setContext(null);
-                stopResultsPolling();
-                renderBattleControls();
-              }
-              showToast("Gathering ended.");
-              // The night is over: now is the time to rate its battles.
-              emit("chronicles:surveys", {
-                podId: context.podId,
-                heading: context.gatheringTitle || "This gathering",
-                onlyIfPending: true,
-              });
-            } catch (error) {
-              reportError(error, { operation: "cloud", userTriggered: true });
-              showToast("Could not end the gathering: " + message(error));
-            }
-          },
-        );
-      },
+      repeat: () => void repeatBattle(),
+      startNew: () => void changeDecks(),
+      end: confirmEndGathering,
     }),
     area,
   );
 }
 
-async function runRepeatBattle(): Promise<void> {
+export function confirmEndGathering(): void {
   const context = runtime.context();
-  if (!context || !runtime.ready()) return;
+  if (!context) return;
+  runtime.confirmAction(
+    "End this gathering? Everyone still seated will see it’s over next time they check -- this doesn’t delete anything, it just closes it out.",
+    "End gathering",
+    async () => {
+      try {
+        await cloud.endGathering(context.podId, context.gatheringId);
+        if (runtime.context() === context) {
+          runtime.setContext(null);
+          stopResultsPolling();
+          renderBattleControls();
+        }
+        showToast("Gathering ended.");
+        // The night is over: now is the time to rate its battles.
+        emit("chronicles:surveys", {
+          podId: context.podId,
+          heading: context.gatheringTitle || "This gathering",
+          onlyIfPending: true,
+        });
+      } catch (error) {
+        reportError(error, { operation: "cloud", userTriggered: true });
+        showToast("Could not end the gathering: " + message(error));
+      }
+    },
+  );
+}
+
+/** Charts the same seats and decks again; true once they show. */
+export async function repeatBattle(): Promise<boolean> {
+  const context = runtime.context();
+  if (!context) return false;
+  if (!runtime.ready()) {
+    showToast("Card database still loading — try again in a moment.");
+    return false;
+  }
   let gathering;
   try {
     gathering = await cloud.loadGathering(context.podId, context.gatheringId);
   } catch (error) {
     reportError(error, { operation: "cloud", userTriggered: true });
     showToast("Could not repeat the battle: " + message(error));
-    return;
+    return false;
   }
-  if (runtime.context() !== context) return;
+  if (runtime.context() !== context) return false;
   if (!gathering) {
     showToast("This gathering could not be found.");
-    return;
+    return false;
   }
   const decks: ChronicleBattleDeck[] = [];
   for (const key of ["0", "1", "2", "3", "4", "5"]) {
@@ -136,28 +138,33 @@ async function runRepeatBattle(): Promise<void> {
     );
     if (result) {
       result.uid = seat.guest ? null : seat.uid;
+      // The saved deck played, so its Deck Log counts this battle too.
+      const { deckRef } = chronicleDeck(seat.deck);
+      if (deckRef) result.deckRef = deckRef;
       result.color = runtime.colors[decks.length % runtime.colors.length];
       decks.push(result);
     }
   }
   if (decks.length < 2) {
     showToast("Not enough decks loaded to repeat this battle.");
-    return;
+    return false;
   }
   try {
     await cloud.markGatheringCharted(context.podId, context.gatheringId);
   } catch (error) {
     reportError(error, { operation: "cloud" });
   }
-  if (runtime.context() !== context) return;
+  if (runtime.context() !== context) return false;
   context.ignoreChronicleId = gathering.lastLoggedChronicleId || context.loggedChronicleId || null;
   context.loggedChronicleId = null;
   runtime.results(decks);
   renderBattleControls();
   startResultsPolling();
+  return true;
 }
 
-async function runStartNewBattle(): Promise<void> {
+/** Empties the seats' decks and goes back to the gathering to pick others. */
+export async function changeDecks(): Promise<void> {
   const context = runtime.context();
   if (!context) return;
   try {

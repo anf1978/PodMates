@@ -39,7 +39,8 @@ test("the sample entry point cancels a closed loading dialog and hands off six d
   expect(await withModules(page, { battle: BATTLE }, "return battle.isSampleBattle();")).toBe(true);
   await expect(page.locator("#maelstromLaunchBtn")).toBeAttached();
   await expect(page.locator("#guildsLaunchBtn")).toBeAttached();
-  await expect(page.getByRole("button", { name: "Log battle", exact: true })).toHaveCount(0);
+  await expect(page.locator("#tableModeBtn")).toBeAttached();
+  await expect(page.getByRole("button", { name: "Battle over", exact: true })).toHaveCount(0);
 });
 
 test("after a fresh load the sample table loads the deck library on demand", async ({ page }) => {

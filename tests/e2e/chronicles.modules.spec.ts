@@ -5,7 +5,9 @@ import { BATTLE, withModules } from "./modules";
 
 const CONTROLS = "/src/features/chronicles/battle.ts";
 
-test("battle controls confirm logging and keep post-battle choices host-only", async ({ page }) => {
+test("battle controls ask who won before logging and keep post-battle choices host-only", async ({
+  page,
+}) => {
   await page.goto("/");
   await expect(page.locator("#dbStatus")).toContainText(/^Ready /);
   // Feed the comparison handoff without authenticating or writing to Firestore.
@@ -17,9 +19,9 @@ test("battle controls confirm logging and keep post-battle choices host-only", a
     document.getElementById('podResultsSection').style.display = 'block';
     controls.renderBattleControls();`,
   );
-  await page.getByRole("button", { name: "Log battle", exact: true }).click();
-  await expect(page.getByRole("dialog")).toContainText("This can’t be undone.");
-  await page.getByRole("button", { name: "Cancel", exact: true }).click();
+  await page.getByRole("button", { name: "Battle over", exact: true }).click();
+  await expect(page.getByRole("dialog")).toContainText("Who won?");
+  await page.getByRole("button", { name: "Close ×", exact: true }).click();
   await expect(page.locator("#logBattleBtn")).toBeFocused();
   await withModules(
     page,
@@ -35,4 +37,26 @@ test("battle controls confirm logging and keep post-battle choices host-only", a
   );
   await expect(page.locator("#battleControlsArea")).toContainText("thanks for playing");
   await expect(page.locator("#repeatBattleBtn")).toHaveCount(0);
+});
+
+test("table mode runs a game to its end on a phone and comes back after a reload", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 360, height: 640 });
+  await page.goto("/");
+  await expect(page.locator("#dbStatus")).toContainText(/^Ready /);
+  await page.getByRole("button", { name: "MyPods", exact: true }).click();
+  await page.locator("#myPodsSampleBtn").click();
+  await page.locator("#tableModeBtn").click();
+  for (const seat of [2, 0, 1, 3, 4]) await page.locator(`[data-order-seat="${seat}"]`).click();
+  await page.locator("#tmBeginBtn").click();
+  await page.locator("#tmEndTurnBtn").click();
+  await expect(page.locator(".tm-players li").nth(1)).toHaveClass(/tm-on/);
+  await expect(page.locator("#tmOverBtn")).toBeInViewport();
+  await page.reload();
+  await page.locator(".resume-bar").getByRole("button", { name: "Resume" }).click();
+  await page.locator("#tmOverBtn").click();
+  await page.locator('[data-winner="0"]').click();
+  await expect(page.getByRole("dialog")).toContainText("Sample table");
+  await expect(page.locator(".resume-bar")).toHaveCount(0);
 });

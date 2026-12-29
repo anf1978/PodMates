@@ -62,4 +62,4 @@ None.
 [060](060_change_matchup-lab-redesign.md), [141](141_feature_pod-profile-artwork.md),
 [142](142_feature_player-avatars.md), [143](143_change_deck-art-and-game-night-visuals.md)
 
-Later changes: 152, 153
+Later changes: 152, 153, 156

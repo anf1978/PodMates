@@ -58,7 +58,7 @@ export function historyTemplate(
   if (!state.entries.length)
     return emptyNote(
       "book",
-      "No chapters yet. Host a gathering, chart a battle and press Log battle to start your Chronicles.",
+      "No chapters yet. Host a gathering, chart a battle and press Battle over to start your Chronicles.",
     );
   const older = state.entries.length - limit;
   return html`${[...groupChronicles(state.entries.slice(0, limit))].map(

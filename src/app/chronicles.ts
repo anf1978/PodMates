@@ -6,11 +6,19 @@ import type { ComparisonDeck } from "../features/comparison";
 import { openLiveGatheringOverlay } from "../features/gatherings";
 import { isDbReady } from "../services/card-data";
 import { POD_COLORS } from "../services/deck-analysis";
+import { forgetGame } from "../services/saved-games";
 import { showActionConfirmModal, showConfirmModal } from "../ui/confirm";
 import { renderBattleControls } from "../features/chronicles/battle";
 import { activePodId } from "./active-pod";
 import { analyzeOneList } from "./analysis";
-import { battleContext, clearPodDecks, podDecks, setBattleContext, showPodResults } from "./battle";
+import {
+  battleChanged,
+  battleContext,
+  clearPodDecks,
+  podDecks,
+  setBattleContext,
+  showPodResults,
+} from "./battle";
 
 configureChronicles({
   podId: activePodId,
@@ -25,8 +33,11 @@ configureChronicles({
   },
   battleLogged: (context, chronicleId) => {
     context.loggedChronicleId = chronicleId;
+    // Its table is done, however it was logged.
+    forgetGame("table", context.gatheringId);
     if (battleContext() !== context) return false;
     renderBattleControls();
+    battleChanged();
     return true;
   },
   context: battleContext,

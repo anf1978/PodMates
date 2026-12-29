@@ -131,7 +131,7 @@ export const TIPS: readonly Tip[] = [
     id: "tip-mypods",
     when: "#podMode",
     title: "MyPods",
-    text: "Your playgroups. Create a pod or join one with an invite link. No pod yet? Try Sample a gathering.",
+    text: "Your playgroups. Create a pod or join one with an invite link. The next thing to do is at the top.",
   },
   {
     id: "tip-pod",
@@ -144,6 +144,12 @@ export const TIPS: readonly Tip[] = [
     when: "#hostSeatsArea",
     title: "Host a gathering",
     text: "Pick a time, invite podmates and add guests. Everyone chooses a deck for their seat.",
+  },
+  {
+    id: "tip-table-mode",
+    when: ".tm-order",
+    title: "Table mode",
+    text: "Leave this phone in the middle and tap End turn after each turn. The clocks and game turns count themselves, and the screen stays on.",
   },
   {
     id: "tip-gathering",

@@ -37,13 +37,12 @@ export function notesTemplate(
   `;
 }
 
-/** Who won a battle: one button per deck, a draw, or not recorded. */
-export function winnerTemplate(
-  entry: Chronicle,
-  close: () => void,
-  pick: (winnerDeck: number | null) => void,
+/** One button per deck, then a draw. */
+export function winnerChoices(
+  decks: readonly unknown[],
+  current: number | null,
+  pick: (winnerDeck: number) => void,
 ): TemplateResult {
-  const current = typeof entry.winnerDeck === "number" ? entry.winnerDeck : null;
   const choice = (value: number, body: TemplateResult, commander?: string) =>
     html`<button
       type="button"
@@ -55,6 +54,25 @@ export function winnerTemplate(
     >
       ${body}
     </button>`;
+  return html`<div class="deck-tiles chronicles-winners">
+    ${decks.map((value, index) => {
+      const deck = chronicleDeck(value);
+      const body = html`<b>${deck.commander || deck.name || "?"}</b>
+        <span>${deck.player || ""}</span>`;
+      const player = deck.player ? { uid: deck.uid, name: deck.player } : null;
+      return choice(index, deckFace(deck.commander || "", body, player), deck.commander || "");
+    })}
+    ${choice(-1, html`It was a draw`)}
+  </div>`;
+}
+
+/** Who won a logged battle, or not recorded. */
+export function winnerTemplate(
+  entry: Chronicle,
+  close: () => void,
+  pick: (winnerDeck: number | null) => void,
+): TemplateResult {
+  const current = typeof entry.winnerDeck === "number" ? entry.winnerDeck : null;
   return html`
     <button class="tad-close" id="tadCloseBtn" @click=${close}>Close ×</button>
     <h2 class="chronicles-dialog-heading">Who won?</h2>
@@ -62,16 +80,7 @@ export function winnerTemplate(
       ${entry.date ? `${entry.date}. ` : ""}Counts in your pod's standings, not in a deck's own Deck
       log.
     </p>
-    <div class="deck-tiles chronicles-winners">
-      ${(entry.decks || []).map((value, index) => {
-        const deck = chronicleDeck(value);
-        const body = html`<b>${deck.commander || deck.name || "?"}</b>
-          <span>${deck.player || ""}</span>`;
-        const player = deck.player ? { uid: deck.uid, name: deck.player } : null;
-        return choice(index, deckFace(deck.commander || "", body, player), deck.commander || "");
-      })}
-      ${choice(-1, html`It was a draw`)}
-    </div>
+    ${winnerChoices(entry.decks || [], current, pick)}
     <div id="chronicleWinnerStatus" class="status" role="status"></div>
     ${
       current !== null

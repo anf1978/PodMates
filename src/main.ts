@@ -26,6 +26,7 @@ import "./app/gatherings.ts";
 import "./app/chronicles.ts";
 import "./app/maelstrom.ts";
 import "./app/guilds.ts";
+import "./app/table-mode.ts";
 import "./app/saved-decks.ts";
 import "./app/matchups.ts";
 import "./app/chronicles-auth.ts";

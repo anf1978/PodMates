@@ -456,6 +456,11 @@ page while it is closed. `view.ts`, `turn-view.ts` and `panels.ts` render, `embl
 and `tests/golden/guild-tasks.test.ts` checks every sample deck has enough tasks. `src/app/guilds.ts` wires it. No Firestore.
 Both games share `src/services/table-turns.ts` (turn order and clocks) and `src/ui/turn-tracker.ts`/`.css`.
 
+`table-mode` (prefix `tm-`, `156`) runs a table on one phone: turn order, whose turn it is and the clocks, on the same
+`table-turns.ts`. `state.ts` is pure and saves the game on this device (`pm-table:<key>`), with what Chronicles needs to log
+the battle. `src/app/table-mode.ts` offers it in the Comparison shell's `#tableModeLaunchArea` and hands a finished game to
+`finishBattle()` in Chronicles, whose `finish.ts` asks who won and how fun it was.
+
 ### Decks shown by their art
 
 `src/ui/deck-art.ts` shows a deck by its commander: `deckFace()` inside a `.deck-tile`, `artReel()` inside an

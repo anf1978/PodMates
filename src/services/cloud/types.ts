@@ -306,6 +306,8 @@ export interface ChronicleInput {
   gatheringId?: string;
   gatheringTitle?: string;
   participants?: unknown[];
+  /** The winner, when it is known as the battle is logged: a position in `decks`, or -1 for a draw. */
+  winnerDeck?: number | null;
 }
 
 export type GatheringStatus = "setup" | "proposed" | "live" | "ended" | "cancelled";

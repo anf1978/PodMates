@@ -42,7 +42,14 @@ import {
   surveysPanelTemplate,
   type SurveyListActions,
 } from "./surveys";
-import { configureBattle, type BattleRuntime } from "./battle";
+import {
+  changeDecks,
+  configureBattle,
+  confirmEndGathering,
+  repeatBattle,
+  type BattleRuntime,
+} from "./battle";
+import { openFinish, type FinishedBattle } from "./finish";
 import { clearActions, clearTemplate, type ClearActions } from "./clear";
 
 export interface ChroniclesRuntime extends BattleRuntime {
@@ -71,7 +78,14 @@ let clear: ClearActions;
 
 export function configureChronicles(value: ChroniclesRuntime): void {
   runtime = value;
-  configureBattle(value, runLogBattle, (podId, id) => void openWinnerPicker(podId, id));
+  configureBattle(
+    value,
+    () => {
+      const battle = runtime.battle();
+      if (battle) finishBattle(battle);
+    },
+    (podId, id) => void openWinnerPicker(podId, id),
+  );
   clear = clearActions({
     podId: value.podId,
     requireAccount: value.requireAccount,
@@ -331,23 +345,53 @@ function confirmDeleteChronicle(entryId: string): void {
   );
 }
 
-export async function runLogBattle(): Promise<void> {
-  const battle = runtime.battle();
-  if (!battle) return;
-  const { context, decks } = battle;
-  try {
-    const chronicleId = await logBattle(
-      context.podId,
-      context.gatheringId,
-      battleEntry(context, decks),
-    );
-    // No survey now: players rate the battle later, from "Battles to rate" in Chronicles.
-    if (runtime.battleLogged(context, chronicleId) && context.podId === runtime.podId())
-      void refreshCloudChroniclesCache();
-  } catch (error) {
-    reportError(error, { operation: "cloud", userTriggered: true });
-    showToast("Could not log the battle: " + errorMessage(error));
+/** Saves who won: with the battle itself the first time, on its entry after that. Returns the entry's id. */
+export async function saveResult(
+  context: ChronicleBattle,
+  decks: ChronicleBattleDeck[],
+  winnerDeck: number | null,
+): Promise<string> {
+  let id = context.loggedChronicleId;
+  if (id) await chronicles.setChronicleWinner(context.podId, id, winnerDeck);
+  else {
+    id = await logBattle(context.podId, context.gatheringId, {
+      ...battleEntry(context, decks),
+      winnerDeck,
+    });
+    runtime.battleLogged(context, id);
   }
+  if (context.podId === runtime.podId()) void refreshCloudChroniclesCache();
+  return id;
+}
+
+/** The battle is over: who won, how fun was it, and what next. */
+export function finishBattle(battle: FinishedBattle): void {
+  /** A battle resumed on this device becomes the current one, never mixed with another one's decks. */
+  const current = (context: ChronicleBattle): void => {
+    if (runtime.context() === context) return;
+    runtime.clearDecks();
+    runtime.setContext(context);
+  };
+  openFinish(battle, {
+    save: saveResult,
+    rate: async (podId, id, fun) => {
+      await chronicles.addChronicleFeedback(podId, id, { fun, accuracy: null });
+      if (podId === runtime.podId()) void refreshCloudChroniclesCache();
+    },
+    survey: (podId, id, fun, done) => showFeedbackSurvey(podId, id, myBattleDeck(), { fun, done }),
+    again: (context) => {
+      current(context);
+      return repeatBattle();
+    },
+    change: (context) => {
+      current(context);
+      return changeDecks();
+    },
+    end: (context) => {
+      current(context);
+      confirmEndGathering();
+    },
+  });
 }
 
 /** The signed-in player's own saved deck in the current battle, for the Spark question. */
@@ -366,9 +410,9 @@ export function showFeedbackSurvey(
   podId: string,
   chronicleId: string,
   mine: (SurveyDeck & { ref: DeckRef }) | null = myBattleDeck(),
-  after: { done?: () => void; skipped?: () => void } = {},
+  after: { done?: () => void; skipped?: () => void; fun?: number } = {},
 ): void {
-  let fun = 0;
+  let fun = after.fun ?? 0;
   let accuracy = 0;
   let verdict: SparkVerdict | null = null;
   const { modal } = openTadOverlay();

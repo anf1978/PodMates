@@ -47,6 +47,7 @@ export async function addChronicleEntry(podId: string, entry: ChronicleInput): P
     gatheringTitle: entry.gatheringTitle ? clampText(entry.gatheringTitle, L.gatheringTitle) : null,
     participants: (entry.participants || []).slice(0, L.chronicleParticipants || 12),
     feedbackResponses: [],
+    ...(typeof entry.winnerDeck === "number" ? { winnerDeck: entry.winnerDeck } : {}),
   };
   await setDoc(ref, data);
   return ref.id;

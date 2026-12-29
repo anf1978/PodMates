@@ -7,6 +7,7 @@ import { panelAnswers } from "./answers";
 import { AXES, bestTier, generatePodSummary, type ComparisonDeck, type TableState } from "./state";
 export function shellView(): TemplateResult {
   return html`<div id="podLineup"></div>
+    <div id="tableModeLaunchArea"></div>
     <div id="battleControlsArea"></div>
     <div id="maelstromLaunchArea"></div>
     <div id="guildsLaunchArea"></div>

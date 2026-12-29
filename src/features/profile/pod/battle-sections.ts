@@ -37,7 +37,7 @@ export function battlesTab(state: PodState): TemplateResult {
     </p>`;
   if (!stats.total)
     return html`<p class="pp-empty">
-      No battles yet. Host a gathering, chart the battle and press Log battle, and your pod's story
+      No battles yet. Host a gathering, chart the battle and press Battle over, and your pod's story
       starts here.
     </p>`;
   const standings = podStandings(stats);
