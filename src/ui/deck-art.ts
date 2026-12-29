@@ -2,7 +2,7 @@
 // banner that crossfades a few of them, and the credit line that names the artists. The art is decoration: the
 // commander's name always stands beside it, so it is hidden from screen readers. A picture is only asked for
 // once it is on screen. Styles: deck-art.css.
-import { avatarFor } from "./avatar-model.ts";
+import { avatarFor, avatarPicture } from "./avatar-model.ts";
 import { avatarArt, playerAvatar, symbolIcon } from "./avatar.ts";
 import { deckColors, deckColorVars } from "./deck-colors.ts";
 import { html, nothing, render, type TemplateResult, styleMap } from "./html.ts";
@@ -103,8 +103,8 @@ function defineArt(): void {
           (el) => el.dataset.shown!,
         );
         const avatars = [...scope.querySelectorAll("pm-avatar")].flatMap((el) => {
-          const avatar = avatarFor(el.getAttribute("uid") || "");
-          return avatar?.kind === "art" ? [avatar.card] : [];
+          const picture = avatarPicture(avatarFor(el.getAttribute("uid") || ""));
+          return picture ? [picture] : [];
         });
         return source.credit([...new Set([...decks, ...avatars])]);
       };

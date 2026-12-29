@@ -194,6 +194,8 @@ export function detailTemplate(
       ${door("spoilerBaitBtn", "eye", "Spoiler Bait", "Swipe on this week’s new cards", commanders[2])}
     </div>
 
+    <div id="podBadges"></div>
+
     <div class="pods-gap-18">
       <div class="pods-label">Invite link</div>
       <div class="row pods-row">
@@ -295,6 +297,7 @@ export function membersTemplate(
                 <path d="M4 21c0-4 3.5-7 8-7s8 3 8 7" />
               </svg>
             </button>
+            ${canManage && m.uid !== uid ? html`<button class="ghost pods-member-action" data-action="award" data-uid=${m.uid}>Give badge</button>` : nothing}
             ${
               canManage && m.uid !== uid && m.role !== "leader"
                 ? html`

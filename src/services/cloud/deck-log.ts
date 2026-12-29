@@ -10,6 +10,7 @@ import {
   db,
   deleteDoc,
   doc,
+  getCountFromServer,
   getDoc,
   getDocs,
   limit,
@@ -121,6 +122,11 @@ export async function recordDeckChange(
   } catch (err) {
     reportError(err, { operation: "cloud" });
   }
+}
+
+/** How many changes a deck's log holds (only the newest are kept). */
+export async function countDeckChanges(ref: DeckRef): Promise<number> {
+  return (await getCountFromServer(changesCol(ref))).data().count;
 }
 
 /** Counts one chart of a saved deck: the owner's own count, or a podmate's view. */

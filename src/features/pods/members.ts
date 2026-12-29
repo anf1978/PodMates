@@ -12,6 +12,7 @@ import { reportError } from "../../services/report-error";
 import { nothing, render } from "../../ui/html";
 import { setupIconTooltips } from "../../ui/tooltip";
 import { showToast } from "../../ui/toast";
+import { openGiveBadge, renderPodBadges } from "./badges";
 import { errorMessage, type PodIntegration } from "./integration";
 import type { Pod } from "./state";
 import { membersTemplate } from "./view";
@@ -48,6 +49,7 @@ export function renderMembers(
     );
   }
   setupIconTooltips(area);
+  renderPodBadges(outer, members, uid);
 
   const reload = async () => {
     const refreshed = await loadPodMembers(pod.id);
@@ -61,7 +63,9 @@ export function renderMembers(
     const member = members.find((m) => m.uid === button.dataset.uid)!;
     const name = member.displayLabel || member.displayName;
     button.addEventListener("click", async () => {
-      if (button.dataset.action === "promote") {
+      if (button.dataset.action === "award") {
+        openGiveBadge(pod, member, reload);
+      } else if (button.dataset.action === "promote") {
         try {
           await promoteToCoLeader(pod.id, member.uid);
           await reload();

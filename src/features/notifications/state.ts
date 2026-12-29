@@ -68,6 +68,17 @@ export const TYPES = {
     tag: "New deck",
     text: (_n: string, s?: string) => "New in Try a deck: " + (s || "a deck"),
   },
+  // Not Firestore activities: built on the device from the badges in the pods' member lists (147).
+  myBadge: {
+    label: "I earn or am given a badge",
+    tag: "Badge",
+    text: (_n: string, s?: string) => s || "You have a new badge",
+  },
+  podBadge: {
+    label: "A podmate earns or is given a badge",
+    tag: "Badge",
+    text: (n: string, s?: string) => s || n + " has a new badge",
+  },
   joined: {
     label: "Someone joins a pod",
     tag: "Joined",
@@ -90,6 +101,8 @@ export interface InboxState {
   library: NotificationItem[];
   /** Standing "battles to rate" reminders, one per pod (podId set, ref = "to-rate"). */
   toRate: NotificationItem[];
+  /** Badges earned or given lately, mine and podmates'. */
+  badges: NotificationItem[];
   seenAt: number;
   prefs: Preferences;
 }
@@ -101,6 +114,7 @@ export function initialState(): InboxState {
     feeds: new Map(),
     library: [],
     toRate: [],
+    badges: [],
     seenAt: 0,
     prefs: { types: {}, muted: {} },
   };
@@ -111,7 +125,7 @@ export function kindOf(item: ActivityItem): NotificationType | null {
   if (item.type === "deck" && item.ref === "updated") return "deckUpdated";
   if (item.type === "gathering" && item.ref === SURVEY_NOTICE_REF) return "survey";
   if (
-    ["deckUpdated", "tryADeck", "survey", "toRate"].includes(item.type) ||
+    ["deckUpdated", "tryADeck", "survey", "toRate", "myBadge", "podBadge"].includes(item.type) ||
     !Object.hasOwn(TYPES, item.type)
   )
     return null;
@@ -134,6 +148,14 @@ export function visible(state: InboxState, now: number): NotificationItem[] {
   if (state.prefs.types.toRate !== false) {
     for (const item of state.toRate) if (!state.prefs.muted[item.podId]) out.push(item);
   }
+  for (const item of state.badges)
+    if (
+      state.prefs.types[item.type] !== false &&
+      !state.prefs.muted[item.podId] &&
+      item.createdAt &&
+      now - item.createdAt <= 30 * 86400000
+    )
+      out.push(item);
   if (state.prefs.types.tryADeck !== false) {
     for (const item of state.library) {
       if (item.createdAt && now - item.createdAt <= 30 * 86400000) out.push(item);

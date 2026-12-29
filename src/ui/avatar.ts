@@ -4,8 +4,10 @@
 // drawn by CSS (avatar.css), which keeps them out of the page's text.
 import { html, nothing, render, styleMap, svg, type TemplateResult } from "./html.ts";
 import {
+  avatarCrop,
   avatarFor,
   avatarHex,
+  avatarPicture,
   AVATAR_FRAMES,
   defaultColor,
   initialsOf,
@@ -13,6 +15,7 @@ import {
   type Avatar,
 } from "./avatar-model.ts";
 import { AVATAR_SYMBOLS } from "./avatar-symbols.ts";
+import { badgeOfArt } from "./badge-model.ts";
 
 type ArtSource = (card: string) => Promise<string | null>;
 let artSource: ArtSource = () => Promise.resolve(null);
@@ -37,14 +40,16 @@ export const frameShape = (frame: Avatar["frame"] | undefined): string => {
     : "circle(50%)";
 };
 
-/** The badge itself. `art` is the card art's address once known; until then an art avatar shows initials. */
+/** The badge itself. `art` is the card art's address once known; until then such an avatar shows initials. */
 export function avatarFace(
   avatar: Avatar | undefined,
   name: string,
   color: string,
   art?: string,
 ): TemplateResult {
-  const kind = avatar?.kind === "art" && !art ? "initials" : (avatar?.kind ?? "initials");
+  const picture = Boolean(avatarPicture(avatar));
+  const kind = picture && !art ? "initials" : (avatar?.kind ?? "initials");
+  const crop = picture ? avatarCrop(avatar!) : null;
   return html`<span
     class=${`pm-av pm-av-${kind}`}
     style=${styleMap({ "--av-color": color, "--av-shape": frameShape(avatar?.frame) })}
@@ -52,15 +57,15 @@ export function avatarFace(
       >${
         kind === "symbol"
           ? symbolIcon(avatar!.symbol)
-          : kind === "art"
+          : crop && art
             ? html`<img
-                src=${art!}
+                src=${art}
                 alt=""
                 draggable="false"
                 style=${styleMap({
-                  objectPosition: `${avatar!.x}% ${avatar!.y}%`,
-                  transformOrigin: `${avatar!.x}% ${avatar!.y}%`,
-                  transform: `scale(${avatar!.zoom})`,
+                  objectPosition: `${crop.x}% ${crop.y}%`,
+                  transformOrigin: `${crop.x}% ${crop.y}%`,
+                  transform: `scale(${crop.zoom})`,
                 })}
               />`
             : nothing
@@ -69,9 +74,11 @@ export function avatarFace(
   >`;
 }
 
-/** The address of a card's art, asked for once per card; null when it can't be had right now. */
+const artNow = (card: string): string | undefined => badgeOfArt(card)?.art ?? artUrls.get(card);
+
+/** The address of a card's (or "badge:" picture's) art, asked for once; null when it can't be had right now. */
 export async function avatarArt(card: string): Promise<string | null> {
-  const ready = artUrls.get(card);
+  const ready = artNow(card);
   if (ready) return ready;
   const url = await artSource(card);
   if (url) artUrls.set(card, url);
@@ -100,8 +107,8 @@ function defineAvatar(): void {
       const avatar = avatarFor(uid);
       const color =
         this.getAttribute("color") || avatarHex(avatar?.color ?? defaultColor(uid || name));
-      const card = avatar?.kind === "art" ? avatar.card : "";
-      const art = artUrls.get(card);
+      const card = avatarPicture(avatar);
+      const art = artNow(card);
       render(avatarFace(avatar, name, color, art), this);
       if (card && !art)
         void avatarArt(card).then((url) => {

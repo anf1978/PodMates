@@ -2,7 +2,7 @@
 import { artCredit } from "../../../services/card-art.ts";
 import { avatarArt } from "../../../ui/avatar.ts";
 import { drawAvatar } from "../../../ui/avatar-canvas.ts";
-import { avatarFor } from "../../../ui/avatar-model.ts";
+import { avatarFor, avatarPicture } from "../../../ui/avatar-model.ts";
 import { html, render } from "../../../ui/html.ts";
 import {
   drawCover,
@@ -91,7 +91,7 @@ export function drawPodCard(
     const y = 722 + i * 106;
     const { owner, ownerName } = award.deck;
     const avatar = avatarFor(owner);
-    const art = avatarArts.get(avatar?.card || "") || null;
+    const art = avatarArts.get(avatarPicture(avatar)) || null;
     drawAvatar(ctx, avatar, ownerName, card.colorOf(owner), [72, y - 16, 78], art);
     ctx.textAlign = "left";
     ctx.fillStyle = SOFT;
@@ -176,8 +176,8 @@ export function openPodCard(card: PodCard): void {
   drawPodCard(canvas(), card, []);
   // Only the award winners appear on the card, so only their avatars' art is fetched.
   const avatarCards = superlatives(card.decks).flatMap(({ deck }) => {
-    const avatar = avatarFor(deck.owner);
-    return avatar?.kind === "art" ? [avatar.card] : [];
+    const picture = avatarPicture(avatarFor(deck.owner));
+    return picture ? [picture] : [];
   });
   const avatarArts = new Map<string, HTMLImageElement>();
   void Promise.all([

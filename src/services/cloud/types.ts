@@ -3,6 +3,7 @@
 // serverTimestamp() are typed as `unknown` because the app never reads them back.
 
 import type { Avatar } from "../../ui/avatar-model";
+import type { AwardRecord, BadgeRecord } from "../../ui/badge-model";
 
 /** users/{uid} */
 export interface UserDoc {
@@ -11,6 +12,8 @@ export interface UserDoc {
   moxfieldProfileUrl?: string;
   /** The player's chosen avatar (142); each pod's member document carries a copy. */
   avatar?: Avatar;
+  /** Badges the player earned (147); each pod's member document carries a copy. */
+  badges?: BadgeRecord;
 }
 
 /** users/{uid}/decks/{safeDocId(key) | linked-{platform}-{deckId}} */
@@ -226,6 +229,9 @@ export interface MemberDoc {
   joinedAt: number;
   /** Read it with parseAvatar(): another person wrote it. */
   avatar?: Avatar;
+  /** Read them with parseBadges() and parseAwards(). Awards are written by the pod's Stewards (147). */
+  badges?: BadgeRecord;
+  awards?: AwardRecord;
 }
 
 export interface PodMember extends MemberDoc {

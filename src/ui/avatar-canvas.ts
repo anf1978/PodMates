@@ -1,5 +1,11 @@
 // The same badge as avatar.ts, drawn on a canvas for pictures people share.
-import { AVATAR_FRAMES, initialsOf, type Avatar } from "./avatar-model.ts";
+import {
+  avatarCrop,
+  avatarPicture,
+  AVATAR_FRAMES,
+  initialsOf,
+  type Avatar,
+} from "./avatar-model.ts";
 import { AVATAR_SYMBOLS } from "./avatar-symbols.ts";
 import { PICTURE_SERIF } from "./share-picture.ts";
 
@@ -45,8 +51,8 @@ export function drawAvatar(
   ctx.fill();
   ctx.clip();
   ctx.fillStyle = color;
-  if (avatar?.kind === "art" && art) {
-    const { x, y, side } = artWindow(avatar, art.width, art.height);
+  if (avatar && art && avatarPicture(avatar)) {
+    const { x, y, side } = artWindow(avatarCrop(avatar), art.width, art.height);
     ctx.drawImage(art, x, y, side, side, 0, 0, inner, inner);
   } else if (avatar?.kind === "symbol" && symbol) {
     const scale = (inner * 0.68) / 24;

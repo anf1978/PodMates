@@ -1,16 +1,20 @@
 // Escaped inbox and bell templates; the controller owns actions and subscriptions.
 import { playerAvatar, symbolIcon } from "../../ui/avatar";
+import { findBadge } from "../../ui/badge-model";
+import { badgePicture } from "../../ui/badge-shelf";
 import { emptyNote } from "../../ui/deck-art";
 import { html, type TemplateResult } from "../../ui/html";
 import { ago, TYPES, visible, type InboxState, type NotificationItem } from "./state";
 
-/** Who it is about; notices nobody sent (a new library deck, battles to rate) get a symbol instead. */
-const face = (item: NotificationItem): TemplateResult =>
-  html`<span class="pm-notif-face" aria-hidden="true"
-    >${item.by ? playerAvatar(item.by, item.byName || "?", "m") : html`<span class="pm-notif-sign">${symbolIcon(item.type === "toRate" ? "star" : "book")}</span>`}<i
+/** Who it is about; notices nobody sent (a new library deck, battles to rate) get a symbol instead, my badges their art. */
+const face = (item: NotificationItem): TemplateResult => {
+  const badge = item.type === "myBadge" ? findBadge(item.ref) : undefined;
+  return html`<span class="pm-notif-face" aria-hidden="true"
+    >${badge ? html`<span class="pm-notif-badge-art">${badgePicture(badge)}</span>` : item.by ? playerAvatar(item.by, item.byName || "?", "m") : html`<span class="pm-notif-sign">${symbolIcon(item.type === "toRate" ? "star" : "book")}</span>`}<i
       class="pm-notif-dot"
     ></i
   ></span>`;
+};
 
 export interface InboxActions {
   openItem(item: NotificationItem): void;

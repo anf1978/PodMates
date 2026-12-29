@@ -94,6 +94,7 @@ export default defineConfig({
           "./src/ui/decks-table.css",
           "./src/ui/avatar.css",
           "./src/ui/deck-art.css",
+          "./src/ui/badges.css",
           "./src/ui/collapse-footer.css",
           "./src/features/try-a-deck/try-a-deck.css",
           "./src/features/export/export.css",

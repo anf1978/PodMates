@@ -4,7 +4,7 @@ import { loadAllChronicles } from "../../../services/cloud/chronicles.ts";
 import { loadPodMembers } from "../../../services/cloud/members.ts";
 import { reportError } from "../../../services/report-error.ts";
 import { avatarArt } from "../../../ui/avatar.ts";
-import { avatarFor } from "../../../ui/avatar-model.ts";
+import { avatarFor, avatarPicture } from "../../../ui/avatar-model.ts";
 import { countUpsIn } from "../../../ui/count-up.ts";
 import { applyDeckColors } from "../../../ui/deck-colors.ts";
 import { html, nothing, render } from "../../../ui/html.ts";
@@ -56,8 +56,8 @@ const figure = (label: string, value: number | null, decimals = 0) =>
 /** The cards whose art podmates use as their avatar; their artists are credited too. */
 const avatarCards = (state: PodState): string[] =>
   state.members.flatMap(({ uid }) => {
-    const avatar = avatarFor(uid);
-    return avatar?.kind === "art" ? [avatar.card] : [];
+    const picture = avatarPicture(avatarFor(uid));
+    return picture ? [picture] : [];
   });
 
 function podTemplate(state: PodState, actions: PodActions) {

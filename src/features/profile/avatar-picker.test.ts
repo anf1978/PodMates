@@ -3,6 +3,11 @@ import { afterEach, beforeEach, expect, it, vi } from "vitest";
 
 const cloud = vi.hoisted(() => ({
   updateMyAvatar: vi.fn<(avatar: unknown) => Promise<boolean>>(async () => true),
+  loadMyBadges: vi.fn(async () =>
+    heldBadges([
+      { uid: "me", name: "Me", badges: { mise: { at: 1, found: 1 }, toxic: { at: 2, found: 2 } } },
+    ]),
+  ),
   loadMyPods: vi.fn(async () => [{ id: "p" }]),
   loadPodMembers: vi.fn(async () => [
     { uid: "me", displayName: "Me" },
@@ -12,9 +17,11 @@ const cloud = vi.hoisted(() => ({
 vi.mock("../../services/cloud/profile", () => ({ updateMyAvatar: cloud.updateMyAvatar }));
 vi.mock("../../services/cloud/pods", () => ({ loadMyPods: cloud.loadMyPods }));
 vi.mock("../../services/cloud/members", () => ({ loadPodMembers: cloud.loadPodMembers }));
+vi.mock("../../services/badges", () => ({ loadMyBadges: cloud.loadMyBadges }));
 vi.mock("./account", () => ({ errorMessage: (error: Error) => error.message }));
 
 import { rememberAvatars, type Avatar } from "../../ui/avatar-model";
+import { heldBadges } from "../../ui/badge-model";
 import { closeTryADeckModal } from "../../ui/tad-modal";
 import { dragged, openAvatarPicker, surpriseAvatar } from "./avatar-picker";
 
@@ -95,4 +102,25 @@ it("moves the art with the finger, and stays inside the picture", () => {
   expect(moved.y).toBeCloseTo(40);
   expect(dragged(base, -9, -9)).toEqual({ x: 100, y: 100 });
   expect(dragged({ ...base, zoom: 1 }, 0, 0.5).y).toBe(50);
+});
+
+it("saves an earned badge as the avatar, chosen in the tab or on the badge itself", async () => {
+  openAvatarPicker("me", "Alex");
+  find('[data-avatar-kind="badge"]').click();
+  find("#avatarSaveBtn").click();
+  expect(find(".avatar-status").textContent).toBe("Choose a badge first.");
+  await vi.waitFor(() => expect(document.querySelectorAll("[data-badge]")).toHaveLength(2));
+  find('[data-badge="mise"]').click();
+  expect(find("#avatarPreview img").getAttribute("src")).toContain("cards.scryfall.io");
+  find("#avatarSaveBtn").click();
+  await vi.waitFor(() => expect(document.querySelector("#avatarOverlay")).toBeNull());
+  expect(cloud.updateMyAvatar).toHaveBeenLastCalledWith({ ...base, kind: "badge", badge: "mise" });
+
+  openAvatarPicker("me", "Alex", "toxic");
+  find("#avatarSaveBtn").click();
+  await vi.waitFor(() =>
+    expect(cloud.updateMyAvatar).toHaveBeenLastCalledWith(
+      expect.objectContaining({ kind: "badge", badge: "toxic", frame: "square" }),
+    ),
+  );
 });

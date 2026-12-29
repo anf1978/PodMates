@@ -139,6 +139,29 @@ describe("pods and members", () => {
     },
   );
 
+  test("Stewards give and take back badges on a member's record; other members cannot (147)", async () => {
+    const award = (uid: string) => ({
+      awards: { comeback: { at: 1, by: uid, byName: uid, note: "Nice" } },
+    });
+    const carol = "pods/pod/members/carol";
+    await assertSucceeds(
+      setDoc(
+        doc(db("carol"), carol),
+        { displayName: "Carol", badges: { mise: { at: 1, found: 1 } } },
+        { merge: true },
+      ),
+    );
+    for (const uid of ["alice", "bob"]) {
+      await assertSucceeds(setDoc(doc(db(uid), carol), award(uid), { merge: true }));
+      await assertSucceeds(
+        setDoc(doc(db(uid), carol), { awards: { comeback: deleteField() } }, { merge: true }),
+      );
+    }
+    await assertFails(
+      setDoc(doc(db("carol"), "pods/pod/members/alice"), award("carol"), { merge: true }),
+    );
+  });
+
   test("ordinary members and outsiders cannot manage someone else's member record", async () => {
     for (const uid of ["carol", "mallory"]) {
       const ref = doc(db(uid), "pods/pod/members/alice");

@@ -8,6 +8,7 @@ import { html, render } from "../../ui/html";
 import { setupIconTooltips } from "../../ui/tooltip";
 import { loadMyAvatar } from "../../services/cloud/users";
 import { openAvatarPicker } from "./avatar-picker";
+import { renderMyBadges } from "./badges";
 import { loadAndMergeMyDecks } from "./decks";
 import { downloadMyDataBackup, restoreMyDataBackup } from "./backup";
 import { renderMyDecksList } from "./deck-list";
@@ -30,6 +31,10 @@ export function mount(): void {
   mounted = true;
   on("profile:open", (options) => {
     void showProfileModal(options);
+  });
+  on("profile:avatar", ({ badge }) => {
+    const user = getCurrentUser();
+    if (user) openAvatarPicker(user.uid, user.displayName || "You", badge);
   });
   on("profile:pod", (pod) => openPodProfileOverlay(pod));
   on("profile:player", ({ uid, name, podId }) => openPlayerProfileOverlay(uid, name, podId));
@@ -93,6 +98,7 @@ export async function showProfileModal(options: ProfileOptions = {}): Promise<vo
     restore.value = "";
   });
   renderMyDecksList(modal, decks);
+  if (user && !welcome) void renderMyBadges(find("profileBadges"));
   find<HTMLButtonElement>("profileSaveNameBtn").addEventListener("click", async () => {
     const name = find<HTMLInputElement>("profileDisplayNameInput").value.trim();
     const status = find("profileNameStatus");

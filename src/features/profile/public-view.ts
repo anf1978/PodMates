@@ -16,6 +16,7 @@ import {
   getPlayerRawDecksForProfile,
 } from "./public-data.ts";
 import { renderProfileBreakdowns, renderProfileType } from "./public-sections.ts";
+import { renderPlayerBadges } from "./badges.ts";
 import { publicProfileRuntime } from "./public-runtime.ts";
 
 function beginProfile(container: HTMLElement, message: string): boolean {
@@ -114,7 +115,8 @@ export function openPlayerProfileOverlay(
     html`<button class="tad-close" id="tadCloseBtn" @click=${() => runtime.closeTryADeckModal()}>
         Close ×
       </button>
-      <div id="playerProfileContent"></div>`,
+      <div id="playerProfileContent"></div>
+      <div id="playerProfileBadges"></div>`,
     modal,
   );
   void renderPlayerProfileContent(
@@ -123,4 +125,6 @@ export function openPlayerProfileOverlay(
     displayName,
     podId,
   );
+  if (podId)
+    void renderPlayerBadges(modal.querySelector("#playerProfileBadges")!, uid, displayName, podId);
 }

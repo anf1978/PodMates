@@ -17,6 +17,7 @@ export function profileTemplate(welcome: boolean, name: string, uid = ""): Templ
       welcome
         ? nothing
         : html` <div id="myProfileHeaderArea" class="profile-header-area"></div>
+            <div id="profileBadges"></div>
             <div id="profileSignInBox" class="profile-section"></div>`
     }
     <div class="profile-section">

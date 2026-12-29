@@ -12,6 +12,10 @@ type AppEvents = {
   "trades:remove-lot": string;
   "trades:export": readonly Lot[];
   "profile:open": { welcome?: boolean };
+  /** Open the avatar dialog with one of my badges chosen as the picture. */
+  "profile:avatar": { badge: string };
+  /** The signed-in player just earned these badges; they are saved. */
+  "badges:earned": { names: string[] };
   "auth:open": undefined;
   "gatherings:sample": undefined;
   "gatherings:open": { podId: string; id: string };

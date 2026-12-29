@@ -1,6 +1,7 @@
 // Card art, fetched on demand from Scryfall and never stored. Scryfall sets CORS headers for every
 // request, so the browser calls it directly. URLs are cached in memory for this page load only:
 // art changes with reprints, so a stale persisted URL would be worse than asking again.
+import { badgeOfArt } from "../ui/badge-model";
 import { fetchScryfallJson } from "./scryfall";
 
 export type CardImageSize = "small" | "normal" | "large" | "art_crop" | "png";
@@ -129,7 +130,8 @@ async function lookUpImageUrl(
 }
 
 /** Who painted a card already fetched by fetchCardImageUrl (named wherever cropped art is shown). */
-export const cachedArtist = (cardName: string): string | undefined => artistCache.get(cardName);
+export const cachedArtist = (cardName: string): string | undefined =>
+  badgeOfArt(cardName)?.artist ?? artistCache.get(cardName);
 
 /** Scryfall asks for the artist to be named wherever art is shown without the card's frame. */
 export function artCredit(names: readonly string[]): string {

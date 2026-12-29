@@ -30,6 +30,7 @@ import "./app/saved-decks.ts";
 import "./app/matchups.ts";
 import "./app/chronicles-auth.ts";
 import "./app/pods.ts";
+import "./app/badges.ts";
 import "./app/ja-hint.ts";
 import { installGlobalErrorHandlers } from "./services/report-error";
 import { installStickyCloseNet } from "./ui/sticky-close";

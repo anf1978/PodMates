@@ -1,0 +1,220 @@
+/* Badges (src/ui/badge-shelf.ts): square card art, grey until earned, with holders' avatars beneath in a pod. */
+.badge-shelf {
+  margin-bottom: 20px;
+}
+.tad-modal .badge-title {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 0 0 10px;
+  color: var(--gold);
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 16px;
+}
+.badge-count {
+  color: var(--text-soft);
+  font-family: "Crimson Pro", Georgia, serif;
+  font-size: 14px;
+  font-weight: 400;
+}
+.badge-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px 8px;
+}
+.tad-modal .badge-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  clip-path: none;
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.2;
+  text-align: center;
+  text-transform: none;
+}
+.badge-square {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: 2px solid var(--gold);
+  border-radius: 4px;
+  background: var(--bg-slot);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.45);
+}
+.badge-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 25%;
+}
+.badge-locked .badge-square {
+  border-color: var(--line-strong);
+  box-shadow: none;
+}
+.badge-locked .badge-art {
+  filter: grayscale(1) brightness(0.55);
+}
+.badge-tile.badge-locked .badge-name {
+  color: var(--text-soft);
+}
+.badge-name {
+  max-width: 100%;
+  overflow-wrap: break-word;
+}
+.badge-faces {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.badge-faces pm-avatar {
+  --av-size: 22px;
+  margin: 0;
+}
+.badge-faces pm-avatar + pm-avatar {
+  margin-left: -7px;
+}
+.badge-faces small {
+  margin-left: 2px;
+  color: var(--text-soft);
+  font-size: 11.5px;
+}
+.badge-all {
+  margin-top: 14px;
+}
+.badge-all > summary {
+  padding: 8px 0;
+  color: var(--gold);
+  font-size: 14px;
+  cursor: pointer;
+}
+.badge-group {
+  margin: 16px 0 8px;
+  color: var(--text-primary);
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 14px;
+}
+.tad-modal .badge-give-title {
+  margin-bottom: 14px;
+}
+.badge-sheet {
+  clear: both;
+  text-align: center;
+}
+.badge-large {
+  width: min(220px, 70%);
+  margin: 0 auto 14px;
+  border-width: 3px;
+}
+.tad-modal .badge-sheet-name {
+  margin: 0 0 8px;
+}
+.badge-how {
+  margin: 0 0 12px;
+}
+.badge-how b {
+  display: block;
+  color: var(--gold);
+  font-size: 13px;
+}
+.badge-progress {
+  display: grid;
+  gap: 5px;
+  margin: 0 auto 12px;
+  max-width: 240px;
+  font-size: 13px;
+}
+.badge-bar {
+  height: 8px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--line);
+}
+.badge-bar i {
+  display: block;
+  height: 100%;
+  background: var(--gold);
+}
+.badge-holders {
+  display: grid;
+  gap: 10px;
+  max-width: 300px;
+  margin: 0 auto 14px;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+.badge-holders li {
+  display: flex;
+  align-items: center;
+}
+.badge-holders b,
+.badge-when,
+.badge-note {
+  display: block;
+  overflow-wrap: anywhere;
+}
+.badge-when {
+  color: var(--text-soft);
+  font-size: 13px;
+}
+.badge-note {
+  font-style: italic;
+}
+.tad-modal .badge-use {
+  width: 100%;
+  margin-bottom: 12px;
+}
+.badge-credit {
+  margin: 0;
+  color: var(--text-soft);
+  font-size: 12px;
+}
+/* The Steward's list of badges to give, and the badge tab of the avatar dialog. */
+.badge-choice {
+  clear: both;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px 8px;
+  margin-bottom: 14px;
+}
+.badge-tile[aria-pressed="true"] .badge-square {
+  outline: 3px solid var(--gold-bright);
+  outline-offset: 2px;
+}
+.badge-given {
+  color: var(--text-soft);
+  font-size: 11.5px;
+}
+.badge-note-label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 13px;
+}
+input[type="text"].badge-note-input {
+  box-sizing: border-box;
+  width: 100%;
+  margin-bottom: 12px;
+  padding: 9px 10px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: var(--bg-main);
+  color: var(--text-primary);
+  font-family: inherit;
+}
+.badge-give {
+  display: grid;
+  gap: 8px;
+}

@@ -471,6 +471,15 @@ has read them. The picker is `src/features/profile/avatar-picker.ts`. The choice
 each `pods/{podId}/members/{uid}` (`updateMyAvatar()`, `createPod()`, `joinPodByInviteCode()`); see
 [142](changes/142_feature_player-avatars.md).
 
+### Badges
+
+Each player's own app works out their badges: `src/services/badges.ts` reads the facts the missing ones need,
+`badge-rules.ts` (pure) decides, and `src/services/cloud/badges.ts` saves them on `users/{uid}` with a copy in each
+`pods/{podId}/members/{uid}`. Podmates read only that copy. Stewards write `awards` on the same member document.
+`src/app/badges.ts` starts the background checks and shows the message; `src/ui/badge-shelf.ts` draws the shelf for My
+profile, player profiles and MyPods. A badge used as an avatar goes through the avatar code as the picture
+`badge:<id>`. See [147](changes/147_feature_badges.md).
+
 `chronicles` (prefix `chronicles-`) owns the shared pod journal, newest-first Gathering-title grouping,
 historical entries, participant/leader edit visibility, notes, deletion, two-Steward clearing (`clear.ts`, 091) and optional
 post-battle ratings/highlights. It uses cloud repositories directly and preserves document paths/fields.

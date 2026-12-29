@@ -8,11 +8,12 @@ import {
   renamePod,
 } from "../../services/cloud/pods";
 import { getCurrentUser } from "../../services/cloud/session";
-import { emit as emitAppEvent } from "../../services/events";
+import { emit as emitAppEvent, on } from "../../services/events";
 import { podCrowd } from "../../services/pod-crowd";
 import { reportError } from "../../services/report-error";
 import { render } from "../../ui/html";
 import { showToast } from "../../ui/toast";
+import { renderPodBadges } from "./badges";
 import { errorMessage } from "./integration";
 import { renderMembers, type DetailContext } from "./members";
 import { permissions, type Pod } from "./state";
@@ -45,6 +46,16 @@ export async function renderDetail(
     render(detailTemplate(pod, pods, members, uid, commanders), container);
   draw([]);
   shown.set(container, pod);
+  // A badge earned while this page is open: read the members again to show it.
+  const offEarned = on("badges:earned", () => {
+    offEarned();
+    if (shown.get(container) !== pod || !container.isConnected) return;
+    loadPodMembers(pod.id)
+      .then((latest) => {
+        if (shown.get(container) === pod) renderPodBadges(container, latest, uid);
+      })
+      .catch((error: unknown) => reportError(error, { operation: "cloud" }));
+  });
   // The art follows when it is known, unless this page has moved on by then.
   void podCrowd(pod).then((crowd) => {
     if (crowd && shown.get(container) === pod && container.querySelector("#podLeaveLink"))

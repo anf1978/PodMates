@@ -2,6 +2,7 @@
 // copied into each pod's member list, so other people's arrive as untrusted data: parseAvatar() keeps only
 // known values. Screens read them from the register below by account id. No DOM here.
 import { AVATAR_SYMBOLS } from "./avatar-symbols.ts";
+import { findBadge } from "./badge-model.ts";
 
 /** Accounts store the ids, so never rename or remove a colour or frame; add to the end. */
 export const AVATAR_COLORS = [
@@ -33,7 +34,8 @@ type FrameId =
   | "leaf"
   | "scallop"
   | "burst"
-  | "gear";
+  | "gear"
+  | "square";
 type Points = readonly (readonly [number, number])[];
 
 /** `count` corners round the centre; `reach` gives how far out each one sits (50 touches the edge). */
@@ -185,9 +187,19 @@ export const AVATAR_FRAMES: readonly {
   },
   { id: "burst", name: "Sunburst", points: around(32, (i) => (i % 2 ? 41 : 50)) },
   { id: "gear", name: "Gear", points: around(32, (i) => (i % 4 < 2 ? 50 : 41), 0.5) },
+  {
+    id: "square",
+    name: "Square",
+    points: [
+      [3, 3],
+      [97, 3],
+      [97, 97],
+      [3, 97],
+    ],
+  },
 ];
 
-export type AvatarKind = "initials" | "symbol" | "art";
+export type AvatarKind = "initials" | "symbol" | "art" | "badge";
 export type AvatarColor = (typeof AVATAR_COLORS)[number]["id"];
 export type AvatarFrame = (typeof AVATAR_FRAMES)[number]["id"];
 
@@ -202,9 +214,11 @@ export interface Avatar {
   zoom: number;
   color: AvatarColor;
   frame: AvatarFrame;
+  /** An earned badge's id (147); missing until one is chosen. */
+  badge?: string;
 }
 
-const KINDS: readonly AvatarKind[] = ["initials", "symbol", "art"];
+const KINDS: readonly AvatarKind[] = ["initials", "symbol", "art", "badge"];
 const MAX_CARD = 150;
 
 const within = (value: unknown, low: number, high: number, fallback: number): number =>
@@ -221,7 +235,9 @@ export function parseAvatar(value: unknown): Avatar | null {
   if (!kind || !color) return null;
   const symbol = AVATAR_SYMBOLS.find((each) => each.id === raw.symbol)?.id ?? "";
   const card = typeof raw.card === "string" ? raw.card.trim().slice(0, MAX_CARD) : "";
-  const missing = (kind === "symbol" && !symbol) || (kind === "art" && !card);
+  const badge = findBadge(raw.badge)?.id;
+  const missing =
+    (kind === "symbol" && !symbol) || (kind === "art" && !card) || (kind === "badge" && !badge);
   return {
     kind: missing ? "initials" : kind,
     symbol,
@@ -231,8 +247,17 @@ export function parseAvatar(value: unknown): Avatar | null {
     zoom: within(raw.zoom, 1, 3, 1),
     color,
     frame: AVATAR_FRAMES.find((each) => each.id === raw.frame)?.id ?? "round",
+    ...(badge ? { badge } : {}),
   };
 }
+
+/** What avatarArt() should load for this avatar: a card, a badge's art, or nothing. */
+export const avatarPicture = (avatar: Avatar | undefined): string =>
+  avatar?.kind === "art" ? avatar.card : avatar?.kind === "badge" ? `badge:${avatar.badge}` : "";
+
+/** The part of that picture to show; a badge always shows its own square. */
+export const avatarCrop = (avatar: Avatar): Pick<Avatar, "x" | "y" | "zoom"> =>
+  avatar.kind === "badge" ? { x: 50, y: 25, zoom: 1 } : avatar;
 
 export const avatarHex = (color: AvatarColor): string =>
   AVATAR_COLORS.find((each) => each.id === color)!.hex;

@@ -262,6 +262,12 @@ export const TIPS: readonly Tip[] = [
     text: "Pick a symbol or search for a card and use its art. Your podmates see it beside your name everywhere. Nothing changes until you tap Save avatar.",
   },
   {
+    id: "tip-badges",
+    when: ".badge-shelf",
+    title: "Badges",
+    text: "Earned by playing, winning, building decks and taking part. Tap one to see how. Once it is yours, you can use its art as your avatar.",
+  },
+  {
     id: "tip-player",
     when: "#playerProfileContent .pp-banner",
     title: "Player profile",

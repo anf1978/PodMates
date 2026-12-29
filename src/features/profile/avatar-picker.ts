@@ -1,5 +1,6 @@
 // The avatar dialog: a picture (initials, one of our symbols or a card's art), a colour and a frame, with a
 // live preview. Nothing is saved until Save.
+import { loadMyBadges } from "../../services/badges";
 import { artCredit } from "../../services/card-art";
 import { pageCardSource } from "../../services/card-data";
 import { loadPodMembers } from "../../services/cloud/members";
@@ -12,12 +13,15 @@ import {
   AVATAR_FRAMES,
   avatarFor,
   avatarHex,
+  avatarPicture,
   defaultColor,
   type Avatar,
   type AvatarColor,
   type AvatarKind,
 } from "../../ui/avatar-model";
 import { AVATAR_SYMBOLS } from "../../ui/avatar-symbols";
+import { findBadge, latestBadges, type Badge } from "../../ui/badge-model";
+import { badgePicture } from "../../ui/badge-shelf";
 import { wireCardSearch } from "../../ui/card-search";
 import { html, nothing, render, styleMap, type TemplateResult } from "../../ui/html";
 import { openTadOverlay } from "../../ui/tad-modal";
@@ -29,6 +33,7 @@ const ART_RATIO = 1.37;
 const KINDS: readonly { key: AvatarKind; label: string }[] = [
   { key: "symbol", label: "Symbol" },
   { key: "art", label: "Card art" },
+  { key: "badge", label: "Badge" },
   { key: "initials", label: "Initials" },
 ];
 
@@ -39,6 +44,8 @@ export interface PickerState {
   artMissing: boolean;
   /** Podmates' names by the colour they chose. */
   taken: ReadonlyMap<AvatarColor, readonly string[]>;
+  /** The badges I have earned, once read. */
+  badges: readonly Badge[] | null;
   saving: boolean;
   status: string;
 }
@@ -122,6 +129,30 @@ function symbolGrid(avatar: Avatar, actions: PickerActions) {
   </div>`;
 }
 
+function badgeGrid(state: PickerState, actions: PickerActions) {
+  const { badges, avatar } = state;
+  if (!badges) return html`<p class="avatar-note" role="status">Loading your badges…</p>`;
+  if (!badges.length)
+    return html`<p class="avatar-note">
+      You haven't earned a badge yet. My profile shows how to earn each one.
+    </p>`;
+  return html`<div class="badge-choice" role="group" aria-label="Your badges">
+    ${badges.map(
+      (badge) =>
+        html`<button
+          type="button"
+          class="badge-tile"
+          data-badge=${badge.id}
+          aria-pressed=${avatar.badge === badge.id ? "true" : "false"}
+          @click=${() => actions.change({ badge: badge.id })}
+        >
+          <span class="badge-square">${badgePicture(badge)}</span>
+          <span class="badge-name">${badge.name}</span>
+        </button>`,
+    )}
+  </div>`;
+}
+
 function artControls(state: PickerState, actions: PickerActions) {
   const { avatar } = state;
   if (!avatar.card)
@@ -154,9 +185,11 @@ export function pickerTemplate(
   actions: PickerActions,
 ): TemplateResult {
   const { avatar, taken } = state;
-  const face = () => avatarFace(avatar, name, avatarHex(avatar.color), state.art || undefined);
+  const badge = avatar.kind === "badge" ? findBadge(avatar.badge) : undefined;
+  const art = badge?.art || state.art || undefined;
+  const face = () => avatarFace(avatar, name, avatarHex(avatar.color), art);
   const using = taken.get(avatar.color) || [];
-  const credit = avatar.kind === "art" && state.art ? artCredit([avatar.card]) : "";
+  const credit = badge || (avatar.kind === "art" && art) ? artCredit([avatarPicture(avatar)]) : "";
   return html`<button class="tad-close" @click=${() => actions.close()}>Close ×</button>
     <h2 class="avatar-title">Your avatar</h2>
     <div class="avatar-stage">
@@ -194,6 +227,7 @@ export function pickerTemplate(
       )}
     </div>
     ${avatar.kind === "symbol" ? symbolGrid(avatar, actions) : nothing}
+    ${avatar.kind === "badge" ? badgeGrid(state, actions) : nothing}
     <div class="avatar-art" ?hidden=${avatar.kind !== "art"}>
       <div id="avatarCardResults"></div>
       <input
@@ -303,7 +337,8 @@ async function podmatesColors(uid: string): Promise<Map<AvatarColor, string[]>> 
   return taken;
 }
 
-export function openAvatarPicker(uid: string, name: string): void {
+/** `badge` opens the dialog with that badge chosen, in a square frame. */
+export function openAvatarPicker(uid: string, name: string, badge?: string): void {
   const { modal, handle } = openTadOverlay({
     stacked: true,
     id: "avatarOverlay",
@@ -323,9 +358,11 @@ export function openAvatarPicker(uid: string, name: string): void {
     art: null,
     artMissing: false,
     taken: new Map(),
+    badges: null,
     saving: false,
     status: "",
   };
+  if (findBadge(badge)) state.avatar = { ...state.avatar, kind: "badge", badge, frame: "square" };
   const draw = (): void => {
     if (handle.isOpen) render(pickerTemplate(state, name, actions), modal);
   };
@@ -349,9 +386,13 @@ export function openAvatarPicker(uid: string, name: string): void {
     close: () => handle.close(),
     async save() {
       if (state.saving) return;
-      const { kind, card } = state.avatar;
+      const { kind, card, badge } = state.avatar;
       if (kind === "art" && !card) {
         state.status = "Choose a card first.";
+        return draw();
+      }
+      if (kind === "badge" && !badge) {
+        state.status = "Choose a badge first.";
         return draw();
       }
       Object.assign(state, { saving: true, status: "" });
@@ -383,6 +424,16 @@ export function openAvatarPicker(uid: string, name: string): void {
   });
   wireDrag(modal.querySelector<HTMLElement>("#avatarPreview")!, state, actions.change);
   void loadArt();
+  loadMyBadges()
+    .then((held) => {
+      state.badges = latestBadges(held);
+      draw();
+    })
+    .catch((error: unknown) => {
+      reportError(error, { operation: "cloud" });
+      state.badges = [];
+      draw();
+    });
   podmatesColors(uid)
     .then((taken) => {
       state.taken = taken;

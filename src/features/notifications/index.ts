@@ -1,5 +1,6 @@
 // In-app inbox lifecycle; repositories supply feeds, typed events supply navigation.
 import { watchActivity } from "../../services/cloud/activity";
+import { loadPodMembers } from "../../services/cloud/members";
 import { loadMyPods } from "../../services/cloud/pods";
 import { getCurrentUser, onAuthChange } from "../../services/cloud/session";
 import { emit, on } from "../../services/events";
@@ -8,6 +9,7 @@ import { render } from "../../ui/html";
 import { closeTryADeckModal, openTadOverlay } from "../../ui/tad-modal";
 import { meetPodmates } from "../../services/avatars";
 import { loadNewSampleDecks } from "../../services/card-data";
+import { badgeItems } from "./badges";
 import {
   initialState,
   opensGathering,
@@ -142,6 +144,24 @@ export function mount(bar: HTMLElement): NotificationsFeature {
     if (version === request) {
       updateBadge();
       redraw();
+      void readBadges();
+    }
+  }
+  /** Members' badges, for the notices about them; a failure only means no such notices this time. */
+  async function readBadges(): Promise<void> {
+    const request = version;
+    const { uid, pods } = state;
+    if (!uid || !pods.length) return;
+    try {
+      const lists = await Promise.all(
+        pods.map(async (pod) => ({ pod, members: await loadPodMembers(pod.id) })),
+      );
+      if (disposed || version !== request) return;
+      state.badges = badgeItems(uid, lists);
+      updateBadge();
+      redraw();
+    } catch (error) {
+      reportError(error, { operation: "cloud" });
     }
   }
   function restartSoon(): void {
@@ -159,6 +179,14 @@ export function mount(bar: HTMLElement): NotificationsFeature {
     if (item.type === "survey" || item.type === "toRate") {
       const pod = state.pods.find((p) => p.id === item.podId);
       emit("chronicles:surveys", { podId: item.podId, heading: pod?.name || "Pod" });
+      return;
+    }
+    if (item.type === "myBadge") {
+      emit("profile:open", {});
+      return;
+    }
+    if (item.type === "podBadge") {
+      emit("profile:player", { uid: item.by, name: item.byName, podId: item.podId });
       return;
     }
     if (item.type === "tryADeck") {
@@ -191,6 +219,7 @@ export function mount(bar: HTMLElement): NotificationsFeature {
     void restart();
   }
   const offMembership = on("pods:membership", restartSoon);
+  const offEarned = on("badges:earned", () => void readBadges());
   const offPending = on("chronicles:pending", ({ uid, podId, count, latestAt }) => {
     if (count > 0) toRate.set(podId, { uid, item: toRateItem(podId, count, latestAt) });
     else toRate.delete(podId);
@@ -220,6 +249,7 @@ export function mount(bar: HTMLElement): NotificationsFeature {
       stop();
       offMembership();
       offPending();
+      offEarned();
       document.removeEventListener("visibilitychange", visibility);
       if (modal?.isConnected) closeTryADeckModal();
       bell.remove();
