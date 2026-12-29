@@ -11,7 +11,12 @@ export type {
 export { analyzeDeck } from "./analyze.ts";
 export type { DeckAnalysis, DeckTallies } from "./analyze-tallies.ts";
 export { buildSpellbookIndex } from "./combos.ts";
-export { detectCommander, parseCommanderField, resolveCommanderName } from "./commanders.ts";
+export {
+  detectCommander,
+  guessCommander,
+  parseCommanderField,
+  resolveCommanderName,
+} from "./commanders.ts";
 export { detectWinCondition } from "./win-condition.ts";
 export { scoreSpeed, SPEED_WIN_TURN_BASELINE, winSpeedPoints } from "./axes/speed.ts";
 export { scoreConsistency } from "./axes/consistency.ts";

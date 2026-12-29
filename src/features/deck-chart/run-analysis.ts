@@ -6,6 +6,7 @@ import type { CardRecord } from "../../cards/tuple.ts";
 import {
   analyzeDeck,
   detectCommander,
+  guessCommander,
   detectWinCondition,
   parseCommanderField,
   scoreConsistency,
@@ -48,7 +49,7 @@ import { renderFinale, type FinalePorts } from "./story/finale.ts";
 import { renderPreviews } from "./story/previews.ts";
 import { playReveal, shouldPlayReveal } from "./story/reveal.ts";
 import { renderTitleCard, type DeckStory } from "./story/title-card.ts";
-import { showLegalityPopup } from "./results/notices.ts";
+import { renderTitleNotes } from "./story/title-notes.ts";
 import {
   renderArchetypeMatch,
   renderBracket,
@@ -144,6 +145,8 @@ export async function runAnalysis(ports: ChartPorts, panels: ReportPorts): Promi
   const commanderInput = document.getElementById("commanderInput") as HTMLInputElement | null;
   const cmdField = (commanderInput?.value || "").trim();
   let commanders: string[];
+  /** Set when the commander was guessed: legends that fit just as well. */
+  let others: string[] = [];
   if (cmdField) {
     commanders = parseCommanderField(ctx, cmdField, matched);
     // The list proved a partner the field left out (125): show the pair, so saving keeps both.
@@ -153,6 +156,7 @@ export async function runAnalysis(ports: ChartPorts, panels: ReportPorts): Promi
     }
   } else {
     commanders = detectCommander(matched, parsed.commanderNames);
+    if (!parsed.commanderNames.length) others = guessCommander(matched).others;
     // Auto-fill the field when we detected something
     if (commanders.length && commanderInput) {
       commanderInput.value = commanders.join(" / ");
@@ -193,8 +197,7 @@ export async function runAnalysis(ports: ChartPorts, panels: ReportPorts): Promi
   const benchmark = manaBaseBenchmark(matched, commanderCardsForBenchmark);
 
   const legalityReport = chartLegality(ctx, matched, commanders, notFound);
-  // The rule-violation dialog matters more than the moment, so it never waits behind it.
-  const reveal = !legalityReport.hardViolations.length && shouldPlayReveal(commanders);
+  const reveal = shouldPlayReveal(commanders);
   const scores = { speed, consistency, versatility, disruption, powerLevel };
   const story: DeckStory = {
     deckName: (document.getElementById("deckNameInput") as HTMLInputElement | null)?.value ?? "",
@@ -207,6 +210,16 @@ export async function runAnalysis(ports: ChartPorts, panels: ReportPorts): Promi
 
   applyDeckColors(resultsSection(), story.colors);
   renderTitleCard(story);
+  renderTitleNotes({
+    commanders,
+    others,
+    violations: legalityReport.hardViolations,
+    choose: (name) => {
+      if (commanderInput) commanderInput.value = name;
+      ports.autoFillDeckName();
+      void runAnalysis(ports, panels);
+    },
+  });
   renderWinCondition(winCons);
   renderArchetypeMatch(archetypeMatch);
   renderTableFeel(tableFeel, bracket.spirit);
@@ -244,8 +257,4 @@ export async function runAnalysis(ports: ChartPorts, panels: ReportPorts): Promi
 
   // Behind the charting moment the page is already in place when it clears.
   resultsSection().scrollIntoView({ behavior: reveal ? "auto" : "smooth", block: "start" });
-
-  if (legalityReport.hardViolations.length) {
-    showLegalityPopup(legalityReport.hardViolations);
-  }
 }

@@ -60,7 +60,7 @@ const PARTNER_RE =
   /\bpartner\b|\bfriends forever\b|\bchoose a background\b|\bdoctor's companion\b/i;
 
 /** The commander(s) of a pasted list: the names from its Commander: section when it has one,
- * otherwise a best guess from its single-copy legendary creatures and planeswalkers. */
+ * otherwise a best guess (guessCommander). */
 export function detectCommander(
   matched: readonly (DeckEntry & { originalName?: string })[],
   commanderNamesFromParse?: readonly string[] | null,
@@ -80,37 +80,57 @@ export function detectCommander(
     }
     if (found.length) return completeCommanderPair([...new Set(found)], matched);
   }
-  // Fallback: single-copy legendary creatures / planeswalkers
-  const legendaries = matched.filter((m) => {
-    const t = (m.card.t || "").toLowerCase();
-    return (
-      m.qty === 1 &&
-      t.includes("legendary") &&
-      (t.includes("creature") || t.includes("planeswalker"))
+  return guessCommander(matched).commanders;
+}
+
+export interface CommanderGuess {
+  commanders: string[];
+  /** Other legends that fit the deck's colours just as well, in list order. */
+  others: string[];
+}
+
+/** The best guess for a list that names no commander: the single-copy legendary creature (or planeswalker that may
+ * lead a deck) whose colours leave the fewest cards out, the first in the list when several do equally well. */
+export function guessCommander(matched: readonly DeckEntry[]): CommanderGuess {
+  const legends = matched.filter((m) => {
+    const type = (m.card.t || "").toLowerCase();
+    return m.qty === 1 && type.includes("legendary") && /creature|planeswalker/.test(type);
+  });
+  const mayLead = legends.filter(
+    (m) => /creature/i.test(m.card.t || "") || /can be your commander/i.test(m.card.o || ""),
+  );
+  const pool = mayLead.length ? mayLead : legends;
+  const leftOut = (identity: string): number =>
+    matched.reduce(
+      (sum, m) => sum + ([...(m.card.ci || "")].every((c) => identity.includes(c)) ? 0 : m.qty),
+      0,
     );
-  });
-  const only = legendaries[0];
-  if (!only) return [];
-  if (legendaries.length === 1) return [only.card.n];
+  // Sorting is stable, so equals keep the list's order.
+  const ranked = pool
+    .map((m) => ({ card: m.card, out: leftOut(m.card.ci || "") }))
+    .sort((a, b) => a.out - b.out);
+  const best = ranked[0];
+  if (!best) return { commanders: [], others: [] };
 
-  // Only treat two-or-more legendaries as co-commanders if they actually carry
-  // partner-enabling text — otherwise a deck with an unrelated bonus legendary
-  // in the 99 gets misread as having two commanders.
-  const partnerCapable = legendaries.filter((m) => PARTNER_RE.test(m.card.o || ""));
-  if (partnerCapable.length >= 2) {
-    return partnerCapable.slice(0, 2).map((m) => m.card.n);
-  }
-
-  // No verified partner pair — score all candidates and take the single best.
-  const scored = legendaries.map((m) => {
-    const n = m.card.n;
-    let score = 0;
-    if (/,/.test(n)) score += 3; // "Name, Title"
-    if (/\bthe\b/i.test(n)) score += 2; // "The Lord of …"
-    if (n.split(/\s+/).length <= 4) score += 1;
-    if (PARTNER_RE.test(m.card.o || "")) score += 2; // partner-capable card is still a decent signal alone
-    return { n, score };
+  // Two legends lead together only with partner-enabling text, and only if the deck needs both colours
+  // (or its best single commander is itself a partner).
+  const partners = pool.map((m) => m.card).filter((card) => PARTNER_RE.test(card.o || ""));
+  let pair: { names: string[]; out: number } | null = null;
+  partners.forEach((a, i) => {
+    for (const b of partners.slice(i + 1)) {
+      const out = leftOut((a.ci || "") + (b.ci || ""));
+      if (!pair || out < pair.out) pair = { names: [a.n, b.n], out };
+    }
   });
-  scored.sort((a, b) => b.score - a.score);
-  return [(scored[0] as { n: string }).n];
+  const chosen = pair as { names: string[]; out: number } | null;
+  const together =
+    chosen && (chosen.out < best.out || (chosen.out === best.out && partners.includes(best.card)));
+  const commanders = together ? chosen.names : completeCommanderPair([best.card.n], matched);
+  const out = together ? chosen.out : best.out;
+  return {
+    commanders,
+    others: ranked
+      .filter((r) => r.out <= out && !commanders.includes(r.card.n))
+      .map((r) => r.card.n),
+  };
 }

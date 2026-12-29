@@ -410,3 +410,35 @@
     animation: none;
   }
 }
+/* Guessed commander and rule notes under the title card (title-notes.ts). */
+.tc-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  max-width: 640px;
+  margin: 0 auto 8px;
+  padding: 8px 12px;
+  background: color-mix(in srgb, var(--bg-main) 85%, transparent);
+  border-left: 3px solid var(--gold);
+  color: var(--text-primary);
+  font-size: 14px;
+  line-height: 1.4;
+}
+.tc-note > span {
+  flex: 1 1 180px;
+}
+.tc-note-legal {
+  border-left-color: var(--danger);
+}
+.tc-note-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.tc-note button {
+  min-height: 44px;
+  padding: 8px 14px;
+  font-size: 13px;
+}
