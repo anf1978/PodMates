@@ -7,8 +7,9 @@
 .chronicles-log {
   font-size: 13px;
   color: var(--text-soft);
-  max-height: 520px;
-  overflow-y: auto;
+}
+.chron-more {
+  width: 100%;
 }
 .chronicles-clear {
   margin-top: 12px;
@@ -22,77 +23,160 @@
   margin-bottom: 18px;
 }
 .chronicles-heading {
-  font-family: "Cinzel", Georgia, serif;
-  font-size: 13px;
-  letter-spacing: 0.05em;
-  color: var(--gold);
-  margin-bottom: 8px;
+  margin: 0 0 10px;
   padding-bottom: 4px;
   border-bottom: 1px solid var(--line-strong);
+  color: var(--gold);
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 16px;
 }
+/* A battle: the winner's art over a page of the story (story-view.ts). */
 .chronicles-entry {
-  padding: 10px 0;
-  border-bottom: 1px dashed var(--line);
+  margin-bottom: 14px;
+  padding: 3px;
+  border-radius: 10px;
+  background: var(--deck-gradient, linear-gradient(135deg, var(--gold), var(--bronze)));
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+}
+.chron-art {
+  position: relative;
+  display: flex;
+  height: 168px;
+  border-radius: 8px 8px 0 0;
+  overflow: hidden;
+  background: var(--bg-slot);
+}
+.chron-art pm-art {
+  flex: 1;
+  min-width: 0;
+}
+.chron-art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 30%, var(--bg-slot) 94%);
+}
+.chron-page {
+  position: relative;
+  padding: 0 14px 12px;
+  border-radius: 0 0 8px 8px;
+  background: var(--bg-slot);
 }
 .chronicles-date {
-  font-size: 12px;
   color: var(--text-soft);
-  margin-bottom: 2px;
+  font-size: 12px;
 }
 .chronicles-won {
-  color: var(--text-primary);
-  margin-top: 4px;
-}
-.chronicles-winners {
-  display: grid;
-  gap: 8px;
-  margin-bottom: 10px;
-}
-.chronicles-winner pm-avatar {
-  margin: 0;
-}
-.chronicles-winner strong {
-  flex: 1;
-}
-.tad-modal .chronicles-winner {
   display: flex;
   align-items: center;
-  gap: 12px;
-  width: 100%;
-  text-align: left;
+  gap: 10px;
+  margin: 6px 0 2px;
+  color: var(--gold-bright);
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 17px;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.chronicles-won pm-avatar {
+  margin: 0;
+}
+.chron-decks {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+  gap: 10px 14px;
+  margin: 12px 0;
+  padding: 0;
+  list-style: none;
+}
+.chron-decks li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+.chron-decks strong {
+  display: block;
+  color: var(--text-primary);
+  overflow-wrap: anywhere;
 }
 .chronicles-ratings {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 14px;
   color: var(--gold);
-  margin-top: 4px;
-  font-size: 12.5px;
+  font-size: 13px;
+}
+.chronicles-ratings small,
+.chron-decks small {
+  color: var(--text-soft);
+  font-size: 12px;
+}
+.chron-stars {
+  background: linear-gradient(90deg, var(--gold) var(--fill), var(--slot-border-hi) var(--fill));
+  background-clip: text;
+  color: transparent;
+  font-size: 18px;
+  letter-spacing: 0.06em;
 }
 .chronicles-moments {
-  color: var(--text-soft);
-  margin-top: 4px;
+  position: relative;
+  margin: 10px 0;
+  padding: 2px 0 2px 32px;
+  color: var(--text-primary);
+  font-size: 15px;
   font-style: italic;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.chronicles-moments::before {
+  content: "“";
+  position: absolute;
+  top: -4px;
+  left: 4px;
+  color: var(--gold);
+  font-size: 44px;
+  line-height: 1;
 }
 .chronicles-notes {
-  color: var(--text-soft);
-  margin-top: 2px;
+  margin-top: 8px;
+  padding-left: 12px;
+  border-left: 2px solid var(--line-strong);
+  line-height: 1.5;
+  white-space: pre-line;
 }
 .chronicles-actions {
-  margin-top: 6px;
   display: flex;
-  gap: 16px;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
 }
 .chronicles-actions button {
-  background: none;
-  border: none;
-  padding: 4px 0;
-  font-size: 12.5px;
-  cursor: pointer;
-  text-decoration: underline;
-}
-.chronicles-actions .chronicles-edit {
-  color: var(--gold);
+  padding: 7px 12px;
+  font-size: 12px;
 }
 .chronicles-actions .chronicles-delete {
+  border-color: var(--danger);
   color: var(--danger);
+}
+.chronicles-winners {
+  margin-bottom: 12px;
+}
+.chronicles-winners > .ghost {
+  grid-column: 1 / -1;
+}
+.chronicles-winner.chronicles-winner-now {
+  outline: 3px solid var(--gold-bright);
+  outline-offset: 2px;
+}
+.chronicles-surveys-decks {
+  display: flex;
+  flex-basis: 100%;
+  gap: 4px;
+}
+.chronicles-surveys-decks .deck-thumb {
+  width: 38px;
+  height: 38px;
 }
 .tad-modal .chronicles-dialog-heading {
   margin-bottom: 4px;

@@ -1,4 +1,5 @@
 // The Versus tab: two players facing off, their averages as bars pushing out from the centre.
+import { versusSplit, type VersusSide } from "../../../ui/deck-art.ts";
 import { html, nothing, styleMap, type TemplateResult } from "../../../ui/html.ts";
 import { podRadar } from "./charts.ts";
 import { ownerBadge } from "./owner-badge.ts";
@@ -40,19 +41,16 @@ function picker(
 }
 
 function faceOff(state: PodState, chosen: [PodPlayer, PodPlayer], colors: string[]) {
-  return html`<div class="pod-faceoff">
-    ${chosen.map((player, side) => {
-      const url = faceArt(state, player.key);
-      return html`<div class=${`pod-face pod-face-${side}`} aria-hidden="true">
-          ${url ? html`<img src=${url} alt="" />` : nothing}
-        </div>
-        <b class=${`pod-face-name pod-face-name-${side}`}
-          >${ownerBadge(state, player.key, player.name, "m")}<span>${player.name}</span
-          ><i style=${styleMap({ background: colors[side] })}></i
-        ></b>`;
-    })}
-    <strong class="pod-face-vs">VS</strong>
-  </div>`;
+  const side = (i: 0 | 1): VersusSide => {
+    const player = chosen[i];
+    const url = faceArt(state, player.key);
+    return {
+      art: url ? html`<img src=${url} alt="" />` : nothing,
+      name: html`${ownerBadge(state, player.key, player.name, "m")}<span>${player.name}</span>`,
+      color: colors[i]!,
+    };
+  };
+  return versusSplit([side(0), side(1)]);
 }
 
 /** Both bars start at the centre and share the 0 to 10 scale; the longer side is ahead. */

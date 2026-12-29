@@ -8,7 +8,6 @@ import { mount as mountDisplaySettings } from "../features/themes";
 import { cardDb, isDbReady, lookupIndexes, pageContext } from "../services/card-data";
 import { connectAvatarArt } from "../services/avatars";
 import { connectDeckArt } from "../services/deck-art";
-import { fetchCardImageUrl } from "../services/card-art";
 import { runChart } from "../services/current-chart";
 import { analyzeDeckRows } from "../services/deck-rows";
 import { fillDeckForm, setChartedDeck, setDeckNameChosen } from "../services/deck-form";
@@ -67,7 +66,6 @@ configurePublicProfileRuntime({
   loadSavedDecks: () => loadSavedDecks(),
   dropLinkedDuplicates: (decks) => dropLinkedDuplicates(decks),
   analyzeOneList: (list, player, commander) => analyzeOneList(list, player, commander),
-  fetchCardImageUrl: (name, size) => fetchCardImageUrl(name, size),
   openTadOverlay: () => openTadOverlay(),
   closeTryADeckModal: () => closeTryADeckModal(),
   chartDeck: (deck) => {

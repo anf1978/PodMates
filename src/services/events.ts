@@ -31,6 +31,8 @@ type AppEvents = {
   "form:filled": undefined;
   /** A Try-a-Deck deck was chosen and loaded into the deck form. */
   "samples:chosen": { key: string };
+  /** The card database is loaded and searchable. */
+  "cards:ready": undefined;
   /** A deck was saved to the signed-in account from the deck form. */
   "decks:saved": { name: string };
   /**

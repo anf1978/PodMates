@@ -457,7 +457,10 @@ Both games share `src/services/table-turns.ts` (turn order and clocks) and `src/
 `.art-banner`, `deckArt()` alone, and `deckVars()` for a frame in the deck's colours. Pictures load once they are on
 screen. Put `artCredits()` at the end of any dialog or panel that shows them (Scryfall asks for the artist's name).
 `src/services/deck-art.ts` supplies colours and artists, `src/services/pod-crowd.ts` a pod's members and recent
-commanders. See [143](changes/143_change_deck-art-and-game-night-visuals.md).
+commanders. `deckThumb()` is the small framed square for lists, `versusSplit()` two sides facing off (pod profile,
+Matchup lab) and `emptyNote()` a screen with nothing in it yet. See
+[143](changes/143_change_deck-art-and-game-night-visuals.md) and
+[145](changes/145_change_storybook-lab-and-finishing-pass.md).
 
 ### Player avatars
 
@@ -533,6 +536,10 @@ redacted sink while preserving the original form/toast messages. Repository-mock
 purchase/edit, sale/edit/removal, mark removal, deletion, failure/retry and stale completions.
 `trades.modules.spec.ts` covers dialog validation, preview and cancellation without authenticated writes;
 the purchase, sale and price-check screenshots are byte-identical to their pre-extraction views.
+
+Each battle is a story card (`story-view.ts`), six at a time, and `battle-picture.ts` draws one to share.
+
+`saved-decks/shelf.ts` shows the newest saved decks above the deck form and behind the header's logo.
 
 `deck-log` (prefix `dlog-`) is the Deck Log panel under Structure & Legality. On each `chart:done` it reads
 `chartedDeck()` from `services/deck-form.ts` (the saved deck the form holds: set by Load a Deck, Save, pod

@@ -1,4 +1,5 @@
 // Escaped templates preserving the legacy Spoiler Bait structure and control labels.
+import { emptyNote } from "../../ui/deck-art";
 import { html, nothing, type TemplateResult } from "../../ui/html";
 import type { SpoilerVoteDoc } from "../../services/cloud/types";
 import {
@@ -138,11 +139,9 @@ export function listView(state: SpoilerState, kind: Vote, actions: Actions): Tem
     .filter((vote) => vote.vote === kind)
     .sort((a, b) => (b.votedAt || 0) - (a.votedAt || 0));
   if (!items.length)
-    return note(
-      kind === "like"
-        ? "No bangers yet. Swipe left on a spoiler that bangs."
-        : "Nothing binned yet.",
-    );
+    return kind === "like"
+      ? emptyNote("star", "No bangers yet. Swipe left on a spoiler that bangs.")
+      : emptyNote("skull", "Nothing binned yet.");
   return html`<div class="sb-grid">
     ${items.map((vote) => {
       const thumb = state.cards.find((card) => card.key === vote.key)?.thumb;
@@ -176,7 +175,7 @@ export function listView(state: SpoilerState, kind: Vote, actions: Actions): Tem
   </div>`;
 }
 export function boardView(rows: BoardRow[], cards: SpoilerCard[]): TemplateResult {
-  if (!rows.length) return note("Nobody in the pod has sorted a spoiler yet.");
+  if (!rows.length) return emptyNote("eye", "Nobody in the pod has sorted a spoiler yet.");
   return html`${note("Every card your pod has sorted. Most bangs first.", "sb-board-note")}${rows.map(
     (row) => {
       const thumb = cards.find((card) => card.key === row.key)?.thumb;

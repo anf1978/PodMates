@@ -295,6 +295,24 @@
   margin: 0;
   font-style: italic;
 }
+/* In the turn-order list the guild's badge sits beside its motto, under the deck. */
+.wg-seat-word {
+  display: flex;
+  flex-basis: 100%;
+  align-items: center;
+  gap: 14px;
+}
+.wg-seat-word .wg-badge {
+  width: 34px;
+  height: 34px;
+  margin: 0 7px;
+}
+.wg-seat-word .wg-motto {
+  flex: 1;
+}
+.wg-seat-main {
+  margin-left: 6px;
+}
 .wg-game button.wg-icon-btn {
   padding: 9px 12px;
 }

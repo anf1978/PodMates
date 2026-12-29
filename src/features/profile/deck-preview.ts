@@ -5,7 +5,8 @@ import { deckLibrary, loadDeckLibrary } from "../../services/card-data.ts";
 import { findPodmateDeck } from "../../services/cloud/decks.ts";
 import { emit } from "../../services/events.ts";
 import { reportError } from "../../services/report-error.ts";
-import { html, render, type TemplateResult } from "../../ui/html.ts";
+import { artCredits, artReel, deckVars } from "../../ui/deck-art.ts";
+import { html, render, styleMap, type TemplateResult } from "../../ui/html.ts";
 import { cardNameLink } from "../../ui/card-name.ts";
 import { publicProfileRuntime } from "./public-runtime.ts";
 import type { PublicProfileAnalysis } from "./public-types.ts";
@@ -75,14 +76,13 @@ function unavailable(header: PreviewHeader, message: string): TemplateResult {
 export function deckPreviewView(
   header: PreviewHeader,
   deck: PublicProfileAnalysis,
-  artUrl: string | null,
 ): TemplateResult {
   const runtime = publicProfileRuntime();
   const commander = deck.commanderLabel || deck._rawCommander || "Unknown commander";
   return html`${closeButton()}
     <div class="public-profile pp-deck-preview">
-      <div class="pp-header">
-        ${artUrl ? html`<img src=${artUrl} alt=${commander} class="pp-commander-art" />` : null}
+      <div class="art-banner pp-banner" style=${styleMap(deckVars(commander))}>
+        ${artReel([commander])}
         <div class="pp-player-name">${header.title}</div>
         <div class="pp-commander-name">${cardNameLink(commander)}</div>
         <div class="pp-player-count">${header.byline}</div>
@@ -125,6 +125,7 @@ export function deckPreviewView(
           Chart this deck
         </button>
       </div>
+      ${artCredits()}
     </div>`;
 }
 
@@ -173,14 +174,10 @@ async function showPreview(
     deck._rawList = found.list;
     deck._rawCommander = found.commander;
     deck._docId = found.docId;
-    const artUrl = await runtime
-      .fetchCardImageUrl(deck.commanders[0] || found.commander, "normal")
-      .catch(() => null);
     show(
       deckPreviewView(
         { ...header, title: found.title, byline: found.byline || header.byline },
         deck,
-        artUrl,
       ),
     );
   } catch (err) {

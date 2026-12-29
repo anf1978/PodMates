@@ -91,6 +91,9 @@
   font-style: italic;
 }
 .deck-crafter .db-commander {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   margin-bottom: 3px;
 }
 .deck-crafter .db-commander-name {
@@ -111,12 +114,6 @@
   font-size: 11.5px;
   color: var(--danger);
   margin-top: 4px;
-}
-.deck-crafter .db-empty {
-  font-size: 12.5px;
-  color: var(--text-soft);
-  margin: 0;
-  text-align: center;
 }
 .deck-crafter .db-card-row {
   display: flex;

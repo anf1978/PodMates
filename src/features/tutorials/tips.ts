@@ -30,6 +30,12 @@ export const TIPS: readonly Tip[] = [
     text: "One card per line, like 1 Sol Ring. Moxfield and Archidekt exports work as they are. Leave Commander empty and PodMates finds it.",
   },
   {
+    id: "tip-shelf",
+    when: ".deck-shelf-title",
+    title: "Your latest decks",
+    text: "Tap a deck to put it in the form, ready to chart. Load a deck still shows them all.",
+  },
+  {
     id: "tip-import",
     focus: "#deckLinkInput",
     target: "#deckLinkLoadBtn",
@@ -219,6 +225,12 @@ export const TIPS: readonly Tip[] = [
     text: "Rate the battle and add notes. Your pod's history and each deck's battle count build from these.",
   },
   {
+    id: "tip-story",
+    when: ".chronicles-heading",
+    title: "Your pod's story",
+    text: "Each battle is a page: the winner's art, who played and the best moment. Tap Share picture to send it to friends.",
+  },
+  {
     id: "tip-surveys",
     when: ".chronicles-surveys-heading",
     title: "Battles to rate",
@@ -251,7 +263,7 @@ export const TIPS: readonly Tip[] = [
   },
   {
     id: "tip-player",
-    when: "#playerProfileContent .pp-header",
+    when: "#playerProfileContent .pp-banner",
     title: "Player profile",
     text: "A podmate's style at a glance: colours, card types and play style from their shared decks.",
   },

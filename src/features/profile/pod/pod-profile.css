@@ -513,15 +513,6 @@
   width: 100%;
   margin-bottom: 8px;
 }
-.pod-card-canvas {
-  display: block;
-  width: 100%;
-  max-width: 420px;
-  margin: 0 auto 14px;
-}
-.pod-card-actions {
-  justify-content: center;
-}
 
 @keyframes pod-grow {
   from {

@@ -1,6 +1,7 @@
 // Matchup Lab: how a result is drawn. The verdict and split win bar, a stat card per deck with how its
 // wins came, the full figures under Details, the gauntlet table and this visit's recent matchups.
 import type { SideSummary } from "../../engine";
+import { deckArt, deckThumb, versusSplit, type VersusSide } from "../../ui/deck-art";
 import { html, nothing, styleMap, type TemplateResult } from "../../ui/html";
 import { colorPips } from "./picker";
 import {
@@ -26,7 +27,6 @@ function sideCard(side: SideSummary, deck: DeckOption, mine: boolean): TemplateR
     <div class="mu-card-head">
       ${colorPips(deck.colors, 14)}
       <span class="mu-card-name">${deck.label}</span>
-      <span class="mu-card-rate">${pct(side.winRate)}</span>
     </div>
     <dl class="mu-stats">
       ${statCard(side).map(
@@ -75,6 +75,12 @@ export function winBarView(entry: MatchupEntry, compact = false): TemplateResult
   </div>`;
 }
 
+const faceOf = (deck: DeckOption, rate: number, color: string): VersusSide => ({
+  art: deckArt(deck.commander),
+  name: html`<span class="mu-face-rate">${pct(rate)}</span><span>${deck.label}</span>`,
+  color,
+});
+
 export function resultView(entry: MatchupEntry): TemplateResult {
   const v = verdict(entry.result);
   const note = unresolvedNote(entry.result);
@@ -84,11 +90,11 @@ export function resultView(entry: MatchupEntry): TemplateResult {
       <span class="mu-badge is-${v.tone}">${v.badge}</span>
       <p class="mu-headline">${v.headline}</p>
     </div>
+    ${versusSplit([
+      faceOf(entry.mine, me.winRate, "var(--gold)"),
+      faceOf(entry.opponent, them.winRate, "var(--cyan)"),
+    ])}
     ${winBarView(entry)}
-    <div class="mu-bar-legend">
-      <span class="mu-legend-mine">${entry.mine.label}</span>
-      <span class="mu-legend-theirs">${entry.opponent.label}</span>
-    </div>
     <div class="mu-cards">
       ${sideCard(me, entry.mine, true)}${sideCard(them, entry.opponent, false)}
     </div>
@@ -122,6 +128,7 @@ function entryRow(entry: MatchupEntry, actions: ResultActions, showMine: boolean
   const me = entry.result.sides[0].winRate;
   return html`<li>
     <button type="button" class="mu-run-row" @click=${() => actions.open(entry)}>
+      ${deckThumb(entry.opponent.commander)}
       <span class="mu-run-names">
         ${showMine ? html`<span class="mu-run-mine">${entry.mine.label}</span>` : nothing}
         <span class="mu-run-opp">${`vs ${entry.opponent.label}`}</span>

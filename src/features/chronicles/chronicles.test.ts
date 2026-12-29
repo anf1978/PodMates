@@ -203,7 +203,7 @@ describe("journal interactions", () => {
     ]);
     await refreshCloudChroniclesCache();
     expect(document.querySelector("#matchLogArea img, #matchLogArea script")).toBeNull();
-    click("[data-chron-edit]");
+    click("[data-chron=edit]");
     const input = document.querySelector<HTMLTextAreaElement>("#chronicleNotesInput")!;
     expect(input.value).toBe("<img src=x onerror=alert(1)>");
     input.value = "Updated notes";
@@ -218,7 +218,7 @@ describe("journal interactions", () => {
   });
 
   it("confirms deletion before writing and keeps the original pod scope", async () => {
-    click("[data-chron-del]");
+    click("[data-chron=del]");
     expect(cloud.deleteChronicleEntry).not.toHaveBeenCalled();
     expect(confirmDelete.mock.calls[0][0]).toContain("Its notes and ratings go with it");
     podId = "pod-b";
@@ -233,7 +233,7 @@ describe("journal interactions", () => {
     ];
     vi.mocked(cloud.loadAllChronicles).mockResolvedValue([entry({ decks })]);
     await refreshCloudChroniclesCache();
-    click("[data-chron-winner]");
+    click("[data-chron=winner]");
     await vi.waitFor(() => expect(document.querySelector('[data-winner="1"]')).not.toBeNull());
     expect(document.querySelector('[data-winner="clear"]')).toBeNull();
     vi.mocked(cloud.loadAllChronicles).mockResolvedValue([entry({ decks, winnerDeck: 1 })]);
@@ -242,11 +242,11 @@ describe("journal interactions", () => {
       expect(cloud.setChronicleWinner).toHaveBeenCalledWith("pod-a", "battle", 1),
     );
     await vi.waitFor(() =>
-      expect(document.querySelector(".chronicles-won")?.textContent).toBe(
+      expect(document.querySelector(".chronicles-won b")?.textContent).toBe(
         "Won by Yuriko (<b>Sam</b>)",
       ),
     );
-    click("[data-chron-winner]");
+    click("[data-chron=winner]");
     click('[data-winner="clear"]');
     await vi.waitFor(() =>
       expect(cloud.setChronicleWinner).toHaveBeenLastCalledWith("pod-a", "battle", null),
@@ -255,7 +255,7 @@ describe("journal interactions", () => {
 
   it("keeps the winner question open when saving fails, and offers it only to those who may edit", async () => {
     vi.mocked(cloud.setChronicleWinner).mockRejectedValueOnce(new Error("offline"));
-    click("[data-chron-winner]");
+    click("[data-chron=winner]");
     click('[data-winner="-1"]');
     await vi.waitFor(() =>
       expect(document.querySelector("#chronicleWinnerStatus")!.textContent).toContain("offline"),
@@ -263,7 +263,7 @@ describe("journal interactions", () => {
     closeTryADeckModal();
     vi.mocked(cloud.loadAllChronicles).mockResolvedValue([entry({ participants: ["other"] })]);
     await refreshCloudChroniclesCache();
-    expect(document.querySelector("[data-chron-winner]")).toBeNull();
+    expect(document.querySelector("[data-chron=winner]")).toBeNull();
   });
 
   it("asks a second Steward before clearing, and only another Steward can agree", async () => {

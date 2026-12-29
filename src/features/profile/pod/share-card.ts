@@ -5,6 +5,7 @@ import { drawAvatar } from "../../../ui/avatar-canvas.ts";
 import { avatarFor } from "../../../ui/avatar-model.ts";
 import { html, render } from "../../../ui/html.ts";
 import {
+  drawCover,
   fitText,
   loadArt,
   PICTURE_SERIF,
@@ -61,19 +62,7 @@ export function drawPodCard(
   ctx.fillRect(0, 0, W, H);
   images.forEach((image, i) => {
     const width = W / images.length;
-    const scale = Math.max(width / image.width, ART_H / image.height);
-    ctx.save();
-    ctx.beginPath();
-    ctx.rect(i * width, 0, width, ART_H);
-    ctx.clip();
-    ctx.drawImage(
-      image,
-      i * width + (width - image.width * scale) / 2,
-      (ART_H - image.height * scale) * 0.3,
-      image.width * scale,
-      image.height * scale,
-    );
-    ctx.restore();
+    drawCover(ctx, image, [i * width, 0, width, ART_H]);
   });
   const fade = ctx.createLinearGradient(0, 120, 0, ART_H);
   fade.addColorStop(0, "rgba(20,16,12,0)");
@@ -91,7 +80,7 @@ export function drawPodCard(
     const x = 72 + (i * (W - 144)) / shown.length;
     ctx.fillStyle = SOFT;
     ctx.font = `25px ${PICTURE_SERIF}`;
-    ctx.fillText(label.toUpperCase(), x, ART_H + 72);
+    ctx.fillText(label, x, ART_H + 72);
     ctx.fillStyle = INK;
     ctx.font = `bold 62px ${PICTURE_SERIF}`;
     ctx.fillText(value, x, ART_H + 134);
@@ -107,7 +96,7 @@ export function drawPodCard(
     ctx.textAlign = "left";
     ctx.fillStyle = SOFT;
     ctx.font = `24px ${PICTURE_SERIF}`;
-    ctx.fillText(award.title.toUpperCase(), 168, y);
+    ctx.fillText(award.title, 168, y);
     ctx.fillStyle = INK;
     ctx.fillText(fitText(ctx, award.deck.label, 34, 350), 168, y + 39);
     ctx.fillStyle = SOFT;
@@ -177,8 +166,8 @@ export function openPodCard(card: PodCard): void {
   render(
     html`<button class="tad-close" @click=${() => handle.close()}>Close ×</button>
       <h2>Pod card</h2>
-      <canvas class="pod-card-canvas" role="img" aria-label=${podCardAltText(card)}></canvas>
-      <div class="row pod-card-actions">
+      <canvas class="share-canvas" role="img" aria-label=${podCardAltText(card)}></canvas>
+      <div class="row share-actions">
         <button type="button" @click=${() => send(false)}>Share card</button>
         <button type="button" class="ghost" @click=${() => send(true)}>Save picture</button>
       </div>`,

@@ -1,8 +1,8 @@
 // Matchup Lab: the panel. A "versus" card with a tile per deck (colours, name, Spark and bracket, a
 // Change button), the Run matchup and Gauntlet buttons with a progress bar, then the result, the gauntlet
 // and recent matchups, and a plain explanation of the model.
+import { artCredits, deckFace, deckVars } from "../../ui/deck-art";
 import { html, nothing, styleMap, type TemplateResult } from "../../ui/html";
-import { colorPips } from "./picker";
 import { gauntletView, recentView, resultView, type ResultActions } from "./results-view";
 import { GAUNTLET_SIZE, type DeckOption, type DeckSummary, type MatchupState } from "./state";
 
@@ -31,26 +31,35 @@ function tile(
   busy: boolean,
 ): TemplateResult {
   const role = side === "mine" ? "Your deck" : "Opponent";
+  const label = html`<span class="mu-tile-role">${role}</span>`;
   if (!deck)
     return html`<button
       type="button"
-      class="mu-tile is-empty is-${side}"
+      class="mu-tile deck-tile is-empty is-${side}"
       ?disabled=${busy}
       @click=${choose}
     >
-      <span class="mu-tile-role">${role}</span>
-      <span class="mu-tile-empty"
-        >${side === "mine" ? "Choose your deck" : "Choose an opponent"}</span
-      >
+      ${deckFace(
+        "",
+        html`${label}
+          <b class="mu-tile-empty"
+            >${side === "mine" ? "Choose your deck" : "Choose an opponent"}</b
+          >`,
+      )}
     </button>`;
   const facts = summary ? `Spark ${summary.spark.toFixed(1)} · ${summary.bracket}` : "";
-  return html`<div class="mu-tile is-${side}">
-    <span class="mu-tile-role">${role}</span>
-    ${colorPips(deck.colors, 18)}
-    <span class="mu-tile-name">${deck.label}</span>
-    <span class="mu-tile-meta">${deck.meta}</span>
-    ${facts ? html`<span class="mu-tile-facts">${facts}</span>` : nothing}
-    <span class="mu-tile-buttons">
+  return html`<div
+    class="mu-tile deck-tile deck-tile-with-actions is-${side}"
+    style=${styleMap(deckVars(deck.commander))}
+  >
+    ${deckFace(
+      deck.commander,
+      html`${label}
+        <b class="mu-tile-name">${deck.label}</b>
+        <span class="mu-tile-meta">${deck.meta}</span>
+        ${facts ? html`<span class="mu-tile-facts">${facts}</span>` : nothing}`,
+    )}
+    <span class="deck-actions">
       <button type="button" class="ghost mu-change" ?disabled=${busy} @click=${choose}>
         ${"Change"}
       </button>
@@ -158,6 +167,7 @@ export function panelView(state: MatchupState, actions: MatchupActions): Templat
         : nothing
     }
     ${state.recent.length > 1 ? recentView(state.recent, actions) : nothing}
+    ${state.mine.length ? artCredits() : nothing}
     <details class="mu-about">
       <summary>${"How does this work?"}</summary>
       <p>${ABOUT}</p>

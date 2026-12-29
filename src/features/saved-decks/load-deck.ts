@@ -52,7 +52,7 @@ function deckRefOf(entry: object): { uid: string; id: string } | null {
   return e.docId && uid ? { uid, id: e.docId } : null;
 }
 
-function loadDeckByKey(key: string, to: DeckPickTarget | "main"): void {
+export function loadDeckByKey(key: string, to: DeckPickTarget | "main"): void {
   const entry = loadSavedDecks()[key] || podmateSavedDecks()[key];
   if (!entry) return;
   // Own entries carry no ownerUid, so deckRefOf falls back to the signed-in user.
@@ -208,8 +208,7 @@ export async function showLoadDeckModal(to?: DeckPickTarget | Event): Promise<vo
       return;
     }
     closeTryADeckModal();
-    if (seat)
-      showToast("No saved decks in this pod yet -- save one from the Deck chart tab first.");
+    if (seat) showToast("No saved decks in this pod yet. Save one from the Deck chart tab first.");
     else setDeckStatus("No saved decks yet — save one first.", true);
     return;
   }

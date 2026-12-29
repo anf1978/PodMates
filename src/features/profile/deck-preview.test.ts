@@ -42,7 +42,6 @@ beforeEach(() => {
     loadSavedDecks: () => ({}),
     dropLinkedDuplicates: (decks) => decks,
     analyzeOneList: vi.fn(() => analysis()),
-    fetchCardImageUrl: vi.fn(async () => null),
     openTadOverlay: () => ({ modal }),
     closeTryADeckModal: vi.fn(),
     chartDeck: vi.fn(),

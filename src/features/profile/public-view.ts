@@ -1,7 +1,6 @@
-import { html, render } from "../../ui/html.ts";
-import { avatarArt, playerAvatar } from "../../ui/avatar.ts";
-import { avatarFor } from "../../ui/avatar-model.ts";
-import { artCredit } from "../../services/card-art.ts";
+import { html, render, styleMap } from "../../ui/html.ts";
+import { playerAvatar } from "../../ui/avatar.ts";
+import { artCredits, artReel, deckThumb, deckVars, emptyNote } from "../../ui/deck-art.ts";
 import { meetPodmates } from "../../services/avatars.ts";
 import { cardNameLink } from "../../ui/card-name.ts";
 import { getCurrentUser } from "../../services/cloud/session.ts";
@@ -56,7 +55,7 @@ export async function renderPlayerProfileContent(
     render(
       html`<div class="pp-empty-avatar">${playerAvatar(uid, displayName, "l")}</div>
         <h2 class="pp-empty-title">${displayName}</h2>
-        <p class="pp-empty">No saved decks yet to build a profile from.</p>`,
+        ${emptyNote("book", "No saved decks yet to build a profile from.")}`,
       container,
     );
     return;
@@ -67,26 +66,17 @@ export async function renderPlayerProfileContent(
   const archetypes = computeProfileArchetypeTable(analyzed);
   const topCommander = await computeMostUsedCommander(podId, displayName, colors, vibe, uid);
   const headerCommander = topCommander || archetypes[0]?.commander || analyzed[0].commanderLabel;
-  const artUrl = await runtime.fetchCardImageUrl(headerCommander, "normal");
-  const avatar = avatarFor(uid);
-  const card = avatar?.kind === "art" ? avatar.card : "";
-  const credit = card && (await avatarArt(card)) ? artCredit([card]) : "";
+  const reel = [...new Set([headerCommander, ...archetypes.map((entry) => entry.commander)])];
   render(
     html`
-      <div class="pp-header">
-        ${artUrl ? html`<img src=${artUrl} alt=${headerCommander} class="pp-commander-art" />` : null}
-        <div class=${artUrl ? "pp-avatar pp-avatar-over" : "pp-avatar"}>
-          ${playerAvatar(uid, displayName, "l")}
-        </div>
+      <div class="art-banner pp-banner" style=${styleMap(deckVars(headerCommander))}>
+        ${artReel(reel)} ${playerAvatar(uid, displayName, "l")}
         <div class="pp-player-name">${displayName}</div>
-        <div class="pp-commander-name">
-          ${artUrl ? headerCommander : cardNameLink(headerCommander)}
-        </div>
+        <div class="pp-commander-name">${cardNameLink(headerCommander)}</div>
         <div class="pp-player-count">
           <strong class="pp-count">${chartedCount}</strong
           >${` deck${chartedCount === 1 ? "" : "s"} charted${chartedNote}`}
         </div>
-        ${credit ? html`<div class="pp-avatar-credit">${`Avatar: ${credit}`}</div>` : null}
       </div>
       ${renderProfileType(vibe, "Player type")} ${renderProfileBreakdowns(colors, types)}
       <details>
@@ -98,6 +88,7 @@ export async function renderPlayerProfileContent(
             ${archetypes.map(
               (entry) =>
                 html`<tr>
+                  <td class="pp-archetype-art">${deckThumb(entry.commander)}</td>
                   <td>${entry.archetype}</td>
                   <td>${cardNameLink(entry.commander)}</td>
                 </tr>`,
@@ -105,6 +96,7 @@ export async function renderPlayerProfileContent(
           </tbody>
         </table>
       </details>
+      ${artCredits()}
     `,
     container,
   );

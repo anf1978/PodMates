@@ -52,6 +52,7 @@ These describe current behaviour, not promises about the refactored architecture
 | Deck Primer              | The owner's write-up of a saved deck (how it plays and wins), shown at the top of View Deck.                                          |
 | Card note                | The owner's note on one card in View Deck: role chips (pre-filled with PodMates' read) and text saying why the card is in.            |
 | Battles to rate          | The Chronicles list of logged battles you played and haven't rated yet; the survey is answered here after the night.                  |
+| Battle picture           | A logged battle drawn as a picture to share or save: the winner's art, the decks, the fun rating and a best moment (145).             |
 | Pod standings            | Wins and win rates in the pod profile, from battles whose winner was recorded in Chronicles; separate from a Deck Log's wins/losses.  |
 | Clear request            | A Steward's request to clear all of a pod's Chronicles; another Steward must agree before anything is deleted (expires after 7 days). |
 | Spark check              | A player's after-battle answer: their own deck played stronger, about right or weaker than its Command Spark.                         |

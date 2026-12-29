@@ -92,7 +92,7 @@ Fallback Refresh** (manual) copies the published card database into the committe
     registration; Workbox config is in `vite.config.js`; `scripts/sw-kill-switch.js` is the emergency replacement).
 - `src/ui/` — shared primitives: `html.ts` (lit-html), modal, `tad-modal.ts` overlays, confirm, info dialog, toast,
   status, tooltip, tabs, radar, mana symbols, card search list, decks table, sticky Close, turn tracker, share-picture (canvas pictures to share or save), count-up (numbers that
-  count up into view), deck colours (`deck-colors.ts`: a deck's accents from its colour identity, for lines and symbols, never text), collapse footer (a bottom "Collapse −" on open panels taller than the screen), player avatars (`<pm-avatar>`; `avatar.ts`, `avatar-model.ts`, `avatar-symbols.ts`, `avatar-canvas.ts`; saved ids are permanent, 142), decks by their art (`deck-art.ts`: tiles, banners, lazy pictures, artist credits; `bracket-crest.ts`, 143).
+  count up into view), deck colours (`deck-colors.ts`: a deck's accents from its colour identity, for lines and symbols, never text), collapse footer (a bottom "Collapse −" on open panels taller than the screen), player avatars (`<pm-avatar>`; `avatar.ts`, `avatar-model.ts`, `avatar-symbols.ts`, `avatar-canvas.ts`; saved ids are permanent, 142), decks by their art (`deck-art.ts`: tiles, thumbs, banners, VS split, empty screens, lazy pictures, artist credits; `bracket-crest.ts`, 143).
 - `src/styles/` — `tokens.css` (CSS variables) and `base.css`.
 - `src/features/<name>/` — one folder per user-facing area: `index.ts` (mount + ports), `state.ts`, `view.ts` /
   `panels/`, `<name>.css`, `*.test.ts`. Features: `deck-chart`, `deck-form`, `try-a-deck`, `export`, `scan-cards`,
@@ -100,6 +100,7 @@ Fallback Refresh** (manual) copies the published card database into the committe
   `spoiler-bait`, `trades`, `ledger`, `comparison`, `maelstrom` (Mana Maelstrom; game screen and Boon catalogue are a lazy
   chunk), `guilds` (War of the Guilds; game screen and content are a lazy chunk), `notifications`, `tutorials`, `themes`, `pricescry` (lazy chunk; read
   [src/features/pricescry/CLAUDE.md](src/features/pricescry/CLAUDE.md)). What each owns: `docs/architecture.md`.
+  `chronicles/story-view.ts` draws a battle as a story card and `battle-picture.ts` as a picture to share; `saved-decks/shelf.ts` is the front page's newest decks (145).
   `profile/avatar-picker.ts` is the Your avatar dialog (142). `profile/pod/` is the pod profile: statistics from decks (`stats.ts`) and Chronicles (`battles.ts`), tabs, deck card, pod card (139) and its artwork (141).
   `deck-chart/story/` is the results' title card, closed-panel answers, charting moment and shareable deck card (131).
 - `public/data/` — committed dataset snapshots (generated); `public/` — icons and manifest.

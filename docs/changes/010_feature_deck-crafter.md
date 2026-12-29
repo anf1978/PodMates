@@ -66,3 +66,5 @@ A bug here can lose a draft on the device; saved decks in the cloud are not touc
 ## Related
 
 `004`, `005`, `006`, `009` (scan), `012` (Save).
+
+Later changes: 145

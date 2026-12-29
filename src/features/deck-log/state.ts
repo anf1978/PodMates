@@ -69,6 +69,14 @@ export function changeSummary(
   return `+${count(change.added || [])} −${count(change.removed || [])} · Spark ${spark(change.sparkBefore)} → ${spark(change.sparkAfter)}`;
 }
 
+/** Which way a change moved the deck's Spark, at the one decimal shown. */
+export function sparkMove(
+  change: Pick<DeckChange, "sparkBefore" | "sparkAfter">,
+): "up" | "down" | "same" {
+  const [before, after] = [Number(spark(change.sparkBefore)), Number(spark(change.sparkAfter))];
+  return after > before ? "up" : after < before ? "down" : "same";
+}
+
 /** "3 about right · 1 stronger", or null before any answers. */
 export function sparkChecksLine(tally: {
   stronger: number;

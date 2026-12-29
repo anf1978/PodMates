@@ -8,38 +8,23 @@
   font-size: 13px;
 }
 .public-profile .pp-empty-title {
+  text-align: center;
   margin-bottom: 8px;
 }
 .public-profile .pp-empty {
   font-size: 13px;
   color: var(--text-soft);
 }
-.public-profile .pp-header {
-  text-align: center;
+.public-profile .pp-banner {
   margin-bottom: 14px;
+  text-align: center;
 }
-.public-profile .pp-commander-art {
-  max-width: 100%;
-  max-height: 260px;
-  border: 2px solid var(--line-strong);
-  margin-bottom: 8px;
-}
-.public-profile .pp-avatar {
-  position: relative;
-  margin-bottom: 4px;
-}
-.public-profile .pp-avatar-over {
-  margin-top: -54px;
-  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.7));
+.public-profile .pp-archetype-art {
+  width: 52px;
 }
 .public-profile .pp-empty-avatar {
   margin-bottom: 8px;
   text-align: center;
-}
-.public-profile .pp-avatar-credit {
-  margin-top: 4px;
-  color: var(--text-soft);
-  font-size: 11px;
 }
 .public-profile .pp-player-name {
   font-family: "Cinzel", Georgia, serif;

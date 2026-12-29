@@ -1,6 +1,7 @@
 // Matchup Lab: the deck picker dialog. A search box, source chips with counts (Suggested, Podmates,
 // Precons, Curated), colour filters and a scrolling list of decks; picking one closes the dialog.
 import { openModal, type ModalHandle } from "../../ui/modal";
+import { artCredits, deckThumb } from "../../ui/deck-art";
 import { html, nothing, render, type TemplateResult } from "../../ui/html";
 import { manaSymbol } from "../../ui/mana-symbol";
 import {
@@ -41,11 +42,12 @@ function deckRow(deck: DeckOption, selected: boolean, pick: (id: string) => void
       data-deck=${deck.id}
       @click=${() => pick(deck.id)}
     >
-      ${colorPips(deck.colors)}
+      ${deckThumb(deck.commander)}
       <span class="mu-row-text">
         <span class="mu-row-name">${deck.label}</span>
         <span class="mu-row-meta">${deck.meta}</span>
       </span>
+      ${colorPips(deck.colors, 14)}
     </button>
   </li>`;
 }
@@ -131,7 +133,8 @@ function pickerView(
             ${`Showing ${shown.length} of ${list.length}. Search or filter to find the rest.`}
           </p>`
         : nothing
-    }`;
+    }
+    ${artCredits()}`;
 }
 
 /** Opens the picker; resolves nothing, calls `onPick` and closes on a choice. */

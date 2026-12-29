@@ -1,6 +1,6 @@
 // Pod templates only: user/network values are text bindings, never trusted markup.
 import { playerAvatar, symbolIcon } from "../../ui/avatar";
-import { artCredits, artReel, deckArt, deckVars } from "../../ui/deck-art";
+import { emptyNote, artCredits, artReel, deckArt, deckVars } from "../../ui/deck-art";
 import { html, nothing, styleMap, type TemplateResult } from "../../ui/html";
 import type { PodMember } from "../../services/cloud/types";
 import type { PodCrowd } from "../../services/pod-crowd";
@@ -76,9 +76,10 @@ export function landingTemplate(
       ${
         pods.length
           ? pods.map((pod) => podCard(pod, crowds.get(pod.id), open))
-          : html`<p class="pods-empty">
-              You're not in a pod yet -- create one, or join with an invite link.
-            </p>`
+          : emptyNote(
+              "tankard",
+              "You're not in a pod yet. Create one, or join with an invite link.",
+            )
       }
     </div>
     <div class="pods-start">

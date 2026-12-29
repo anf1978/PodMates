@@ -1,6 +1,16 @@
 // Escaped inbox and bell templates; the controller owns actions and subscriptions.
+import { playerAvatar, symbolIcon } from "../../ui/avatar";
+import { emptyNote } from "../../ui/deck-art";
 import { html, type TemplateResult } from "../../ui/html";
 import { ago, TYPES, visible, type InboxState, type NotificationItem } from "./state";
+
+/** Who it is about; notices nobody sent (a new library deck, battles to rate) get a symbol instead. */
+const face = (item: NotificationItem): TemplateResult =>
+  html`<span class="pm-notif-face" aria-hidden="true"
+    >${item.by ? playerAvatar(item.by, item.byName || "?", "m") : html`<span class="pm-notif-sign">${symbolIcon(item.type === "toRate" ? "star" : "book")}</span>`}<i
+      class="pm-notif-dot"
+    ></i
+  ></span>`;
 
 export interface InboxActions {
   openItem(item: NotificationItem): void;
@@ -58,7 +68,7 @@ export function bodyView(
                 class=${`pm-notif-row pm-notif-${item.type}${fresh ? " pm-notif-fresh" : ""}`}
                 @click=${() => actions.openItem(item)}
               >
-                <span class="pm-notif-dot"></span>
+                ${face(item)}
                 <span class="pm-notif-content"
                   ><span class="pm-notif-text"
                     >${type.text(item.byName || "Someone", item.subject)}</span
@@ -69,10 +79,10 @@ export function bodyView(
                 >
               </button>`;
             })
-          : html`<p class="pm-notif-empty">
-              Nothing new yet. When someone in your pods charts a deck or sets up a gathering, it
-              will show up here.
-            </p>`
+          : emptyNote(
+              "owl",
+              "Nothing new yet. When someone in your pods charts a deck or sets up a gathering, it will show up here.",
+            )
       }
     </div>
     <details class="pm-notif-settings">

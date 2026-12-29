@@ -3,9 +3,9 @@
 // commander's name always stands beside it, so it is hidden from screen readers. A picture is only asked for
 // once it is on screen. Styles: deck-art.css.
 import { avatarFor } from "./avatar-model.ts";
-import { avatarArt, playerAvatar } from "./avatar.ts";
+import { avatarArt, playerAvatar, symbolIcon } from "./avatar.ts";
 import { deckColors, deckColorVars } from "./deck-colors.ts";
-import { html, nothing, render, type TemplateResult } from "./html.ts";
+import { html, nothing, render, type TemplateResult, styleMap } from "./html.ts";
 import { manaSymbol } from "./mana-symbol.ts";
 
 interface DeckArtSource {
@@ -170,3 +170,36 @@ export const deckFace = (
     ${owner ? playerAvatar(owner.uid, owner.name, "m", owner.color) : nothing}
     <span class="deck-text">${body}</span>
   </span>`;
+
+/** A deck as a small framed square of its art, with its player's avatar on the corner. */
+export const deckThumb = (commander: string, owner?: TileOwner | null): TemplateResult =>
+  html`<span class="deck-thumb" style=${styleMap(deckVars(commander))}
+    >${deckArt(commander)}${owner ? playerAvatar(owner.uid, owner.name, "s", owner.color) : nothing}</span
+  >`;
+
+export interface VersusSide {
+  art: TemplateResult | typeof nothing;
+  name: TemplateResult;
+  /** The side's colour in the charts below. */
+  color: string;
+}
+
+/** Two sides facing off across a slanted split. */
+export const versusSplit = (sides: readonly [VersusSide, VersusSide]): TemplateResult =>
+  html`<div class="vs-split">
+    ${sides.map(
+      ({ art, name, color }, side) =>
+        html`<div class=${`vs-face vs-face-${side}`} aria-hidden="true">${art}</div>
+          <b class=${`vs-name vs-name-${side}`}
+            >${name}<i style=${styleMap({ background: color })}></i
+          ></b>`,
+    )}
+    <strong class="vs-stamp">VS</strong>
+  </div>`;
+
+/** A place with nothing in it yet: a symbol over a sentence that says how to fill it. */
+export const emptyNote = (symbol: string, text: string | TemplateResult): TemplateResult =>
+  html`<div class="empty-note">
+    <span aria-hidden="true">${symbolIcon(symbol)}</span>
+    <p>${text}</p>
+  </div>`;

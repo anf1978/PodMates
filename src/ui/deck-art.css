@@ -167,6 +167,228 @@ button.deck-tile.deck-tile:hover {
   text-transform: none;
 }
 
+/* ---------- The front page: the newest decks behind the logo and above the form ---------- */
+header {
+  position: relative;
+}
+header > :not(#frontArt) {
+  position: relative;
+}
+#frontArt .art-reel {
+  inset: -14px 0 auto;
+  height: 158px;
+  overflow: hidden;
+  mask-image: radial-gradient(closest-side, #000 35%, transparent);
+  opacity: 0.75;
+}
+#frontArt .art-reel::after {
+  background: none;
+}
+.deck-shelf-title {
+  margin: 0 0 8px;
+  font-size: 15px;
+}
+.deck-shelf-tiles {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.deck-shelf-tiles .deck-face {
+  min-height: 150px;
+}
+#deckShelf {
+  margin-bottom: 16px;
+}
+.deck-shelf-starters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 10px;
+}
+.deck-shelf-starters button {
+  padding: 12px;
+  text-align: left;
+}
+.deck-shelf-starters b,
+.deck-shelf-starters span {
+  display: block;
+}
+.deck-shelf-starters span {
+  margin-top: 3px;
+  color: var(--text-soft);
+  font-size: 12.5px;
+  font-weight: 400;
+}
+@media (max-width: 700px) {
+  #frontArt .art-reel {
+    height: 108px;
+  }
+  /* One row to swipe, so the form stays close. */
+  .deck-shelf-tiles {
+    grid-template-columns: none;
+    grid-auto-columns: 40%;
+    grid-auto-flow: column;
+    margin: 0 -4px;
+    padding: 4px;
+    overflow-x: auto;
+  }
+}
+
+/* ---------- Small squares ---------- */
+.deck-thumb {
+  position: relative;
+  flex: none;
+  display: inline-block;
+  box-sizing: border-box;
+  width: 48px;
+  height: 48px;
+  padding: 2px;
+  border-radius: 8px;
+  background: var(--deck-gradient, linear-gradient(135deg, var(--gold), var(--bronze)));
+}
+.deck-thumb pm-art {
+  width: 100%;
+  height: 100%;
+  border-radius: 6px;
+}
+.deck-thumb pm-avatar {
+  position: absolute;
+  right: -6px;
+  bottom: -6px;
+  margin: 0;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.8));
+}
+
+/* ---------- Two sides facing off ---------- */
+.vs-split {
+  position: relative;
+  height: 210px;
+  margin-bottom: 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--bg-slot);
+}
+.vs-face {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 62%;
+  clip-path: polygon(0 0, 99% 0, 60% 100%, 0 100%);
+  animation: vs-from-left 0.6s ease-out backwards;
+}
+.vs-face-1 {
+  inset: 0 0 0 auto;
+  clip-path: polygon(40% 0, 100% 0, 100% 100%, 1% 100%);
+  animation-name: vs-from-right;
+}
+.vs-face::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 45%, var(--bg-slot) 88%);
+}
+.vs-face img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 25%;
+}
+.vs-name {
+  position: absolute;
+  bottom: 10px;
+  left: 12px;
+  max-width: 42%;
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 16px;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+.vs-name-1 {
+  right: 12px;
+  left: auto;
+  text-align: right;
+}
+.vs-name > pm-avatar {
+  display: block;
+  margin: 0 0 6px;
+}
+.vs-name-1 > pm-avatar {
+  margin-left: auto;
+}
+.vs-name > i {
+  display: block;
+  height: 4px;
+  margin-top: 4px;
+  border-radius: 2px;
+}
+.vs-stamp {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border: 2px solid var(--gold);
+  border-radius: 50%;
+  background: var(--bg-slot);
+  color: var(--gold);
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 18px;
+  transform: translate(-50%, -50%);
+  animation: vs-stamp 0.4s ease-out 0.45s backwards;
+}
+.vs-face pm-art {
+  height: 100%;
+}
+@keyframes vs-from-left {
+  from {
+    transform: translateX(-60%);
+  }
+}
+@keyframes vs-from-right {
+  from {
+    transform: translateX(60%);
+  }
+}
+@keyframes vs-stamp {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(2.2);
+  }
+}
+
+/* ---------- A picture to share, in its dialog ---------- */
+.share-canvas {
+  clear: both;
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto 14px;
+}
+.share-actions {
+  justify-content: center;
+}
+
+/* ---------- Nothing here yet ---------- */
+.empty-note {
+  padding: 18px 12px;
+  border: 1px dashed var(--line-strong);
+  border-radius: 10px;
+  color: var(--text-soft);
+  font-size: 13.5px;
+  font-style: normal;
+  line-height: 1.5;
+  text-align: center;
+}
+.empty-note svg {
+  width: 40px;
+  height: 40px;
+  fill: var(--gold);
+  opacity: 0.75;
+}
+.empty-note p {
+  max-width: 340px;
+  margin: 6px auto 0;
+}
+
 /* ---------- Banner ---------- */
 .art-banner {
   position: relative;
@@ -360,5 +582,11 @@ details[open] > summary > .pv {
   .deck-tile.deck-tile {
     animation: none;
     transition: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vs-face,
+  .vs-stamp {
+    animation: none;
   }
 }

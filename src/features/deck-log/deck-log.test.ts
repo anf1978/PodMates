@@ -89,13 +89,19 @@ beforeEach(() => {
   feature = mount(panel);
 });
 
+/** The win rate, then each part of the strip's key. */
+const record = () =>
+  [...area().querySelectorAll(".dlog-rate strong, .dlog-strip-side p span")].map((node) =>
+    node.textContent!.trim(),
+  );
+
 describe("Spark answers", () => {
   it("shows how the deck played against its Spark once there are answers", async () => {
     fake.load.mockResolvedValueOnce(
       log({}, { exact: 2, approximate: 1 }, { stronger: 1, right: 3, weaker: 0 }),
     );
     await feature.refresh();
-    expect(rows()[8]).toEqual(["Against its Spark", "3 about right · 1 stronger"]);
+    expect(rows()[4]).toEqual(["Against its Spark", "3 about right · 1 stronger"]);
   });
 });
 
@@ -106,15 +112,16 @@ describe("panel", () => {
     expect(fake.record).toHaveBeenCalledWith({ uid: "u1", id: "d1" });
     expect(fake.load).toHaveBeenCalledWith({ uid: "u1", id: "d1" });
     expect(rows()).toEqual([
-      ["First charted", "1 Nov 2026"],
       ["Charted by you", "4"],
       ["Viewed by podmates", "2"],
       ["Last charted", "2 h ago by Bo"],
       ["Battles", "3 (1 approximate)"],
-      ["Win rate", "33%"],
-      ["Wins", "1"],
-      ["Losses", "0"],
     ]);
+    expect(area().querySelector(".dlog-banner")!.textContent).toContain(
+      "First charted: 1 Nov 2026",
+    );
+    // Three battles, one win marked: the strip shows the two nobody marked.
+    expect(record()).toEqual(["33%", "1 win", "0 losses", "2 not marked"]);
     const entry = area().querySelector<HTMLDetailsElement>("details.dlog-change")!;
     expect(entry.open).toBe(false); // collapsed by default
     expect(entry.querySelector("summary")!.textContent).toContain("10 Nov 2026");
@@ -122,7 +129,7 @@ describe("panel", () => {
     expect(entry.querySelectorAll(".kp-chip-have")).toHaveLength(2);
     expect(entry.querySelector(".kp-chip-miss")!.textContent).toContain("<b>Bad</b> Card");
     expect(entry.querySelector("b")).toBeNull(); // card names are text, never markup
-    expect(entry.querySelector(".dlog-note")!.textContent).toBe("faster");
+    expect(area().querySelector(".dlog-note")!.textContent).toBe("faster");
   });
 
   it("runs on every finished chart", async () => {
@@ -167,17 +174,11 @@ describe("panel", () => {
     area().querySelector<HTMLButtonElement>("#deckLogWinBtn")!.click();
     await vi.runAllTimersAsync();
     expect(fake.wins).toHaveBeenCalledWith({ uid: "u1", id: "d1" }, "wins", 1);
-    expect(rows().slice(5, 7)).toEqual([
-      ["Win rate", "67%"],
-      ["Wins", "2"],
-    ]);
+    expect(record().slice(0, 2)).toEqual(["67%", "2 wins"]);
     fake.load.mockResolvedValue(log({ wins: 0 }, { exact: 0, approximate: 0 }));
     await feature.refresh();
     expect(area().querySelector<HTMLButtonElement>("#deckLogUndoWinBtn")!.disabled).toBe(true);
-    expect(rows().slice(5, 7)).toEqual([
-      ["Win rate", "After 3 games"],
-      ["Wins", "0"],
-    ]);
+    expect(record()).toEqual(["–", "0 wins", "0 losses"]);
   });
 
   it("adds and undoes losses, and says which count failed", async () => {
@@ -187,11 +188,7 @@ describe("panel", () => {
     area().querySelector<HTMLButtonElement>("#deckLogLossBtn")!.click();
     await vi.runAllTimersAsync();
     expect(fake.wins).toHaveBeenCalledWith({ uid: "u1", id: "d1" }, "losses", 1);
-    expect(rows().slice(5, 8)).toEqual([
-      ["Win rate", "25%"],
-      ["Wins", "1"],
-      ["Losses", "3"],
-    ]);
+    expect(record()).toEqual(["25%", "1 win", "3 losses"]);
     fake.wins.mockRejectedValue(new Error("offline"));
     area().querySelector<HTMLButtonElement>("#deckLogUndoLossBtn")!.click();
     await vi.runAllTimersAsync();
@@ -201,10 +198,10 @@ describe("panel", () => {
   it("shows podmates the log without owner controls", async () => {
     fake.user = { uid: "u2", isAnonymous: false };
     await feature.refresh();
-    expect(rows()[1]).toEqual(["Charted by its owner", "4"]);
+    expect(rows()[0]).toEqual(["Charted by its owner", "4"]);
     expect(area().querySelector("#deckLogWinBtn")).toBeNull();
     expect(area().querySelector("#deckLogLossBtn")).toBeNull();
-    expect(rows()[7]).toEqual(["Losses", "0"]);
+    expect(record()[2]).toBe("0 losses");
     expect(area().querySelector(".dlog-note-btn")).toBeNull();
   });
 

@@ -3,7 +3,7 @@ import { deleteDeck } from "../../services/cloud/decks";
 import { refreshLinkedDeck, removeLinkedDeck } from "../../services/cloud/linked-decks";
 import { reportError } from "../../services/report-error";
 import { getCurrentUser } from "../../services/cloud/session";
-import { artCredits, deckFace, deckVars } from "../../ui/deck-art";
+import { emptyNote, artCredits, deckFace, deckVars } from "../../ui/deck-art";
 import { html, nothing, render, styleMap } from "../../ui/html";
 import { showToast } from "../../ui/toast";
 import { loadAndMergeMyDecks } from "./decks";
@@ -19,9 +19,10 @@ export function renderMyDecksList(modal: HTMLElement, decks: ProfileDeck[]): voi
   if (count) count.textContent = `(${decks.length})`;
   if (!decks.length) {
     render(
-      html`<div class="profile-empty">
-        No decks saved yet — use "Save deck" on the Chart deck page, or add a link above.
-      </div>`,
+      emptyNote(
+        "book",
+        'No decks saved yet. Use "Save deck" on the Deck chart page, or add a link above.',
+      ),
       container,
     );
     return;

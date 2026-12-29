@@ -3,14 +3,79 @@
 #deckLogPanel[hidden] {
   display: none;
 }
+.dlog-banner {
+  margin-bottom: 14px;
+}
 .dlog-title {
+  color: var(--gold-bright);
   font-family: "Cinzel", Georgia, serif;
-  font-size: 15px;
-  margin-bottom: 8px;
+  font-size: 20px;
+  overflow-wrap: anywhere;
+}
+.dlog-banner p {
+  margin: 2px 0 0;
+  color: var(--text-soft);
+  font-size: 12.5px;
+}
+/* Wins and losses */
+.dlog-record {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+.dlog-rate {
+  flex: 0 0 auto;
+  max-width: 92px;
+  text-align: center;
+}
+.dlog-rate strong {
+  display: block;
+  color: var(--gold-bright);
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 32px;
+  line-height: 1.1;
+}
+.dlog-rate span,
+.dlog-strip-side p {
+  color: var(--text-soft);
+  font-size: 12px;
+}
+.dlog-strip-side {
+  flex: 1;
+  min-width: 0;
+}
+.dlog-strip {
+  display: flex;
+  gap: 2px;
+  height: 18px;
+  border: 1px solid var(--slot-border);
+  border-radius: 9px;
+  overflow: hidden;
+  background: var(--bg-slot);
+}
+.dlog-strip-win {
+  background: var(--leaf);
+}
+.dlog-strip-loss {
+  background: var(--wine-bright);
+}
+.dlog-strip-open {
+  background: var(--slot-border-hi);
+}
+.dlog-strip-side p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin: 6px 0 0;
+}
+.dlog-strip-side b {
+  color: var(--text-primary);
+  font-size: 14px;
 }
 .dlog-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
   gap: 8px;
   margin: 0 0 12px;
 }
@@ -48,15 +113,50 @@
   letter-spacing: 0.05em;
   color: var(--text-soft);
 }
-.dlog-change {
-  margin-top: 10px;
-  padding: 8px 12px;
+/* The timeline: a line down the side with a gem per change, coloured by where the Spark went. */
+.dlog-timeline {
+  margin: 12px 0 0;
+  padding: 0 0 0 24px;
+  list-style: none;
+}
+.dlog-step {
+  position: relative;
+  padding-bottom: 18px;
+}
+.dlog-step::before {
+  content: "";
+  position: absolute;
+  top: 16px;
+  bottom: -4px;
+  left: -17px;
+  width: 2px;
+  background: var(--line-strong);
+}
+.dlog-step:last-child::before {
+  display: none;
+}
+.dlog-step::after {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: -22px;
+  width: 11px;
+  height: 11px;
+  border: 1px solid var(--bg-slot);
+  background: var(--gold);
+  rotate: 45deg;
+}
+.dlog-step-up::after {
+  background: var(--leaf);
+}
+.dlog-step-down::after {
+  background: var(--wine-bright);
 }
 .dlog-change-head {
-  cursor: pointer;
   display: flex;
   flex-wrap: wrap;
   gap: 4px 12px;
+  cursor: pointer;
   font-size: 13.5px;
 }
 .dlog-change-date {
@@ -64,6 +164,13 @@
 }
 .dlog-change-sum {
   color: var(--text-soft);
+}
+.dlog-change-art {
+  display: flex;
+  flex-basis: 100%;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
 }
 .dlog-change-body {
   margin-top: 8px;

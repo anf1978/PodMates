@@ -18,6 +18,27 @@ export function loadArt(url: string | null): Promise<HTMLImageElement | null> {
   });
 }
 
+/** Fills a rectangle with the picture, cropped rather than stretched, keeping its upper middle. */
+export function drawCover(
+  ctx: Ctx,
+  image: HTMLImageElement,
+  [x, y, width, height]: readonly [number, number, number, number],
+): void {
+  const scale = Math.max(width / image.width, height / image.height);
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(x, y, width, height);
+  ctx.clip();
+  ctx.drawImage(
+    image,
+    x + (width - image.width * scale) / 2,
+    y + (height - image.height * scale) * 0.3,
+    image.width * scale,
+    image.height * scale,
+  );
+  ctx.restore();
+}
+
 /** Sets the largest font up to `size` at which `text` fits `width`; cuts it short at 60%. */
 export function fitText(
   ctx: Ctx,

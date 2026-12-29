@@ -3,21 +3,27 @@
 import { onAuthChange } from "../../services/cloud/session";
 import { on } from "../../services/events";
 import { refreshPodmateDecks, refreshSavedDecks, waitCloudReady } from "../../services/saved-decks";
-import { onDocumentClick, redrawIfOpen, showLoadDeckModal } from "./load-deck";
+import { loadDeckByKey, onDocumentClick, redrawIfOpen, showLoadDeckModal } from "./load-deck";
 import { configure, type SavedDecksPorts } from "./ports";
 import { saveCurrentDeck } from "./save";
+import { renderShelf } from "./shelf";
 import { buildSavedDecksTable } from "./table";
 
 // Keep the deck lists fresh without asking anyone to sign in again: when the app is opened or
 // brought back (home-screen icon, switching apps), when the network returns, and when sign-in is
 // confirmed. A quiet refresh; if Load a Deck is open it redraws with the new data.
+const drawShelf = (): void => renderShelf((key) => loadDeckByKey(key, "main"));
+
 function warmDeckCaches(): void {
   let last = 0;
   const soft = (force: boolean) => {
     if (!force && Date.now() - last < 15000) return;
     last = Date.now();
     Promise.all([refreshSavedDecks(), refreshPodmateDecks()])
-      .then(redrawIfOpen)
+      .then(() => {
+        redrawIfOpen();
+        drawShelf();
+      })
       .catch(() => {});
   };
   document.addEventListener("visibilitychange", () => {
@@ -46,6 +52,8 @@ export function mount(ports: SavedDecksPorts): void {
   on("decks:save", saveCurrentDeck);
   on("decks:pick", (target) => void showLoadDeckModal(target));
   // Fetches fresh for a signed-in user, clears back to empty after signing out.
-  onAuthChange(() => void refreshSavedDecks());
+  onAuthChange(() => void refreshSavedDecks().then(drawShelf));
+  on("decks:saved", drawShelf);
+  on("cards:ready", drawShelf); // the decks' colours come from the card data
   warmDeckCaches();
 }

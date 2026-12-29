@@ -39,7 +39,7 @@ export function crafterTemplate(state: CrafterState, restored: boolean, current:
         <input type="checkbox" id="dbIdentityToggle" checked />
         <span
           >Only show cards that fit <span id="dbIdentityName" class="db-gold"></span>'s colours
-          (plus colorless)</span
+          (plus colourless)</span
         >
       </label>
       <div id="dbCardResults"></div>

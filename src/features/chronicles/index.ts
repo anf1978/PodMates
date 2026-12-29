@@ -33,7 +33,8 @@ import {
   type ChronicleBattle,
   type ChronicleBattleDeck,
 } from "./state";
-import { historyTemplate, panelTemplate } from "./view";
+import { historyTemplate, PAGE, panelTemplate } from "./view";
+import { openBattlePicture } from "./battle-picture";
 import {
   loadSkipped,
   skipSurvey,
@@ -56,6 +57,9 @@ export interface ChroniclesRuntime extends BattleRuntime {
 let runtime: ChroniclesRuntime;
 let state: ChroniclesState = emptyState();
 let refreshVersion = 0;
+/** How many battles the journal shows; back to the first page when the pod changes. */
+let shown = PAGE;
+let shownPod: string | null = null;
 let offSurveys: (() => void) | undefined;
 let clear: ClearActions;
 
@@ -88,6 +92,7 @@ function surveyActions(podId: string, after: () => void): SurveyListActions {
 
 export function renderMatchLog(): void {
   const podId = runtime?.podId() || null;
+  if (podId !== shownPod) [shownPod, shown] = [podId, PAGE];
   const pending = podId
     ? pendingSurveys(state.entries, state.uid, loadSkipped(state.uid), Date.now())
     : [];
@@ -98,10 +103,26 @@ export function renderMatchLog(): void {
   const area = document.getElementById("matchLogArea");
   if (area)
     render(
-      historyTemplate(state, openChronicleNotesEditor, confirmDeleteChronicle, (id) => {
-        const active = runtime.podId();
-        if (active) void openWinnerPicker(active, id);
-      }),
+      historyTemplate(
+        state,
+        {
+          edit: openChronicleNotesEditor,
+          remove: confirmDeleteChronicle,
+          winner: (id) => {
+            const active = runtime.podId();
+            if (active) void openWinnerPicker(active, id);
+          },
+          share: (id) => {
+            const entry = state.entries.find((item) => item.id === id);
+            if (entry) openBattlePicture(entry);
+          },
+          more: () => {
+            shown += PAGE;
+            renderMatchLog();
+          },
+        },
+        shown,
+      ),
       area,
     );
   const clearArea = document.getElementById("chroniclesClearArea");

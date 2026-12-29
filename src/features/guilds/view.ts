@@ -1,6 +1,7 @@
 // War of the Guilds templates: the frame, setup and the hand-over between players. The turn itself is in
 // turn-view.ts, the table and the end of the game in panels.ts. All player and deck text is escaped by lit.
 import { avatarAndName } from "../../ui/avatar";
+import { artCredits, deckThumb } from "../../ui/deck-art";
 import { GUILDS, type GuildId } from "../../data/guilds/guilds";
 import { html, nothing, type TemplateResult } from "../../ui/html";
 import { trackerView } from "../../ui/turn-tracker";
@@ -65,8 +66,9 @@ function setupView(game: GuildGame, a: ViewActions): TemplateResult {
         const mine = game.players[i]!.guild;
         const options = guildsFor(deck.colors);
         const who = deck.player || deck.commander;
+        const owner = deck.player ? { uid: deck.uid, name: deck.player, color: deck.color } : null;
         return html`<li class=${`wg-seat wg-g-${mine}`}>
-          <span class="wg-badge">${badge(mine)}</span>
+          ${deckThumb(deck.commander, owner)}
           <div class="wg-seat-main">
             <strong>${who}</strong>
             <small>${deck.commander}</small>
@@ -107,10 +109,14 @@ function setupView(game: GuildGame, a: ViewActions): TemplateResult {
           >
             ↓
           </button>
-          <p class="wg-motto">${`“${GUILDS[mine].motto}”`}</p>
+          <div class="wg-seat-word">
+            <span class="wg-badge">${badge(mine)}</span>
+            <p class="wg-motto">${`“${GUILDS[mine].motto}”`}</p>
+          </div>
         </li>`;
       })}
     </ol>
+    ${artCredits()}
     <button type="button" id="wgBeginBtn" class="wg-primary" @click=${a.start}>
       Begin the war
     </button>`;

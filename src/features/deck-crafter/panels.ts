@@ -1,5 +1,6 @@
 // Independently refreshed commander and card-list templates.
 import { html, nothing } from "../../ui/html";
+import { artCredits, deckThumb, emptyNote } from "../../ui/deck-art";
 import type { CrafterState } from "./state";
 import { commanderNames, fitsIdentity, identityCard, pairing } from "./state";
 import type { CardRecord } from "../../cards/tuple";
@@ -17,6 +18,7 @@ export function commanderTemplate(
   return html`${names.map(
     (name, i) =>
       html`<div class="db-commander">
+        ${deckThumb(name)}
         <span class="db-commander-name">${name}</span>
         <button type="button" class="ghost db-change" data-dbcmd-rm=${i} @click=${() => remove(i)}>
           ${names.length > 1 ? "Remove" : "Change"}
@@ -24,6 +26,7 @@ export function commanderTemplate(
       </div>`,
   )}
   ${canPair ? html`<button type="button" class="ghost db-partner" id="dbAddPartnerBtn" @click=${togglePartner}>${state.addingPartner ? "Cancel second commander" : "+ Add a partner or Background"}</button>` : nothing}
+  ${artCredits()}
   ${names.length === 2 && !pairOk ? html`<div class="db-pair-warning">That pair isn’t a legal commander pairing (both need Partner, both need Friends forever, a Background goes with Choose a Background, or a Doctor with Doctor’s companion).</div>` : nothing}`;
 }
 
@@ -34,7 +37,7 @@ export function listTemplate(
   remove: (name: string) => void,
 ) {
   const names = Object.keys(state.cards).sort();
-  if (!names.length) return html`<p class="db-empty">No cards added yet.</p>`;
+  if (!names.length) return emptyNote("book", "No cards added yet.");
   const identity = state.commander ? identityCard(state, find) : null;
   return html`${names.map((name) => {
     const card = find(name);

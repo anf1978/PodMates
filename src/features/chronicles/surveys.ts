@@ -1,7 +1,8 @@
 // "Battles to rate": the after-battle survey is answered later from Chronicles (or the bell's
 // survey notice), never mid-game. Skips are remembered on this device only and write nothing.
 import { html, nothing, type TemplateResult } from "../../ui/html";
-import { battleLabel, type Chronicle } from "./state";
+import { deckThumb } from "../../ui/deck-art";
+import { battleLabel, chronicleDeck, type Chronicle } from "./state";
 
 const KEY = "pm_survey_skipped_";
 const MAX_SKIPS = 200;
@@ -36,6 +37,12 @@ function rowsTemplate(items: Chronicle[], actions: SurveyListActions): TemplateR
     ${items.map(
       (entry) =>
         html`<li class="chronicles-surveys-item">
+          <span class="chronicles-surveys-decks" aria-hidden="true"
+            >${(entry.decks || [])
+              .map(chronicleDeck)
+              .slice(0, 6)
+              .map((deck) => deckThumb(deck.commander || ""))}</span
+          >
           <span class="chronicles-surveys-what"
             ><strong>${battleLabel(entry)}</strong
             ><span class="chronicles-surveys-when"

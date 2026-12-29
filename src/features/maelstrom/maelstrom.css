@@ -149,16 +149,12 @@
 .mm-seat {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 8px 0;
+  gap: 14px;
+  padding: 10px 0;
   border-bottom: 1px solid var(--line);
 }
-.mm-seat-dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: var(--line-strong);
-  flex: none;
+.mm-seat .mm-icon-btn + .mm-icon-btn {
+  margin-left: -8px;
 }
 .mm-seat-name {
   flex: 1;
@@ -168,9 +164,6 @@
 }
 .mm-seat-name small {
   color: var(--text-soft);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 button.mm-icon-btn {
   padding: 6px 10px;

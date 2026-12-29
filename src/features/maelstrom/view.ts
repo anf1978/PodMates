@@ -1,6 +1,7 @@
 // Mana Maelstrom templates: setup, upkeep, the Boon on the stack, the table and the log.
 // All player and deck text is escaped by lit.
 import { avatarAndName } from "../../ui/avatar";
+import { artCredits, deckThumb } from "../../ui/deck-art";
 import { boonById, type BoonTier } from "../../data/maelstrom-boons";
 import { html, nothing, svg, type TemplateResult } from "../../ui/html";
 import { diceIn, rollCall, textParts } from "./dice";
@@ -13,6 +14,7 @@ import {
   archmages,
   phase,
   seatLabel,
+  type MaelstromDeck,
   type MaelstromGame,
   type Turn,
 } from "./state";
@@ -40,6 +42,8 @@ export interface ViewState {
   confirmingEnd: boolean;
 }
 
+const seatOwner = (deck: MaelstromDeck) =>
+  deck.player ? { uid: deck.uid, name: deck.player, color: deck.color } : null;
 const spark = (value: number): string => `Spark ${value.toFixed(1)}`;
 
 function setupView(game: MaelstromGame, a: ViewActions): TemplateResult {
@@ -52,10 +56,7 @@ function setupView(game: MaelstromGame, a: ViewActions): TemplateResult {
       ${game.seats.map(
         (deck, i) =>
           html`<li class="mm-seat">
-            <span
-              class="mm-seat-dot"
-              style=${deck.color ? `background:${deck.color}` : nothing}
-            ></span>
+            ${deckThumb(deck.commander, seatOwner(deck))}
             <span class="mm-seat-name">
               <strong>${deck.player || deck.commander}</strong>
               <small>${`${deck.commander} · ${spark(deck.spark)}`}</small>
@@ -81,8 +82,9 @@ function setupView(game: MaelstromGame, a: ViewActions): TemplateResult {
           </li>`,
       )}
     </ol>
+    ${artCredits()}
     <button type="button" id="mmBeginBtn" class="mm-primary" @click=${a.begin}>
-      Begin the Storm
+      Begin the storm
     </button>`;
 }
 

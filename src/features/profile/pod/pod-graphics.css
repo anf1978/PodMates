@@ -347,84 +347,6 @@
 }
 
 /* Face-off */
-.pod-faceoff {
-  position: relative;
-  height: 210px;
-  margin-bottom: 12px;
-  border: 1px solid var(--line-strong);
-  border-radius: 8px;
-  overflow: hidden;
-  background: var(--bg-slot);
-}
-.pod-face {
-  position: absolute;
-  inset: 0 auto 0 0;
-  width: 62%;
-  clip-path: polygon(0 0, 99% 0, 60% 100%, 0 100%);
-  animation: pod-from-left 0.6s ease-out backwards;
-}
-.pod-face-1 {
-  inset: 0 0 0 auto;
-  clip-path: polygon(40% 0, 100% 0, 100% 100%, 1% 100%);
-  animation-name: pod-from-right;
-}
-.pod-face::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(transparent 45%, var(--bg-slot) 88%);
-}
-.pod-face img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 50% 25%;
-}
-.pod-face-name {
-  position: absolute;
-  bottom: 10px;
-  left: 12px;
-  max-width: 42%;
-  font-family: "Cinzel", Georgia, serif;
-  font-size: 16px;
-  line-height: 1.2;
-  overflow-wrap: anywhere;
-}
-.pod-face-name-1 {
-  right: 12px;
-  left: auto;
-  text-align: right;
-}
-.pod-face-name > pm-avatar {
-  display: block;
-  margin: 0 0 6px;
-}
-.pod-face-name-1 > pm-avatar {
-  margin-left: auto;
-}
-.pod-face-name > i {
-  display: block;
-  height: 4px;
-  margin-top: 4px;
-  border-radius: 2px;
-}
-.pod-face-vs {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  display: grid;
-  place-items: center;
-  width: 52px;
-  height: 52px;
-  border: 2px solid var(--gold);
-  border-radius: 50%;
-  background: var(--bg-slot);
-  color: var(--gold);
-  font-family: "Cinzel", Georgia, serif;
-  font-size: 18px;
-  transform: translate(-50%, -50%);
-  animation: pod-stamp 0.4s ease-out 0.45s backwards;
-}
 .pod-clash {
   display: grid;
   gap: 11px;
@@ -556,22 +478,6 @@
   from {
     opacity: 0;
     transform: translateY(40px);
-  }
-}
-@keyframes pod-from-left {
-  from {
-    transform: translateX(-60%);
-  }
-}
-@keyframes pod-from-right {
-  from {
-    transform: translateX(60%);
-  }
-}
-@keyframes pod-stamp {
-  from {
-    opacity: 0;
-    transform: translate(-50%, -50%) scale(2.2);
   }
 }
 @keyframes pod-enter {

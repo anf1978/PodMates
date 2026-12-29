@@ -8,7 +8,6 @@ export interface PublicProfileRuntime {
   loadSavedDecks(): Record<string, PublicProfileDeck>;
   dropLinkedDuplicates(decks: PublicProfileDeck[]): PublicProfileDeck[];
   analyzeOneList(list: string, player: string, commander: string): PublicProfileAnalysis | null;
-  fetchCardImageUrl(name: string, size: "normal"): Promise<string | null>;
   openTadOverlay(): { modal: HTMLElement };
   closeTryADeckModal(): void;
   /** Fill the deck form, reset its manual-name flag, select single mode and analyze. */

@@ -52,7 +52,6 @@ beforeEach(() => {
       commandSpark: commander === "Mine" ? 6 : 4,
       scores: { speed: 5, consistency: 5, versatility: 5, disruption: 4, powerLevel: 5 },
     })),
-    fetchCardImageUrl: vi.fn(async () => null),
     openTadOverlay: () => openTadOverlay(),
     closeTryADeckModal: vi.fn(() => closeTryADeckModal()),
     chartDeck: vi.fn(),
@@ -119,7 +118,7 @@ it("fills every tab, showing player names as text", async () => {
   tab("versus");
   expect(page().querySelectorAll(".pod-versus select")).toHaveLength(2);
   expect(page().textContent).toContain("shared 1 battle.");
-  expect(page().querySelectorAll(".pod-face img")).toHaveLength(2);
+  expect(page().querySelectorAll(".vs-face img")).toHaveLength(2);
   expect(page().querySelectorAll(".pod-clash li")).toHaveLength(7);
 });
 

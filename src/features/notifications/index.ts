@@ -6,6 +6,7 @@ import { emit, on } from "../../services/events";
 import { reportError } from "../../services/report-error";
 import { render } from "../../ui/html";
 import { closeTryADeckModal, openTadOverlay } from "../../ui/tad-modal";
+import { meetPodmates } from "../../services/avatars";
 import { loadNewSampleDecks } from "../../services/card-data";
 import {
   initialState,
@@ -182,6 +183,8 @@ export function mount(bar: HTMLElement): NotificationsFeature {
     openSince = state.seenAt;
     render(modalView(closeTryADeckModal), modal);
     redraw();
+    // Podmates' avatars: asked for only when the inbox is opened, once per pod.
+    for (const pod of state.pods) void meetPodmates(pod.id);
     state.seenAt = Date.now();
     if (state.uid) save("pm_notif_seen_" + state.uid, String(state.seenAt));
     updateBadge();

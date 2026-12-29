@@ -1,6 +1,6 @@
 // Notes and optional battle feedback templates; actions are supplied by the controller.
-import { html, nothing, type TemplateResult } from "../../ui/html";
-import { playerAvatar } from "../../ui/avatar";
+import { html, nothing, styleMap, type TemplateResult } from "../../ui/html";
+import { deckFace, deckVars } from "../../ui/deck-art";
 import type { SparkVerdict } from "../../services/cloud/types";
 import { chronicleDeck, type Chronicle } from "./state";
 
@@ -44,15 +44,16 @@ export function winnerTemplate(
   pick: (winnerDeck: number | null) => void,
 ): TemplateResult {
   const current = typeof entry.winnerDeck === "number" ? entry.winnerDeck : null;
-  const choice = (value: number, label: string, player = "", uid?: string | null) =>
+  const choice = (value: number, body: TemplateResult, commander?: string) =>
     html`<button
       type="button"
       data-winner=${value}
       aria-pressed=${value === current ? "true" : "false"}
-      class=${`ghost chronicles-winner${value === current ? " chronicles-rating-selected" : ""}`}
+      class=${`chronicles-winner ${commander === undefined ? "ghost" : "deck-tile"}${value === current ? " chronicles-winner-now" : ""}`}
+      style=${styleMap(commander === undefined ? {} : deckVars(commander))}
       @click=${() => pick(value)}
     >
-      ${player ? playerAvatar(uid, player, "m") : nothing}<strong>${label}</strong>${player ? html`<span>${player}</span>` : nothing}
+      ${body}
     </button>`;
   return html`
     <button class="tad-close" id="tadCloseBtn" @click=${close}>Close ×</button>
@@ -61,12 +62,15 @@ export function winnerTemplate(
       ${entry.date ? `${entry.date}. ` : ""}Counts in your pod's standings, not in a deck's own Deck
       log.
     </p>
-    <div class="chronicles-winners">
+    <div class="deck-tiles chronicles-winners">
       ${(entry.decks || []).map((value, index) => {
         const deck = chronicleDeck(value);
-        return choice(index, deck.commander || deck.name || "?", deck.player, deck.uid);
+        const body = html`<b>${deck.commander || deck.name || "?"}</b>
+          <span>${deck.player || ""}</span>`;
+        const player = deck.player ? { uid: deck.uid, name: deck.player } : null;
+        return choice(index, deckFace(deck.commander || "", body, player), deck.commander || "");
       })}
-      ${choice(-1, "It was a draw")}
+      ${choice(-1, html`It was a draw`)}
     </div>
     <div id="chronicleWinnerStatus" class="status" role="status"></div>
     ${
