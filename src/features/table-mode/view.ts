@@ -1,8 +1,9 @@
 // Table mode's screen, read from across a table: the player whose turn it is over their commander's art, their
 // clock, everyone's time, and one big button. Before that, the turn order: tap the players as they will play.
 import { playerAvatar } from "../../ui/avatar";
-import { artCredits, deckArt, deckVars } from "../../ui/deck-art";
+import { artCredits, commanderColors, deckArt, deckVars } from "../../ui/deck-art";
 import { html, nothing, styleMap, type TemplateResult } from "../../ui/html";
+import { landBackdrop } from "../../ui/land-backdrop";
 import { clockView } from "../../ui/turn-tracker";
 import { gameTimeOf, lastTurnOf, liveSeats, turnTimeOf } from "../../services/table-turns";
 import { activeSeat, canUndo, gameTurn, hasStarted, seatLabel, type TableGame } from "./state";
@@ -144,7 +145,9 @@ function turnView(game: TableGame, actions: TableActions): TemplateResult {
 
 export function tableModeView(game: TableGame, ui: TableUi, actions: TableActions): TemplateResult {
   const started = hasStarted(game);
-  return html`<div class="tm-top">
+  const upNow = game.seats[activeSeat(game) ?? liveSeats(game)[0] ?? 0]!;
+  return html`${landBackdrop(started ? commanderColors([upNow.commander]) : null)}
+    <div class="tm-top">
       ${
         started
           ? html`<span class="tm-turn">${`Game turn ${gameTurn(game)}`}</span>

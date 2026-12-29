@@ -59,6 +59,7 @@
 <link rel="stylesheet" href="./src/features/comparison/detail.css">
 <link rel="stylesheet" href="./src/features/ledger/ledger.css">
 <link rel="stylesheet" href="./src/features/themes/themes.css">
+<link rel="stylesheet" href="./src/features/home-lands/home-lands.css">
 <link rel="stylesheet" href="./src/features/deck-log/deck-log.css">
 <link rel="stylesheet" href="./src/features/matchups/matchups.css">
 <link rel="stylesheet" href="./src/features/deck-notes/deck-notes.css">
@@ -1121,6 +1122,7 @@ h1 {
 </style>
 </head>
 <body>
+<pm-lands id="pageLands"></pm-lands>
 <div id="jaHint" translate="no" style="display:none; background:#241b33; color:#f1ead8; border:1px solid #c9a227; border-radius:8px; padding:10px 14px; margin:8px auto; max-width:900px; font-size:13.5px; line-height:1.6;">
   <button type="button" id="jaHintClose" aria-label="閉じる" style="float:right; background:none; border:none; font-size:18px; cursor:pointer; color:inherit;">×</button>
   <strong>日本語で使うには：</strong>このアプリは英語表示ですが、ブラウザの翻訳機能で日本語にできます。<br>
@@ -1389,6 +1391,7 @@ h1 {
 
   <div id="podResultsSection" style="display:none;"></div>
 
+  <div id="landCredit"></div>
   <footer>PodMates · Card data from Scryfall, refreshed automatically · Game Changers and banned status follow Scryfall's own official data · scores help us align, they don’t rank people<br><span id="dataFreshness"></span><br>Mana symbols courtesy of Scryfall, portions of the materials used are property of Wizards of the Coast. ©Wizards of the Coast LLC. PodMates is unofficial Fan Content permitted under the Fan Content Policy; not approved/endorsed by Wizards.</footer>
 </div>
 </body>

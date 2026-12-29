@@ -63,6 +63,10 @@ type AppEvents = {
   "pods:membership": undefined;
   "pods:open": { pod: WithId<PodDoc>; pods: WithId<PodDoc>[] };
   "pricescry:open": undefined;
+  /** My profile opened its Background lands section: draw the choices here. */
+  "profile:lands": HTMLElement;
+  /** The Deck chart or MyPods tab was opened. */
+  "mode:shown": "single" | "pod";
   /** Save the Deck Chart form's deck (Deck Crafter's Save). */
   "decks:save": undefined;
   /** Open Matchup Lab with this deck chosen as the player's own; it need not be saved. */

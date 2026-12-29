@@ -95,6 +95,10 @@ export function profileTemplate(welcome: boolean, name: string, uid = ""): Templ
                 <div id="profileTableArea" class="profile-gap8"></div>
               </div>
             </details>
+            <details id="profileLandsDetails" class="profile-lower-section">
+              <summary class="profile-summary">Background lands</summary>
+              <div id="profileLandsArea" class="profile-gap12"></div>
+            </details>
             <details id="profileDisplayDetails" class="profile-lower-section">
               <summary class="profile-summary">Display settings — colour themes</summary>
               <div id="profileDisplayArea" class="profile-gap12"></div>

@@ -60,3 +60,34 @@ test("display settings apply a theme and text size that survive a reload before 
     zoom: "1.3",
   });
 });
+
+test("background lands follow the deck, show while signed out and survive a reload", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await expect(page.locator("#dbStatus")).toContainText(/^Ready /);
+  const lands = page.locator("#pageLands img");
+  await expect(lands).toHaveCount(0);
+  await page.locator("#authProfileBtn").evaluate((button: HTMLButtonElement) => button.click());
+  await page.locator("#profileLandsDetails > summary").click();
+  await page.getByRole("radio", { name: /Unhinged/ }).click();
+  await page.getByRole("radio", { name: "Forest", exact: true }).click();
+  await expect(lands).toHaveCount(1);
+  await page.keyboard.press("Escape");
+  await expect(page.locator("#landCredit")).toHaveText(
+    "Background: Unhinged lands, art by John Avon",
+  );
+
+  await page.reload();
+  await expect(page.locator("#dbStatus")).toContainText(/^Ready /);
+  await expect(lands).toHaveCount(1);
+  await page.locator("#decklistInput").fill("1 Krenko, Mob Boss\n1 Sol Ring\n30 Mountain");
+  await page.locator("#commanderInput").evaluate((input: HTMLInputElement) => {
+    input.value = "Trostani, Selesnya's Voice";
+  });
+  await page.locator("#chartBtn").click();
+  await expect(page.locator("#pageLands")).toHaveAttribute("colors", "WG");
+  await expect(lands).toHaveCount(2);
+  await page.locator("#modePodBtn").click();
+  await expect(lands).toHaveCount(1);
+});

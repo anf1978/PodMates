@@ -1,0 +1,198 @@
+/* Background lands: the pictures behind the page, the veil that keeps text readable, and the choices in My profile. */
+pm-lands {
+  display: none;
+}
+html[data-home-lands] pm-lands {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  display: block;
+  overflow: hidden;
+  pointer-events: none;
+}
+html[data-home-lands] #pageLands {
+  position: fixed;
+}
+/* The page's veil: clear at the top, darker towards the text further down. */
+pm-lands::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    color-mix(in srgb, var(--bg-main) 58%, transparent),
+    color-mix(in srgb, var(--bg-main) 74%, transparent) 60%,
+    color-mix(in srgb, var(--bg-main) 86%, transparent)
+  );
+}
+#pageLands::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: var(--bg-main);
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+html[data-lands-deep] #pageLands::before {
+  opacity: 0.5;
+}
+.lands-scene {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  animation: lands-in 0.9s ease-out;
+}
+/* Cut in a little: some sets' pictures end in a frame or a mana symbol. */
+.lands-scene img {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 30%;
+  transform: scale(1.18);
+  transform-origin: 50% 25%;
+}
+/* Neighbours overlap and melt into each other. */
+.lands-scene img:not(:only-child) {
+  margin: 0 -7%;
+  transform: scaleY(1.18);
+  mask-image: linear-gradient(90deg, transparent, #000 24%, #000 76%, transparent);
+}
+.lands-scene img:not(:only-child):first-child {
+  margin-left: 0;
+  mask-image: linear-gradient(90deg, #000 76%, transparent);
+}
+.lands-scene img:not(:only-child):last-child {
+  margin-right: 0;
+  mask-image: linear-gradient(90deg, transparent, #000 24%);
+}
+@keyframes lands-in {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lands-scene {
+    animation: none;
+  }
+}
+
+/* The page over the lands: panels let a little through, and the header's own deck art makes way. */
+html[data-home-lands] .panel {
+  background:
+    linear-gradient(165deg, rgba(var(--cyan-rgb), 0.04), transparent 45%),
+    color-mix(in srgb, var(--bg-panel) 88%, transparent);
+}
+html[data-home-lands] #frontArt {
+  display: none;
+}
+/* Words that stand straight on the art: brighter, with the page's own dark around each letter. */
+html[data-home-lands]
+  :is(#authBar, header, footer, #landCredit, .tm-top, .tm-title, .tm-order > div > .tm-soft) {
+  text-shadow:
+    0 0 2px var(--bg-main),
+    0 0 5px var(--bg-main),
+    0 0 10px var(--bg-main);
+}
+html[data-home-lands]
+  :is(
+    #authStatusText,
+    header .sub,
+    footer,
+    #landCredit,
+    .tm-top .tm-soft,
+    .tm-order > div > .tm-soft
+  ) {
+  color: var(--text-primary);
+}
+#landCredit {
+  margin-top: 28px;
+  color: var(--text-soft);
+  font-size: 12.5px;
+  text-align: center;
+}
+#landCredit:empty {
+  display: none;
+}
+
+/* Choices */
+.hl-note,
+.hl-title {
+  margin: 0 0 10px;
+}
+.hl-title {
+  margin-top: 14px;
+  color: var(--gold);
+  font-size: 14px;
+}
+.hl-choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 10px;
+}
+.tad-modal .hl-choice {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 3px;
+  min-width: 0;
+  padding: 10px;
+  color: var(--text-primary);
+  letter-spacing: 0;
+  text-align: left;
+  text-transform: none;
+}
+.tad-modal :is(.hl-choice, .hl-home)[aria-checked="true"] {
+  border-color: var(--gold);
+  box-shadow: inset 0 0 0 1px var(--gold);
+}
+.hl-choice small,
+.hl-follow small {
+  display: block;
+  color: var(--text-soft);
+  font-family: "Crimson Pro", Georgia, serif;
+  font-size: 13px;
+  font-weight: 400;
+}
+.hl-fan {
+  display: flex;
+  margin-bottom: 4px;
+}
+.hl-fan img {
+  flex: 1 1 0;
+  min-width: 0;
+  width: 0;
+  aspect-ratio: 146 / 204;
+  border-radius: 4px;
+}
+.hl-fan img + img {
+  margin-left: -6px;
+}
+.hl-follow {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 14px;
+  cursor: pointer;
+}
+.hl-follow input {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 2px 0 0;
+}
+.hl-homes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.tad-modal .hl-home {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 8px 12px;
+  color: var(--text-primary);
+  letter-spacing: 0;
+  text-transform: none;
+}

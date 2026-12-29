@@ -48,6 +48,7 @@ export function setMode(mode: Mode): void {
   const context = battleContext();
   if (mode === "pod" && context && !context.loggedChronicleId) startResultsPolling();
   else stopResultsPolling();
+  emit("mode:shown", mode);
   if (mode === "pod") emit("pods:refresh", undefined);
 }
 

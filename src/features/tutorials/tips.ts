@@ -146,6 +146,12 @@ export const TIPS: readonly Tip[] = [
     text: "Pick a time, invite podmates and add guests. Everyone chooses a deck for their seat.",
   },
   {
+    id: "tip-home-lands",
+    when: "#profileLandsDetails",
+    title: "Background lands",
+    text: "Put full-art lands behind the whole app. They can change to the colours of the deck you open.",
+  },
+  {
     id: "tip-table-mode",
     when: ".tm-order",
     title: "Table mode",

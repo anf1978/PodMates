@@ -129,6 +129,7 @@ export default defineConfig({
           "./src/features/comparison/detail.css",
           "./src/features/ledger/ledger.css",
           "./src/features/themes/themes.css",
+          "./src/features/home-lands/home-lands.css",
           "./src/features/deck-log/deck-log.css",
           "./src/features/matchups/matchups.css",
           "./src/features/deck-notes/deck-notes.css",

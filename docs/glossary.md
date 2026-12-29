@@ -16,6 +16,7 @@ These describe current behaviour, not promises about the refactored architecture
 | Still in effect          | Mana Maelstrom Boons from earlier turns that last until (or through) their player's next turn, listed under the tracker.              |
 | Archmage                 | The opponent a Boon measures against or targets: the strongest deck (Spark) or the one with the most mana last upkeep.                |
 | Table mode               | One phone in the middle of the table showing whose turn it is, turn clocks and game turns, for a gathering's host or a sample table.  |
+| Background lands         | Full-art basic lands a player has chosen to show behind the app; they can follow the open deck's colours.                             |
 | Game turn                | A round: it goes up by one once every player still in the game has ended their turn.                                                  |
 | Turn clock               | A player's total time on their turns (in Mana Maelstrom, from their Boon being summoned to End turn).                                 |
 | War of the Guilds        | In-game companion for a charted table: each deck pledges to a guild and completes secret tasks; a fifth-rank task wins the game.      |

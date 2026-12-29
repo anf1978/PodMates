@@ -461,6 +461,12 @@ Both games share `src/services/table-turns.ts` (turn order and clocks) and `src/
 the battle. `src/app/table-mode.ts` offers it in the Comparison shell's `#tableModeLaunchArea` and hands a finished game to
 `finishBattle()` in Chronicles, whose `finish.ts` asks who won and how fun it was.
 
+### Lands behind the page
+
+`home-lands` (prefix `hl-`, `160`) is the Background lands section of My profile. `services/home-lands.ts` keeps the choice and
+picks the colours, `<pm-lands>` in `src/ui/land-backdrop.ts` draws them, and `src/app/home-lands.ts` connects them to the
+open deck, the tabs and the theme. `#pageLands` sits behind the page; Table mode has its own.
+
 ### Decks shown by their art
 
 `src/ui/deck-art.ts` shows a deck by its commander: `deckFace()` inside a `.deck-tile`, `artReel()` inside an

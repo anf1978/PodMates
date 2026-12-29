@@ -2,7 +2,7 @@
 import { getCurrentUser } from "../../services/cloud/session";
 import { updateMyDisplayName } from "../../services/cloud/profile";
 import { addLinkedDeck } from "../../services/cloud/linked-decks";
-import { on } from "../../services/events";
+import { emit, on } from "../../services/events";
 import { reportError } from "../../services/report-error";
 import { html, render } from "../../ui/html";
 import { setupIconTooltips } from "../../ui/tooltip";
@@ -71,6 +71,10 @@ export async function showProfileModal(options: ProfileOptions = {}): Promise<vo
   const display = find<HTMLDetailsElement>("profileDisplayDetails");
   display?.addEventListener("toggle", () => {
     if (display.open) runtime.displaySettings(find("profileDisplayArea"));
+  });
+  const lands = find<HTMLDetailsElement>("profileLandsDetails");
+  lands?.addEventListener("toggle", () => {
+    if (lands.open) emit("profile:lands", find("profileLandsArea"));
   });
   find("profileDownloadBackupBtn")?.addEventListener("click", downloadMyDataBackup);
   find("profilePriceScryBtn")?.addEventListener("click", runtime.priceScry);

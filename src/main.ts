@@ -20,6 +20,7 @@ import "./app/spoiler-bait.ts";
 import "./app/comparison.ts";
 import "./app/trades.ts";
 import "./app/pricescry.ts";
+import "./app/home-lands.ts";
 import "./app/profile.ts";
 import "./app/auth.ts";
 import "./app/gatherings.ts";
