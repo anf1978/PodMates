@@ -94,23 +94,24 @@ export function computeProfileArchetypeTable(decks: readonly PublicProfileAnalys
     );
 }
 
+const PLAYER_TYPES = ["Timmy", "Johnny", "Spike"];
+
+/**
+ * The type most of the decks lean to, from the Table vibe each one's own chart shows. A deck is worth one point, shared
+ * by the types it names, so "Johnny/Spike" gives each a half; types level at the top are all named (159).
+ */
 export function computeProfileVibeTrait(decks: readonly PublicProfileAnalysis[]): string | null {
-  const tally: Record<string, number> = { Timmy: 0, Johnny: 0, Spike: 0 };
+  const points = new Map(PLAYER_TYPES.map((type) => [type, 0]));
   for (const deck of decks) {
-    const vibe = TABLE_VIBE_ARCHETYPES[getDeckArchetypeLabel(deck)];
-    if (!vibe) continue;
-    const traits = vibe.label
+    const types = (deck.tableFeel?.label || "")
       .replace(/\([^)]*\)/g, "")
       .split("/")
-      .map((s) => s.trim())
-      .filter(Boolean);
-    for (const trait of traits) {
-      if (tally[trait] !== undefined) tally[trait] += 1;
-    }
+      .map((type) => type.trim())
+      .filter((type) => points.has(type));
+    for (const type of types) points.set(type, points.get(type)! + 1 / types.length);
   }
-  const entries = Object.entries(tally).filter(([, value]) => value > 0);
-  entries.sort((a, b) => b[1] - a[1]);
-  return entries[0]?.[0] ?? null;
+  const most = Math.max(...points.values());
+  return most > 0 ? PLAYER_TYPES.filter((type) => points.get(type) === most).join("/") : null;
 }
 
 export function assignPlayerColors(

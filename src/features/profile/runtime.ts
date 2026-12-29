@@ -19,7 +19,6 @@ export interface ProfileRuntime {
   requireAccount: (what: string) => boolean;
   priceScry: () => void;
   chartDeck: (deck: ProfileDeck) => Promise<void>;
-  podId: () => string | null;
 }
 
 let runtime: ProfileRuntime;

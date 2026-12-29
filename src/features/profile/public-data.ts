@@ -1,8 +1,10 @@
 import { loadPodmateDecks } from "../../services/cloud/decks.ts";
 import { loadAllChronicles } from "../../services/cloud/chronicles.ts";
 import { loadPodMembers } from "../../services/cloud/members.ts";
+import { loadMyPods } from "../../services/cloud/pods.ts";
 import { getCurrentUser } from "../../services/cloud/session.ts";
-import type { PodMember } from "../../services/cloud/types.ts";
+import type { ChronicleDoc, PodMember } from "../../services/cloud/types.ts";
+import { commanderKey } from "../../services/commander-key.ts";
 import { publicProfileRuntime } from "./public-runtime.ts";
 import type { ColorBreakdown, PublicProfileAnalysis, PublicProfileDeck } from "./public-types.ts";
 
@@ -35,6 +37,7 @@ function analyzeDeckForProfile(deck: PublicProfileDeck): PublicProfileAnalysis |
   result._rawList = deck.list;
   result._rawCommander = deck.commander;
   result._docId = deck.docId;
+  result._savedAt = deck.savedAt;
   return result;
 }
 
@@ -103,35 +106,48 @@ function playedDeck(value: unknown): PlayedDeck | null {
   };
 }
 
-/** Battles, rather than saved decks, determine the headline commander. */
+interface PodBattles {
+  battles: Pick<ChronicleDoc, "decks">[];
+  nameIsUnique: boolean;
+}
+
+async function podBattles(podId: string, uid: string): Promise<PodBattles> {
+  const [battles, members] = await Promise.all([
+    loadAllChronicles(podId).catch(() => []),
+    // Historical entries have only a player name; retain the legacy fallback.
+    loadPodMembers(podId).catch(() => []),
+  ]);
+  return { battles, nameIsUnique: !members.find((member) => member.uid === uid)?.nameClash };
+}
+
+/**
+ * The commander this player has taken into the most battles, across every pod the viewer shares with them (159);
+ * null when no battle of theirs is known. Battles, rather than saved decks, decide.
+ */
 export async function computeMostUsedCommander(
-  podId: string | null | undefined,
   displayName: string,
   colors: readonly ColorBreakdown[],
-  _dominantVibeTrait: string | null,
   uid: string,
 ): Promise<string | null> {
-  if (!podId || !displayName) return null;
-  let chronicles;
+  let pods: PodBattles[];
   try {
-    chronicles = await loadAllChronicles(podId);
+    const shared = (await loadMyPods()).filter((pod) => (pod.memberIds || []).includes(uid));
+    pods = await Promise.all(shared.map((pod) => podBattles(pod.id, uid)));
   } catch {
     return null;
   }
-  let nameIsUnique = true;
-  try {
-    const members = await loadPodMembers(podId);
-    nameIsUnique = !members.find((member) => member.uid === uid)?.nameClash;
-  } catch {
-    // Historical entries have only a player name; retain the legacy fallback.
-  }
+  const names = new Map<string, string>();
   const tally = new Map<string, number>();
-  for (const entry of chronicles) {
-    for (const value of entry.decks || []) {
+  for (const { battles, nameIsUnique } of pods) {
+    for (const value of battles.flatMap((battle) => battle.decks || [])) {
       const deck = playedDeck(value);
-      if (!deck?.commander) continue;
+      const key = commanderKey(deck?.commander);
+      if (!deck?.commander || !key) continue;
       const mine = deck.uid ? deck.uid === uid : nameIsUnique && deck.player === displayName;
-      if (mine) tally.set(deck.commander, (tally.get(deck.commander) || 0) + 1);
+      if (!mine) continue;
+      const name = names.get(key) ?? deck.commander;
+      names.set(key, name);
+      tally.set(name, (tally.get(name) || 0) + 1);
     }
   }
   if (!tally.size) return null;

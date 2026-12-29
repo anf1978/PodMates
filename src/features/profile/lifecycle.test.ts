@@ -86,7 +86,6 @@ beforeEach(() => {
     requireAccount: () => true,
     priceScry: vi.fn(),
     chartDeck: vi.fn(),
-    podId: () => null,
   });
 });
 afterEach(() => {

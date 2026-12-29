@@ -88,7 +88,7 @@ Fallback Refresh** (manual) copies the published card database into the committe
   - `cloud/` — the **only** place that talks to Firebase; one repository per Firestore area; `limits.ts` holds
     `PM_LIMITS`.
   - Also `deck-analysis`, `matchup-decks` (a decklist as a matchup deck), `reference-data`, `saved-decks`, `deck-rows`, `table-turns` (turn order and clocks for the in-game companions), `linked-duplicates`, `decklist-limits`, `deck-art` (colours and artists for deck tiles) `badges` and `badge-rules` (which badges a player has earned, 147) and `pod-crowd` (a pod's members and recent commanders, 143), `saved-games` (game companions still going on this device) and `wake-lock` (150),
-    `deck-editing`, `card-art`, `avatars` (avatar art and podmates, 142), `scryfall`, `price-data`, `trade-ledger`, `safe-url` and `pwa` (bounded SW
+    `deck-editing`, `card-art`, `avatars` (avatar art and podmates, 142), `scryfall`, `price-data`, `trade-ledger`, `commander-key`, `safe-url` and `pwa` (bounded SW
     registration; Workbox config is in `vite.config.js`; `scripts/sw-kill-switch.js` is the emergency replacement).
 - `src/ui/` — shared primitives: `html.ts` (lit-html), modal, `tad-modal.ts` overlays, confirm, info dialog, toast,
   status, tooltip, tabs, radar, mana symbols, card search list, decks table, sticky Close, turn tracker, share-picture (canvas pictures to share or save), count-up (numbers that

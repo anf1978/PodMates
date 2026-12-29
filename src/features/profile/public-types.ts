@@ -19,6 +19,8 @@ export interface PublicProfileAnalysis {
   commanderLabel: string;
   commanders: string[];
   style: string;
+  /** The Table vibe on the deck's own chart. */
+  tableFeel?: { label: string };
   pace: number;
   scores: {
     disruption: number;
@@ -34,6 +36,7 @@ export interface PublicProfileAnalysis {
   _ownerName?: string;
   _rawList?: string;
   _rawCommander?: string;
+  _savedAt?: number;
   /** The saved deck's Firestore document id (with _ownerUid, its Deck Log). */
   _docId?: string;
 }

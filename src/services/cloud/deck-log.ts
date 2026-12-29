@@ -24,6 +24,7 @@ import { loadMyPods } from "./pods";
 import { getCurrentUser, requireUser } from "./session";
 import { actorName, clampText } from "./shared";
 import type { ChronicleDoc, DeckChangeDoc, DeckDoc, WithId } from "./types";
+import { commanderKey } from "../commander-key";
 import { reportError } from "../report-error";
 
 /** Which saved deck: its owner and its Firestore document id. */
@@ -179,14 +180,6 @@ export async function setDeckChangeNote(
     note: clampText(String(note || "").trim(), PM_LIMITS.deckChangeNote),
   });
 }
-
-const commanderKey = (label: unknown) =>
-  String(label || "")
-    .split("/")
-    .map((name) => name.toLowerCase().replace(/[^a-z0-9]/g, ""))
-    .filter(Boolean)
-    .sort()
-    .join("|");
 
 /** Battles of one saved deck across Chronicles entries (each entry counts once). */
 export function countBattles(

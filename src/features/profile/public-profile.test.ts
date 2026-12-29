@@ -23,6 +23,7 @@ import {
 import { configurePublicProfileRuntime, type PublicProfileRuntime } from "./public-runtime.ts";
 import { renderPlayerProfileContent } from "./public-view.ts";
 import type { PublicProfileAnalysis, PublicProfileDeck } from "./public-types.ts";
+import { loadMyPods } from "../../services/cloud/pods.ts";
 import type { ChronicleDoc } from "../../services/cloud/types.ts";
 
 const session = vi.hoisted(() => ({ uid: "me" as string | null }));
@@ -30,8 +31,12 @@ vi.mock("../../services/cloud/session.ts", () => ({
   getCurrentUser: () => (session.uid ? { uid: session.uid } : null),
 }));
 vi.mock("../../services/cloud/decks.ts", () => ({ loadPodmateDecks: vi.fn() }));
+vi.mock("../../services/cloud/pods.ts", () => ({ loadMyPods: vi.fn() }));
 vi.mock("../../services/cloud/members.ts", () => ({ loadPodMembers: vi.fn() }));
 vi.mock("../../services/cloud/chronicles.ts", () => ({ loadAllChronicles: vi.fn() }));
+
+const pod = (id: string, memberIds: string[]) =>
+  ({ id, memberIds }) as Awaited<ReturnType<typeof loadMyPods>>[number];
 
 function analysis(overrides: Partial<PublicProfileAnalysis> = {}): PublicProfileAnalysis {
   return {
@@ -110,6 +115,7 @@ beforeEach(() => {
   configurePublicProfileRuntime(runtime);
   vi.mocked(loadAllChronicles).mockResolvedValue([]);
   vi.mocked(loadPodMembers).mockResolvedValue([]);
+  vi.mocked(loadMyPods).mockResolvedValue([pod("pod", ["me"])]);
   vi.mocked(loadPodmateDecks).mockResolvedValue({});
 });
 
@@ -143,14 +149,20 @@ describe("public profile collection analytics", () => {
     expect(computeProfileTypeBreakdown([])).toEqual([]);
   });
 
-  it("splits hybrid traits and removes parenthetical labels before choosing a majority", () => {
-    const voltron = analysis();
-    voltron.agg.equipmentCount = 8;
-    const mill = analysis();
-    mill.agg.millOpponentCount = 4;
-    expect(computeProfileVibeTrait([voltron, mill, mill])).toBe("Johnny");
-    expect(computeProfileVibeTrait([voltron])).toBe("Timmy");
-    expect(computeProfileVibeTrait([analysis()])).toBeNull();
+  it("shares a deck's point between the types on its own chart and names every type level at the top", () => {
+    const deck = (label: string) => analysis({ tableFeel: { label } });
+    // Under full points for both halves Spike won here, though no deck is only Spike.
+    const mixed = [
+      deck("Timmy/Spike"),
+      deck("Johnny/Spike"),
+      deck("Johnny/Spike"),
+      deck("Johnny (the rogue)"),
+    ];
+    expect(computeProfileVibeTrait(mixed)).toBe("Johnny");
+    expect(computeProfileVibeTrait([deck("Spike/Johnny")])).toBe("Johnny/Spike");
+    expect(computeProfileVibeTrait([deck("Timmy (the griefer subtype)")])).toBe("Timmy");
+    expect(computeProfileVibeTrait([deck("Blorbo"), deck("The honest generalist")])).toBeNull();
+    expect(computeProfileVibeTrait([])).toBeNull();
   });
 
   it("keeps repeated owners one color but disambiguates accounts sharing a name", () => {
@@ -211,7 +223,23 @@ describe("public profile data boundaries", () => {
         { player: "Alex", commander: "Theirs" },
       ]),
     ]);
-    expect(await computeMostUsedCommander("pod", "Alex", [], null, "me")).toBe("Mine");
+    expect(await computeMostUsedCommander("Alex", [], "me")).toBe("Mine");
+  });
+
+  it("adds up every shared pod's battles, however the commander was written, and skips the rest", async () => {
+    vi.mocked(loadMyPods).mockResolvedValue([
+      pod("a", ["me"]),
+      pod("b", ["me"]),
+      pod("elsewhere", ["other"]),
+    ]);
+    const mine = (commander: string) => chronicle([{ uid: "me", player: "Alex", commander }]);
+    const logs: Record<string, ReturnType<typeof chronicle>[]> = {
+      a: [mine("Uril"), mine("Uril"), mine("Tymna / Thrasios")],
+      b: [mine("Thrasios / Tymna"), mine("tymna/thrasios")],
+    };
+    vi.mocked(loadAllChronicles).mockImplementation(async (id) => logs[id]!);
+    expect(await computeMostUsedCommander("Alex", [], "me")).toBe("Tymna / Thrasios");
+    expect(vi.mocked(loadAllChronicles).mock.calls.map(([id]) => id)).not.toContain("elsewhere");
   });
 
   it("breaks battle-count ties using commander colour identity and falls back to unique old names", async () => {
@@ -226,18 +254,16 @@ describe("public profile data boundaries", () => {
     ]);
     expect(
       await computeMostUsedCommander(
-        "pod",
         "Alex",
         [
           { color: "W", pct: 80 },
           { color: "U", pct: 20 },
         ],
-        null,
         "me",
       ),
     ).toBe("White commander");
     vi.mocked(loadAllChronicles).mockRejectedValue(new Error("unavailable"));
-    expect(await computeMostUsedCommander("pod", "Alex", [], null, "me")).toBeNull();
+    expect(await computeMostUsedCommander("Alex", [], "me")).toBeNull();
   });
 });
 
@@ -246,9 +272,21 @@ it("renders own secret-deck count without analyzing secrets or interpreting play
     shared: { list: "1 Shared", commander: "Commander" },
     hidden: { list: "1 Secret", commander: "Hidden", secret: true },
   };
-  await renderPlayerProfileContent(modal, "me", "<img src=x onerror=alert(1)>", null);
+  await renderPlayerProfileContent(modal, "me", "<img src=x onerror=alert(1)>");
   expect(modal.textContent).toContain("2 decks charted (1 secret)");
   expect(modal.textContent).toContain("<img src=x onerror=alert(1)>");
   expect(modal.querySelector("img")).toBeNull();
   expect(runtime.analyzeOneList).toHaveBeenCalledOnce();
+});
+
+it("heads a profile without battles with the newest deck, not the first by archetype", async () => {
+  saved = {
+    old: { list: "1 A", commander: "Aardvark", savedAt: 1 },
+    fresh: { list: "1 Z", commander: "Zebra", savedAt: 2 },
+  };
+  vi.mocked(runtime.analyzeOneList).mockImplementation((_list, _player, commander) =>
+    analysis({ commanderLabel: commander, commanders: [commander] }),
+  );
+  await renderPlayerProfileContent(modal, "me", "Alex");
+  expect(modal.querySelector(".pp-commander-name")!.textContent).toContain("Zebra");
 });

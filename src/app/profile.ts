@@ -19,7 +19,6 @@ import { loadSavedDecks, refreshSavedDecks } from "../services/saved-decks";
 import { showConfirmModal } from "../ui/confirm";
 import { showDecksTable } from "../ui/decks-table";
 import { closeTryADeckModal, openTadOverlay } from "../ui/tad-modal";
-import { activePodId } from "./active-pod";
 import { analyzeOneList } from "./analysis";
 import { setMode } from "./mode";
 
@@ -45,7 +44,6 @@ configureProfile({
   displaySettings: (area) => mountDisplaySettings(area),
   requireAccount: (what) => requireAccountToSave(what),
   priceScry: () => emit("pricescry:open", undefined),
-  podId: activePodId,
   chartDeck: async (deck) => {
     fillDeckForm({
       decklist: deck.decklistText,

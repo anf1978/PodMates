@@ -165,8 +165,7 @@ export async function showProfileModal(options: ProfileOptions = {}): Promise<vo
   });
   renderProfileSignInBox();
   const header = find("myProfileHeaderArea");
-  if (header && user)
-    void renderPlayerProfileContent(header, user.uid, user.displayName || "You", runtime.podId());
+  if (header && user) void renderPlayerProfileContent(header, user.uid, user.displayName || "You");
   const links = find("profileLinksArea");
   if (links) void renderProfileLinksSection(links);
   setupIconTooltips(modal);

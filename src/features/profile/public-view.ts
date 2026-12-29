@@ -36,7 +36,6 @@ export async function renderPlayerProfileContent(
   container: HTMLElement | null,
   uid: string,
   displayName: string,
-  podId?: string | null,
 ): Promise<void> {
   if (!container || !beginProfile(container, "Loading profile…")) return;
   const runtime = publicProfileRuntime();
@@ -65,8 +64,10 @@ export async function renderPlayerProfileContent(
   const types = computeProfileTypeBreakdown(analyzed);
   const vibe = computeProfileVibeTrait(analyzed);
   const archetypes = computeProfileArchetypeTable(analyzed);
-  const topCommander = await computeMostUsedCommander(podId, displayName, colors, vibe, uid);
-  const headerCommander = topCommander || archetypes[0]?.commander || analyzed[0].commanderLabel;
+  const topCommander = await computeMostUsedCommander(displayName, colors, uid);
+  // No battles yet: their newest deck.
+  const newest = analyzed.reduce((a, b) => ((b._savedAt || 0) > (a._savedAt || 0) ? b : a));
+  const headerCommander = topCommander || newest.commanderLabel;
   const reel = [...new Set([headerCommander, ...archetypes.map((entry) => entry.commander)])];
   render(
     html`
@@ -119,12 +120,7 @@ export function openPlayerProfileOverlay(
       <div id="playerProfileBadges"></div>`,
     modal,
   );
-  void renderPlayerProfileContent(
-    modal.querySelector("#playerProfileContent"),
-    uid,
-    displayName,
-    podId,
-  );
+  void renderPlayerProfileContent(modal.querySelector("#playerProfileContent"), uid, displayName);
   if (podId)
     void renderPlayerBadges(modal.querySelector("#playerProfileBadges")!, uid, displayName, podId);
 }
