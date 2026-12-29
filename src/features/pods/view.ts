@@ -17,13 +17,47 @@ export function shellTemplate(): TemplateResult {
   `;
 }
 
-export function signedOutTemplate(onSignIn: () => void): TemplateResult {
+/** Behind the sample card, before there is a table of your own to show. */
+const SAMPLE_ART = "Atraxa, Praetors' Voice";
+
+/** Signed out: try a game night first, then sign in for a pod of your own. */
+export function signedOutTemplate(onSignIn: () => void, sample: () => void): TemplateResult {
   return html`
-    <p class="pods-signed-out">
-      Sign up or log in to create or join a pod -- your regular group, shared across everyone in it.
-    </p>
-    <button id="ourPodSignUpBtn" @click=${onSignIn}>Sign up / Log in</button>
+    <div class="art-banner pods-try" style=${styleMap(deckVars(SAMPLE_ART))}>
+      ${artReel([SAMPLE_ART])}
+      <p class="pods-eyebrow">No account needed</p>
+      <h3 class="pods-try-title">See a game night</h3>
+      <p class="pods-signed-out">
+        Sample decks at one table: who's fastest, who's strongest, and what to talk about first.
+      </p>
+      <button id="myPodsSampleBtn" class="pods-main" @click=${sample}>Try a sample table</button>
+    </div>
+    <div class="pods-own">
+      <h3 class="pods-try-title">Play with your group</h3>
+      <p class="pods-signed-out">
+        Sign in to start a pod, invite friends and keep the story of every battle.
+      </p>
+      <button id="ourPodSignUpBtn" class="ghost pods-wide" @click=${onSignIn}>Sign in</button>
+    </div>
+    ${artCredits()}
   `;
+}
+
+/** Several pods: whose game night is it? */
+export function hostChoiceTemplate(pods: Pod[], choose: (pod: Pod) => void): TemplateResult {
+  return html`<h2>Host a gathering</h2>
+    <p class="pods-form-intro">Which pod is playing?</p>
+    ${pods.map(
+      (pod) =>
+        html`<button
+          type="button"
+          class="ghost pods-wide pods-gap-10"
+          data-host-pod=${pod.id}
+          @click=${() => choose(pod)}
+        >
+          ${pod.name}
+        </button>`,
+    )}`;
 }
 
 export function loadingTemplate(message: string): TemplateResult {
@@ -62,16 +96,30 @@ function podCard(pod: Pod, crowd: PodCrowd | undefined, open: (pod: Pod) => void
   </button>`;
 }
 
+export interface LandingActions {
+  open(pod: Pod): void;
+  host(): void;
+  create(): void;
+  join(): void;
+  sample(): void;
+  rate(): void;
+}
+
 export function landingTemplate(
   pods: Pod[],
-  open: (pod: Pod) => void,
-  create: () => void,
-  join: () => void,
-  sample: () => void,
+  { open, host, create, join, sample, rate }: LandingActions,
   crowds: ReadonlyMap<string, PodCrowd> = new Map(),
+  toRate = 0,
 ): TemplateResult {
   return html`
     <div id="myPodsLiveGatheringArea"></div>
+    ${
+      toRate
+        ? html`<button type="button" id="myPodsRateBtn" class="ghost next-row" @click=${rate}>
+            <b>${`${toRate} battle${toRate === 1 ? "" : "s"} to rate`}</b> <span>Rate now</span>
+          </button>`
+        : nothing
+    }
     <div id="myPodsList" class="pods-list">
       ${
         pods.length
@@ -82,8 +130,17 @@ export function landingTemplate(
             )
       }
     </div>
+    ${
+      pods.length
+        ? html`<button id="myPodsHostBtn" class="pods-main" @click=${host}>
+            Host a gathering
+          </button>`
+        : nothing
+    }
     <div class="pods-start">
-      <button id="myPodsCreateBtn" @click=${create}>Create a pod</button>
+      <button id="myPodsCreateBtn" class=${pods.length ? "ghost" : ""} @click=${create}>
+        Create a pod
+      </button>
       <button id="myPodsJoinBtn" class="ghost" @click=${join}>Join a pod</button>
     </div>
     <button id="myPodsSampleBtn" class="ghost pods-wide" @click=${sample}>

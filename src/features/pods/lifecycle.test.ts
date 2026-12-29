@@ -151,7 +151,40 @@ describe("pod lifecycle", () => {
     await feature.renderPanel();
     await click("#ourPodSignUpBtn");
     expect(auth).toHaveBeenCalledOnce();
+    const sample = vi.fn();
+    disposers.push(onAppEvent("gatherings:sample", sample));
+    await click("#myPodsSampleBtn");
+    expect(sample).toHaveBeenCalledOnce();
     expect(mocks.loadMyPods).not.toHaveBeenCalled();
+  });
+
+  it("hosts from the landing, asking which pod only when there are several", async () => {
+    const hosted: string[] = [];
+    disposers.push(onAppEvent("gatherings:host", ({ pod: { id } }) => hosted.push(id)));
+    start();
+    await feature.renderPanel();
+    await click("#myPodsHostBtn");
+    expect(hosted).toEqual(["p1"]);
+    mocks.loadMyPods.mockResolvedValue([pod, { ...pod, id: "p2", name: "Sunday Table" }]);
+    await feature.renderPanel();
+    await click("#myPodsHostBtn");
+    expect(hosted).toEqual(["p1"]);
+    await click("[data-host-pod=p2]");
+    expect(hosted).toEqual(["p1", "p2"]);
+  });
+
+  it("offers the battles still to rate, and stops once they are done", async () => {
+    const surveys = vi.fn();
+    disposers.push(onAppEvent("chronicles:surveys", surveys));
+    start();
+    await feature.renderPanel();
+    expect(document.querySelector("#myPodsRateBtn")).toBeNull();
+    emitAppEvent("chronicles:pending", { uid: "me", podId: "p1", count: 2, latestAt: 1 });
+    expect(element("#myPodsRateBtn").textContent).toContain("2 battles to rate");
+    await click("#myPodsRateBtn");
+    expect(surveys).toHaveBeenCalledWith({ podId: "p1", heading: "Thursday Crew" });
+    emitAppEvent("chronicles:pending", { uid: "me", podId: "p1", count: 0, latestAt: 0 });
+    expect(document.querySelector("#myPodsRateBtn")).toBeNull();
   });
 
   it("creates a pod then shows its members and refreshes the landing on Close", async () => {

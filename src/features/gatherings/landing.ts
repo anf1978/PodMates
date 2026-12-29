@@ -42,6 +42,25 @@ function nightCard(
   </section>`;
 }
 
+const WAITING = ["Live now", "You're invited", "Waiting for replies", "You're in"];
+
+/** What needs the player soonest: a live table, an invitation, their own invites, then nights they said yes to.
+ * Null when it isn't theirs to see. */
+function nightRank(g: LandingGathering, uid: string): number | null {
+  const mine = occupied(g).find((r) => r.s.uid === uid)?.s;
+  if (!mine) return null;
+  if (g.status === "live") return 0;
+  if (g.status !== "proposed" || gatheringIsStale(g)) return null;
+  if (g.hostUid === uid) return 2;
+  const rsvp = gatheringRsvpOf(mine);
+  return rsvp === "invited" ? 1 : rsvp === "accepted" ? 3 : null;
+}
+
+const nextFirst = (all: LandingGathering[], uid: string): LandingGathering[] =>
+  all
+    .filter((g) => nightRank(g, uid) !== null)
+    .sort((a, b) => nightRank(a, uid)! - nightRank(b, uid)!);
+
 export function paintOpenGatherings(
   area: HTMLElement | null,
   all: LandingGathering[],
@@ -50,9 +69,8 @@ export function paintOpenGatherings(
 ): void {
   if (!area) return;
   render(
-    html`${all.map((g) => {
-      const mine = occupied(g).find((r) => r.s.uid === uid)?.s;
-      if (!mine) return nothing;
+    html`${nextFirst(all, uid).map((g, position) => {
+      const mine = occupied(g).find((r) => r.s.uid === uid)!.s;
       const title = g.title || "Gathering",
         when = gatheringWhenText(g);
       const tag = `${g.podId}|${g.id}`;
@@ -68,9 +86,18 @@ export function paintOpenGatherings(
         >
           ${label}
         </button>`;
+      // Only the first is a banner: one next thing to do. The rest wait below it, a line each.
+      if (position)
+        return html`<button
+          type="button"
+          class="ghost next-row"
+          data-open-gathering=${tag}
+          @click=${join}
+        >
+          <b>${title}</b> <span>${line(WAITING[nightRank(g, uid)!], when)}</span>
+        </button>`;
       if (g.status === "live")
         return nightCard(g, "live", ["Live now", title, pod], openButton("Join gathering", false));
-      if (g.status !== "proposed" || gatheringIsStale(g)) return nothing;
       const seats = occupied(g).filter((r) => gatheringRsvpOf(r.s) !== "declined");
       const accepted = seats.filter((r) => gatheringRsvpOf(r.s) !== "invited").length;
       if (g.hostUid === uid)

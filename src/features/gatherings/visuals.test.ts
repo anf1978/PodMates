@@ -46,17 +46,24 @@ it("seats everyone who is coming round the table and counts their decks", () => 
   expect(chairAt(2, 4)).toEqual({ left: "50%", top: "16%" });
 });
 
-it("shows a live night, an invitation and the host's own wait as banners", () => {
+it("leads with the live night, lists the rest below it, and shows an invitation or the host's wait alone", () => {
   const host = page();
   const open = vi.fn(async () => {});
   const proposed = { ...night, id: "h", status: "proposed" as const };
-  paintOpenGatherings(host, [night, proposed], "me", open);
-  const [live, invited] = [...document.querySelectorAll(".g-night")];
+  paintOpenGatherings(host, [proposed, night], "me", open);
+  const [live, ...others] = [...document.querySelectorAll(".g-night")];
+  expect(others).toHaveLength(0);
+  expect(host.querySelector(".next-row")!.textContent).toContain("You're invited");
   expect(live!.textContent).toContain("Live now");
   expect(live!.querySelector("h3")!.textContent).toBe("<Friday>");
   live!.querySelector<HTMLButtonElement>("[data-open-gathering='p|g']")!.click();
   expect(open).toHaveBeenCalledWith("p", "g");
-  expect(invited!.querySelectorAll("[data-rsvp]")).toHaveLength(2);
+  host.querySelector<HTMLButtonElement>(".next-row")!.click();
+  expect(open).toHaveBeenCalledWith("p", "h");
+  paintOpenGatherings(host, [proposed], "me", open);
+  expect(host.querySelectorAll("[data-rsvp]")).toHaveLength(2);
+  paintOpenGatherings(host, [night], "stranger", open);
+  expect(host.querySelector("button")).toBeNull();
   paintOpenGatherings(host, [proposed], "host", open);
   expect(document.querySelector(".g-night")!.textContent).toContain("1 of 2 confirmed");
 });

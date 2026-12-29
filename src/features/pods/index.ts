@@ -2,6 +2,7 @@
 import { createPod, joinPodByInviteCode, loadMyPods } from "../../services/cloud/pods";
 import { getCurrentUser, onAuthChange } from "../../services/cloud/session";
 import { emit as emitAppEvent, on } from "../../services/events";
+import { loadPodMembers } from "../../services/cloud/members";
 import { podCrowd, type PodCrowd } from "../../services/pod-crowd";
 import { reportError } from "../../services/report-error";
 import { nothing, render } from "../../ui/html";
@@ -12,6 +13,7 @@ import { watchInvites } from "./live-invites";
 import { initialState, inviteCode, selectPod, type Pod } from "./state";
 import {
   formTemplate,
+  hostChoiceTemplate,
   landingTemplate,
   loadingTemplate,
   overlayTemplate,
@@ -38,6 +40,9 @@ export function mount(panel: HTMLElement, ui: PodIntegration): PodsFeature {
   let stopInvites = () => {};
   /** The active pod the other panels were last told about. */
   let announced: string | null = null;
+  /** Battles the player still has to rate, and in which pod (Chronicles counts them). */
+  let toRate: { podId: string; count: number } | null = null;
+  let redraw = () => {};
   const list = (pods: Pod[]) =>
     emitAppEvent(
       "pods:listed",
@@ -156,14 +161,35 @@ export function mount(panel: HTMLElement, ui: PodIntegration): PodsFeature {
     renderForm(container);
     if (focus === "join") container.querySelector<HTMLInputElement>("#podJoinCodeInput")!.focus();
   }
+  async function hostFor(pod: Pod): Promise<void> {
+    try {
+      emitAppEvent("gatherings:host", { pod, members: await loadPodMembers(pod.id) });
+    } catch (error) {
+      reportError(error, { operation: "cloud", userTriggered: true });
+      showToast("Could not load the pod's members: " + errorMessage(error));
+    }
+  }
+  function host(pods: Pod[]): void {
+    if (pods.length === 1) void hostFor(pods[0]);
+    else
+      render(
+        hostChoiceTemplate(pods, (pod) => void hostFor(pod)),
+        overlay(),
+      );
+  }
   async function renderPanel(options?: { focusPodId?: string }): Promise<void> {
     if (disposed) return;
     const version = ++panelVersion;
     stopInvites();
+    redraw = () => {};
     if (!getCurrentUser()) {
+      toRate = null;
       list([]);
       render(
-        signedOutTemplate(() => emitAppEvent("auth:open", undefined)),
+        signedOutTemplate(
+          () => emitAppEvent("auth:open", undefined),
+          () => emitAppEvent("gatherings:sample", undefined),
+        ),
         area,
       );
       return;
@@ -189,15 +215,24 @@ export function mount(panel: HTMLElement, ui: PodIntegration): PodsFeature {
       render(
         landingTemplate(
           pods,
-          (pod) => openDetail(pod, pods),
-          () => openForm("create"),
-          () => openForm("join"),
-          () => emitAppEvent("gatherings:sample", undefined),
+          {
+            open: (pod) => openDetail(pod, pods),
+            host: () => host(pods),
+            create: () => openForm("create"),
+            join: () => openForm("join"),
+            sample: () => emitAppEvent("gatherings:sample", undefined),
+            rate: () => {
+              const pod = pods.find((p) => p.id === toRate?.podId);
+              if (pod) emitAppEvent("chronicles:surveys", { podId: pod.id, heading: pod.name });
+            },
+          },
           crowds,
+          pods.some((p) => p.id === toRate?.podId) ? toRate?.count : 0,
         ),
         area,
       );
     draw();
+    redraw = draw;
     for (const pod of pods)
       void podCrowd(pod).then((crowd) => {
         if (!crowd || disposed || version !== panelVersion) return;
@@ -217,6 +252,10 @@ export function mount(panel: HTMLElement, ui: PodIntegration): PodsFeature {
   const offChoose = on("pods:choose", (id) => {
     setActivePodId(id);
     announce();
+  });
+  const offPending = on("chronicles:pending", ({ podId, count }) => {
+    toRate = { podId, count };
+    redraw();
   });
   const offOpen = on("pods:open", ({ pod, pods }) => openDetail(pod, pods));
   onAuthChange((user) => {
@@ -262,6 +301,7 @@ export function mount(panel: HTMLElement, ui: PodIntegration): PodsFeature {
       offOpen();
       offActive();
       offChoose();
+      offPending();
       ++panelVersion;
       stopInvites();
       if (ownedModal?.isConnected) ui.closeOverlay();
