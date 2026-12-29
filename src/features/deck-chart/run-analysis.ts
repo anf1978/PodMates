@@ -102,7 +102,7 @@ function statusMessage(
   if (commanders.length) {
     statusMsg += ` · Commander: ${commanders.join(" / ")}`;
   } else {
-    statusMsg += ` · ⚠ No commander identified — type one in the Commander field (required to save)`;
+    statusMsg += ` · ⚠ No commander identified — tap Add beside Commander to name one (required to save)`;
   }
   if (agg.gameChangers.length) statusMsg += ` · ${agg.gameChangers.length} Game Changer(s)`;
   if (agg.detectedCombos.length) {

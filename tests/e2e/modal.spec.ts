@@ -11,7 +11,7 @@ declare global {
 async function chartSample(page: Page) {
   await page.goto("/");
   await expect(page.locator("#dbStatus")).toContainText(/^Ready .* cards.*loaded/);
-  await page.getByRole("button", { name: "Try a deck", exact: true }).click();
+  await page.getByRole("button", { name: "Ready-made", exact: true }).click();
   await page.getByRole("button", { name: /Browse by archetype/ }).click();
   await page.getByRole("button", { name: /^Voltron\b/ }).click();
   await page.getByRole("button", { name: /Uril, the Miststalker/ }).click();
@@ -63,7 +63,7 @@ test("a dialog traps focus, locks scroll, and closes on Escape, backdrop and Clo
 test("Try a deck closes on Escape and returns focus to its button", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator("#dbStatus")).toContainText(/^Ready .* cards.*loaded/);
-  const opener = page.getByRole("button", { name: "Try a deck", exact: true });
+  const opener = page.getByRole("button", { name: "Ready-made", exact: true });
   await opener.click();
   const dialog = page.getByRole("dialog");
   await expect(dialog.getByRole("heading", { name: "Try a deck", exact: true })).toBeVisible();

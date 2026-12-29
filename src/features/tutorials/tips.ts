@@ -27,20 +27,13 @@ export const TIPS: readonly Tip[] = [
     id: "tip-paste",
     focus: "#decklistInput",
     title: "Paste a decklist",
-    text: "One card per line, like 1 Sol Ring. Moxfield and Archidekt exports work as they are. Leave Commander empty and PodMates finds it.",
+    text: "One card per line, like 1 Sol Ring, or a public Moxfield or Archidekt link. PodMates finds the commander, and you can change it.",
   },
   {
     id: "tip-shelf",
     when: ".deck-shelf-title",
     title: "Your latest decks",
-    text: "Tap a deck to put it in the form, ready to chart. Load a deck still shows them all.",
-  },
-  {
-    id: "tip-import",
-    focus: "#deckLinkInput",
-    target: "#deckLinkLoadBtn",
-    title: "Import a deck",
-    text: "Paste a public Moxfield or Archidekt deck link and tap Load. Tick Keep synced to follow later changes.",
+    text: "Tap a deck to put it in the form, ready to chart. My decks shows them all.",
   },
   {
     id: "tip-showcase",
@@ -106,7 +99,7 @@ export const TIPS: readonly Tip[] = [
   },
   {
     id: "tip-load",
-    icons: [{ from: "#loadDeckBtn", label: "Load a deck" }],
+    icons: [{ from: "#loadDeckBtn", label: "My decks" }],
     when: "#loadDeckListArea",
     title: "Load a deck",
     text: "Your saved decks and your podmates' shared ones. Tap a deck to load it, then Chart deck.",
@@ -120,13 +113,13 @@ export const TIPS: readonly Tip[] = [
   {
     id: "tip-saved",
     icons: [
-      { from: "#loadDeckBtn", label: "Load a deck" },
+      { from: "#loadDeckBtn", label: "My decks" },
       { from: ".icon-checkbox-label .icon-locked", label: "Keep secret" },
     ],
     event: "decks:saved",
     target: "#loadDeckBtn",
     title: "Saved",
-    text: "Load a deck brings it back on any device, and the Deck log under the chart keeps its history. Tick the lock before saving to hide a deck from your pod.",
+    text: "My decks brings it back on any device, and the Deck log under the chart keeps its history. Tick the lock under the deck name before saving to hide a deck from your pod.",
   },
   {
     id: "tip-profile",

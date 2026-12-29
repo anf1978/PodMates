@@ -18,6 +18,10 @@ const share = (canvas: HTMLCanvasElement, card: ShareCard, save: boolean): Promi
   sharePicture(canvas, fileName(card), save, "Deck card saved as a picture.");
 
 let latest = 0;
+let shareLatest: (() => void) | null = null;
+
+/** Shares the charted deck's card (the results bar's Share). */
+export const shareDeckCard = (): void => shareLatest?.();
 
 export function renderFinale(ports: FinalePorts, story: Omit<ShareCard, "credit" | "date">): void {
   const run = ++latest;
@@ -26,6 +30,7 @@ export function renderFinale(ports: FinalePorts, story: Omit<ShareCard, "credit"
   const commander = story.story.commanders[0];
   const card: ShareCard = { ...story, credit: "", date: new Date() };
   const canvas = () => area.querySelector("canvas") as HTMLCanvasElement;
+  shareLatest = () => void share(canvas(), card, false);
   render(
     html`<div class="fn">
       <canvas class="fn-card" role="img" aria-label=${shareAltText(card)}></canvas>

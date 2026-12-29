@@ -304,7 +304,11 @@ export function mount(bar: HTMLElement): TutorialsFeature {
   document.addEventListener("focusin", onFocus);
   const offs = [
     on("samples:chosen", () => advance("samples:chosen")),
-    on("chart:done", () => advance("chart:done")),
+    on("chart:done", () => {
+      // The form's tip would cover the bar at the bottom of the results.
+      closeTip();
+      advance("chart:done");
+    }),
     on("decks:saved", () => maybeTip({ event: "decks:saved" })),
   ];
 

@@ -21,7 +21,7 @@ test("first visit: welcome card, then the first-chart tour through to the end", 
   await expect(tip.getByRole("heading", { name: "Pick a deck" })).toBeVisible();
 
   // Closing Try a Deck without choosing leaves the step waiting; nothing navigates away.
-  await page.getByRole("button", { name: "Try a deck", exact: true }).click();
+  await page.getByRole("button", { name: "Ready-made", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Try a deck", exact: true })).toBeVisible();
   await expect(page.locator("#pmTutorial")).toBeHidden();
   await page.getByRole("button", { name: /Browse by archetype/ }).click();

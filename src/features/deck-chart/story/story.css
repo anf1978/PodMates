@@ -146,38 +146,6 @@
   color: var(--gold-bright);
 }
 /* A struck-metal shield: a rim lit from the upper left, and a face with a sheen across its top. */
-.tc-jumps {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 6px;
-  max-width: 640px;
-  margin: 0 auto 8px;
-}
-.tc-jumps .tc-jump {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 3px;
-  min-height: 0;
-  padding: 8px 4px;
-  background: color-mix(in srgb, var(--bg-main) 60%, transparent);
-  border: 1px solid var(--line-strong);
-  box-shadow: none;
-  color: var(--text-primary);
-  font-size: 13px;
-  line-height: 1.2;
-  letter-spacing: 0.03em;
-  text-shadow: 0 1px 3px #000;
-  clip-path: none;
-}
-.tc-jump-num {
-  font-family: "Cinzel", Georgia, serif;
-  font-size: 20px;
-  color: var(--gold-bright);
-}
-.tc-jumps .tc-jump:hover {
-  border-color: var(--gold-bright);
-}
 .tc-credit {
   text-align: center;
   font-size: 11px;
@@ -195,9 +163,6 @@
   .tc .cv-hero .cv-shown ~ .cv-shown {
     flex: 0 0 64%;
     margin: 26% 0 0 -28%;
-  }
-  .tc-jumps .tc-jump {
-    font-size: 11px;
   }
   #deckProfilePanel > .tc-art {
     height: 600px;
@@ -441,4 +406,46 @@
   min-height: 44px;
   padding: 8px 14px;
   font-size: 13px;
+}
+
+.tc-tools {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin: 8px 0;
+}
+.tc-tools button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 16px;
+  font-size: 13px;
+}
+.tc-tools svg {
+  width: 19px;
+  height: 19px;
+}
+/* The bar that stays at the bottom while the results are on screen (results-bar.ts). */
+.results-bar {
+  position: sticky;
+  bottom: 0;
+  z-index: 40;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
+  background: var(--bg-panel-raised);
+  border-top: 1px solid var(--gold);
+}
+.results-bar button {
+  min-height: 48px;
+  padding: 4px 2px;
+  font-size: 13px;
+}
+.results-bar button[aria-current] {
+  border-color: var(--gold);
+  color: var(--gold-bright);
 }

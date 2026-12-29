@@ -320,7 +320,8 @@ score list and grows the shape into the freed room.
 `story/` (`131`; `story.css`, `finale.css`, prefixes `tc-`, `pv-`, `rv-`, `fn-`) holds what ties the results together:
 `title-card.ts` (card art, names, Spark, bracket and win condition in a four-corner grid, chapter jumps), `previews.ts` (the answer in each closed
 panel's heading, in the `pv…` slots of `index.html`), `reveal.ts` (the 2-second charting moment, once per commander)
-and `finale.ts` / `share-image.ts` (the deck card, drawn on a canvas on the device). The three chapters are static
+and `finale.ts` / `share-image.ts` (the deck card, drawn on a canvas on the device). `results-bar.ts`
+runs the bar at the bottom of the results (chapters, Share, Save; `152`). The three chapters are static
 markup in `index.html`. `src/ui/deck-colors.ts` sets `--deck-1..3` and `--deck-gradient` on the results. The
 deck being charted lives in `src/services/current-chart.ts` for Impact, export, the type galleries and the
 explainers; the commander portraits and Impact caption follow the typed `chart:commanders` / `chart:radar`
@@ -341,6 +342,9 @@ The deck form's own controls (Clear, which asks first when the form holds an uns
 auto-naming, the Archidekt/Moxfield link import) are `src/features/deck-form`; its shared state (whether Deck Name
 was typed by hand, the last imported link, the saved deck held, an untouched precon) is
 `src/services/deck-form.ts`, which Try-a-Deck, profiles, Deck Crafter and Saved Decks use through their ports.
+`steps.ts` sets `data-step` on `#deckPanel` (`start`, `ready`, `edit`), which decides the parts on screen; `link.ts`
+turns a pasted deck link into its deck; the `form:edit` event opens a field (152). No player is asked for:
+`playerName()` is the deck's own player, otherwise the signed-in account's name.
 `draft.ts` keeps the form on this device across reloads until Clear or signing out (150).
 `preview.ts` draws the strip above Chart Deck (art, colours, count to 100, small curve); it redraws on typing, on
 `form:filled` (code changed the form) and on `chart:commanders`.
@@ -549,7 +553,7 @@ the purchase, sale and price-check screenshots are byte-identical to their pre-e
 
 Each battle is a story card (`story-view.ts`), six at a time, and `battle-picture.ts` draws one to share.
 
-`saved-decks/shelf.ts` shows the newest saved decks above the deck form and behind the header's logo.
+`saved-decks/shelf.ts` shows the newest saved decks under the start buttons and behind the header's logo.
 
 `deck-log` (prefix `dlog-`) is the Deck Log panel under Structure & Legality. On each `chart:done` it reads
 `chartedDeck()` from `services/deck-form.ts` (the saved deck the form holds: set by Load a Deck, Save, pod

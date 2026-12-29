@@ -102,7 +102,7 @@ Fallback Refresh** (manual) copies the published card database into the committe
   [src/features/pricescry/CLAUDE.md](src/features/pricescry/CLAUDE.md)). What each owns: `docs/architecture.md`.
   `chronicles/story-view.ts` draws a battle as a story card and `battle-picture.ts` as a picture to share; `saved-decks/shelf.ts` is the front page's newest decks (145).
   `profile/avatar-picker.ts` is the Your avatar dialog (142). `profile/pod/` is the pod profile: statistics from decks (`stats.ts`) and Chronicles (`battles.ts`), tabs, deck card, pod card (139) and its artwork (141).
-  `deck-chart/story/` is the results' title card, closed-panel answers, charting moment and shareable deck card (131).
+  `deck-chart/story/` is the results' title card, closed-panel answers, charting moment, shareable deck card (131) and results bar (152); `deck-form/steps.ts` runs the form's steps, `deck-form/link.ts` its deck links (152).
 - `public/data/` — committed dataset snapshots (generated); `public/` — icons and manifest.
 - `pipelines/` — typed Node data builders and shared helpers run by Actions; see `pipelines/README.md`.
   `reference-corpus/` builds the precon benchmarks (fingerprints, staples and mana-base baselines) and the

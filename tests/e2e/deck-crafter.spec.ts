@@ -56,17 +56,16 @@ test("drafts win until Load current or Start new is explicitly chosen", async ({
     ),
   );
   await page.locator("#decklistInput").fill("2 Forest");
+  await page.locator("#commanderChangeBtn").click();
   await page.locator("#commanderInput").fill("Omnath, Locus of Mana");
-  await page.locator("#playerInput").fill("Alex");
-  await page.locator("#openDeckBuilderBtn").click();
+  await page.locator("#craftDeckBtn").click();
   await expect(page.locator("#dbCommanderDisplay")).toContainText("Talrand");
   await page.locator("#dbLoadCurrentBtn").click();
   await expect(page.locator("#dbCommanderDisplay")).toContainText("Omnath");
-  await expect(page.locator("#dbPlayerInput")).toHaveValue("Alex");
   await expect(page.locator("[data-qty-for='Forest']")).toHaveValue("2");
   await expect(page.locator("#dbDraftNotice")).toHaveCount(0);
   await page.locator("#tadCloseBtn").click();
-  await page.locator("#openDeckBuilderBtn").click();
+  await page.locator("#craftDeckBtn").click();
   await page.locator("#dbStartNewBtn").click();
   await page.locator("#actionConfirmCancelBtn").click();
   await expect(page.locator("#dbCommanderDisplay")).toContainText("Omnath");
@@ -83,10 +82,11 @@ test("identity filtering can be disabled and Save preserves the current deck nam
   await page.goto("/");
   await expect(page.locator("#dbStatus")).toContainText(/^Ready /);
   await page.locator("#decklistInput").fill("1 Sol Ring");
+  await page.locator("#commanderChangeBtn").click();
   await page.locator("#commanderInput").fill("Talrand, Sky Summoner");
-  await page.locator("#playerInput").fill("Alex");
+  await page.locator("#deckNameChangeBtn").click();
   await page.locator("#deckNameInput").fill("My custom name");
-  await page.locator("#openDeckBuilderBtn").click();
+  await page.locator("#craftDeckBtn").click();
   await page.locator("#dbCardSearch").fill("Lightning Bolt");
   await expect(page.locator("#dbCardResults .pm-sr-note")).toBeVisible();
   await expect(page.locator("#dbCardResults [data-pm-card='Lightning Bolt']")).toHaveCount(0);

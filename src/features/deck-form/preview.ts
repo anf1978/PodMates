@@ -5,6 +5,8 @@
 import { normalizeName, normalizeSplitName, type LookupIndexes } from "../../cards/lookup";
 import { parseDecklist } from "../../cards/parse-decklist";
 import type { CardRecord } from "../../cards/tuple";
+import { guessCommander } from "../../engine/commanders";
+import type { DeckEntry } from "../../engine/types";
 import { isDbReady, lookupIndexes } from "../../services/card-data";
 import { cachedArtist, fetchCardImageUrl } from "../../services/card-art";
 import { on } from "../../services/events";
@@ -17,6 +19,8 @@ const WAIT_MS = 250;
 
 export interface FormReading {
   commanders: CardRecord[];
+  /** Where the commander came from: its own field, the list's Commander section, or a guess by colours. */
+  source: "field" | "list" | "guess" | null;
   copies: number;
   lands: number;
   /** Nonland copies by mana value: 0 to 6, then 7 and up. */
@@ -41,16 +45,30 @@ function findCommanders(field: string, listed: readonly string[], find: Find): C
 
 export function readForm(list: string, commander: string, find: Find): FormReading {
   const parsed = parseDecklist(list);
-  const commanders = findCommanders(commander, parsed.commanderNames, find);
-  const reading: FormReading = { commanders, copies: 0, lands: 0, curve: Array(8).fill(0) };
+  let commanders = findCommanders(commander, parsed.commanderNames, find);
+  const named = commander.trim() ? "field" : parsed.commanderNames.length ? "list" : null;
+  const listed: DeckEntry[] = [];
+  const reading: FormReading = {
+    commanders,
+    source: named,
+    copies: 0,
+    lands: 0,
+    curve: Array(8).fill(0),
+  };
   const inList = new Set<CardRecord>();
   for (const { name, qty } of parsed.entries) {
     reading.copies += qty;
     const card = find(name);
     if (!card) continue;
     inList.add(card);
+    listed.push({ qty, card });
     if (/land/i.test(card.t || "")) reading.lands += qty;
     else reading.curve[Math.min(7, Math.floor(card.m || 0))]! += qty;
+  }
+  if (!named) {
+    const guess = guessCommander(listed).commanders;
+    commanders = listed.filter((entry) => guess.includes(entry.card.n)).map((e) => e.card);
+    if (commanders.length) Object.assign(reading, { commanders, source: "guess" });
   }
   // A list of the 99 alone still makes a full deck with its commander.
   if (parsed.entries.length)
@@ -100,7 +118,7 @@ function template({ commanders, copies, lands, curve }: FormReading, art: string
 }
 
 /** Keeps the strip in step with the form; returns a redraw for when the card data arrives. */
-export function mountPreview(): () => void {
+export function mountPreview(onReading: (reading: FormReading) => void): () => void {
   const area = document.getElementById("deckPreview");
   if (!area) return () => {};
   let timer: ReturnType<typeof setTimeout> | undefined;
@@ -115,6 +133,7 @@ export function mountPreview(): () => void {
       value("commanderInput"),
       exactFinder(lookupIndexes()),
     );
+    onReading(reading);
     area.hidden = !reading.commanders.length && !reading.copies;
     if (area.hidden) return;
     applyDeckColors(area, deckColors(reading.commanders.map((c) => c.ci)));
@@ -130,7 +149,7 @@ export function mountPreview(): () => void {
     clearTimeout(timer);
     timer = setTimeout(draw, WAIT_MS);
   };
-  for (const id of ["decklistInput", "commanderInput"])
+  for (const id of ["decklistInput", "commanderInput", "deckNameInput"])
     document.getElementById(id)?.addEventListener("input", later);
   on("form:filled", later);
   on("chart:commanders", later);

@@ -54,7 +54,7 @@ test("card DB loads, a sample deck charts, and a pasted decklist analyses", asyn
   const chartButton = page.getByRole("button", { name: "Chart deck", exact: true });
   await expect(chartButton).toBeEnabled();
 
-  await page.getByRole("button", { name: "Try a deck", exact: true }).click();
+  await page.getByRole("button", { name: "Ready-made", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Try a deck", exact: true })).toBeVisible();
   await page.getByRole("button", { name: /Browse by archetype/ }).click();
   await page.getByRole("button", { name: /^Voltron\b/ }).click();
@@ -64,7 +64,7 @@ test("card DB loads, a sample deck charts, and a pasted decklist analyses", asyn
   await expect(page.locator("#status")).toContainText(/^Charted \d+ cards/);
   await expectAnalysis(page);
 
-  await page.locator("#commanderInput").fill("");
+  await page.getByRole("button", { name: "Start again", exact: true }).click();
   await page
     .locator("#decklistInput")
     .fill(
@@ -100,7 +100,7 @@ test("Try-a-Deck shows loading without blocking DB-ready, and closing cancels re
   });
   try {
     await page.goto("/");
-    await page.getByRole("button", { name: "Try a deck", exact: true }).click();
+    await page.getByRole("button", { name: "Ready-made", exact: true }).click();
     await expect(page.getByRole("heading", { name: "Try a deck", exact: true })).toBeVisible();
     await expect(page.locator("#tadModal")).toContainText("Loading...");
     await expect(page.locator("#dbStatus")).toContainText(/^Ready .* cards.*loaded/);
@@ -108,7 +108,7 @@ test("Try-a-Deck shows loading without blocking DB-ready, and closing cancels re
     await page.locator("#tadCloseBtn").click();
     releaseDataset();
     await expect(page.locator("#tadOverlay")).toHaveCount(0);
-    await page.getByRole("button", { name: "Try a deck", exact: true }).click();
+    await page.getByRole("button", { name: "Ready-made", exact: true }).click();
     await expect(page.getByRole("heading", { name: "Try a deck", exact: true })).toBeVisible();
     await page.getByRole("button", { name: /Browse by archetype/ }).click();
     await expect(page.getByRole("button", { name: /^Voltron\b/ })).toBeVisible();

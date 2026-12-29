@@ -32,8 +32,10 @@ A row of small buttons in a signed-in dialog could wrap differently. Revert the 
 
 ## Follow-ups
 
-A simpler start screen (one box for a list or a link) is waiting for the owner's opinion of a mock-up.
+The simpler start screen (one box for a list or a link) is 152.
 
 ## Related
 
 [006](006_feature_deck-form.md), [040](040_feature_tutorials.md)
+
+Later changes: 152

@@ -77,7 +77,6 @@ body {
   .tad-modal
     input:is([type="text"], [type="email"], [type="password"], [type="search"], [type="url"]),
   .panel button.ghost:not([class*="icon"]),
-  .tc-jumps .tc-jump,
   .cc-keybtn,
   .syn-add-btn,
   .panel-collapse-foot,

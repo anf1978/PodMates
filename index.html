@@ -1153,75 +1153,63 @@ h1 {
   <div id="resumeGameArea"></div>
 
   <div id="singleMode">
-  <div class="panel">
-    <h2>Your decklist</h2>
-    <div id="deckShelf"></div>
-    <p style="font-size:13px; color:var(--text-soft); margin:0 0 10px;">Tip: start the paste with a <strong>Commander:</strong> line so detection is reliable.</p>
-    <div class="row df-row">
-      <label for="commanderInput" class="df-needed">Commander *</label>
-      <input id="commanderInput" type="text" placeholder="Required — e.g. The Lord of Pain  or  Tymna / Kraum">
-    </div>
-    <div class="row df-row">
-      <label for="playerInput">Player</label>
-      <input id="playerInput" type="text" placeholder="Required — e.g. Alex">
-    </div>
-    <div class="row df-row">
-      <label for="deckNameInput">Deck name</label>
-      <input id="deckNameInput" type="text" placeholder="Defaults to Commander (Player)">
-    </div>
-    <div class="row df-link">
-      <label for="deckLinkInput">Or paste a deck link</label>
-      <input id="deckLinkInput" type="text" placeholder="archidekt.com/decks/... or moxfield.com/decks/...">
-      <button id="deckLinkLoadBtn" class="ghost has-tooltip" data-tooltip="Fetches this deck's cards once, so you can chart or save it. Check 'keep synced' below to also have it stay updated automatically.">Import deck</button>
-    </div>
-    <div id="deckLinkSyncOption" style="display:none; margin-bottom:14px;">
-      <label style="display:flex; align-items:center; gap:6px; font-size:12.5px; color:var(--text-soft); cursor:pointer;">
+  <div class="panel" id="deckPanel" data-step="start">
+    <h2>Chart a deck</h2>
+    <textarea id="decklistInput" class="df-box" aria-label="Your decklist, or a link to it" placeholder="Paste your decklist, or a Moxfield or Archidekt link"></textarea>
+    <div class="status" id="deckLinkStatus" role="status"></div>
+    <div id="deckPreview" hidden></div>
+    <div class="df-ready">
+      <div class="df-line" id="commanderLine">
+        <span><small id="commanderHow">Commander</small><span id="commanderShown" translate="no">Reading your list…</span></span>
+        <button type="button" class="ghost" id="commanderChangeBtn" aria-describedby="commanderHow">Change</button>
+      </div>
+      <div class="row df-row" id="commanderRow" hidden>
+        <label for="commanderInput">Commander</label>
+        <input id="commanderInput" type="text" placeholder="The Lord of Pain, or Tymna / Kraum">
+      </div>
+      <div class="df-line" id="deckNameLine">
+        <span><small id="deckNameHow">Deck name</small><span id="deckNameShown"></span></span>
+        <button type="button" class="ghost" id="deckNameChangeBtn" aria-describedby="deckNameHow">Change</button>
+      </div>
+      <div class="row df-row" id="deckNameRow" hidden>
+        <label for="deckNameInput">Deck name</label>
+        <input id="deckNameInput" type="text" placeholder="Leave empty to use the commander">
+      </div>
+      <input type="hidden" id="playerInput">
+      <label class="df-check" id="deckLinkSyncOption" hidden>
         <input type="checkbox" id="deckLinkSyncCheckbox">
-        Keep this deck synced with <span id="deckLinkSyncPlatform"></span> going forward (also adds it to My profile)
+        <span>Keep this deck synced with <span id="deckLinkSyncPlatform"></span> when I save it</span>
+      </label>
+      <label class="icon-checkbox-label deck-secret" id="deckSecretRow" hidden>
+        <input type="checkbox" id="deckSecretCheckbox">
+      <svg class="icon-locked" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M7.5 11V7.5a4.5 4.5 0 0 1 9 0V11"/><circle cx="12" cy="16" r="1.5" fill="currentColor" stroke="none"/></svg>
+      <svg class="icon-unlocked" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M7.5 11V7.5a4.5 4.5 0 0 1 8.6-1.8"/><circle cx="12" cy="16" r="1.5" fill="currentColor" stroke="none"/></svg>
+        <span>Keep this deck secret from my pod</span>
       </label>
     </div>
-    <div style="text-align:center; margin-bottom:14px;">
-      <button id="openDeckBuilderBtn" class="ghost has-tooltip" data-tooltip="Search and add cards to build a deck. If a deck's already loaded above, opens that one for editing instead of starting empty." style="font-size:12.5px;">Deck crafter</button>
-    </div>
-    <div id="deckLinkStatus" style="font-size:12.5px; margin-bottom:10px;"></div>
-    <textarea id="decklistInput" placeholder="1 Sol Ring
-1 Command Tower
-1 Swords to Plowshares
-1 Rhystic Study
-...
-
-One card per line. Formats like &quot;1x Sol Ring&quot;, plain names, or Moxfield/Archidekt-style paste all work — including a Commander: section, if your export has one."></textarea>
-    <div id="deckPreview" hidden></div>
     <div class="row">
       <button id="chartBtn" disabled>Chart deck</button>
     </div>
-    <div class="deck-tools">
-      <button id="sampleBtn" class="ghost deck-tool" aria-label="Try a deck">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3v6.5L4.2 19a1.5 1.5 0 0 0 1.3 2.2h13a1.5 1.5 0 0 0 1.3-2.2L15 9.5V3"/><line x1="8.5" y1="3" x2="15.5" y2="3"/><line x1="7.5" y1="15" x2="16.5" y2="15"/></svg><span>Try a deck</span>
-      </button>
-      <button id="loadDeckBtn" class="ghost deck-tool" aria-label="Load a deck">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg><span>Load</span>
-      </button>
-      <button id="saveDeckBtn" class="ghost deck-tool" aria-label="Save deck">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg><span>Save</span>
-      </button>
-      <button id="viewDeckBtn" class="ghost deck-tool" aria-label="View deck">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg><span>View</span>
-      </button>
-      <button id="exportDeckBtn" class="ghost deck-tool" aria-label="Export for Archidekt/Moxfield">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg><span>Export</span>
-      </button>
-      <button id="clearBtn" class="ghost deck-tool" aria-label="Clear form">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21"/><path d="M22 21H7"/><path d="m5 11 9 9"/></svg><span>Clear</span>
-      </button>
+    <div class="df-ready df-again">
+      <button type="button" class="ghost" id="editListBtn">Edit list</button>
+      <button type="button" class="ghost" id="craftDeckBtn">Deck crafter</button>
+      <button type="button" class="ghost" id="clearBtn">Start again</button>
     </div>
-    <label class="icon-checkbox-label deck-secret">
-      <input type="checkbox" id="deckSecretCheckbox">
-      <svg class="icon-locked" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M7.5 11V7.5a4.5 4.5 0 0 1 9 0V11"/><circle cx="12" cy="16" r="1.5" fill="currentColor" stroke="none"/></svg>
-      <svg class="icon-unlocked" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M7.5 11V7.5a4.5 4.5 0 0 1 8.6-1.8"/><circle cx="12" cy="16" r="1.5" fill="currentColor" stroke="none"/></svg>
-      <span>Keep this deck secret from my pod</span>
-    </label>
-    <p style="font-size:12.5px; color:var(--text-soft); margin:8px 0 0;">Every saved deck needs a unique name — defaults to Commander (Player), but edit it freely to tell apart two builds of the same commander</p>
+    <div class="df-start">
+      <h3 class="df-or">Or start from</h3>
+      <div class="deck-tools">
+        <button id="loadDeckBtn" class="ghost deck-tool">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg><span>My decks</span>
+        </button>
+        <button id="sampleBtn" class="ghost deck-tool">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3v6.5L4.2 19a1.5 1.5 0 0 0 1.3 2.2h13a1.5 1.5 0 0 0 1.3-2.2L15 9.5V3"/><line x1="8.5" y1="3" x2="15.5" y2="3"/><line x1="7.5" y1="15" x2="16.5" y2="15"/></svg><span>Ready-made</span>
+        </button>
+        <button id="openDeckBuilderBtn" class="ghost deck-tool">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span>Build one</span>
+        </button>
+      </div>
+      <div id="deckShelf"></div>
+    </div>
     <input type="file" id="scanCardsFileInput" accept="image/*" multiple style="display:none;">
     <div class="status" id="deckMgmtStatus"></div>
     <div class="status" id="status"></div>
@@ -1264,7 +1252,10 @@ One card per line. Formats like &quot;1x Sol Ring&quot;, plain names, or Moxfiel
         <div class="tc-text" id="titleCardText"></div>
       </div>
       <div class="tc-notes" id="titleCardNotes"></div>
-      <div class="tc-jumps" id="titleCardJumps"></div>
+      <div class="tc-tools">
+        <button id="viewDeckBtn" class="ghost"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg><span>View deck</span></button>
+        <button id="exportDeckBtn" class="ghost"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg><span>Export</span></button>
+      </div>
       <div class="chart-area" id="chartArea"></div>
       <div class="tc-credit" id="titleCardCredit"></div>
     </div>
@@ -1385,6 +1376,13 @@ One card per line. Formats like &quot;1x Sol Ring&quot;, plain names, or Moxfiel
         <div id="deckLogArea"></div>
       </details>
     </div>
+    <nav class="results-bar" aria-label="Results">
+      <button type="button" class="ghost" data-jump="chapterWins">Wins</button>
+      <button type="button" class="ghost" data-jump="chapterRuns">Runs</button>
+      <button type="button" class="ghost" data-jump="chapterWeak">Weak</button>
+      <button type="button" class="ghost" id="shareDeckBtn">Share</button>
+      <button type="button" id="saveDeckBtn">Save</button>
+    </nav>
   </div>
 
   <div id="podResultsSection" style="display:none;"></div>

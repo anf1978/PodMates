@@ -5,6 +5,7 @@ import { test, expect } from "./offline";
 // through the lookup indexes the card DB built.
 async function expectViewDeck(page: Page, decklist: string, cards: string[]) {
   await page.locator("#decklistInput").fill(decklist);
+  await page.locator("#chartBtn").click();
   await page.getByRole("button", { name: "View deck", exact: true }).click();
   const gallery = page.getByRole("dialog");
   for (const name of cards)

@@ -14,6 +14,17 @@ let importedUrl: string | null = null;
 const field = (id: string) =>
   document.getElementById(id) as HTMLInputElement | HTMLTextAreaElement | null;
 
+let accountName = "";
+
+/** Whose deck it is: the player a loaded or crafted deck names, otherwise the signed-in account. */
+export const playerName = (): string => (field("playerInput")?.value || "").trim() || accountName;
+
+/** The signed-in player's name ("" when signed out), used wherever a deck names no player. */
+export function setAccountName(name: string): void {
+  accountName = name.trim();
+  autoFillDeckName();
+}
+
 export const deckNameChosen = (): boolean => nameChosen;
 
 /** Deck Name now holds a name the person (or a loaded deck) chose; auto-naming stops. */
@@ -26,8 +37,8 @@ export function autoFillDeckName(): void {
   const nameInput = field("deckNameInput");
   if (!nameInput) return;
   const cmd = (field("commanderInput")?.value || "").trim();
-  const player = (field("playerInput")?.value || "").trim();
-  nameInput.value = cmd || player ? `${cmd} (${player})` : "";
+  const player = playerName();
+  nameInput.value = cmd && player ? `${cmd} (${player})` : cmd;
 }
 
 /** Resumes auto-naming and recomputes Deck Name from the commander and player. */

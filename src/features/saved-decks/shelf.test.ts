@@ -17,8 +17,7 @@ const cards = (root: string) =>
   [...document.querySelectorAll(`${root} pm-art`)].map((el) => el.getAttribute("card"));
 
 beforeEach(() => {
-  document.body.innerHTML =
-    '<div id="frontArt"></div><div id="deckShelf"></div><button id="sampleBtn"></button>';
+  document.body.innerHTML = '<div id="frontArt"></div><div id="deckShelf"></div>';
 });
 afterEach(() => document.body.replaceChildren());
 
@@ -36,12 +35,9 @@ it("shows the four newest decks and loads the one pressed", () => {
   expect(load).toHaveBeenCalledWith("E");
 });
 
-it("offers two ways to begin without decks, and leaves the header plain", () => {
+it("shows nothing without decks, and leaves the header plain", () => {
   saved.decks = {};
-  const opened = vi.fn();
-  document.getElementById("sampleBtn")!.addEventListener("click", opened);
   renderShelf(vi.fn());
   expect(cards("#frontArt")).toEqual([]);
-  shelf().querySelector("button")!.click();
-  expect(opened).toHaveBeenCalled();
+  expect(shelf().children).toHaveLength(0);
 });

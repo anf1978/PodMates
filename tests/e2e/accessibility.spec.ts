@@ -46,7 +46,7 @@ test("main views have no serious or critical axe violations", async ({ page }) =
   await expect(page.locator("#dbStatus")).toContainText(/^Ready /);
   await expectAccessible(page, "deck-form");
 
-  await page.getByRole("button", { name: "Try a deck", exact: true }).click();
+  await page.getByRole("button", { name: "Ready-made", exact: true }).click();
   await expect(page.getByRole("dialog", { name: "Try a deck", exact: true })).toBeVisible();
   await expectAccessible(page, "try-a-deck-home");
   await page.getByRole("button", { name: /Browse by archetype/ }).click();

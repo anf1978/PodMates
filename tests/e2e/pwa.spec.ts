@@ -49,6 +49,7 @@ test("second visit charts offline without caching workers or cloud requests", as
   await context.setOffline(true);
   await page.reload();
   await expect(page.locator("#dbStatus")).toContainText(/^Ready .* cards.*loaded/);
+  await page.locator("#editListBtn").click();
   await page.locator("#decklistInput").fill("1 Sol Ring\n1 Arcane Signet\n4 Forest");
   await page.getByRole("button", { name: "Chart deck", exact: true }).click();
   await expect(page.locator("#status")).toContainText("Charted 6 cards");

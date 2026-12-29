@@ -9,7 +9,6 @@ const INPUT_LIMIT_KEYS: Record<string, keyof PmLimits> = {
   commanderInput: "commanderName",
   playerInput: "playerName",
   deckNameInput: "deckName",
-  deckLinkInput: "deckLinkUrl",
   profileDeckLinkInput: "deckLinkUrl",
   authDisplayName: "displayName",
   profileDisplayNameInput: "displayName",

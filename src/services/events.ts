@@ -35,6 +35,8 @@ type AppEvents = {
   "form:filled": undefined;
   /** A game companion was saved or ended on this device (services/saved-games.ts). */
   "games:changed": undefined;
+  /** Open this form field for typing (its Change button, or something that needs it filled in). */
+  "form:edit": "commanderInput" | "deckNameInput";
   /** A Try-a-Deck deck was chosen and loaded into the deck form. */
   "samples:chosen": { key: string };
   /** The card database is loaded and searchable. */

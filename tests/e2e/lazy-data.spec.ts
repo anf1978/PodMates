@@ -83,6 +83,7 @@ test("pasted analysis loads only fingerprints/metadata; suggestions load knowled
     await page.goto("/");
     await expect(page.locator("#dbStatus")).toContainText(/^Ready /);
     await page.locator("#decklistInput").fill(sample.decklist);
+    await page.locator("#commanderChangeBtn").click();
     await page.locator("#commanderInput").fill(sample.commander);
     await page.getByRole("button", { name: "Chart deck", exact: true }).click();
     await expect(page.locator("#status")).toContainText(/^Charted /);
@@ -127,6 +128,7 @@ test("Impact and sample-table entry points await their data without boot-time re
   ) as { key: string; decklist: string; commander: string }[];
   const sample = decks.find((deck) => deck.key === "uril")!;
   await page.locator("#decklistInput").fill(sample.decklist);
+  await page.locator("#commanderChangeBtn").click();
   await page.locator("#commanderInput").fill(sample.commander);
   await page.getByRole("button", { name: "Chart deck", exact: true }).click();
   await expect(page.locator("#status")).toContainText(/^Charted /);

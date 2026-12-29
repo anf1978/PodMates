@@ -1,5 +1,5 @@
 // The title card at the top of Deck Profile: the commander's art (which fades out behind the radar),
-// the deck's name and colours, its bracket, win condition and Spark, and jumps to the chapters.
+// the deck's name and colours, its bracket, win condition and Spark.
 
 import type { BracketResult } from "../../../engine/brackets.ts";
 import type { WinCondition } from "../../../engine/types.ts";
@@ -18,12 +18,6 @@ export interface DeckStory {
   winCon: WinCondition | undefined;
   spark: number;
 }
-
-export const CHAPTERS = [
-  { id: "chapterWins", numeral: "I", label: "How it wins" },
-  { id: "chapterRuns", numeral: "II", label: "How it runs" },
-  { id: "chapterWeak", numeral: "III", label: "Where it's weak" },
-] as const;
 
 /** The four boxes beside and below the card art, which index.html places in the first corner. */
 export function titleCardTemplate(story: DeckStory): TemplateResult {
@@ -59,18 +53,6 @@ export function titleCardTemplate(story: DeckStory): TemplateResult {
     }`;
 }
 
-const jumpsTemplate = () =>
-  html`${CHAPTERS.map(
-    (c) =>
-      html`<button type="button" class="tc-jump" @click=${() => jump(c.id)}>
-        <span class="tc-jump-num" aria-hidden="true">${c.numeral}</span><span>${c.label}</span>
-      </button>`,
-  )}`;
-
-function jump(id: string): void {
-  document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
-}
-
 let latest = 0;
 
 /** Draws the card at once; the art and its artist credit follow when Scryfall answers. */
@@ -81,8 +63,6 @@ export function renderTitleCard(story: DeckStory): void {
   const credit = document.getElementById("titleCardCredit");
   if (!text || !art || !credit) return;
   render(titleCardTemplate(story), text);
-  const jumps = document.getElementById("titleCardJumps");
-  if (jumps) render(jumpsTemplate(), jumps);
   render(nothing, art);
   render(nothing, credit);
   const names = story.commanders.slice(0, 2);

@@ -68,7 +68,7 @@ export function profileTemplate(welcome: boolean, name: string, uid = ""): Templ
       <button
         id="profileAddDeckBtn"
         class="ghost has-tooltip profile-nowrap"
-        data-tooltip="Creates a deck that stays synced with Archidekt/Moxfield going forward. For a one-time import instead, use Import deck on the Deck chart tab."
+        data-tooltip="Creates a deck that stays synced with Archidekt/Moxfield going forward. For a one-time import instead, paste the link on Deck chart."
       >
         Add deck
       </button>

@@ -35,4 +35,13 @@ describe("readForm", () => {
     );
     expect(readForm("", "Tymna the W", find)).toMatchObject({ commanders: [], copies: 0 });
   });
+  it("guesses by colours only when nothing names the commander, and says which it was", () => {
+    const list = "1 Tymna the Weaver\n1 Fire // Ice\n1 Kraum, Ludevic's Opus";
+    expect(readForm(list, "", find)).toMatchObject({ source: "guess", copies: 3 });
+    expect(readForm(list, "Tymna the Weaver", find).source).toBe("field");
+    expect(readForm("Commander:\n1 Tymna the Weaver\nDeck:\n1 Forest", "", find).source).toBe(
+      "list",
+    );
+    expect(readForm("99 Forest", "", find)).toMatchObject({ source: null, commanders: [] });
+  });
 });

@@ -39,7 +39,6 @@ beforeEach(() => {
   // Welcome already seen: these tests are about the tips.
   localStorage.setItem(STORAGE_KEY, JSON.stringify({ seen: ["welcome"], off: false }));
   document.body.innerHTML = `<div id="authBar"></div><textarea id="decklistInput"></textarea>
-    <input id="deckLinkInput" /><button id="deckLinkLoadBtn">Load</button>
     <button id="loadDeckBtn">Load a deck</button>`;
   vi.spyOn(Element.prototype, "getClientRects").mockImplementation(function (this: Element) {
     return ((this as HTMLElement).style.display === "none" ? [] : [{}]) as unknown as DOMRectList;
@@ -70,17 +69,6 @@ describe("first-use tips", () => {
     expect(title()).toBeUndefined();
   });
 
-  it("outlines the tip's target while it shows", () => {
-    start();
-    document
-      .getElementById("deckLinkInput")!
-      .dispatchEvent(new FocusEvent("focusin", { bubbles: true }));
-    expect(title()).toBe("Import a deck");
-    expect(document.getElementById("deckLinkLoadBtn")!.classList.contains("tut-target")).toBe(true);
-    press("Got it");
-    expect(document.querySelectorAll(".tut-target")).toHaveLength(0);
-  });
-
   it("shows a dialog's tip on top of it, and closes it (as seen) with the dialog", async () => {
     start();
     const dialog = openDialog(["cv-title", "View deck"]);
@@ -97,11 +85,23 @@ describe("first-use tips", () => {
     expect(title()).toBeUndefined();
   });
 
+  it("closes the form's tip once the deck is charted", () => {
+    start();
+    document
+      .getElementById("decklistInput")!
+      .dispatchEvent(new FocusEvent("focusin", { bubbles: true }));
+    emit("chart:done", undefined as never);
+    expect(title()).toBeUndefined();
+    expect(stored().seen).toContain("tip-paste");
+  });
+
   it("shows the after-save tip on the save event", () => {
     start();
     emit("decks:saved", { name: "Atraxa" });
     expect(title()).toBe("Saved");
     expect(document.getElementById("loadDeckBtn")!.classList.contains("tut-target")).toBe(true);
+    press("Got it");
+    expect(document.querySelectorAll(".tut-target")).toHaveLength(0);
   });
 
   it("No more tips switches them all off", () => {

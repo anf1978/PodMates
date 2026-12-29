@@ -4,7 +4,7 @@ import { saveDeck } from "../../services/cloud/decks";
 import { addLinkedDeck, linkedDeckMirrorId } from "../../services/cloud/linked-decks";
 import { uniqueDeckName } from "../../services/cloud/shared";
 import { getCurrentUser } from "../../services/cloud/session";
-import { setChartedDeck } from "../../services/deck-form";
+import { playerName, setChartedDeck } from "../../services/deck-form";
 import { decklistProblem } from "../../services/decklist-limits";
 import { emit } from "../../services/events";
 import { isLinkedMirror, linkedSite } from "../../services/linked-duplicates";
@@ -120,21 +120,12 @@ export function saveCurrentDeck(): void {
   const commanderInput = field<HTMLInputElement>("commanderInput");
   const cmd = (commanderInput?.value || "").trim();
   if (!cmd) {
-    setDeckStatus("Commander is required to save. Enter the commander name above.", true);
-    commanderInput?.focus();
-    return;
-  }
-  const playerInput = field<HTMLInputElement>("playerInput");
-  const player = (playerInput?.value || "").trim();
-  if (!player) {
-    setDeckStatus(
-      "Player name is required to save — two decks sharing a commander would otherwise silently overwrite each other.",
-      true,
-    );
-    playerInput?.focus();
+    setDeckStatus("Say who leads the deck, then save it.", true);
+    emit("form:edit", "commanderInput");
     return;
   }
   if (!ports().requireAccount("decks")) return;
+  const player = playerName() || "Player";
 
   // "Keep synced" takes over the whole save: linking already writes its own mirror into the same
   // decks collection, so doing both would recreate the duplicate-deck problem naming prevents.

@@ -197,25 +197,6 @@ header > :not(#frontArt) {
 #deckShelf {
   margin-bottom: 16px;
 }
-.deck-shelf-starters {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 10px;
-}
-.deck-shelf-starters button {
-  padding: 12px;
-  text-align: left;
-}
-.deck-shelf-starters b,
-.deck-shelf-starters span {
-  display: block;
-}
-.deck-shelf-starters span {
-  margin-top: 3px;
-  color: var(--text-soft);
-  font-size: 12.5px;
-  font-weight: 400;
-}
 @media (max-width: 700px) {
   #frontArt .art-reel {
     height: 108px;

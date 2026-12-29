@@ -31,7 +31,7 @@ afterEach(() => {
 describe("title card", () => {
   const page = () =>
     (document.body.innerHTML = `<div id="titleCardArt"></div><div id="titleCardText"></div>
-      <div id="titleCardJumps"></div><div id="titleCardCredit"></div>`);
+      <div id="titleCardCredit"></div>`);
   const text = (id: string) => document.getElementById(id)!.textContent;
 
   it("shows names as text, then the art with its artist", async () => {
@@ -39,8 +39,6 @@ describe("title card", () => {
     renderTitleCard(story());
     expect(text("titleCardText")).toContain("Bears <i>");
     expect(text("titleCardText")).toContain("Clash");
-    const numerals = [...document.querySelectorAll(".tc-jump-num")].map((el) => el.textContent);
-    expect(numerals).toEqual(["I", "II", "III"]);
     await vi.waitFor(() => expect(text("titleCardCredit")).toContain("Art by Ann <b>"));
     expect(document.querySelectorAll("#titleCardArt img")).toHaveLength(1);
   });

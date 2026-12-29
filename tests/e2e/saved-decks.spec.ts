@@ -7,21 +7,25 @@ test("Save, Load a deck and Build table guide a signed-out visitor", async ({ pa
   await expect(page.locator("#dbStatus")).toContainText(/^Ready .* cards.*loaded/);
   const status = page.locator("#deckMgmtStatus");
 
-  await page.locator("#saveDeckBtn").click();
-  await expect(status).toHaveText("Paste a decklist before saving.");
+  await page.locator("#loadDeckBtn").click();
+  await expect(status).toHaveText("No saved decks yet — save one first.");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+
+  // Save is on the results. Without a commander it opens that field; then it needs an account.
   await page.locator("#decklistInput").fill("1 Sol Ring");
+  await page.locator("#chartBtn").click();
   await page.locator("#saveDeckBtn").click();
-  await expect(status).toHaveText("Commander is required to save. Enter the commander name above.");
+  await expect(status).toHaveText("Say who leads the deck, then save it.");
   await expect(page.locator("#commanderInput")).toBeFocused();
   await page.locator("#commanderInput").fill("Talrand, Sky Summoner");
-  await page.locator("#playerInput").fill("Alex");
   await page.locator("#saveDeckBtn").click();
   await expect(page.getByRole("dialog")).toHaveAccessibleName("Create an account");
   await page.keyboard.press("Escape");
 
-  await page.locator("#loadDeckBtn").click();
-  await expect(status).toHaveText("No saved decks yet — save one first.");
-  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await page.locator("#editListBtn").click();
+  await page.locator("#decklistInput").fill("");
+  await page.locator("#saveDeckBtn").click();
+  await expect(status).toHaveText("Paste a decklist before saving.");
 
   await page.locator("#modePodBtn").click();
   await page.getByText("The full ledger", { exact: true }).click();

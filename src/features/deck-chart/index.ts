@@ -2,6 +2,7 @@
 // clicks and the radar redraw, and charts a deck on request. The page supplies its card data
 // and deck form through ports (src/app/deck-chart.ts).
 
+import { mountResultsBar } from "./story/results-bar.ts";
 import type { CardRecord } from "../../cards/tuple.ts";
 import { comboCardByName } from "../../engine/combos.ts";
 import { pageContext } from "../../services/card-data.ts";
@@ -99,5 +100,6 @@ export function mount(page: DeckChartPorts): { runAnalysis(): Promise<void> } {
     void chart();
   });
   bindChartRedraw();
+  mountResultsBar();
   return { runAnalysis: chart };
 }

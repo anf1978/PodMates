@@ -1,55 +1,94 @@
-/* The Deck Chart form: its fields, and the labelled tools under Chart deck. */
-.df-row,
-.df-link {
+/* The Deck Chart form: one box, then the deck as PodMates read it. #deckPanel's data-step (steps.ts) picks the parts. */
+#deckPanel[data-step="start"] :is(.df-ready, #deckPreview),
+#deckPanel[data-step="ready"] :is(.df-box, .df-start),
+#deckPanel[data-step="edit"] :is(.df-start, #editListBtn),
+#deckPanel .status:empty,
+#deckPanel [hidden] {
+  display: none;
+}
+#decklistInput.df-box {
+  height: 132px;
+  min-height: 132px;
+}
+#deckPanel[data-step="edit"] #decklistInput {
+  height: 300px;
+}
+#deckPanel[data-step="start"]:has(#decklistInput:placeholder-shown) #chartBtn {
+  opacity: 0.55;
+}
+#chartBtn {
+  width: 100%;
+  min-height: 48px;
+}
+.df-row {
   align-items: center;
-  margin: 0 0 10px;
+  margin: 0;
+  padding: 8px 0;
 }
 .df-row label {
   min-width: 90px;
   font-size: 13px;
-  letter-spacing: 0.05em;
   color: var(--text-soft);
 }
-.df-row label.df-needed {
-  color: var(--gold);
-}
-.df-row input[type="text"],
-.df-link input[type="text"] {
+.df-row input[type="text"] {
   flex: 1;
   min-width: 0;
+  min-height: 44px;
   padding: 8px 10px;
   background: var(--bg-main);
   border: 1px solid var(--line);
   border-radius: 3px;
+  font-size: 16px;
+}
+.df-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+}
+.df-line > span > span {
+  display: block;
+  overflow-wrap: anywhere;
+}
+.df-line small {
+  color: var(--text-soft);
+  font-size: 12.5px;
+}
+.df-line button {
+  flex-shrink: 0;
+  min-height: 44px;
+  padding: 8px 14px;
+  font-size: 13px;
+}
+.df-check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  color: var(--text-soft);
   font-size: 13.5px;
 }
-.df-link {
+.df-again {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
   gap: 8px;
-  margin-bottom: 14px;
-  padding: 10px;
-  background: var(--bg-main);
-  border: 1px dashed var(--line);
-  border-radius: 5px;
+  margin-top: 8px;
 }
-.df-link label {
-  font-size: 12.5px;
-  letter-spacing: 0.05em;
+.df-again button {
+  min-height: 44px;
+}
+.df-or {
+  margin: 18px 0 0;
   color: var(--text-soft);
-  white-space: nowrap;
-}
-.df-link input[type="text"] {
-  background: var(--bg-panel);
-}
-.df-link button {
-  padding: 7px 14px;
-  font-size: 12.5px;
-  white-space: nowrap;
+  font-size: 14px;
 }
 .deck-tools {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 8px;
-  max-width: 640px;
   margin-top: 12px;
 }
 .deck-tool {
@@ -86,28 +125,4 @@
 }
 .deck-secret:has(input:focus-visible) {
   outline: 2px solid var(--gold-bright);
-}
-@media (max-width: 600px) {
-  .deck-tools {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-  #chartBtn {
-    width: 100%;
-  }
-}
-/* Fingers: 44px is the smallest comfortable target, and iPhones zoom in on fields with smaller text than 16px. */
-@media (pointer: coarse) {
-  .df-row input[type="text"],
-  .df-link input[type="text"] {
-    min-height: 44px;
-    font-size: 16px;
-  }
-  .df-link input[type="text"] {
-    flex-basis: 100%;
-  }
-  .df-link button,
-  #openDeckBuilderBtn,
-  #chartBtn {
-    min-height: 44px;
-  }
 }
