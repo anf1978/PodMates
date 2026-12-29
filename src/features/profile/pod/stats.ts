@@ -76,6 +76,15 @@ export function axisAverages(decks: readonly PodDeck[]): AxisValues {
   ) as AxisValues;
 }
 
+/** The lowest and highest deck on each axis. */
+export function axisRange(decks: readonly PodDeck[]): { low: AxisValues; high: AxisValues } {
+  const pick = (choose: (...values: number[]) => number) =>
+    Object.fromEntries(
+      POD_AXES.map(({ key }) => [key, choose(...decks.map((deck) => deck.scores[key]))]),
+    ) as AxisValues;
+  return { low: pick(Math.min), high: pick(Math.max) };
+}
+
 export const averageSpark = (decks: readonly PodDeck[]): number =>
   average(decks.map((deck) => deck.spark));
 export const averagePace = (decks: readonly PodDeck[]): number =>

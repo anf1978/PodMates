@@ -1,0 +1,660 @@
+/* The pod profile's artwork and motion: banner, awards, map, radar, fans, podium and face-off.
+ * Text over art always sits on a --bg-slot fade, so the themes' checked contrast holds. */
+
+/* Banner: one piece of art at a time, drifting and crossfading */
+.pod-banner-art {
+  position: absolute;
+  inset: 0;
+}
+.pod-banner-art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 20%, var(--bg-slot) 74%);
+}
+.pod-banner-art img {
+  position: absolute;
+  inset: 0 0 auto;
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+  object-position: 50% 25%;
+  opacity: 0;
+}
+.pod-banner-art img:first-child {
+  opacity: 1;
+}
+.pod-reel-1 img {
+  animation: pod-drift 18s ease-in-out infinite alternate;
+}
+.pod-reel-2 img {
+  animation: pod-reel-2 24s linear -1.4s infinite backwards;
+}
+.pod-reel-2 img:nth-child(2) {
+  animation-delay: 10.6s;
+}
+.pod-reel-3 img {
+  animation: pod-reel-3 36s linear -1.4s infinite backwards;
+}
+.pod-reel-3 img:nth-child(2) {
+  animation-delay: 10.6s;
+}
+.pod-reel-3 img:nth-child(3) {
+  animation-delay: 22.6s;
+}
+
+/* Awards */
+.pod-awards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.pod-profile .pod-award {
+  display: block;
+  width: 100%;
+  padding: 3px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--deck-gradient, var(--gold));
+  clip-path: none;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-align: left;
+  text-transform: none;
+  transition: transform 0.2s ease-out;
+}
+.pod-profile .pod-award:hover {
+  transform: translateY(-3px);
+}
+.pod-award-face {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  aspect-ratio: 5 / 6.4;
+  height: 100%;
+  width: 100%;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--bg-slot);
+}
+.pod-award-face img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 78%;
+  object-fit: cover;
+  object-position: 50% 30%;
+}
+.pod-award-face::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 34%, var(--bg-slot) 68%);
+}
+.pod-award-text {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+  padding: 10px;
+}
+.pod-award-text > * {
+  display: block;
+  overflow-wrap: anywhere;
+}
+.pod-award-text b {
+  color: var(--gold);
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 13.5px;
+}
+.pod-award-text span {
+  margin: 2px 0;
+  font-size: 13.5px;
+  line-height: 1.25;
+}
+.pod-crest {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 1;
+  width: 34px;
+  height: 34px;
+  padding: 6px;
+  border: 1.5px solid var(--gold);
+  border-radius: 50%;
+  background: var(--bg-slot);
+}
+.pod-crest svg {
+  display: block;
+  fill: var(--gold);
+}
+/* An odd one out leads as a wide card. */
+.pod-award:first-child:nth-last-child(odd) {
+  grid-column: 1 / -1;
+}
+.pod-award:first-child:nth-last-child(odd) .pod-award-face {
+  aspect-ratio: 16 / 10;
+}
+.pod-award:first-child:nth-last-child(odd) .pod-award-face img {
+  height: 100%;
+}
+@media (min-width: 760px) {
+  .pod-awards {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .pod-award {
+    grid-column: span 2;
+  }
+  .pod-award:nth-child(-n + 2) {
+    grid-column: span 3 !important;
+  }
+  .pod-award:nth-child(-n + 2) .pod-award-face {
+    aspect-ratio: 16 / 10 !important;
+  }
+  .pod-award:nth-child(-n + 2) .pod-award-face img {
+    height: 100%;
+  }
+}
+
+/* Pace map */
+.pod-scene {
+  pointer-events: none;
+}
+.pod-fog {
+  animation: pod-fog 22s ease-in-out infinite alternate;
+}
+.pod-ember {
+  fill: var(--gold);
+  opacity: 0.55;
+  animation: pod-ember 7s linear infinite;
+}
+.pod-meadow {
+  fill: var(--leaf);
+  opacity: 0.4;
+}
+.pod-bolt {
+  fill: var(--gold);
+  opacity: 0.32;
+  animation: pod-bolt 7s ease-in-out infinite;
+}
+.pod-bolt-far {
+  opacity: 0.18;
+  animation-delay: -3s;
+}
+.pod-pace .pod-pace-corner,
+.pod-dot-name {
+  fill: var(--text-primary);
+  stroke: var(--bg-slot);
+  stroke-width: 3.5px;
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
+.pod-pace .pod-pace-corner {
+  font-size: 15px;
+}
+.pod-dot-name {
+  font-size: 13px;
+  font-weight: 700;
+  pointer-events: none;
+  animation: pod-appear 0.35s ease-out;
+}
+.pod-dot {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition:
+    transform 0.3s ease-out,
+    opacity 0.3s;
+}
+.pod-lit {
+  transform: scale(1.2);
+}
+.pod-dot-glide {
+  animation: pod-glide 0.7s cubic-bezier(0.2, 0.8, 0.3, 1) backwards;
+}
+
+/* Radar */
+.pod-radar-draw {
+  transform-origin: 150px 142px;
+  animation: pod-draw 0.8s cubic-bezier(0.2, 0.8, 0.3, 1.1) backwards;
+}
+.pod-radar-band {
+  fill: var(--text-soft);
+  fill-opacity: 0.16;
+}
+.pod-radar-shape {
+  fill-opacity: 0.26;
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+.pod-radar-glow {
+  fill: none;
+  stroke-width: 9;
+  stroke-opacity: 0.24;
+  stroke-linejoin: round;
+}
+
+/* Hands of cards */
+.pod-fan {
+  display: flex;
+  justify-content: center;
+  padding: 12px 5% 30px;
+}
+.pod-profile .pod-fan-card {
+  position: relative;
+  flex: 0 0 28%;
+  max-width: 150px;
+  aspect-ratio: 488 / 680;
+  clip-path: none;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: 5%;
+  background: var(--bg-slot);
+  box-shadow: -4px 4px 12px rgba(0, 0, 0, 0.5);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 11.5px;
+  letter-spacing: 0;
+  text-transform: none;
+  transform: translateY(var(--drop)) rotate(var(--turn));
+  transition: transform 0.2s ease-out;
+  animation: pod-deal 0.5s ease-out calc(var(--i) * 70ms) backwards;
+}
+.pod-fan-card + .pod-fan-card {
+  margin-left: -10% !important;
+}
+.pod-profile .pod-fan-card:is(:hover, :focus-visible) {
+  z-index: 1;
+  transform: translateY(calc(var(--drop) - 12px)) rotate(var(--turn));
+}
+.pod-fan-card > span {
+  position: absolute;
+  inset: 8px 4px auto;
+  overflow-wrap: anywhere;
+}
+.pod-fan-card img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 5%;
+}
+.pod-fan-card b {
+  position: absolute;
+  bottom: -9px;
+  left: 6px;
+  padding: 1px 7px;
+  border: 1px solid var(--gold);
+  border-radius: 99px;
+  background: var(--bg-slot);
+  font-size: 12px;
+}
+.pod-fan-small {
+  justify-content: flex-start;
+  padding: 10px 4% 26px;
+}
+.pod-fan-small .pod-fan-card {
+  max-width: 104px;
+}
+
+/* Podium */
+.pod-podium {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: end;
+  gap: 6px;
+  margin: 14px 0 16px;
+  padding: 0;
+  list-style: none;
+  text-align: center;
+}
+.pod-step {
+  --medal: #c98a55;
+  --rise: 58px;
+  animation: pod-rise 0.6s ease-out 0.1s backwards;
+}
+.pod-step-1 {
+  --medal: #e8c14a;
+  --rise: 104px;
+}
+.pod-step-2 {
+  --medal: #c3c9d1;
+  --rise: 80px;
+}
+.pod-seat-1 {
+  order: 2;
+  animation-delay: 0.45s;
+}
+.pod-seat-2 {
+  order: 1;
+  animation-delay: 0.25s;
+}
+.pod-seat-3 {
+  order: 3;
+}
+.pod-step-art {
+  display: block;
+  height: 92px;
+  border: 3px solid;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--bg-slot);
+}
+.pod-seat-1 .pod-step-art {
+  height: 124px;
+}
+.pod-step-art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 25%;
+}
+.pod-step > strong {
+  display: block;
+  margin: 6px 0;
+  font-size: 13.5px;
+  overflow-wrap: anywhere;
+}
+.pod-step-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: var(--rise);
+  padding: 4px 2px;
+  border-radius: 4px 4px 0 0;
+  background: linear-gradient(rgba(255, 255, 255, 0.28), transparent 45%), var(--medal);
+  color: #17130c;
+  font-size: 12.5px;
+}
+.pod-step-block b {
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 22px;
+  line-height: 1.1;
+}
+
+/* Face-off */
+.pod-faceoff {
+  position: relative;
+  height: 210px;
+  margin-bottom: 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--bg-slot);
+}
+.pod-face {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 62%;
+  clip-path: polygon(0 0, 99% 0, 60% 100%, 0 100%);
+  animation: pod-from-left 0.6s ease-out backwards;
+}
+.pod-face-1 {
+  inset: 0 0 0 auto;
+  clip-path: polygon(40% 0, 100% 0, 100% 100%, 1% 100%);
+  animation-name: pod-from-right;
+}
+.pod-face::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 45%, var(--bg-slot) 88%);
+}
+.pod-face img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 25%;
+}
+.pod-face-name {
+  position: absolute;
+  bottom: 10px;
+  left: 12px;
+  max-width: 42%;
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 16px;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+.pod-face-name-1 {
+  right: 12px;
+  left: auto;
+  text-align: right;
+}
+.pod-face-name i {
+  display: block;
+  height: 4px;
+  margin-top: 4px;
+  border-radius: 2px;
+}
+.pod-face-vs {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border: 2px solid var(--gold);
+  border-radius: 50%;
+  background: var(--bg-slot);
+  color: var(--gold);
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 18px;
+  transform: translate(-50%, -50%);
+  animation: pod-stamp 0.4s ease-out 0.45s backwards;
+}
+.pod-clash {
+  display: grid;
+  gap: 11px;
+  margin: 0 0 16px;
+  padding: 0;
+  list-style: none;
+}
+.pod-clash li {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3px 4px;
+}
+.pod-clash-label {
+  grid-column: 1 / -1;
+  color: var(--text-soft);
+  font-size: 12.5px;
+  text-align: center;
+}
+.pod-clash-side {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.pod-clash-side > strong {
+  flex: none;
+  width: 2.2em;
+  color: var(--text-soft);
+  font-size: 14px;
+  font-weight: 400;
+}
+.pod-clash-side > span {
+  flex: 1;
+  display: flex;
+  justify-content: flex-end;
+  height: 14px;
+  background: var(--line);
+}
+.pod-clash-side:last-child {
+  flex-direction: row-reverse;
+}
+.pod-clash-side:last-child > span {
+  justify-content: flex-start;
+}
+.pod-clash-side:last-child > strong {
+  text-align: right;
+}
+.pod-clash-side i {
+  opacity: 0.6;
+  transform-origin: 100% 50%;
+  transition: width 0.4s ease-out;
+  animation: pod-grow 0.6s ease-out backwards;
+}
+.pod-clash-side:last-child i {
+  transform-origin: 0 50%;
+}
+.pod-clash-ahead i {
+  opacity: 1;
+}
+.pod-clash-ahead > strong {
+  color: var(--text-primary);
+  font-weight: 700;
+}
+
+/* Entrances. reveal.ts holds a section's own until it is on screen. */
+.pod-section {
+  animation: pod-enter 0.45s ease-out backwards;
+}
+.pod-months i {
+  transform-origin: 50% 100%;
+  animation: pod-up 0.6s ease-out backwards;
+}
+.pod-stack {
+  transform-origin: 0 50%;
+  animation: pod-grow 0.6s ease-out backwards;
+}
+.pod-pairs li {
+  animation: pod-appear 0.4s ease-out backwards;
+}
+.pod-wait,
+.pod-wait * {
+  animation-play-state: paused !important;
+}
+
+@keyframes pod-drift {
+  from {
+    transform: scale(1.03);
+  }
+  to {
+    transform: scale(1.14) translate(-2%, 1%);
+  }
+}
+@keyframes pod-reel-2 {
+  0% {
+    opacity: 0;
+    transform: scale(1.03);
+  }
+  6%,
+  50% {
+    opacity: 1;
+  }
+  56%,
+  100% {
+    opacity: 0;
+    transform: scale(1.14) translate(-2%, 1%);
+  }
+}
+@keyframes pod-reel-3 {
+  0% {
+    opacity: 0;
+    transform: scale(1.03);
+  }
+  4%,
+  33.3% {
+    opacity: 1;
+  }
+  37.3%,
+  100% {
+    opacity: 0;
+    transform: scale(1.14) translate(-2%, 1%);
+  }
+}
+@keyframes pod-fog {
+  from {
+    transform: translateX(-24px);
+  }
+  to {
+    transform: translateX(36px);
+  }
+}
+@keyframes pod-ember {
+  from {
+    opacity: 0;
+    transform: translate(0, 16px);
+  }
+  30% {
+    opacity: 0.75;
+  }
+  to {
+    opacity: 0;
+    transform: translate(-8px, -34px);
+  }
+}
+@keyframes pod-bolt {
+  50% {
+    opacity: 0.6;
+  }
+}
+@keyframes pod-glide {
+  from {
+    opacity: 0;
+    transform: translate(var(--from-x), var(--from-y));
+  }
+}
+@keyframes pod-draw {
+  from {
+    opacity: 0;
+    transform: scale(0.1);
+  }
+}
+@keyframes pod-deal {
+  from {
+    opacity: 0;
+    transform: translateY(50px) rotate(0deg);
+  }
+}
+@keyframes pod-rise {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+}
+@keyframes pod-from-left {
+  from {
+    transform: translateX(-60%);
+  }
+}
+@keyframes pod-from-right {
+  from {
+    transform: translateX(60%);
+  }
+}
+@keyframes pod-stamp {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(2.2);
+  }
+}
+@keyframes pod-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+@keyframes pod-up {
+  from {
+    transform: scaleY(0);
+  }
+}
+@keyframes pod-appear {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pod-profile *,
+  .pod-profile *::before,
+  .pod-profile *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

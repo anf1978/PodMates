@@ -152,6 +152,28 @@ function rivalries(battles: readonly ReadBattle[]): Rivalry[] {
   return [...pairs.values()].sort((x, y) => y.battles - x.battles);
 }
 
+/** Each player's most-played commander (the first of a pair), by player key. */
+export function usualCommanders(
+  entries: readonly Battle[],
+  members: readonly BattleMember[],
+): Map<string, string> {
+  const counts = new Map<string, Map<string, number>>();
+  for (const { seats } of entries.map((entry) => readBattle(entry, members)))
+    for (const { player, commander } of seats) {
+      const name = commander.split(" / ")[0]!.trim();
+      if (!player || !name) continue;
+      const row = counts.get(player) || new Map<string, number>();
+      row.set(name, (row.get(name) || 0) + 1);
+      counts.set(player, row);
+    }
+  return new Map(
+    [...counts].map(([player, row]) => [
+      player,
+      [...row].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0]![0],
+    ]),
+  );
+}
+
 const monthStart = (now: number, back: number): Date => {
   const date = new Date(now);
   return new Date(date.getFullYear(), date.getMonth() - back, 1);

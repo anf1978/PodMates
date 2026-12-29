@@ -103,6 +103,7 @@ export default defineConfig({
           "./src/features/profile/profile.css",
           "./src/features/profile/public-profile.css",
           "./src/features/profile/pod/pod-profile.css",
+          "./src/features/profile/pod/pod-graphics.css",
           "./src/features/pods/pods.css",
           "./src/features/gatherings/gatherings.css",
           "./src/features/chronicles/chronicles.css",

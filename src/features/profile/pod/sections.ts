@@ -9,13 +9,16 @@ import {
   computeProfileVibeTrait,
 } from "../public-analytics.ts";
 import { renderProfileBreakdowns, renderProfileType } from "../public-sections.ts";
+import { awardCards } from "./awards.ts";
 import { monthRecap } from "./battles.ts";
+import { cardFan } from "./card-fan.ts";
 import { barRows, podRadar } from "./charts.ts";
 import { paceChart } from "./pace-chart.ts";
 import { playerColor, type PodActions, type PodState } from "./state.ts";
 import {
   averageSpark,
   axisAverages,
+  axisRange,
   bracketsByPlayer,
   colourPairs,
   petCards,
@@ -108,29 +111,7 @@ export function overviewTab(state: PodState, decks: PodDeck[], actions: PodActio
   const awards = superlatives(decks);
   return html`
     ${renderProfileType(computeProfileVibeTrait(sources), "Pod Type")} ${recap(state, actions)}
-    ${
-      awards.length
-        ? section(
-            "Pod superlatives",
-            html`<div class="pod-awards">
-              ${awards.map(
-                (award) =>
-                  html`<button
-                    type="button"
-                    class="pod-award"
-                    @click=${() => actions.openDeck(award.deck)}
-                  >
-                    ${thumb(state, award.deck)}
-                    <span class="pod-award-text"
-                      ><b>${award.title}</b><span>${award.deck.label}</span
-                      ><small>${`${award.deck.ownerName} · ${award.detail}`}</small></span
-                    >
-                  </button>`,
-              )}
-            </div>`,
-          )
-        : nothing
-    }
+    ${awards.length ? section("Pod superlatives", awardCards(state, awards, actions)) : nothing}
     ${section(
       "What we play",
       renderProfileBreakdowns(
@@ -263,16 +244,16 @@ export function decksTab(state: PodState, decks: PodDeck[], actions: PodActions)
         state.highlighted,
         (deck) => actions.openDeck(deck),
       )}`,
-      "Tap a deck to see it. Decks that would overlap are moved slightly apart.",
+      "Tap a deck to see it. A brighter glow means a higher Command Spark. Decks that would overlap are moved slightly apart.",
     )}
     ${section(
       "The pod's shape",
-      html`${playerChips(state, actions)} ${podRadar(series)}`,
+      html`${playerChips(state, actions)} ${podRadar(series, axisRange(decks))}`,
       chosen
-        ? `The pod's average, then ${chosen.name}'s.`
+        ? `The pod's average, then ${chosen.name}'s. The shaded band runs from the lowest deck to the highest.`
         : state.players.length > 1
-          ? "The average of every deck. Choose a player to lay theirs over it."
-          : "The average of every deck.",
+          ? "The average of every deck, over a band from the lowest to the highest. Choose a player to lay theirs over it."
+          : "The average of every deck, over a band from the lowest to the highest.",
     )}
     ${ladder(state, decks, actions)} ${brackets(state, decks)}
   `;
@@ -285,6 +266,7 @@ export function styleTab(state: PodState, decks: PodDeck[]) {
   const pets = petCards(decks);
   const pairs = colourPairs(decks);
   const open = pairs.filter((pair) => !pair.count);
+  const cardOf = (name: string) => state.cards?.get(name);
   return html`
     ${section(
       "How we win",
@@ -323,7 +305,7 @@ export function styleTab(state: PodState, decks: PodDeck[]) {
       favourites.length
         ? section(
             "Pod favourites",
-            barRows(
+            html`${cardFan(favourites.slice(0, 5), cardOf)}${barRows(
               favourites.map((card) => ({
                 key: card.name,
                 label: cardNameLink(card.name),
@@ -331,7 +313,7 @@ export function styleTab(state: PodState, decks: PodDeck[]) {
                 shown: `${card.count} of ${decks.length}`,
               })),
               decks.length,
-            ),
+            )}`,
             "The nonland cards in most of your decks, leaving out Sol Ring and Arcane Signet.",
           )
         : nothing
@@ -345,12 +327,7 @@ export function styleTab(state: PodState, decks: PodDeck[]) {
                 (pet) =>
                   html`<div>
                     <b>${ownerDot(state, pet.owner)}${pet.ownerName}</b>
-                    ${pet.cards.map(
-                      (card) =>
-                        html`<span
-                          >${cardNameLink(card.name)}<small>${`×${card.count}`}</small></span
-                        >`,
-                    )}
+                    ${cardFan(pet.cards, cardOf, true)}
                   </div>`,
               )}
             </div>`,

@@ -115,10 +115,22 @@ it("fills every tab, showing player names as text", async () => {
   tab("style");
   expect(page().textContent).toContain("How we win");
   tab("battles");
-  expect(page().querySelector(".pod-standings tbody tr")!.textContent).toContain("100%");
+  expect(page().querySelector(".pod-step-1")!.textContent).toContain("100%");
+  expect(page().querySelector(".pod-standings tbody tr")!.textContent).toContain("0%");
   tab("versus");
   expect(page().querySelectorAll(".pod-versus select")).toHaveLength(2);
   expect(page().textContent).toContain("shared 1 battle.");
+  expect(page().querySelectorAll(".pod-face img")).toHaveLength(2);
+  expect(page().querySelectorAll(".pod-clash li")).toHaveLength(7);
+});
+
+it("leaves whole card images alone until Style opens", async () => {
+  await open();
+  const wholeCards = () =>
+    vi.mocked(fetchCardImagesBatch).mock.calls.filter(([, size]) => size !== "art_crop");
+  vi.mocked(fetchCardImagesBatch).mockClear();
+  tab("battles");
+  expect(wholeCards()).toHaveLength(0);
 });
 
 it("highlights one player's decks", async () => {

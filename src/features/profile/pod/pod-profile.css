@@ -5,7 +5,7 @@
   overflow: hidden;
   clear: both;
   margin: 0 0 14px;
-  padding: 74px 14px 14px;
+  padding: 128px 14px 14px;
   border: 1px solid var(--line);
   border-radius: 6px;
   background: var(--bg-slot);
@@ -16,25 +16,6 @@
   inset: auto 0 0;
   height: 4px;
   background: var(--deck-gradient, var(--gold));
-}
-.pod-banner-art {
-  position: absolute;
-  inset: 0;
-  display: flex;
-}
-.pod-banner-art::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(transparent, var(--bg-slot) 66%);
-}
-.pod-banner-art img {
-  flex: 1;
-  min-width: 0;
-  height: 128px;
-  object-fit: cover;
-  object-position: 50% 25%;
-  animation: pod-fade 0.6s ease-out;
 }
 .pod-profile .pod-banner .pp-pod-name {
   position: relative;
@@ -151,6 +132,7 @@
   accent-color: var(--gold);
 }
 .pod-share {
+  margin-bottom: 14px;
   text-align: center;
 }
 .pod-credit {
@@ -223,12 +205,6 @@
   height: 100%;
   object-fit: cover;
 }
-.pod-awards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 8px;
-}
-.pod-profile .pod-award,
 .pod-profile .pod-rung {
   display: flex;
   align-items: center;
@@ -246,24 +222,13 @@
   text-align: left;
   text-transform: none;
 }
-.pod-profile .pod-award:hover,
 .pod-profile .pod-rung:hover {
   border-color: var(--gold);
 }
-.pod-award-text,
 .pod-rung-main {
   flex: 1;
   min-width: 0;
 }
-.pod-award-text > * {
-  display: block;
-  overflow-wrap: anywhere;
-}
-.pod-award-text b {
-  color: var(--gold);
-  font-size: 12px;
-}
-.pod-award-text span,
 .pod-rung-name {
   font-size: 13.5px;
 }
@@ -383,7 +348,7 @@
   max-width: 560px;
 }
 .pod-radar {
-  max-width: 400px;
+  max-width: 460px;
 }
 .pod-pace-corner {
   fill: var(--text-soft);
@@ -403,8 +368,8 @@
   cursor: pointer;
   outline: none;
 }
-.pod-dot:hover circle,
-.pod-dot:focus-visible circle {
+.pod-dot:hover .pod-dot-ring,
+.pod-dot:focus-visible .pod-dot-ring {
   stroke: var(--text-primary);
 }
 .pod-radar-grid {
@@ -450,12 +415,9 @@
   gap: 14px;
   font-size: 13px;
 }
-.pod-pets > div > * {
+.pod-pets > div > b {
   display: block;
   margin-bottom: 4px;
-}
-.pod-pets small {
-  margin-left: 6px;
 }
 
 /* Battles and Versus */
@@ -524,8 +486,7 @@
 }
 .pod-versus {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-  align-items: center;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
   margin-bottom: 18px;
 }
@@ -564,18 +525,12 @@
   justify-content: center;
 }
 
-@keyframes pod-fade {
-  from {
-    opacity: 0;
-  }
-}
 @keyframes pod-grow {
   from {
     transform: scaleX(0);
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .pod-banner-art img,
   .pod-bar-track i {
     animation: none;
   }

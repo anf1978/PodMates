@@ -8,9 +8,15 @@ export interface RadarSeries {
   values: AxisValues;
 }
 
-/** One shape per series over the five axes. The values are listed for screen readers. */
-export function podRadar(series: readonly RadarSeries[]) {
-  const [cx, cy, radius] = [150, 122, 84];
+/**
+ * One glowing shape per series over the five axes, on a band from `range.low` to `range.high`.
+ * The values are listed for screen readers.
+ */
+export function podRadar(
+  series: readonly RadarSeries[],
+  range?: { low: AxisValues; high: AxisValues },
+) {
+  const [cx, cy, radius] = [150, 142, 108];
   const at = (i: number, frac: number): [number, number] => {
     const angle = (Math.PI * 2 * i) / POD_AXES.length - Math.PI / 2;
     return [cx + Math.cos(angle) * radius * frac, cy + Math.sin(angle) * radius * frac];
@@ -21,32 +27,49 @@ export function podRadar(series: readonly RadarSeries[]) {
         .map((n) => n.toFixed(1))
         .join(","),
     ).join(" ");
+  const outline = (values: AxisValues) =>
+    shape((i) => Math.max(0.04, values[POD_AXES[i]!.key] / 10));
   const described = series
     .map(
       (s) =>
         `${s.name}: ${POD_AXES.map((a) => `${a.label} ${s.values[a.key].toFixed(1)}`).join(", ")}`,
     )
     .join(". ");
-  return svg`<svg viewBox="0 0 300 236" class="pod-radar" role="img" aria-label=${described}>
-    ${[0.25, 0.5, 0.75, 1].map((level) => svg`<polygon class="pod-radar-grid" points=${shape(() => level)}/>`)}
+  // Labels sit in the free corners around the shape, which leaves the shape the full width.
+  const labels: [number, number, string][] = [
+    [cx, 14, "middle"],
+    [298, 84, "end"],
+    [214, 249, "middle"],
+    [86, 249, "middle"],
+    [2, 84, "start"],
+  ];
+  return svg`<svg viewBox="0 0 300 268" class="pod-radar" role="img" aria-label=${described}>
+    ${[1, 0.75, 0.5, 0.25].map((level) => svg`<polygon class="pod-radar-grid" points=${shape(() => level)}/>`)}
     ${POD_AXES.map((_, i) => {
       const [x, y] = at(i, 1);
       return svg`<line class="pod-radar-grid" x1=${cx} y1=${cy} x2=${x} y2=${y}/>`;
     })}
-    ${series.map(
-      (
-        s,
-      ) => svg`<polygon class="pod-radar-shape" fill=${s.color} fill-opacity="0.2" stroke=${s.color}
-        stroke-width="2.5" stroke-linejoin="round"
-        points=${shape((i) => Math.max(0.04, s.values[POD_AXES[i]!.key] / 10))}/>`,
-    )}
+    <g class="pod-radar-draw">
+      ${
+        range
+          ? svg`<path class="pod-radar-band" fill-rule="evenodd"
+              d=${`M${outline(range.high)}ZM${outline(range.low)}Z`}/>`
+          : null
+      }
+      ${series.map(
+        (s) => svg`<polygon class="pod-radar-glow" stroke=${s.color} points=${outline(s.values)}/>
+          <polygon class="pod-radar-shape" fill=${s.color} stroke=${s.color} points=${outline(s.values)}/>
+          ${POD_AXES.map((axis, i) => {
+            const [x, y] = at(i, Math.max(0.04, s.values[axis.key] / 10));
+            return svg`<circle cx=${x} cy=${y} r="3.2" fill=${s.color}/>`;
+          })}`,
+      )}
+    </g>
     ${POD_AXES.map((axis, i) => {
-      const [x, y] = at(i, 1.13);
-      const anchor = i === 0 ? "middle" : i < 3 ? "start" : "end";
+      const [x, y, anchor] = labels[i]!;
       const values = series.map((s) => s.values[axis.key].toFixed(1)).join(" / ");
-      const top = i === 0 ? y - 13 : y;
-      return svg`<text class="pod-radar-value" x=${x} y=${top} text-anchor=${anchor}>${values}</text>
-        <text class="pod-radar-label" x=${x} y=${top + 13} text-anchor=${anchor}>${axis.short}</text>`;
+      return svg`<text class="pod-radar-value" x=${x} y=${y} text-anchor=${anchor}>${values}</text>
+        <text class="pod-radar-label" x=${x} y=${y + 14} text-anchor=${anchor}>${axis.short}</text>`;
     })}
   </svg>`;
 }

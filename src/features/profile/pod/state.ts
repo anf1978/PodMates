@@ -32,6 +32,10 @@ export interface PodState {
   battles: BattleStats | null;
   battlesFailed: boolean;
   art: { get(name: string): string | undefined };
+  /** Whole card images, looked up when the Style tab first opens (null until then). */
+  cards: { get(name: string): string | undefined } | null;
+  /** The commander that stands for each player: their most played, or their highest-Spark deck. */
+  faces: ReadonlyMap<string, string>;
   /** Commanders whose art stands behind the pod's name. */
   headliners: string[];
   highlighted: string | null;
@@ -45,6 +49,11 @@ export interface PodActions {
   openDeck(deck: PodDeck): void;
   share(): void;
 }
+
+export const faceArt = (state: PodState, key: string): string | undefined => {
+  const commander = state.faces.get(key);
+  return commander ? state.art.get(commander) : undefined;
+};
 
 export const playerColor = (state: PodState, key: string): string =>
   state.players.find((player) => player.key === key)?.color || "var(--gold)";

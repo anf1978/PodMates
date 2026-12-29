@@ -21,11 +21,21 @@ export function deckColors(identities: readonly (string | null | undefined)[]): 
 export const deckAccents = (colors: readonly string[]): string[] =>
   colors.map((c) => ACCENT[c] ?? COLORLESS);
 
-/** Sets --deck-1..3 and --deck-gradient on an element; its descendants' CSS reads them. */
-export function applyDeckColors(el: HTMLElement, colors: readonly string[]): void {
+/** --deck-1..3 and --deck-gradient, for a template's `styleMap`. */
+export function deckColorVars(colors: readonly string[]): Record<string, string> {
   const accents = deckAccents(colors);
-  for (let i = 0; i < 3; i++)
-    el.style.setProperty(`--deck-${i + 1}`, accents[i % accents.length] ?? COLORLESS);
   const stops = accents.length > 1 ? accents : [...accents, ...accents];
-  el.style.setProperty("--deck-gradient", `linear-gradient(90deg, ${stops.join(", ")})`);
+  const at = (i: number) => accents[i % accents.length] ?? COLORLESS;
+  return {
+    "--deck-1": at(0),
+    "--deck-2": at(1),
+    "--deck-3": at(2),
+    "--deck-gradient": `linear-gradient(90deg, ${stops.join(", ")})`,
+  };
+}
+
+/** Sets the same variables on an element; its descendants' CSS reads them. */
+export function applyDeckColors(el: HTMLElement, colors: readonly string[]): void {
+  for (const [name, value] of Object.entries(deckColorVars(colors)))
+    el.style.setProperty(name, value);
 }

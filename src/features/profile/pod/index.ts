@@ -10,13 +10,15 @@ import { assignPlayerColors, computeProfileColorBreakdown } from "../public-anal
 import { analyzeDecksInSlices, getPodRawDecksForProfile } from "../public-data.ts";
 import { publicProfileRuntime } from "../public-runtime.ts";
 import type { PublicProfilePod } from "../public-types.ts";
-import { battlesTab, versusTab } from "./battle-sections.ts";
-import { battleStats } from "./battles.ts";
+import { battlesTab } from "./battle-sections.ts";
+import { battleStats, usualCommanders } from "./battles.ts";
 import { openDeckCard } from "./deck-card.ts";
+import { revealSections } from "./reveal.ts";
 import { decksTab, overviewTab, styleTab } from "./sections.ts";
 import { openPodCard } from "./share-card.ts";
 import { POD_TABS, type PodActions, type PodState } from "./state.ts";
-import { averageSpark, toPodDeck, type PodDeck } from "./stats.ts";
+import { averageSpark, petCards, podFavourites, toPodDeck, type PodDeck } from "./stats.ts";
+import { versusTab } from "./versus.ts";
 
 function tabBody(state: PodState, actions: PodActions) {
   if (state.tab === "battles") return battlesTab(state);
@@ -55,11 +57,15 @@ function podTemplate(state: PodState, actions: PodActions) {
     .map((name) => art.get(name))
     .filter((url): url is string => Boolean(url));
   const shown = [
-    ...new Set([...state.headliners, ...(decks || []).map((deck) => deck.commander)]),
+    ...new Set([
+      ...state.headliners,
+      ...state.faces.values(),
+      ...(decks || []).map((deck) => deck.commander),
+    ]),
   ].filter((name) => art.get(name));
   const credit = artCredit(shown);
   return html`<div class="pp-header pod-banner">
-      <div class="pod-banner-art" aria-hidden="true">
+      <div class=${`pod-banner-art pod-reel-${banner.length}`} aria-hidden="true">
         ${banner.map((url) => html`<img src=${url} alt="" />`)}
       </div>
       <h2 class="pp-pod-name">${state.pod.name}</h2>
@@ -103,6 +109,14 @@ function chooseHeadliners(state: PodState): string[] {
   return [...new Set([...played, ...saved])].filter(Boolean).slice(0, 3);
 }
 
+/** Every player's standing commander: the one they play most, or their highest-Spark deck's. */
+function chooseFaces(state: PodState): Map<string, string> {
+  const faces = usualCommanders(state.entries || [], state.members);
+  for (const deck of [...(state.decks || [])].sort((a, b) => b.spark - a.spark))
+    if (!faces.has(deck.owner)) faces.set(deck.owner, deck.commander);
+  return faces;
+}
+
 function newState(pod: PublicProfilePod): PodState {
   return {
     pod,
@@ -116,6 +130,8 @@ function newState(pod: PublicProfilePod): PodState {
     battles: null,
     battlesFailed: false,
     art: { get: () => undefined },
+    cards: null,
+    faces: new Map(),
     headliners: [],
     highlighted: null,
     monthsBack: 0,
@@ -142,6 +158,16 @@ export async function renderPodProfileContent(
     if (!container.isConnected) return;
     Object.assign(state, change);
     render(podTemplate(state, actions), container);
+    revealSections(container);
+    if (state.tab === "style" && state.decks?.length && !state.cards) void loadCards(state.decks);
+  };
+  // The Style tab's card images are only worth fetching once somebody looks at it.
+  const loadCards = async (decks: PodDeck[]): Promise<void> => {
+    state.cards = { get: () => undefined };
+    const names = [...podFavourites(decks, 5), ...petCards(decks).flatMap((pet) => pet.cards)];
+    if (!names.length) return;
+    const { urlMap } = await fetchCardImagesBatch([...new Set(names.map((card) => card.name))]);
+    update({ cards: urlMap });
   };
   const actions: PodActions = {
     update,
@@ -176,7 +202,7 @@ export async function renderPodProfileContent(
   await Promise.all([loadBattles(pod.id, state, update), loadDecks(container, state, update)]);
   if (!container.isConnected) return;
 
-  update({ headliners: chooseHeadliners(state) });
+  update({ headliners: chooseHeadliners(state), faces: chooseFaces(state) });
   const colors = computeProfileColorBreakdown((state.decks || []).map((deck) => deck.source));
   const banner = container.querySelector<HTMLElement>(".pod-banner");
   if (banner && colors.length)
@@ -187,7 +213,11 @@ export async function renderPodProfileContent(
   countUpsIn(container, "pod-counting");
 
   const names = [
-    ...new Set([...state.headliners, ...(state.decks || []).map((deck) => deck.commander)]),
+    ...new Set([
+      ...state.headliners,
+      ...state.faces.values(),
+      ...(state.decks || []).map((deck) => deck.commander),
+    ]),
   ];
   if (!names.length) return;
   const { urlMap } = await fetchCardImagesBatch(names, "art_crop");
