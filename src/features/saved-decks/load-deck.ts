@@ -107,21 +107,16 @@ export function loadDeckByKey(key: string, to: DeckPickTarget | "main"): void {
 export function renderPlayerChips(): void {
   const area = field("loadDeckPlayerChips");
   if (!area) return;
-  const players = [
-    ...new Set(
-      [
-        ...Object.values(loadSavedDecks()).map((e) => (typeof e === "object" && e.player) || ""),
-        ...Object.values(podmateSavedDecks()).map((e) => e.ownerName || ""),
-      ].filter(Boolean),
-    ),
-  ].sort();
-  render(chipsView(players, activePlayer), area);
+  render(chipsView(listedPlayers(), activePlayer), area);
 }
 
-function entries(): ListEntry[] {
-  const searchEl = field<HTMLInputElement>("loadDeckSearch");
-  const search = searchNorm(searchEl ? searchEl.value : "");
-  let list: ListEntry[] = Object.entries(loadSavedDecks()).map(([key, entry]) => ({
+/** The names on the decks that are really listed: a name left only on a hidden duplicate gets no chip (158). */
+const listedPlayers = (): string[] =>
+  [...new Set(allEntries().map((e) => e.player || ""))].filter(Boolean).sort();
+
+/** Every deck the dialog can show, before the player and search filters. */
+function allEntries(): ListEntry[] {
+  const list: ListEntry[] = Object.entries(loadSavedDecks()).map(([key, entry]) => ({
     key,
     mine: true,
     ...entry,
@@ -135,7 +130,13 @@ function entries(): ListEntry[] {
       player: entry.ownerName,
     })),
   );
-  list = dropLinkedDuplicates(list); // a linked deck that was also charted and saved shows once
+  return dropLinkedDuplicates(list); // a linked deck that was also charted and saved shows once
+}
+
+function entries(): ListEntry[] {
+  const searchEl = field<HTMLInputElement>("loadDeckSearch");
+  const search = searchNorm(searchEl ? searchEl.value : "");
+  let list = allEntries();
   if (activePlayer) list = list.filter((e) => e.player === activePlayer);
   if (search) {
     list = list.filter(
@@ -254,6 +255,8 @@ function confirmDelete(button: Element): void {
         setChartedDeck(null);
       forgetSavedDeck(key); // gone from the screen at once, even if the refresh below is slow
       await refreshSavedDecks();
+      // That was the chosen player's last deck, so their chip is gone: show everyone again.
+      if (activePlayer && !listedPlayers().includes(activePlayer)) activePlayer = null;
       renderPlayerChips();
       renderDeckList();
       setDeckStatus("Deleted.");

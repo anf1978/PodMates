@@ -116,6 +116,23 @@ it("lists my decks and podmates' shared ones, filters, and loads one into the fo
   expect(document.querySelector("#deckMgmtStatus")!.textContent).toBe("Loaded “Talrand”.");
 });
 
+it("gives no chip to a name that is only on a hidden linked duplicate, such as an old display name", async () => {
+  cloud.decks.Drakes = {
+    list: "1 Island",
+    commander: "Talrand",
+    player: "Old Al",
+    deckName: "Drakes",
+    docId: "linked-moxfield-1",
+  };
+  await openLoadDeck();
+  await settle();
+  const chips = [...document.querySelectorAll("[data-load-player]")].map((c) =>
+    c.textContent!.trim(),
+  );
+  expect(chips).toEqual(["Al", "Bo"]);
+  expect(rows()).toHaveLength(3);
+});
+
 it("takes a deleted deck off the latest decks at once, and the form's copy counts as unsaved", async () => {
   document.body.insertAdjacentHTML("beforeend", '<div id="deckShelf"></div>');
   const shelf = () =>

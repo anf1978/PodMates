@@ -33,7 +33,7 @@ export const TIPS: readonly Tip[] = [
     id: "tip-shelf",
     when: ".deck-shelf-title",
     title: "Your latest decks",
-    text: "Tap a deck to put it in the form, ready to chart. My decks shows them all.",
+    text: "Tap a deck to put it in the form, ready to chart. Decks shows them all.",
   },
   {
     id: "tip-showcase",
@@ -99,7 +99,7 @@ export const TIPS: readonly Tip[] = [
   },
   {
     id: "tip-load",
-    icons: [{ from: "#loadDeckBtn", label: "My decks" }],
+    icons: [{ from: "#loadDeckBtn", label: "Decks" }],
     when: "#loadDeckListArea",
     title: "Load a deck",
     text: "Your saved decks and your podmates' shared ones. Tap a deck to load it, then Chart deck.",
@@ -113,13 +113,13 @@ export const TIPS: readonly Tip[] = [
   {
     id: "tip-saved",
     icons: [
-      { from: "#loadDeckBtn", label: "My decks" },
+      { from: "#loadDeckBtn", label: "Decks" },
       { from: ".icon-checkbox-label .icon-locked", label: "Keep secret" },
     ],
     event: "decks:saved",
     target: "#loadDeckBtn",
     title: "Saved",
-    text: "My decks brings it back on any device, and the Deck log under the chart keeps its history. Tick the lock under the deck name before saving to hide a deck from your pod.",
+    text: "Decks brings it back on any device, and the Deck log under the chart keeps its history. Tick the lock under the deck name before saving to hide a deck from your pod.",
   },
   {
     id: "tip-profile",

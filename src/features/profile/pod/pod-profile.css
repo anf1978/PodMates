@@ -402,6 +402,30 @@
 .pod-pair-mana {
   margin-bottom: 3px;
 }
+/* Five to a row leaves no room for "Selesnya" on a phone: two to a row there, the name beside the mana, or below it
+ * when the text size leaves no room. */
+.pod-pairs b,
+.pod-pairs small {
+  display: block;
+}
+@media (max-width: 620px) {
+  .pod-pairs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .pod-pairs li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2px 8px;
+    padding: 7px 6px;
+    font-size: 13px;
+    text-align: left;
+  }
+  .pod-pair-mana {
+    margin: 0;
+    white-space: nowrap;
+  }
+}
 .pod-pets {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));

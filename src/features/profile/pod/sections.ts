@@ -288,9 +288,11 @@ export function styleTab(state: PodState, decks: PodDeck[]) {
               <span class="pod-pair-mana"
                 >${[...pair.colors].map((color) => manaSymbol(color, 20))}</span
               >
-              <b>${pair.name}</b>
-              <small
-                >${pair.count ? `${pair.count} deck${pair.count === 1 ? "" : "s"}` : "Open"}</small
+              <span
+                ><b>${pair.name}</b>
+                <small
+                  >${pair.count ? `${pair.count} deck${pair.count === 1 ? "" : "s"}` : "Open"}</small
+                ></span
               >
             </li>`,
         )}

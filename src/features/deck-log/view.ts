@@ -172,7 +172,7 @@ export function panelView(state: PanelState, actions: DeckLogActions, now: numbe
       return message("Sign in and save this deck to keep its Deck log.");
     case "unsaved":
       return message(
-        "Deck log follows saved decks. Save this deck, or open one from My decks, to see its history here.",
+        "Deck log follows saved decks. Save this deck, or open one from Decks, to see its history here.",
       );
     case "loading":
       return message(`Loading the Deck log for ${state.name}…`);

@@ -58,4 +58,4 @@ None.
 [006](006_feature_deck-form.md), [131](131_change_charting-journey-visuals.md), [145](145_change_storybook-lab-and-finishing-pass.md),
 [149](149_fix_commander-guess.md), [151](151_change_phone-comfort.md)
 
-Later changes: 153
+Later changes: 153, 158
