@@ -2,6 +2,7 @@
 import { artCredit, fetchCardImagesBatch } from "../../../services/card-art.ts";
 import { loadAllChronicles } from "../../../services/cloud/chronicles.ts";
 import { loadPodMembers } from "../../../services/cloud/members.ts";
+import { emit } from "../../../services/events.ts";
 import { reportError } from "../../../services/report-error.ts";
 import { avatarArt } from "../../../ui/avatar.ts";
 import { avatarFor, avatarPicture } from "../../../ui/avatar-model.ts";
@@ -189,6 +190,7 @@ export async function renderPodProfileContent(
           : undefined,
         playerColor(state, deck.owner),
       ),
+    openPlayer: (uid, name) => emit("profile:player", { uid, name, podId: pod.id }),
     share: () =>
       openPodCard({
         name: pod.name,

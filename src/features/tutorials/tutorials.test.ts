@@ -251,6 +251,24 @@ describe("staying on the control", () => {
 });
 
 describe("tips over a dialog", () => {
+  it("follows the dialog on top, such as a profile over a pod", async () => {
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify({ seen: ["welcome", "tour-first-chart"], off: false }),
+    );
+    start();
+    const under = Object.assign(document.createElement("div"), { id: "tadOverlay" });
+    const over = Object.assign(document.createElement("div"), { className: "tad-stacked-overlay" });
+    over.innerHTML = '<div id="playerProfileContent"><div class="pp-banner"></div></div>';
+    document.body.append(under, over);
+    await settle();
+    expect(title()).toBe("Player profile");
+    expect(document.getElementById("pmTutorial")!.hidden).toBe(false);
+    over.remove();
+    await settle();
+    expect(document.getElementById("pmTutorial")!.hidden).toBe(true);
+  });
+
   it("keeps the dialog clear of the card, and gives the room back when the tip closes", async () => {
     localStorage.setItem(
       STORAGE_KEY,

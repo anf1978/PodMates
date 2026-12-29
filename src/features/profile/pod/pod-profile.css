@@ -556,3 +556,6 @@
     grid-template-columns: minmax(0, 7.5em) minmax(0, 1fr) auto;
   }
 }
+.pod-view-player {
+  flex-basis: 100%;
+}

@@ -235,6 +235,24 @@ describe("pod lifecycle", () => {
     expect(element<HTMLButtonElement>("#podCreateBtn").disabled).toBe(false);
   });
 
+  it("lists podmates once on the landing and opens their profile, there and from the pod", async () => {
+    mocks.loadMyPods.mockResolvedValue([pod, { ...pod, id: "p2", name: "Sunday Table" }]);
+    const profile = vi.fn();
+    disposers.push(onAppEvent("profile:player", profile));
+    start();
+    await feature.renderPanel();
+    await settle();
+    const people = [...panel.querySelectorAll<HTMLElement>("#myPodsPeople .pods-person")];
+    expect(people.map((button) => button.textContent!.trim())).toEqual(["friend"]);
+    people[0]!.click();
+    await click("[data-pod-id]");
+    await click('[data-view-profile="friend"]');
+    expect(profile.mock.calls.map(([player]) => player)).toEqual([
+      { uid: "friend", name: "friend", podId: "p1" },
+      { uid: "friend", name: "friend", podId: "p1" },
+    ]);
+  });
+
   it("keeps pod/member names inert and routes profile/host actions through events", async () => {
     const unsafe = { ...pod, name: '<img src=x onerror="alert(1)">' };
     mocks.loadMyPods.mockResolvedValue([unsafe]);

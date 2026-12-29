@@ -10,6 +10,7 @@ import { showToast } from "../../ui/toast";
 import { renderDetail } from "./detail";
 import { errorMessage, type PodIntegration } from "./integration";
 import { watchInvites } from "./live-invites";
+import { podmatesOf } from "./people";
 import { initialState, inviteCode, selectPod, type Pod } from "./state";
 import {
   formTemplate,
@@ -211,6 +212,7 @@ export function mount(panel: HTMLElement, ui: PodIntegration): PodsFeature {
       announce();
     }
     const crowds = new Map<string, PodCrowd>();
+    const uid = getCurrentUser()?.uid ?? null;
     const draw = () =>
       render(
         landingTemplate(
@@ -225,9 +227,11 @@ export function mount(panel: HTMLElement, ui: PodIntegration): PodsFeature {
               const pod = pods.find((p) => p.id === toRate?.podId);
               if (pod) emitAppEvent("chronicles:surveys", { podId: pod.id, heading: pod.name });
             },
+            profile: (podmate) => emitAppEvent("profile:player", podmate),
           },
           crowds,
           pods.some((p) => p.id === toRate?.podId) ? toRate?.count : 0,
+          podmatesOf(pods, crowds, uid),
         ),
         area,
       );
@@ -240,7 +244,6 @@ export function mount(panel: HTMLElement, ui: PodIntegration): PodsFeature {
         draw();
       });
     const liveArea = area.querySelector<HTMLElement>("#myPodsLiveGatheringArea")!;
-    const uid = getCurrentUser()?.uid ?? null;
     stopInvites = watchInvites(pods, liveArea, (all) => ui.paintOpenGatherings(liveArea, all, uid));
     if (options?.focusPodId) {
       const pod = pods.find((p) => p.id === state.activePodId);

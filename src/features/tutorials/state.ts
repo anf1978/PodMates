@@ -142,7 +142,7 @@ export const TOUR_STEPS: readonly TourStep[] = [
     id: "done",
     target: null,
     title: "That's the tour",
-    text: "Paste your own list or a Moxfield or Archidekt link, or build a deck from scratch. Start again empties the form. The ? button replays this tour.",
+    text: "Paste your own list or a Moxfield or Archidekt link, or build one from scratch. MyPods is for your group: game nights, table mode, battles and your podmates' profiles. The ? button replays this tour.",
     advance: "next",
   },
 ];

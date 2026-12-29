@@ -123,8 +123,9 @@ export function overviewTab(state: PodState, decks: PodDeck[], actions: PodActio
   `;
 }
 
-function playerChips(state: PodState, actions: PodActions) {
+function playerChips(state: PodState, actions: PodActions, profile = false) {
   if (state.players.length < 2) return nothing;
+  const chosen = state.players.find((player) => player.key === state.highlighted);
   return html`<div class="pod-chips" role="group" aria-label="Highlight a player">
     <span class="pod-chips-label">Highlight</span>
     ${state.players.map((player) => {
@@ -138,6 +139,17 @@ function playerChips(state: PodState, actions: PodActions) {
         ${ownerBadge(state, player.key, player.name)}${`${player.name} ${player.decks}`}
       </button>`;
     })}
+    ${
+      profile && chosen
+        ? html`<button
+            type="button"
+            class="ghost pod-view-player"
+            @click=${() => actions.openPlayer(chosen.key, chosen.name)}
+          >
+            ${`View ${chosen.name}'s profile`}
+          </button>`
+        : nothing
+    }
   </div>`;
 }
 
@@ -234,7 +246,7 @@ export function decksTab(state: PodState, decks: PodDeck[], actions: PodActions)
   return html`
     ${section(
       "Pace and Venom",
-      html`${playerChips(state, actions)}
+      html`${playerChips(state, actions, true)}
       ${paceChart(
         decks,
         (owner) => playerColor(state, owner),

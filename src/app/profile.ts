@@ -64,7 +64,7 @@ configurePublicProfileRuntime({
   loadSavedDecks: () => loadSavedDecks(),
   dropLinkedDuplicates: (decks) => dropLinkedDuplicates(decks),
   analyzeOneList: (list, player, commander) => analyzeOneList(list, player, commander),
-  openTadOverlay: () => openTadOverlay(),
+  openTadOverlay: (options) => openTadOverlay(options),
   closeTryADeckModal: () => closeTryADeckModal(),
   chartDeck: (deck) => {
     fillDeckForm({

@@ -63,7 +63,7 @@
   margin-top: 10px;
 }
 .tut-host.tut-over {
-  z-index: 1100; /* a tip about the open dialog sits on top of it */
+  z-index: 10002; /* a tip about the open dialog sits on top of it, stacked ones (10001) included */
 }
 /* The open dialog shrinks to the space beside a tip card on top of it, so the card covers none of its
    buttons (--tut-room is the card's height, set by place.ts makeRoom). */

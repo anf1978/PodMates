@@ -47,6 +47,7 @@ export interface PodState {
 export interface PodActions {
   update(change: Partial<PodState>): void;
   openDeck(deck: PodDeck): void;
+  openPlayer(uid: string, name: string): void;
   share(): void;
 }
 

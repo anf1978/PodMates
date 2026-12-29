@@ -21,7 +21,7 @@ import {
   getPodRawDecksForProfile,
 } from "./public-data.ts";
 import { configurePublicProfileRuntime, type PublicProfileRuntime } from "./public-runtime.ts";
-import { renderPlayerProfileContent } from "./public-view.ts";
+import { openPlayerProfileOverlay, renderPlayerProfileContent } from "./public-view.ts";
 import type { PublicProfileAnalysis, PublicProfileDeck } from "./public-types.ts";
 import { loadMyPods } from "../../services/cloud/pods.ts";
 import type { ChronicleDoc } from "../../services/cloud/types.ts";
@@ -289,4 +289,21 @@ it("heads a profile without battles with the newest deck, not the first by arche
   );
   await renderPlayerProfileContent(modal, "me", "Alex");
   expect(modal.querySelector(".pp-commander-name")!.textContent).toContain("Zebra");
+});
+
+it("opens over an open pod, and Close goes back to the pod", () => {
+  modal.id = "tadOverlay";
+  const opened: unknown[] = [];
+  const layer = document.createElement("div");
+  runtime.openTadOverlay = (options) => {
+    opened.push(options);
+    layer.id = options?.id ?? "";
+    document.body.append(layer);
+    return { modal: layer };
+  };
+  openPlayerProfileOverlay("friend", "Bo", null);
+  expect(opened).toEqual([{ stacked: true, id: "playerProfileOverlay" }]);
+  layer.querySelector<HTMLElement>(".tad-close")!.click();
+  expect(runtime.closeTryADeckModal).not.toHaveBeenCalled();
+  expect(modal.isConnected).toBe(true);
 });

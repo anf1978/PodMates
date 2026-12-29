@@ -2,6 +2,7 @@ import { html, render, styleMap } from "../../ui/html.ts";
 import { playerAvatar } from "../../ui/avatar.ts";
 import { artCredits, artReel, deckThumb, deckVars, emptyNote } from "../../ui/deck-art.ts";
 import { meetPodmates } from "../../services/avatars.ts";
+import { closeModal } from "../../ui/modal.ts";
 import { cardNameLink } from "../../ui/card-name.ts";
 import { getCurrentUser } from "../../services/cloud/session.ts";
 import {
@@ -104,6 +105,8 @@ export async function renderPlayerProfileContent(
   );
 }
 
+const PLAYER_OVERLAY = "playerProfileOverlay";
+
 export function openPlayerProfileOverlay(
   uid: string,
   displayName: string,
@@ -111,9 +114,17 @@ export function openPlayerProfileOverlay(
 ): void {
   const runtime = publicProfileRuntime();
   if (podId) void meetPodmates(podId);
-  const { modal } = runtime.openTadOverlay();
+  // On top of an open pod or pod profile, so Close goes back to it.
+  const stacked = Boolean(document.getElementById("tadOverlay"));
+  const { modal } = runtime.openTadOverlay(stacked ? { stacked, id: PLAYER_OVERLAY } : {});
+  const close = () =>
+    stacked ? closeModal(document.getElementById(PLAYER_OVERLAY)) : runtime.closeTryADeckModal();
   render(
-    html`<button class="tad-close" id="tadCloseBtn" @click=${() => runtime.closeTryADeckModal()}>
+    html`<button
+        class="tad-close"
+        id=${stacked ? "playerProfileClose" : "tadCloseBtn"}
+        @click=${close}
+      >
         Close ×
       </button>
       <div id="playerProfileContent"></div>

@@ -101,7 +101,7 @@ export const TIPS: readonly Tip[] = [
     id: "tip-load",
     icons: [{ from: "#loadDeckBtn", label: "Decks" }],
     when: "#loadDeckListArea",
-    title: "Load a deck",
+    title: "Your decks",
     text: "Your saved decks and your podmates' shared ones. Tap a deck to load it, then Chart deck.",
   },
   {
@@ -125,7 +125,7 @@ export const TIPS: readonly Tip[] = [
     id: "tip-profile",
     when: ".profile-title",
     title: "My profile",
-    text: "Choose an avatar and display name, link Moxfield or Archidekt decks to keep them in sync, and download a backup of your decks under My data.",
+    text: "Choose a display name and avatar, see your badges, and link Moxfield or Archidekt decks to keep them in sync. Background lands and Display settings change how PodMates looks. Podmates can see your profile, but not your secret decks.",
   },
   {
     id: "tip-mypods",
@@ -134,10 +134,16 @@ export const TIPS: readonly Tip[] = [
     text: "Your playgroups. Create a pod or join one with an invite link. The next thing to do is at the top.",
   },
   {
+    id: "tip-podmates",
+    when: "#myPodsPeople",
+    title: "Your podmates",
+    text: "Tap anyone to see their profile: favourite colours, player type, most played commander and badges.",
+  },
+  {
     id: "tip-pod",
     when: ".pods-title",
     title: "Your pod",
-    text: "Members, the invite link and game nights. The full ledger lists every deck your pod shares.",
+    text: "Host a gathering, open the pod profile for stats and battles, or copy the invite link. Tap a member to see their profile.",
   },
   {
     id: "tip-host",
@@ -161,7 +167,7 @@ export const TIPS: readonly Tip[] = [
     id: "tip-gathering",
     when: "#gatheringSeatsArea",
     title: "Gathering",
-    text: "Each seat gets a player and a deck. Chart the table to see how even it is, then log the battle.",
+    text: "Each seat gets a player and a deck. Chart the table to see how even it is. Then start table mode, or tap Battle over when the game ends.",
   },
   {
     id: "tip-maelstrom-launch",
@@ -276,13 +282,13 @@ export const TIPS: readonly Tip[] = [
     id: "tip-player",
     when: "#playerProfileContent .pp-banner",
     title: "Player profile",
-    text: "A podmate's style at a glance: colours, card types and play style from their shared decks.",
+    text: "A player's style at a glance: colours, card types, player type and badges, from the decks they share.",
   },
   {
     id: "tip-pod-profile",
     when: "#podProfileContent .pp-header",
     title: "Pod profile",
-    text: "Your whole pod: its decks, battles and records. Under Decks, tap a deck on the pace chart to see it.",
+    text: "Your whole pod: its decks, battles and records. Under Decks, tap a deck on the pace chart to see it, or a player to highlight their decks and open their profile.",
   },
   {
     id: "tip-deck-preview",

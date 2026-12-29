@@ -80,11 +80,14 @@ export function mount(bar: HTMLElement): TutorialsFeature {
   // card never covers its buttons.
   let roomFor: HTMLElement | null = null;
   const syncOverlay = () => {
-    const overlay = document.getElementById("tadOverlay");
+    // The dialog on top: a stacked one (a podmate's profile, a badge) covers the one under it.
+    const overlay = [
+      ...document.querySelectorAll<HTMLElement>("#tadOverlay, .tad-stacked-overlay"),
+    ].at(-1);
     const aboutDialog = Boolean(overlay && tipShown?.el && overlay.contains(tipShown.el));
     host.hidden = Boolean(overlay) && !aboutDialog;
     host.classList.toggle("tut-over", aboutDialog);
-    roomFor = makeRoom(host, roomFor, aboutDialog ? overlay : null);
+    roomFor = makeRoom(host, roomFor, aboutDialog && overlay ? overlay : null);
   };
   let pending: ReturnType<typeof setTimeout> | undefined;
   const observer = new MutationObserver(() => {
@@ -234,7 +237,7 @@ export function mount(bar: HTMLElement): TutorialsFeature {
     welcoming = true;
     show({
       title: "Welcome to PodMates",
-      text: "Chart a real Commander precon in a few taps and see what PodMates tells you about it.",
+      text: "PodMates reads your Commander decks, helps your pod find fair games and keeps the story of your battles. Start by charting a real precon.",
       progress: null,
       buttons: [
         {

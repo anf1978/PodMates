@@ -8,7 +8,7 @@ export interface PublicProfileRuntime {
   loadSavedDecks(): Record<string, PublicProfileDeck>;
   dropLinkedDuplicates(decks: PublicProfileDeck[]): PublicProfileDeck[];
   analyzeOneList(list: string, player: string, commander: string): PublicProfileAnalysis | null;
-  openTadOverlay(): { modal: HTMLElement };
+  openTadOverlay(options?: { stacked?: boolean; id?: string }): { modal: HTMLElement };
   closeTryADeckModal(): void;
   /** Fill the deck form, reset its manual-name flag, select single mode and analyze. */
   chartDeck(deck: PublicProfileAnalysis): void;

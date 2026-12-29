@@ -10,12 +10,11 @@ import type { PodMember } from "../../services/cloud/types";
 import { emit as emitAppEvent } from "../../services/events";
 import { reportError } from "../../services/report-error";
 import { nothing, render } from "../../ui/html";
-import { setupIconTooltips } from "../../ui/tooltip";
 import { showToast } from "../../ui/toast";
 import { openGiveBadge, renderPodBadges } from "./badges";
 import { errorMessage, type PodIntegration } from "./integration";
 import type { Pod } from "./state";
-import { membersTemplate } from "./view";
+import { membersTemplate } from "./people";
 
 export interface DetailContext {
   ui: PodIntegration;
@@ -48,7 +47,6 @@ export function renderMembers(
       }),
     );
   }
-  setupIconTooltips(area);
   renderPodBadges(outer, members, uid);
 
   const reload = async () => {

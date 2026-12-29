@@ -4,7 +4,8 @@ import { emptyNote, artCredits, artReel, deckArt, deckVars } from "../../ui/deck
 import { html, nothing, styleMap, type TemplateResult } from "../../ui/html";
 import type { PodMember } from "../../services/cloud/types";
 import type { PodCrowd } from "../../services/pod-crowd";
-import { inviteLink, permissions, roleDisplayLabel, type Pod } from "./state";
+import { podmatesTemplate, type Podmate } from "./people";
+import { inviteLink, permissions, type Pod } from "./state";
 
 export function shellTemplate(): TemplateResult {
   return html`
@@ -103,13 +104,15 @@ export interface LandingActions {
   join(): void;
   sample(): void;
   rate(): void;
+  profile(podmate: Podmate): void;
 }
 
 export function landingTemplate(
   pods: Pod[],
-  { open, host, create, join, sample, rate }: LandingActions,
+  { open, host, create, join, sample, rate, profile }: LandingActions,
   crowds: ReadonlyMap<string, PodCrowd> = new Map(),
   toRate = 0,
+  podmates: readonly Podmate[] = [],
 ): TemplateResult {
   return html`
     <div id="myPodsLiveGatheringArea"></div>
@@ -137,6 +140,7 @@ export function landingTemplate(
           </button>`
         : nothing
     }
+    ${podmatesTemplate(podmates, profile)}
     <div class="pods-start">
       <button id="myPodsCreateBtn" class=${pods.length ? "ghost" : ""} @click=${create}>
         Create a pod
@@ -251,8 +255,6 @@ export function detailTemplate(
       ${door("spoilerBaitBtn", "eye", "Spoiler Bait", "Swipe on this week’s new cards", commanders[2])}
     </div>
 
-    <div id="podBadges"></div>
-
     <div class="pods-gap-18">
       <div class="pods-label">Invite link</div>
       <div class="row pods-row">
@@ -267,10 +269,12 @@ export function detailTemplate(
       </div>
     </div>
 
-    <div class="pods-gap-14">
+    <div class="pods-gap-18">
       <div class="pods-label">Members</div>
       <div id="podMembersList"></div>
     </div>
+
+    <div id="podBadges"></div>
 
     ${
       canManage
@@ -305,74 +309,5 @@ export function detailTemplate(
       <a href="#" id="podLeaveLink" class="pods-leave-link">Leave this pod</a>
     </p>
     ${artCredits()}
-  `;
-}
-
-export function membersTemplate(
-  members: PodMember[],
-  uid: string | null,
-  canManage: boolean,
-  isLeader: boolean,
-): TemplateResult {
-  const clashNames = [...new Set(members.filter((m) => m.nameClash).map((m) => m.displayName))];
-  return html`
-    ${
-      clashNames.length
-        ? html`
-            <div class="pods-name-clash">
-              ${`Some members share a display name (${clashNames.join(", ")}), so they are numbered here. Ask one of them to change theirs in their Profile.`}
-            </div>
-          `
-        : nothing
-    }
-    ${members.map(
-      (m) => html`
-        <div class="pods-member">
-          ${playerAvatar(m.uid, m.displayName || "Player", "m")}
-          <div class="pods-member-name">
-            <span class="pods-display-name">${m.displayLabel || m.displayName || "Player"}</span>
-            ${m.uid === uid ? html`<span class="pods-you"> (you)</span>` : nothing}
-            <div class="pods-role">${roleDisplayLabel(m.role)}</div>
-          </div>
-          <div class="pods-member-actions">
-            <button
-              type="button"
-              class="ghost icon-btn pods-profile-button"
-              data-view-profile=${m.uid}
-              data-tooltip="View profile"
-              aria-label=${`View ${m.displayName || "Player"}'s Profile`}
-            >
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.8"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <circle cx="12" cy="8" r="4" />
-                <path d="M4 21c0-4 3.5-7 8-7s8 3 8 7" />
-              </svg>
-            </button>
-            ${canManage && m.uid !== uid ? html`<button class="ghost pods-member-action" data-action="award" data-uid=${m.uid}>Give badge</button>` : nothing}
-            ${
-              canManage && m.uid !== uid && m.role !== "leader"
-                ? html`
-                    ${m.role !== "co-leader" ? html`<button class="ghost pods-member-action" data-action="promote" data-uid=${m.uid}>Make Co-Steward</button>` : nothing}
-                    ${isLeader ? html`<button class="ghost pods-member-action" data-action="transfer" data-uid=${m.uid}>Make Steward</button>` : nothing}
-                    <button
-                      class="ghost pods-member-action pods-danger"
-                      data-action="remove"
-                      data-uid=${m.uid}
-                    >
-                      Remove
-                    </button>
-                  `
-                : nothing
-            }
-          </div>
-        </div>
-      `,
-    )}
   `;
 }

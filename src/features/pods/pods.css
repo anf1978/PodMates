@@ -113,6 +113,50 @@
   margin-left: 6px;
   font-size: 12.5px;
 }
+.pods-people {
+  margin: 4px 0 18px;
+}
+.pods-people-title {
+  margin: 0;
+  font-size: 15px;
+}
+.pods-people-hint {
+  margin: 2px 0 10px;
+  color: var(--text-soft);
+  font-size: 12.5px;
+}
+.pods-people-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 8px;
+}
+button.pods-person {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  background: var(--bg-main);
+  box-shadow: none;
+  clip-path: none;
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 14px;
+  letter-spacing: 0;
+  text-align: left;
+}
+button.pods-person:hover {
+  border-color: var(--gold);
+}
+.pods-person pm-avatar {
+  flex: none;
+  margin-right: 0;
+}
+.pods-person span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
 .pods-start {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -334,12 +378,39 @@ button.ghost.pods-danger:hover {
   padding: 8px 0;
   border-bottom: 1px solid var(--line);
 }
-.pods-member pm-avatar {
+.pods-member-open {
+  display: flex;
+  flex: 1 1 100%;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 4px 8px;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  clip-path: none;
+  color: var(--text-primary);
+  font: inherit;
+  letter-spacing: 0;
+  text-align: left;
+}
+.pods-member-open:hover {
+  background: var(--medium-bg);
+}
+.pods-member-open pm-avatar {
   margin-right: 0;
 }
 .pods-member-name {
   flex: 1 1 110px;
   min-width: 0;
+}
+.pods-member-go {
+  flex: none;
+  color: var(--gold);
+  font-size: 12.5px;
+}
+.pods-member-go::after {
+  content: " ›";
 }
 .pods-display-name {
   font-size: 13.5px;
@@ -350,6 +421,7 @@ button.ghost.pods-danger:hover {
   color: var(--text-soft);
 }
 .pods-role {
+  display: block;
   font-size: 12px;
   color: var(--gold);
   letter-spacing: 0.04em;
@@ -362,10 +434,6 @@ button.ghost.pods-danger:hover {
   gap: 6px;
   margin-left: auto;
   align-items: center;
-}
-.icon-btn.pods-profile-button {
-  width: 32px;
-  height: 32px;
 }
 .pods-member-action {
   padding: 4px 8px;

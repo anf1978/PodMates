@@ -397,7 +397,8 @@ through their ports. The account screens keep their DOM/classes and token colour
 signup, login and My Profile screenshots are byte-identical to the pre-extraction views.
 
 Also moved: `pods` (prefix `pods-`) — MyPods landing/create/join, active-pod selection,
-URL-invite consent, membership, steward settings and live Gathering invitations.
+URL-invite consent, membership, steward settings and live Gathering invitations. `people.ts` lists
+podmates and members, each opening a profile (`161`).
 `state.ts` owns pure selection, invite and permission helpers; `index.ts` owns the mount lifecycle.
 `detail.ts`, `members.ts` and `live-invites.ts` split settings, member actions and subscription cleanup.
 Cloud calls import repositories directly; no Firestore paths, fields or stored roles changed.
