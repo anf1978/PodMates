@@ -14,6 +14,7 @@ export function turnTrackerView(game: MaelstromGame): TemplateResult | typeof no
     gameTime: gameTimeOf(game),
     pips: turnProgress(game).map(({ seat, mark }) => ({
       name: seatLabel(game, seat),
+      uid: game.seats[seat]?.uid,
       mark,
       time: turnTime(game, seat),
     })),

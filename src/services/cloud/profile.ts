@@ -1,12 +1,14 @@
-// Changes this person's display name on their Firebase Auth profile AND in every
+// The display name and avatar podmates see. updateMyDisplayName changes the name on their Firebase Auth profile AND in every
 // pods/{podId}/members/{uid} snapshot they're already in. Both are self-writes.
 import { setDoc, updateProfile } from "./firebase";
 import { PM_LIMITS } from "./limits";
 import { findNameConflict, memberRef } from "./members";
 import { loadMyPods } from "./pods";
 import { requireUser } from "./session";
+import { userRef } from "./users";
 import type { PodDoc, WithId } from "./types";
 import { reportError } from "../report-error";
+import { rememberAvatars, type Avatar } from "../../ui/avatar-model";
 
 export async function updateMyDisplayName(name: string | null | undefined): Promise<void> {
   const user = requireUser();
@@ -46,4 +48,22 @@ export async function updateMyDisplayName(name: string | null | undefined): Prom
       ),
     ),
   );
+}
+
+// Saves the avatar on this person's own document, then copies it into each of their pods' member
+// lists, where podmates read it. Both are self-writes. Resolves to false when a pod's copy failed.
+export async function updateMyAvatar(avatar: Avatar): Promise<boolean> {
+  const user = requireUser();
+  await setDoc(userRef(user.uid), { avatar }, { merge: true });
+  rememberAvatars([{ uid: user.uid, avatar }]);
+  try {
+    const pods = await loadMyPods();
+    await Promise.all(
+      pods.map((p) => setDoc(memberRef(p.id, user.uid), { avatar }, { merge: true })),
+    );
+    return true;
+  } catch (err) {
+    reportError(err, { operation: "cloud" });
+    return false;
+  }
 }

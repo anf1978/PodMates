@@ -11,6 +11,7 @@ function seat(deck: ComparisonDeck): GuildSeat {
   return {
     name: deck.name,
     player: deck.playerName,
+    uid: deck.uid,
     commander: deck.commanderLabel,
     spark: deck.commandSpark,
     colors: [..."WUBRG"].filter((c) => identity.includes(c)).join(""),

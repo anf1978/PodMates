@@ -21,6 +21,7 @@ if (area) {
       (podDecks() ?? []).map((deck) => ({
         name: deck.name,
         player: deck.playerName,
+        uid: deck.uid,
         commander: deck.commanderLabel,
         spark: deck.commandSpark,
         scores: { ...deck.scores },

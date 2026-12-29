@@ -1,4 +1,8 @@
 import { html, render } from "../../ui/html.ts";
+import { avatarArt, playerAvatar } from "../../ui/avatar.ts";
+import { avatarFor } from "../../ui/avatar-model.ts";
+import { artCredit } from "../../services/card-art.ts";
+import { meetPodmates } from "../../services/avatars.ts";
 import { cardNameLink } from "../../ui/card-name.ts";
 import { getCurrentUser } from "../../services/cloud/session.ts";
 import {
@@ -50,7 +54,8 @@ export async function renderPlayerProfileContent(
   }
   if (!analyzed.length) {
     render(
-      html`<h2 class="pp-empty-title">${displayName}</h2>
+      html`<div class="pp-empty-avatar">${playerAvatar(uid, displayName, "l")}</div>
+        <h2 class="pp-empty-title">${displayName}</h2>
         <p class="pp-empty">No saved decks yet to build a profile from.</p>`,
       container,
     );
@@ -63,10 +68,16 @@ export async function renderPlayerProfileContent(
   const topCommander = await computeMostUsedCommander(podId, displayName, colors, vibe, uid);
   const headerCommander = topCommander || archetypes[0]?.commander || analyzed[0].commanderLabel;
   const artUrl = await runtime.fetchCardImageUrl(headerCommander, "normal");
+  const avatar = avatarFor(uid);
+  const card = avatar?.kind === "art" ? avatar.card : "";
+  const credit = card && (await avatarArt(card)) ? artCredit([card]) : "";
   render(
     html`
       <div class="pp-header">
         ${artUrl ? html`<img src=${artUrl} alt=${headerCommander} class="pp-commander-art" />` : null}
+        <div class=${artUrl ? "pp-avatar pp-avatar-over" : "pp-avatar"}>
+          ${playerAvatar(uid, displayName, "l")}
+        </div>
         <div class="pp-player-name">${displayName}</div>
         <div class="pp-commander-name">
           ${artUrl ? headerCommander : cardNameLink(headerCommander)}
@@ -75,6 +86,7 @@ export async function renderPlayerProfileContent(
           <strong class="pp-count">${chartedCount}</strong
           >${` deck${chartedCount === 1 ? "" : "s"} charted${chartedNote}`}
         </div>
+        ${credit ? html`<div class="pp-avatar-credit">${`Avatar: ${credit}`}</div>` : null}
       </div>
       ${renderProfileType(vibe, "Player Type")} ${renderProfileBreakdowns(colors, types)}
       <details>
@@ -104,6 +116,7 @@ export function openPlayerProfileOverlay(
   podId?: string | null,
 ): void {
   const runtime = publicProfileRuntime();
+  if (podId) void meetPodmates(podId);
   const { modal } = runtime.openTadOverlay();
   render(
     html`<button class="tad-close" id="tadCloseBtn" @click=${() => runtime.closeTryADeckModal()}>

@@ -2,6 +2,7 @@
 // still in has had their turn, and a pip per player (done, taking their turn, still to come). The number is
 // keyed so a new turn replays its entrance (turn-tracker.css). Each player's pip carries their cumulative
 // turn clock, and the tracker the whole game's.
+import { playerAvatar } from "./avatar";
 import { html, keyed, type TemplateResult } from "./html";
 
 export interface ClockTime {
@@ -13,6 +14,8 @@ export interface ClockTime {
 
 export interface TrackerPip {
   name: string;
+  /** The player's account, for their avatar; none for guests and older saved games. */
+  uid?: string | null;
   mark: "done" | "now" | "waiting";
   time: ClockTime;
 }
@@ -64,9 +67,9 @@ export function trackerView({ turn, over, gameTime, pips }: TrackerState): Templ
       <p class="mm-turn-time">Game time ${clockView(gameTime)}</p>
       <ol class="mm-turn-pips">
         ${pips.map(
-          ({ name, mark, time }) =>
+          ({ name, uid, mark, time }) =>
             html`<li class=${`mm-pip mm-pip-${mark}`} title=${`${name} ${MARK_LABEL[mark]}`}>
-              <span class="mm-pip-dot" aria-hidden="true"></span>
+              <span class="mm-pip-badge" aria-hidden="true">${playerAvatar(uid, name)}</span>
               <span class="mm-pip-name">${name}</span>
               ${clockView(time)}
             </li>`,

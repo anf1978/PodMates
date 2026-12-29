@@ -1,5 +1,6 @@
 // pods/{podId}/members/{uid}: a per-pod snapshot of each member's display name and role.
 import { collection, db, doc, getDocs } from "./firebase";
+import { rememberAvatars } from "../../ui/avatar-model";
 import { requireUser } from "./session";
 import { capCheckTimeout, nameKey } from "./shared";
 import type { MemberDoc, PodMember } from "./types";
@@ -38,6 +39,7 @@ export async function loadPodMembers(podId: string): Promise<PodMember[]> {
   const snap = await getDocs(membersCol(podId));
   const members: PodMember[] = [];
   snap.forEach((d) => members.push({ uid: d.id, ...(d.data() as MemberDoc) } as PodMember));
+  rememberAvatars(members);
   members.sort((a, b) => (a.joinedAt || 0) - (b.joinedAt || 0));
   // Pods that already had two members with the same name before the uniqueness check existed keep
   // their stored names, but get numbered labels ("Alex (1)", "Alex (2)") for display.

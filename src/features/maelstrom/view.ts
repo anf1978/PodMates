@@ -1,5 +1,6 @@
 // Mana Maelstrom templates: setup, upkeep, the Boon on the stack, the table and the log.
 // All player and deck text is escaped by lit.
+import { avatarAndName } from "../../ui/avatar";
 import { boonById, type BoonTier } from "../../data/maelstrom-boons";
 import { html, nothing, svg, type TemplateResult } from "../../ui/html";
 import { diceIn, rollCall, textParts } from "./dice";
@@ -133,7 +134,7 @@ function upkeepView(
     .filter((o) => o.mana !== null);
   return html`<section class="mm-upkeep">
     <p class="mm-kicker">Upkeep</p>
-    <h3 class="mm-player">${seatLabel(game, seat)}</h3>
+    <h3 class="mm-player">${avatarAndName(game.seats[seat]?.uid, seatLabel(game, seat), "m")}</h3>
     <p class="mm-deck">${`${deck.commander} · ${spark(deck.spark)}`}</p>
     ${manaStepper("Mana available at the start of your upkeep", s, a)}
     <p class="mm-others">

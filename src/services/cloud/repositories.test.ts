@@ -7,7 +7,7 @@ import { createGathering, loadOpenGatherings, setSeatDeck, watchGathering } from
 import { nominateImpact, setImpactChange, setImpactReason } from "./impact";
 import { loadPodMembers } from "./members";
 import { createPod, joinPodByInviteCode } from "./pods";
-import { updateMyDisplayName } from "./profile";
+import { updateMyAvatar, updateMyDisplayName } from "./profile";
 import { onAuthChange } from "./session";
 import { on } from "../events";
 import { loadSpoilerVotes, setSpoilerVote } from "./spoiler-votes";
@@ -37,6 +37,40 @@ it("announces successful membership writes without depending on the legacy cloud
   } finally {
     off();
   }
+});
+
+const AVATAR = {
+  kind: "symbol",
+  symbol: "wolf",
+  card: "",
+  x: 50,
+  y: 40,
+  zoom: 1.3,
+  color: "teal",
+  frame: "round",
+} as const;
+
+describe("avatars", () => {
+  it("saves on the account and every pod's member list, leaving name and role alone", async () => {
+    const { podId } = await createPod("Friday");
+    expect(await updateMyAvatar(AVATAR)).toBe(true);
+    expect((await loadPodMembers(podId))[0]).toMatchObject({
+      uid: "u1",
+      displayName: "Ann",
+      role: "leader",
+      avatar: AVATAR,
+    });
+  });
+
+  it("brings the saved avatar into a new pod, and still makes the pod when it can't be read", async () => {
+    await updateMyAvatar(AVATAR);
+    const first = await createPod("Friday");
+    expect((await loadPodMembers(first.podId))[0]!.avatar).toEqual(AVATAR);
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    vi.spyOn(fb, "getDoc").mockRejectedValueOnce(new Error("offline"));
+    const second = await createPod("Saturday");
+    expect((await loadPodMembers(second.podId))[0]!.avatar).toBeUndefined();
+  });
 });
 
 beforeEach(() => {

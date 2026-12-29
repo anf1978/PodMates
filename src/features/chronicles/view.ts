@@ -1,11 +1,13 @@
 // Escaped templates for the pod's grouped journal and its existing panel structure.
 import { html, nothing, type TemplateResult } from "../../ui/html";
+import { playerAvatar } from "../../ui/avatar";
 import {
   canEditChronicle,
   chronicleDeck,
   feedbackSummary,
   groupChronicles,
   winnerLabel,
+  winningDeck,
   type ChroniclesState,
 } from "./state";
 
@@ -45,6 +47,7 @@ export function historyTemplate(
           const responses = entry.feedbackResponses || [];
           const { fun, accuracy, moments } = feedbackSummary(responses);
           const won = winnerLabel(entry);
+          const champion = winningDeck(entry);
           const ratings = `${fun ? `Fun: ${fun}/5` : ""}${fun && accuracy ? " · " : ""}${accuracy ? `Alignment: ${accuracy}/5` : ""} (${responses.length} response${responses.length === 1 ? "" : "s"})`;
           return html`
             <div class="chronicles-entry">
@@ -52,10 +55,10 @@ export function historyTemplate(
               <div>
                 ${(entry.decks || []).map((value, index) => {
                   const deck = chronicleDeck(value);
-                  return html`${index ? " · " : ""}<strong>${deck.commander || deck.name || "?"}</strong>${`${deck.player ? ` (${deck.player})` : ""} · Spark ${String(deck.spark)}`}`;
+                  return html`${index ? " · " : ""}${playerAvatar(deck.uid, deck.player || "?")}<strong>${deck.commander || deck.name || "?"}</strong>${`${deck.player ? ` (${deck.player})` : ""} · Spark ${String(deck.spark)}`}`;
                 })}
               </div>
-              ${won ? html`<div class="chronicles-won">${won}</div>` : nothing}
+              ${won ? html`<div class="chronicles-won">${champion ? playerAvatar(champion.uid, champion.player || "?") : nothing}${won}</div>` : nothing}
               ${fun || accuracy ? html`<div class="chronicles-ratings">${ratings}</div>` : nothing}
               ${
                 moments.length

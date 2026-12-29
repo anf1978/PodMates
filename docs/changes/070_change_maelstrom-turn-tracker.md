@@ -66,4 +66,4 @@ None.
 
 `065` (Mana Maelstrom), `068` (Boon tier frames).
 
-Later changes: 071, 101, 130
+Later changes: 071, 101, 130, 142

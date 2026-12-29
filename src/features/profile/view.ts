@@ -1,7 +1,8 @@
 // My Profile's shell preserves the existing optional onboarding and account sections.
 import { html, nothing, type TemplateResult } from "../../ui/html";
+import { playerAvatar } from "../../ui/avatar";
 
-export function profileTemplate(welcome: boolean, name: string): TemplateResult {
+export function profileTemplate(welcome: boolean, name: string, uid = ""): TemplateResult {
   return html`
     <button class="tad-close" id="tadCloseBtn">Close ×</button>
     <h2 class="profile-title">${welcome ? "Welcome! Set up your profile" : "My Profile"}</h2>
@@ -18,6 +19,17 @@ export function profileTemplate(welcome: boolean, name: string): TemplateResult 
         : html` <div id="myProfileHeaderArea" class="profile-header-area"></div>
             <div id="profileSignInBox" class="profile-section"></div>`
     }
+    <div class="profile-section">
+      <span class="profile-label"
+        >Avatar — stands for you wherever your podmates see your name</span
+      >
+      <div class="row profile-row">
+        ${playerAvatar(uid, name, "m")}
+        <button type="button" id="profileAvatarBtn" class="ghost profile-nowrap">
+          Choose avatar
+        </button>
+      </div>
+    </div>
     <div class="profile-section">
       <label class="profile-label"
         >Display name — this is what your podmates see, instead of your email</label

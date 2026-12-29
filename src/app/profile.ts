@@ -6,9 +6,9 @@ import { configurePublicProfileRuntime } from "../features/profile/public-runtim
 import { buildProfileTable, type ProfileTableRuntime } from "../features/profile/table";
 import { mount as mountDisplaySettings } from "../features/themes";
 import { cardDb, isDbReady, lookupIndexes, pageContext } from "../services/card-data";
+import { connectAvatarArt } from "../services/avatars";
 import { fetchCardImageUrl } from "../services/card-art";
 import { runChart } from "../services/current-chart";
-import { POD_COLORS } from "../services/deck-analysis";
 import { analyzeDeckRows } from "../services/deck-rows";
 import { fillDeckForm, setChartedDeck, setDeckNameChosen } from "../services/deck-form";
 import { emit } from "../services/events";
@@ -82,8 +82,7 @@ configurePublicProfileRuntime({
     setMode("single");
     void runChart();
   },
-  // More players than a table seats: six further colours before any repeats.
-  podColors: [...POD_COLORS, "#E58FB5", "#A9B665", "#7C93EA", "#C4836A", "#B9C0D0", "#4FA98C"],
 });
 
+connectAvatarArt();
 mount();

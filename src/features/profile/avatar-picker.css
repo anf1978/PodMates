@@ -1,0 +1,201 @@
+/* The avatar dialog (src/features/profile/avatar-picker.ts); the badges themselves are src/ui/avatar.css. */
+.tad-modal .avatar-title {
+  margin-bottom: 12px;
+}
+.avatar-stage {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--bg-slot);
+}
+.avatar-preview {
+  flex: none;
+  width: 132px;
+  height: 132px;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.avatar-stage:has(.pm-av-art) .avatar-preview {
+  cursor: grab;
+}
+.avatar-samples {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+}
+.avatar-sample-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.avatar-sample-m {
+  width: 44px;
+  height: 44px;
+}
+.avatar-sample-s {
+  width: 24px;
+  height: 24px;
+}
+.avatar-name {
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 16px;
+  overflow-wrap: anywhere;
+}
+.avatar-heading {
+  margin: 18px 0 8px;
+  color: var(--gold);
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 15px;
+}
+.avatar-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  margin-bottom: 12px;
+}
+.tad-modal .avatar-tab {
+  padding: 9px 2px;
+  border: 0;
+  border-bottom: 3px solid var(--line);
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--text-soft);
+  font-size: 13px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.tad-modal .avatar-tab-on {
+  border-bottom-color: var(--gold);
+  color: var(--text-primary);
+}
+.avatar-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(48px, 1fr));
+  gap: 6px;
+  max-height: 226px;
+  padding: 2px;
+  overflow-y: auto;
+}
+.tad-modal .avatar-option,
+.tad-modal .avatar-frame {
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg-slot);
+  box-shadow: none;
+  clip-path: none;
+  color: var(--text-primary);
+}
+.tad-modal .avatar-option {
+  display: grid;
+  place-items: center;
+  height: 48px;
+}
+.avatar-option svg {
+  width: 28px;
+  height: 28px;
+  fill: var(--text-soft);
+}
+.tad-modal .avatar-option-on {
+  border-color: var(--gold);
+  background: var(--medium-bg);
+}
+.avatar-option-on svg {
+  fill: var(--gold-bright);
+}
+.avatar-note {
+  margin: 8px 0;
+  color: var(--text-soft);
+  font-size: 12.5px;
+}
+.tad-modal .avatar-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: var(--bg-main);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 16px;
+}
+.avatar-slider {
+  display: grid;
+  grid-template-columns: 7.5em 1fr;
+  align-items: center;
+  min-height: 36px;
+  color: var(--text-soft);
+  font-size: 13px;
+}
+.avatar-slider input {
+  width: 100%;
+  accent-color: var(--gold);
+}
+.avatar-colors {
+  display: grid;
+  grid-template-columns: repeat(6, 44px);
+  gap: 6px;
+}
+.tad-modal .avatar-color {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 4px solid var(--bg-panel);
+  border-radius: 50%;
+  background: var(--av-color);
+  box-shadow: 0 0 0 1px var(--line);
+  clip-path: none;
+}
+.tad-modal .avatar-color-on {
+  box-shadow: 0 0 0 3px var(--gold-bright);
+}
+.avatar-color-taken::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 10px;
+  height: 10px;
+  margin: auto;
+  border-radius: 50%;
+  background: #12100c;
+}
+.avatar-frames {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+.tad-modal .avatar-frame {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  font-size: 13px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.avatar-frame i {
+  width: 22px;
+  height: 22px;
+  background: var(--gold);
+}
+.avatar-save {
+  width: 100%;
+  margin-top: 20px;
+}
+.avatar-status:empty {
+  display: none;
+}
+.avatar-credit {
+  margin: 12px 0 0;
+  color: var(--text-soft);
+  font-size: 11.5px;
+}

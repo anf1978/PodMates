@@ -1,5 +1,6 @@
 // War of the Guilds templates: the frame, setup and the hand-over between players. The turn itself is in
 // turn-view.ts, the table and the end of the game in panels.ts. All player and deck text is escaped by lit.
+import { avatarAndName } from "../../ui/avatar";
 import { GUILDS, type GuildId } from "../../data/guilds/guilds";
 import { html, nothing, type TemplateResult } from "../../ui/html";
 import { trackerView } from "../../ui/turn-tracker";
@@ -121,7 +122,7 @@ function handoverView(game: GuildGame, seat: number, a: ViewActions): TemplateRe
   return html`<section class="wg-handover">
     <span class="wg-crest">${crest(player.guild)}</span>
     <p class="wg-kicker">Pass the phone to</p>
-    <h3 class="wg-player">${seatLabel(game, seat)}</h3>
+    <h3 class="wg-player">${avatarAndName(game.seats[seat]?.uid, seatLabel(game, seat), "m")}</h3>
     <p class="wg-rank">
       ${`${guild.name} ${guild.ranks[player.level - 1]} · rank ${player.level} of 5`}
     </p>
@@ -167,6 +168,7 @@ function trackerOf(game: GuildGame, p: Phase): TemplateResult {
     gameTime: gameTimeOf(game),
     pips: progressOf(game, turn, over ? null : activeSeat(game)).map(({ seat, mark }) => ({
       name: seatLabel(game, seat),
+      uid: game.seats[seat]?.uid,
       mark,
       time: turnTimeOf(game, seat),
     })),

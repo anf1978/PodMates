@@ -23,7 +23,18 @@ import { findNameConflict, loadPodMembers, memberRef } from "./members";
 import { requireUser } from "./session";
 import { actorName, countDocs, requireText } from "./shared";
 import type { MemberDoc, PodDoc, WithId } from "./types";
-import { setMyPodIds } from "./users";
+import { loadMyAvatar, setMyPodIds } from "./users";
+
+/** The avatar a new member brings along; joining never fails because it could not be read. */
+async function avatarField(uid: string): Promise<Pick<MemberDoc, "avatar">> {
+  try {
+    const avatar = await loadMyAvatar(uid);
+    return avatar ? { avatar } : {};
+  } catch (error) {
+    reportError(error, { operation: "cloud" });
+    return {};
+  }
+}
 
 export const podsCol = () => collection(db, "pods");
 export const podRef = (podId: string) => doc(db, "pods", podId);
@@ -73,6 +84,7 @@ export async function createPod(
     displayName: actorName(user, "Player", L.displayName),
     role: "leader",
     joinedAt: Date.now(),
+    ...(await avatarField(user.uid)),
   };
   await setDoc(memberRef(newPodRef.id, user.uid), member);
   emit("pods:membership", undefined);
@@ -123,7 +135,12 @@ export async function joinPodByInviteCode(
     };
   }
   await setDoc(podRef(podId), { memberIds: arrayUnion(user.uid) }, { merge: true });
-  const member: MemberDoc = { displayName: myJoinName, role: "member", joinedAt: Date.now() };
+  const member: MemberDoc = {
+    displayName: myJoinName,
+    role: "member",
+    joinedAt: Date.now(),
+    ...(await avatarField(user.uid)),
+  };
   await setDoc(memberRef(podId, user.uid), member);
   logActivity("joined", podData.name || "the pod", { podIds: [podId] });
   emit("pods:membership", undefined);

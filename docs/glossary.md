@@ -6,6 +6,7 @@ These describe current behaviour, not promises about the refactored architecture
 | Term                     | Meaning                                                                                                                               |
 | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------- |
 | Commander                | MTG's singleton multiplayer format; also the legendary card leading a deck and setting its colour identity.                           |
+| Avatar                   | The picture, colour and frame a player chooses in My Profile to stand for them; initials until they choose.                           |
 | Pod                      | A playgroup with shared membership, settings and activity; not a single game's seating arrangement.                                   |
 | MyPods                   | The signed-in social area for pods, shared decks and game nights.                                                                     |
 | Gathering                | A scheduled game night with invitations, RSVPs, seats, table formations and live/end states.                                          |

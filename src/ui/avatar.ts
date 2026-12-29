@@ -1,0 +1,138 @@
+// A player's avatar as <pm-avatar uid name>, which any screen can place beside a name. It draws itself from the
+// register in avatar-model.ts and redraws when the player's choice or its card art arrives, so callers never
+// wait for either. The name always stands next to it, so it is hidden from screen readers. The initials are
+// drawn by CSS (avatar.css), which keeps them out of the page's text.
+import { html, nothing, render, styleMap, svg, type TemplateResult } from "./html.ts";
+import {
+  avatarFor,
+  avatarHex,
+  AVATAR_FRAMES,
+  defaultColor,
+  initialsOf,
+  onAvatars,
+  type Avatar,
+} from "./avatar-model.ts";
+import { AVATAR_SYMBOLS } from "./avatar-symbols.ts";
+
+type ArtSource = (card: string) => Promise<string | null>;
+let artSource: ArtSource = () => Promise.resolve(null);
+const artUrls = new Map<string, string>();
+
+/** Where card art comes from (src/services/avatars.ts); src/ui itself never fetches. */
+export function setAvatarArtSource(source: ArtSource): void {
+  artSource = source;
+}
+
+export const symbolIcon = (id: string): TemplateResult | typeof nothing => {
+  const symbol = AVATAR_SYMBOLS.find((each) => each.id === id);
+  return symbol
+    ? html`${svg`<svg viewBox="0 0 24 24"><path fill-rule="evenodd" d=${symbol.path}/></svg>`}`
+    : nothing;
+};
+
+export const frameShape = (frame: Avatar["frame"] | undefined): string => {
+  const points = AVATAR_FRAMES.find((each) => each.id === frame)?.points ?? [];
+  return points.length
+    ? `polygon(${points.map(([x, y]) => `${x}% ${y}%`).join(",")})`
+    : "circle(50%)";
+};
+
+/** The badge itself. `art` is the card art's address once known; until then an art avatar shows initials. */
+export function avatarFace(
+  avatar: Avatar | undefined,
+  name: string,
+  color: string,
+  art?: string,
+): TemplateResult {
+  const kind = avatar?.kind === "art" && !art ? "initials" : (avatar?.kind ?? "initials");
+  return html`<span
+    class=${`pm-av pm-av-${kind}`}
+    style=${styleMap({ "--av-color": color, "--av-shape": frameShape(avatar?.frame) })}
+    ><span class="pm-av-in" data-initials=${kind === "initials" ? initialsOf(name) : ""}
+      >${
+        kind === "symbol"
+          ? symbolIcon(avatar!.symbol)
+          : kind === "art"
+            ? html`<img
+                src=${art!}
+                alt=""
+                draggable="false"
+                style=${styleMap({
+                  objectPosition: `${avatar!.x}% ${avatar!.y}%`,
+                  transformOrigin: `${avatar!.x}% ${avatar!.y}%`,
+                  transform: `scale(${avatar!.zoom})`,
+                })}
+              />`
+            : nothing
+      }</span
+    ></span
+  >`;
+}
+
+/** The address of a card's art, asked for once per card; null when it can't be had right now. */
+export async function avatarArt(card: string): Promise<string | null> {
+  const ready = artUrls.get(card);
+  if (ready) return ready;
+  const url = await artSource(card);
+  if (url) artUrls.set(card, url);
+  return url;
+}
+
+function defineAvatar(): void {
+  if (typeof customElements === "undefined" || customElements.get("pm-avatar")) return;
+  class PlayerAvatar extends HTMLElement {
+    static observedAttributes = ["uid", "name", "color"];
+    private stop: (() => void) | undefined;
+    connectedCallback(): void {
+      this.setAttribute("aria-hidden", "true");
+      this.stop ??= onAvatars(() => this.draw());
+      this.draw();
+    }
+    disconnectedCallback(): void {
+      this.stop?.();
+      this.stop = undefined;
+    }
+    attributeChangedCallback(): void {
+      if (this.stop) this.draw();
+    }
+    private draw(): void {
+      const [uid, name] = [this.getAttribute("uid") || "", this.getAttribute("name") || ""];
+      const avatar = avatarFor(uid);
+      const color =
+        this.getAttribute("color") || avatarHex(avatar?.color ?? defaultColor(uid || name));
+      const card = avatar?.kind === "art" ? avatar.card : "";
+      const art = artUrls.get(card);
+      render(avatarFace(avatar, name, color, art), this);
+      if (card && !art)
+        void avatarArt(card).then((url) => {
+          if (url && this.stop) this.draw();
+        });
+    }
+  }
+  customElements.define("pm-avatar", PlayerAvatar);
+}
+defineAvatar();
+
+/** Avatar sizes: `s` beside a line of text, `m` in lists, `l` in headers. */
+export type AvatarSize = "s" | "m" | "l";
+
+/** `color` overrides the player's own, for charts that must tell two players apart. */
+export const playerAvatar = (
+  uid: string | null | undefined,
+  name: string,
+  size: AvatarSize = "s",
+  color = "",
+): TemplateResult =>
+  html`<pm-avatar
+    class=${`pm-av-${size}`}
+    uid=${uid || ""}
+    name=${name}
+    color=${color}
+  ></pm-avatar>`;
+
+/** The avatar and the name after it, for headings. */
+export const avatarAndName = (
+  uid: string | null | undefined,
+  name: string,
+  size: AvatarSize = "s",
+): TemplateResult => html`${playerAvatar(uid, name, size)}${name}`;

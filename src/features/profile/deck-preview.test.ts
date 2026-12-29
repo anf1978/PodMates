@@ -46,7 +46,6 @@ beforeEach(() => {
     openTadOverlay: () => ({ modal }),
     closeTryADeckModal: vi.fn(),
     chartDeck: vi.fn(),
-    podColors: [],
   };
   configurePublicProfileRuntime(runtime);
 });

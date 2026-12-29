@@ -173,13 +173,17 @@ button.ghost.pods-danger:hover {
 }
 .pods-member {
   display: flex;
-  justify-content: space-between;
+  flex-wrap: wrap;
   align-items: center;
   gap: 10px;
   padding: 8px 0;
   border-bottom: 1px solid var(--line);
 }
+.pods-member pm-avatar {
+  margin-right: 0;
+}
 .pods-member-name {
+  flex: 1 1 110px;
   min-width: 0;
 }
 .pods-display-name {
@@ -199,8 +203,10 @@ button.ghost.pods-danger:hover {
 }
 .pods-member-actions {
   display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
   gap: 6px;
-  flex-shrink: 0;
+  margin-left: auto;
   align-items: center;
 }
 .icon-btn.pods-profile-button {

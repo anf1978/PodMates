@@ -4,6 +4,7 @@ import { db, doc, getDoc, setDoc } from "./firebase";
 import { PM_LIMITS } from "./limits";
 import { requireUser } from "./session";
 import { requireText } from "./shared";
+import { parseAvatar, rememberAvatars, type Avatar } from "../../ui/avatar-model";
 import { safeHttpUrl } from "../safe-url";
 import type { UserDoc } from "./types";
 
@@ -12,6 +13,13 @@ export const userRef = (uid: string) => doc(db, "users", uid);
 export async function loadUserDoc(uid: string): Promise<UserDoc | null> {
   const snap = await getDoc(userRef(uid));
   return snap.exists() ? (snap.data() as UserDoc) : null;
+}
+
+// The signed-in person's chosen avatar, or null when they have not chosen one.
+export async function loadMyAvatar(uid: string): Promise<Avatar | null> {
+  const avatar = parseAvatar((await loadUserDoc(uid))?.avatar);
+  rememberAvatars([{ uid, avatar }]);
+  return avatar;
 }
 
 // Mirrors this user's own pod membership onto their user doc, purely so the deck-sharing security

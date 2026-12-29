@@ -22,6 +22,8 @@ export type { TurnMark, TurnTime };
 export interface MaelstromDeck {
   name: string;
   player: string;
+  /** The player's account, for their avatar (games saved before 142 have none). */
+  uid?: string | null;
   commander: string;
   spark: number;
   scores: Record<Axis, number>;

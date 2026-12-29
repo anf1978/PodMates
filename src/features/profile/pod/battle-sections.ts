@@ -3,7 +3,8 @@ import { html, nothing, type TemplateResult } from "../../../ui/html.ts";
 import { podStandings, type Standing } from "./battles.ts";
 import { barRows, monthBars } from "./charts.ts";
 import { podium, podiumPlaces, winRate } from "./podium.ts";
-import { ownerDot, section } from "./sections.ts";
+import { ownerBadge } from "./owner-badge.ts";
+import { section } from "./sections.ts";
 import { playerColor, type PodState } from "./state.ts";
 
 const TOP = 5;
@@ -17,7 +18,7 @@ const playedBars = (state: PodState, rows: Standing[], players: boolean) =>
   barRows(
     rows.map((row) => ({
       key: row.key,
-      label: row.name,
+      label: players ? html`${ownerBadge(state, row.key, row.name)}${row.name}` : row.name,
       value: row.played,
       shown: String(row.played),
       color: players ? playerColor(state, row.key) : undefined,
@@ -62,7 +63,7 @@ export function battlesTab(state: PodState): TemplateResult {
                     ${others.map(
                       (row) =>
                         html`<tr>
-                          <td>${ownerDot(state, row.key)}${row.name}</td>
+                          <td>${ownerBadge(state, row.key, row.name)}${row.name}</td>
                           <td>${row.wins}</td>
                           <td>${row.decided}</td>
                           <td>${winRate(row)}</td>
@@ -97,11 +98,11 @@ export function battlesTab(state: PodState): TemplateResult {
               ${rivals.map(
                 (pair) =>
                   html`<li>
-                    <span>${ownerDot(state, pair.a)}${pair.aName}</span>
+                    <span>${ownerBadge(state, pair.a, pair.aName)}${pair.aName}</span>
                     <strong
                       >${pair.aWins + pair.bWins ? `${pair.aWins} – ${pair.bWins}` : "vs"}</strong
                     >
-                    <span>${ownerDot(state, pair.b)}${pair.bName}</span>
+                    <span>${ownerBadge(state, pair.b, pair.bName)}${pair.bName}</span>
                     <small>${plural(pair.battles, "battle")} together</small>
                   </li>`,
               )}

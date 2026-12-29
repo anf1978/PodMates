@@ -1,5 +1,6 @@
 // Proposed gatherings: replies, host edits, reminders and transition to live.
 import { html, render, nothing } from "../../ui/html";
+import { playerAvatar } from "../../ui/avatar";
 import { closeTryADeckModal } from "../../ui/tad-modal";
 import { showToast } from "../../ui/toast";
 import { requireUser } from "../../services/cloud/session";
@@ -131,7 +132,9 @@ export async function renderWaitingTray(
     !isHost && mine
       ? reply === "invited"
         ? html`<div class="g-rsvp-box">
-            <div class="g-f13 g-mb8"><strong>${host}</strong> invited you. Can you make it?</div>
+            <div class="g-f13 g-mb8">
+              ${playerAvatar(g.hostUid, host)}<strong>${host}</strong> invited you. Can you make it?
+            </div>
             <div class="row g-gap8">
               <button
                 type="button"

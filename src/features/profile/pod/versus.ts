@@ -1,6 +1,7 @@
 // The Versus tab: two players facing off, their averages as bars pushing out from the centre.
 import { html, nothing, styleMap, type TemplateResult } from "../../../ui/html.ts";
 import { podRadar } from "./charts.ts";
+import { ownerBadge } from "./owner-badge.ts";
 import { section } from "./sections.ts";
 import { faceArt, type PodActions, type PodPlayer, type PodState } from "./state.ts";
 import {
@@ -46,7 +47,8 @@ function faceOff(state: PodState, chosen: [PodPlayer, PodPlayer], colors: string
           ${url ? html`<img src=${url} alt="" />` : nothing}
         </div>
         <b class=${`pod-face-name pod-face-name-${side}`}
-          ><span>${player.name}</span><i style=${styleMap({ background: colors[side] })}></i
+          >${ownerBadge(state, player.key, player.name, "m")}<span>${player.name}</span
+          ><i style=${styleMap({ background: colors[side] })}></i
         ></b>`;
     })}
     <strong class="pod-face-vs">VS</strong>

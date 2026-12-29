@@ -2,11 +2,15 @@
 // a contract with real user data: never rename or move them. Timestamps written with
 // serverTimestamp() are typed as `unknown` because the app never reads them back.
 
+import type { Avatar } from "../../ui/avatar-model";
+
 /** users/{uid} */
 export interface UserDoc {
   podIds?: string[];
   archidektProfileUrl?: string;
   moxfieldProfileUrl?: string;
+  /** The player's chosen avatar (142); each pod's member document carries a copy. */
+  avatar?: Avatar;
 }
 
 /** users/{uid}/decks/{safeDocId(key) | linked-{platform}-{deckId}} */
@@ -220,6 +224,8 @@ export interface MemberDoc {
   displayName: string;
   role: MemberRole;
   joinedAt: number;
+  /** Read it with parseAvatar(): another person wrote it. */
+  avatar?: Avatar;
 }
 
 export interface PodMember extends MemberDoc {

@@ -19,6 +19,8 @@ import { suggestGuild } from "./traits";
 export interface GuildSeat {
   name: string;
   player: string;
+  /** The player's account, for their avatar (games saved before 142 have none). */
+  uid?: string | null;
   commander: string;
   spark: number;
   /** The deck's colour identity, "WUBRG" letters. */

@@ -98,13 +98,6 @@
   border-color: var(--gold);
   background: var(--medium-bg);
 }
-.pod-owner {
-  display: inline-block;
-  width: 10px;
-  height: 10px;
-  margin-right: 6px;
-  border-radius: 50%;
-}
 .pod-dim {
   opacity: 0.22;
 }
@@ -462,8 +455,13 @@
   padding: 8px 0;
   border-bottom: 1px solid var(--line);
 }
-.pod-rivals span:first-child {
-  text-align: right;
+.pod-rivals li > span,
+.pod-bar-label:has(pm-avatar) {
+  display: flex;
+  align-items: center;
+}
+.pod-rivals li > span:first-child {
+  justify-content: flex-end;
 }
 .pod-rivals small {
   grid-column: 1 / -1;

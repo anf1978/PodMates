@@ -1,5 +1,8 @@
 // The shareable pod card (1080 × 1350), drawn on a canvas like the Deck Card.
 import { artCredit } from "../../../services/card-art.ts";
+import { avatarArt } from "../../../ui/avatar.ts";
+import { drawAvatar } from "../../../ui/avatar-canvas.ts";
+import { avatarFor } from "../../../ui/avatar-model.ts";
 import { html, render } from "../../../ui/html.ts";
 import {
   fitText,
@@ -23,6 +26,8 @@ export interface PodCard {
   headliners: readonly string[];
   art: readonly string[];
   date: Date;
+  /** The colour the charts give a player. */
+  colorOf(key: string): string;
 }
 
 const cardDate = (date: Date) =>
@@ -46,6 +51,7 @@ export function drawPodCard(
   canvas: HTMLCanvasElement,
   card: PodCard,
   images: readonly HTMLImageElement[],
+  avatarArts: ReadonlyMap<string, HTMLImageElement> = new Map(),
 ): void {
   canvas.width = W;
   canvas.height = H;
@@ -94,20 +100,25 @@ export function drawPodCard(
   drawRadar(ctx, card.decks);
   superlatives(card.decks).forEach((award, i) => {
     const y = 722 + i * 106;
+    const { owner, ownerName } = award.deck;
+    const avatar = avatarFor(owner);
+    const art = avatarArts.get(avatar?.card || "") || null;
+    drawAvatar(ctx, avatar, ownerName, card.colorOf(owner), [72, y - 16, 78], art);
     ctx.textAlign = "left";
     ctx.fillStyle = SOFT;
     ctx.font = `24px ${PICTURE_SERIF}`;
-    ctx.fillText(award.title.toUpperCase(), 72, y);
+    ctx.fillText(award.title.toUpperCase(), 168, y);
     ctx.fillStyle = INK;
-    ctx.fillText(fitText(ctx, award.deck.label, 34, 440), 72, y + 39);
+    ctx.fillText(fitText(ctx, award.deck.label, 34, 350), 168, y + 39);
     ctx.fillStyle = SOFT;
-    ctx.fillText(fitText(ctx, award.deck.ownerName, 25, 440, "italic"), 72, y + 69);
+    ctx.fillText(fitText(ctx, ownerName, 25, 350, "italic"), 168, y + 69);
   });
 
   ctx.fillStyle = SOFT;
   ctx.font = `bold 27px ${PICTURE_SERIF}`;
   ctx.fillText(`PodMates · ${cardDate(card.date)}`, 72, H - 58);
-  const credit = images.length ? artCredit(card.headliners) : "";
+  const credit =
+    images.length || avatarArts.size ? artCredit([...card.headliners, ...avatarArts.keys()]) : "";
   ctx.textAlign = "right";
   if (credit) ctx.fillText(fitText(ctx, credit, 21, 560, "normal"), W - 72, H - 58);
   ctx.strokeStyle = GOLD;
@@ -174,8 +185,21 @@ export function openPodCard(card: PodCard): void {
     modal,
   );
   drawPodCard(canvas(), card, []);
-  void Promise.all(card.art.map(loadArt)).then((loaded) => {
+  // Only the award winners appear on the card, so only their avatars' art is fetched.
+  const avatarCards = superlatives(card.decks).flatMap(({ deck }) => {
+    const avatar = avatarFor(deck.owner);
+    return avatar?.kind === "art" ? [avatar.card] : [];
+  });
+  const avatarArts = new Map<string, HTMLImageElement>();
+  void Promise.all([
+    Promise.all(card.art.map(loadArt)),
+    ...[...new Set(avatarCards)].map(async (name) => {
+      const image = await loadArt(await avatarArt(name));
+      if (image) avatarArts.set(name, image);
+    }),
+  ]).then(([loaded]) => {
     const images = loaded.filter((image): image is HTMLImageElement => image !== null);
-    if (images.length && handle.isOpen) drawPodCard(canvas(), card, images);
+    if ((images.length || avatarArts.size) && handle.isOpen)
+      drawPodCard(canvas(), card, images, avatarArts);
   });
 }

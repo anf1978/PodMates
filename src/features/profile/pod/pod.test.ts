@@ -56,7 +56,6 @@ beforeEach(() => {
     openTadOverlay: () => openTadOverlay(),
     closeTryADeckModal: vi.fn(() => closeTryADeckModal()),
     chartDeck: vi.fn(),
-    podColors: ["red", "blue"],
   };
   configurePublicProfileRuntime(runtime);
   vi.mocked(loadPodMembers)

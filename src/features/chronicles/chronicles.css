@@ -49,9 +49,15 @@
   gap: 8px;
   margin-bottom: 10px;
 }
+.chronicles-winner pm-avatar {
+  margin: 0;
+}
+.chronicles-winner strong {
+  flex: 1;
+}
 .tad-modal .chronicles-winner {
   display: flex;
-  justify-content: space-between;
+  align-items: center;
   gap: 12px;
   width: 100%;
   text-align: left;

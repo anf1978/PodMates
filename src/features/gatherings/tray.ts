@@ -1,6 +1,9 @@
 // Seat rendering and actions shared by the waiting and live trays.
 import { html, nothing, type TemplateResult } from "../../ui/html";
 import { showToast } from "../../ui/toast";
+import { playerAvatar } from "../../ui/avatar";
+import { meetPodmates } from "../../services/avatars";
+import type { GatheringSeat } from "../../services/cloud/types";
 import { loadPodMembers } from "../../services/cloud/members";
 import { setGatheringSeat, type Gathering } from "../../services/cloud/gatherings";
 import { notify } from "../../services/cloud/activity";
@@ -8,6 +11,10 @@ import { reportError } from "../../services/report-error";
 import { addSelect, errorMessage } from "./controls";
 import { GATHERING_KEYS, occupied, gatheringRsvpOf, type Member } from "./state";
 import { gatheringRuntime } from "./runtime";
+
+/** A guest has no account, so their name alone gives the badge. */
+export const seatAvatar = (seat: GatheringSeat, name = seat.displayName || "Podmate") =>
+  playerAvatar(seat.guest ? null : seat.uid, name);
 
 export interface TrayActions {
   open(): Promise<void>;
@@ -21,7 +28,10 @@ export async function availableMembers(
   g: Gathering,
   isHost: boolean,
 ): Promise<Member[]> {
-  if (!isHost) return [];
+  if (!isHost) {
+    void meetPodmates(podId);
+    return [];
+  }
   try {
     const members = await loadPodMembers(podId);
     const seated = new Set(occupied(g).map((r) => r.s.uid));
@@ -108,11 +118,12 @@ export function seatViews(
       ${
         waiting
           ? html`<div class="g-seat-heading">
-              <span class="g-weight600">${`Seat ${n} — ${s.displayName || "Podmate"}`}</span
+              <span class="g-weight600"
+                >${seatAvatar(s)}${`Seat ${n} — ${s.displayName || "Podmate"}`}</span
               ><span class="g-badge">${badge}</span>
             </div>`
           : html`<div class="g-weight600 g-mb4">
-              ${`Seat ${n} — ${s.displayName || "Podmate"}${s.uid === g.hostUid ? " (Host)" : ""}${s.guest ? " (Guest)" : ""}`}
+              ${seatAvatar(s)}${`Seat ${n} — ${s.displayName || "Podmate"}${s.uid === g.hostUid ? " (Host)" : ""}${s.guest ? " (Guest)" : ""}`}
             </div>`
       }
       <div class="g-deck-label">${deckLabel}</div>

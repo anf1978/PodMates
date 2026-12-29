@@ -13,7 +13,6 @@ export interface PublicProfileRuntime {
   closeTryADeckModal(): void;
   /** Fill the deck form, reset its manual-name flag, select single mode and analyze. */
   chartDeck(deck: PublicProfileAnalysis): void;
-  podColors: readonly string[];
 }
 
 let runtime: PublicProfileRuntime | undefined;

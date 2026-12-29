@@ -133,6 +133,12 @@ export function chronicleDeck(value: unknown): ChronicleDeck {
   };
 }
 
+/** The deck that won, or null for a draw or no recorded result. */
+export function winningDeck(entry: Pick<Chronicle, "decks" | "winnerDeck">): ChronicleDeck | null {
+  const value = (entry.decks || [])[entry.winnerDeck ?? -1];
+  return value === undefined ? null : chronicleDeck(value);
+}
+
 /** "Won by Atraxa (Alex)", "A draw", or null when nobody recorded the result. */
 export function winnerLabel(entry: Pick<Chronicle, "decks" | "winnerDeck">): string | null {
   if (typeof entry.winnerDeck !== "number") return null;

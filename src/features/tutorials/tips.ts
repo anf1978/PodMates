@@ -126,7 +126,7 @@ export const TIPS: readonly Tip[] = [
     id: "tip-profile",
     when: ".profile-title",
     title: "My Profile",
-    text: "Set your display name, link Moxfield or Archidekt decks to keep them in sync, and download a backup of your decks under My Data.",
+    text: "Choose an avatar and display name, link Moxfield or Archidekt decks to keep them in sync, and download a backup of your decks under My Data.",
   },
   {
     id: "tip-mypods",
@@ -242,6 +242,12 @@ export const TIPS: readonly Tip[] = [
     when: ".pm-notif-title",
     title: "Notifications",
     text: "What's new in your pods. Choose what to hear about under What to tell me about.",
+  },
+  {
+    id: "tip-avatar",
+    when: ".avatar-title",
+    title: "Your avatar",
+    text: "Pick a symbol or search for a card and use its art. Your podmates see it beside your name everywhere. Nothing changes until you tap Save avatar.",
   },
   {
     id: "tip-player",

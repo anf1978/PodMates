@@ -38,6 +38,7 @@ vi.mock("../../services/cloud/linked-decks", () => ({
 }));
 vi.mock("../../services/cloud/profile", () => ({ updateMyDisplayName: vi.fn() }));
 vi.mock("../../services/cloud/users", () => ({
+  loadMyAvatar: async () => null,
   getMyRawUserDoc: vi.fn(async () => null),
   updateMyProfileLinks: vi.fn(),
 }));

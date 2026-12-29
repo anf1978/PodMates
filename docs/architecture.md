@@ -451,6 +451,15 @@ page while it is closed. `view.ts`, `turn-view.ts` and `panels.ts` render, `embl
 and `tests/golden/guild-tasks.test.ts` checks every sample deck has enough tasks. `src/app/guilds.ts` wires it. No Firestore.
 Both games share `src/services/table-turns.ts` (turn order and clocks) and `src/ui/turn-tracker.ts`/`.css`.
 
+### Player avatars
+
+Any screen shows a player with `playerAvatar(uid, name)` (`src/ui/avatar.ts`), a `<pm-avatar>` element that draws
+itself from the register in `src/ui/avatar-model.ts` and redraws when a choice or its card art arrives.
+`loadPodMembers()` fills the register; `src/services/avatars.ts` supplies card art and a pod's members where no screen
+has read them. The picker is `src/features/profile/avatar-picker.ts`. The choice is saved on `users/{uid}` and copied to
+each `pods/{podId}/members/{uid}` (`updateMyAvatar()`, `createPod()`, `joinPodByInviteCode()`); see
+[142](changes/142_feature_player-avatars.md).
+
 `chronicles` (prefix `chronicles-`) owns the shared pod journal, newest-first Gathering-title grouping,
 historical entries, participant/leader edit visibility, notes, deletion, two-Steward clearing (`clear.ts`, 091) and optional
 post-battle ratings/highlights. It uses cloud repositories directly and preserves document paths/fields.

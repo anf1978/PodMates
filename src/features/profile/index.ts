@@ -6,6 +6,8 @@ import { on } from "../../services/events";
 import { reportError } from "../../services/report-error";
 import { html, render } from "../../ui/html";
 import { setupIconTooltips } from "../../ui/tooltip";
+import { loadMyAvatar } from "../../services/cloud/users";
+import { openAvatarPicker } from "./avatar-picker";
 import { loadAndMergeMyDecks } from "./decks";
 import { downloadMyDataBackup, restoreMyDataBackup } from "./backup";
 import { renderMyDecksList } from "./deck-list";
@@ -44,7 +46,7 @@ export async function showProfileModal(options: ProfileOptions = {}): Promise<vo
   const welcome = Boolean(options.welcome);
   const user = getCurrentUser();
   render(null, modal);
-  render(profileTemplate(welcome, user?.displayName || ""), modal);
+  render(profileTemplate(welcome, user?.displayName || "", user?.uid), modal);
   const find = <T extends HTMLElement = HTMLElement>(id: string): T =>
     modal.querySelector<T>(`#${id}`)!;
   find("tadCloseBtn").addEventListener("click", runtime.close);
@@ -55,6 +57,12 @@ export async function showProfileModal(options: ProfileOptions = {}): Promise<vo
   find("profileBuildTableBtn")?.addEventListener("click", () => {
     void runtime.buildTable();
   });
+  if (user) {
+    loadMyAvatar(user.uid).catch((error: unknown) => reportError(error, { operation: "cloud" }));
+    find("profileAvatarBtn").addEventListener("click", () =>
+      openAvatarPicker(user.uid, getCurrentUser()?.displayName || "You"),
+    );
+  }
   const display = find<HTMLDetailsElement>("profileDisplayDetails");
   display?.addEventListener("toggle", () => {
     if (display.open) runtime.displaySettings(find("profileDisplayArea"));

@@ -1,5 +1,6 @@
 // Notes and optional battle feedback templates; actions are supplied by the controller.
 import { html, nothing, type TemplateResult } from "../../ui/html";
+import { playerAvatar } from "../../ui/avatar";
 import type { SparkVerdict } from "../../services/cloud/types";
 import { chronicleDeck, type Chronicle } from "./state";
 
@@ -43,7 +44,7 @@ export function winnerTemplate(
   pick: (winnerDeck: number | null) => void,
 ): TemplateResult {
   const current = typeof entry.winnerDeck === "number" ? entry.winnerDeck : null;
-  const choice = (value: number, label: string, player = "") =>
+  const choice = (value: number, label: string, player = "", uid?: string | null) =>
     html`<button
       type="button"
       data-winner=${value}
@@ -51,7 +52,7 @@ export function winnerTemplate(
       class=${`ghost chronicles-winner${value === current ? " chronicles-rating-selected" : ""}`}
       @click=${() => pick(value)}
     >
-      <strong>${label}</strong>${player ? html`<span>${player}</span>` : nothing}
+      ${player ? playerAvatar(uid, player, "m") : nothing}<strong>${label}</strong>${player ? html`<span>${player}</span>` : nothing}
     </button>`;
   return html`
     <button class="tad-close" id="tadCloseBtn" @click=${close}>Close ×</button>
@@ -63,7 +64,7 @@ export function winnerTemplate(
     <div class="chronicles-winners">
       ${(entry.decks || []).map((value, index) => {
         const deck = chronicleDeck(value);
-        return choice(index, deck.commander || deck.name || "?", deck.player);
+        return choice(index, deck.commander || deck.name || "?", deck.player, deck.uid);
       })}
       ${choice(-1, "It was a draw")}
     </div>

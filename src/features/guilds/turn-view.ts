@@ -1,5 +1,6 @@
 // A player's turn in War of the Guilds: the final task's Rumour, the sealed task, claiming it in front of the
 // table and taking the Boon. The buttons keep their places for every guild; only their words change.
+import { avatarAndName } from "../../ui/avatar";
 import { guildBoonById, type GuildBoon } from "../../data/guilds/boons";
 import { GUILDS, type GuildId } from "../../data/guilds/guilds";
 import { html, nothing, type TemplateResult } from "../../ui/html";
@@ -92,7 +93,7 @@ function header(game: GuildGame, seat: number): TemplateResult {
   return html`<header class="wg-turn-head">
     <span class="wg-badge">${badge(player.guild)}</span>
     <div>
-      <h3 class="wg-player">${seatLabel(game, seat)}</h3>
+      <h3 class="wg-player">${avatarAndName(game.seats[seat]?.uid, seatLabel(game, seat), "m")}</h3>
       <p class="wg-rank">
         ${`${guild.name} ${guild.ranks[player.level - 1]} · rank ${player.level} of 5`}
       </p>

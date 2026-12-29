@@ -1,6 +1,7 @@
 // The top of the pod's standings: up to three winners on their steps, with their usual commander.
 import { html, nothing, styleMap } from "../../../ui/html.ts";
 import type { Standing } from "./battles.ts";
+import { ownerBadge } from "./owner-badge.ts";
 import { faceArt, playerColor, type PodState } from "./state.ts";
 
 const same = (a: Standing, b: Standing) => a.wins === b.wins && a.decided === b.decided;
@@ -22,6 +23,7 @@ export function podium(state: PodState, places: ReturnType<typeof podiumPlaces>)
         <span class="pod-step-art" style=${styleMap({ borderColor: playerColor(state, row.key) })}
           >${url ? html`<img src=${url} alt="" />` : nothing}</span
         >
+        ${ownerBadge(state, row.key, row.name, "m")}
         <strong>${row.name}</strong>
         <span class="pod-step-block"
           ><b>${place}</b><span>${`${row.wins} of ${row.decided}`}</span

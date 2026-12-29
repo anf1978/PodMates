@@ -13,6 +13,7 @@ import { awardCards } from "./awards.ts";
 import { monthRecap } from "./battles.ts";
 import { cardFan } from "./card-fan.ts";
 import { barRows, podRadar } from "./charts.ts";
+import { ownerBadge } from "./owner-badge.ts";
 import { paceChart } from "./pace-chart.ts";
 import { playerColor, type PodActions, type PodState } from "./state.ts";
 import {
@@ -37,9 +38,6 @@ export const section = (title: string, body: unknown, note = ""): TemplateResult
     <h3 class="pod-heading">${title}</h3>
     ${note ? html`<p class="pod-note">${note}</p>` : nothing} ${body}
   </section>`;
-
-export const ownerDot = (state: PodState, key: string): TemplateResult =>
-  html`<i class="pod-owner" style=${styleMap({ background: playerColor(state, key) })}></i>`;
 
 const thumb = (state: PodState, deck: PodDeck) => {
   const url = state.art.get(deck.commander);
@@ -137,7 +135,7 @@ function playerChips(state: PodState, actions: PodActions) {
         aria-pressed=${on ? "true" : "false"}
         @click=${() => actions.update({ highlighted: on ? null : player.key })}
       >
-        ${ownerDot(state, player.key)}${`${player.name} ${player.decks}`}
+        ${ownerBadge(state, player.key, player.name)}${`${player.name} ${player.decks}`}
       </button>`;
     })}
   </div>`;
@@ -326,7 +324,7 @@ export function styleTab(state: PodState, decks: PodDeck[]) {
               ${pets.map(
                 (pet) =>
                   html`<div>
-                    <b>${ownerDot(state, pet.owner)}${pet.ownerName}</b>
+                    <b>${ownerBadge(state, pet.owner, pet.ownerName)}${pet.ownerName}</b>
                     ${cardFan(pet.cards, cardOf, true)}
                   </div>`,
               )}

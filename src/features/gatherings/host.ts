@@ -1,5 +1,6 @@
 // Host setup and saved lineups; all persistence goes through cloud repositories.
 import { html, render, nothing } from "../../ui/html";
+import { playerAvatar } from "../../ui/avatar";
 import { openTadOverlay, closeTryADeckModal } from "../../ui/tad-modal";
 import { showToast } from "../../ui/toast";
 import { requireUser } from "../../services/cloud/session";
@@ -50,7 +51,9 @@ export async function openHostGatheringOverlay(
     render(
       html`${assignments.map((a, i) => {
         if (i === 0)
-          return html`<div class="g-host-seat">Seat 1 — <strong>${myName}</strong> (you)</div>`;
+          return html`<div class="g-host-seat">
+            ${playerAvatar(user.uid, myName)}Seat 1 — <strong>${myName}</strong> (you)
+          </div>`;
         if (a && typeof a === "object")
           return html`<div class="row g-host-guest">
             <span class="g-seat-label">${`Seat ${i + 1} · Guest`}</span>
@@ -80,7 +83,8 @@ export async function openHostGatheringOverlay(
           </div>`;
         const taken = assignments.filter((u, j) => j !== i && typeof u === "string");
         const options = members.filter((m) => m.uid !== user.uid && !taken.includes(m.uid));
-        return html`<div class="g-mb6">
+        return html`<div class="g-mb6 g-seat-pick">
+          ${a ? playerAvatar(a, options.find((m) => m.uid === a)?.displayName || "Podmate", "m") : nothing}
           <select
             data-seat-index=${i}
             class="g-input g-full"
@@ -294,8 +298,8 @@ function invitesSent(
         }
       </p>
       <div class="g-mb12">
-        ${seats.inviteeNames.map((n) => html`<div class="g-invite-row">${n} <span class=${sent ? "g-f12 g-leaf" : "g-f12 g-danger"}>${sent ? "— invited in PodMates" : "— invite not confirmed"}</span></div>`)}
-        ${seats.guestNames.map((n) => html`<div class="g-invite-row">${n} <span class="g-f12 g-soft">— guest, no invite needed</span></div>`)}
+        ${seats.inviteeNames.map((n, i) => html`<div class="g-invite-row">${playerAvatar(seats.invitees[i], n)}${n} <span class=${sent ? "g-f12 g-leaf" : "g-f12 g-danger"}>${sent ? "— invited in PodMates" : "— invite not confirmed"}</span></div>`)}
+        ${seats.guestNames.map((n) => html`<div class="g-invite-row">${playerAvatar(null, n)}${n} <span class="g-f12 g-soft">— guest, no invite needed</span></div>`)}
       </div>
       <p class="g-invite-note">
         Invites appear in each podmate's bell and as a card on their My Pods page. Email and phone

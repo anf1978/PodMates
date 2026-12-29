@@ -80,7 +80,7 @@
   overflow: hidden;
   background: var(--bg-slot);
 }
-.pod-award-face img {
+.pod-award-face > img {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -114,6 +114,13 @@
   font-size: 13.5px;
   line-height: 1.25;
 }
+.pod-award-face > pm-avatar {
+  position: absolute;
+  top: 7px;
+  right: 8px;
+  z-index: 1;
+  margin: 0;
+}
 .pod-crest {
   position: absolute;
   top: 8px;
@@ -137,7 +144,7 @@
 .pod-award:first-child:nth-last-child(odd) .pod-award-face {
   aspect-ratio: 16 / 10;
 }
-.pod-award:first-child:nth-last-child(odd) .pod-award-face img {
+.pod-award:first-child:nth-last-child(odd) .pod-award-face > img {
   height: 100%;
 }
 @media (min-width: 760px) {
@@ -153,7 +160,7 @@
   .pod-award:nth-child(-n + 2) .pod-award-face {
     aspect-ratio: 16 / 10 !important;
   }
-  .pod-award:nth-child(-n + 2) .pod-award-face img {
+  .pod-award:nth-child(-n + 2) .pod-award-face > img {
     height: 100%;
   }
 }
@@ -352,6 +359,12 @@
   object-fit: cover;
   object-position: 50% 25%;
 }
+.pod-step > pm-avatar {
+  position: relative;
+  display: block;
+  margin: -22px auto 0;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.6));
+}
 .pod-step > strong {
   display: block;
   margin: 6px 0;
@@ -424,7 +437,14 @@
   left: auto;
   text-align: right;
 }
-.pod-face-name i {
+.pod-face-name > pm-avatar {
+  display: block;
+  margin: 0 0 6px;
+}
+.pod-face-name-1 > pm-avatar {
+  margin-left: auto;
+}
+.pod-face-name > i {
   display: block;
   height: 4px;
   margin-top: 4px;

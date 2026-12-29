@@ -1,4 +1,5 @@
 // Pod templates only: user/network values are text bindings, never trusted markup.
+import { playerAvatar } from "../../ui/avatar";
 import { html, nothing, type TemplateResult } from "../../ui/html";
 import type { PodMember } from "../../services/cloud/types";
 import { inviteLink, permissions, roleDisplayLabel, type Pod } from "./state";
@@ -220,6 +221,7 @@ export function membersTemplate(
     ${members.map(
       (m) => html`
         <div class="pods-member">
+          ${playerAvatar(m.uid, m.displayName || "Player", "m")}
           <div class="pods-member-name">
             <span class="pods-display-name">${m.displayLabel || m.displayName || "Player"}</span>
             ${m.uid === uid ? html`<span class="pods-you"> (you)</span>` : nothing}

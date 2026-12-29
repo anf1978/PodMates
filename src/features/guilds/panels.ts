@@ -1,5 +1,6 @@
 // War of the Guilds' public side: the table (ranks, final Rumours, banked Boons, who is still in) and the end
 // of the game, when every secret comes out.
+import { avatarAndName } from "../../ui/avatar";
 import { guildBoonById } from "../../data/guilds/boons";
 import { ENDINGS } from "../../data/guilds/endings";
 import { GUILDS } from "../../data/guilds/guilds";
@@ -159,7 +160,7 @@ function finale(game: GuildGame): TemplateResult {
     <span class="wg-finale-veil" aria-hidden="true"></span>
     <span class="wg-crest">${crest(player.guild)}</span>
     <p class="wg-kicker">${`${guild.name} wins the war`}</p>
-    <h3 class="wg-player">${seatLabel(game, seat)}</h3>
+    <h3 class="wg-player">${avatarAndName(game.seats[seat]?.uid, seatLabel(game, seat), "m")}</h3>
     <p class="wg-rank">${guild.ranks[5]}</p>
     <h4 class="wg-ending-title">${title}</h4>
     <p class="wg-ending">${fill}</p>

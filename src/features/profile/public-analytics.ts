@@ -1,5 +1,6 @@
 import { detectWinCondition } from "../../engine/win-condition.ts";
 import { TABLE_VIBE_ARCHETYPES } from "../../engine/table-feel.ts";
+import { playerColors } from "../../ui/avatar-model.ts";
 import type { DeckAnalysis } from "../../engine/analyze-tallies.ts";
 import type {
   ColorBreakdown,
@@ -114,7 +115,6 @@ export function computeProfileVibeTrait(decks: readonly PublicProfileAnalysis[])
 
 export function assignPlayerColors(
   decks: readonly Pick<PublicProfileAnalysis, "_ownerUid" | "_ownerName">[],
-  palette: readonly string[],
 ): { colorMap: Record<string, string>; owners: ProfileOwner[] } {
   const owners: ProfileOwner[] = [];
   const seen = new Set<string>();
@@ -125,9 +125,5 @@ export function assignPlayerColors(
       owners.push({ key, name: deck._ownerName || "Unknown" });
     }
   }
-  const colorMap: Record<string, string> = {};
-  owners.forEach((owner, i) => {
-    colorMap[owner.key] = palette[i % palette.length];
-  });
-  return { colorMap, owners };
+  return { colorMap: playerColors(owners.map((owner) => owner.key)), owners };
 }

@@ -1,6 +1,7 @@
 // Superlatives as trading cards: the deck's art, a frame in its colours and a crest per award.
 import { deckColors, deckColorVars } from "../../../ui/deck-colors.ts";
 import { html, nothing, styleMap, svg } from "../../../ui/html.ts";
+import { ownerBadge } from "./owner-badge.ts";
 import type { PodActions, PodState } from "./state.ts";
 import type { Superlative } from "./stats.ts";
 
@@ -33,6 +34,7 @@ export function awardCards(state: PodState, awards: readonly Superlative[], acti
       >
         <span class="pod-award-face">
           ${url ? html`<img src=${url} alt="" loading="lazy" />` : nothing} ${crest(award.title)}
+          ${ownerBadge(state, award.deck.owner, award.deck.ownerName, "m")}
           <span class="pod-award-text"
             ><b>${award.title}</b><span>${award.deck.label}</span
             ><small>${`${award.deck.ownerName} · ${award.detail}`}</small></span

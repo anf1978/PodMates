@@ -1,5 +1,6 @@
 // Gathering overlay lifecycle, live seats and handoff to the legacy chart.
 import { html, render, nothing, type TemplateResult } from "../../ui/html";
+import { playerAvatar } from "../../ui/avatar";
 import { openTadOverlay, closeTryADeckModal } from "../../ui/tad-modal";
 import { showToast } from "../../ui/toast";
 import { getCurrentUser } from "../../services/cloud/session";
@@ -258,7 +259,9 @@ export async function renderLiveGatheringTray(
   };
   render(
     html` <h2 class="g-mb4">${g.title}</h2>
-      <p class="g-live-subtitle">${`Live Gathering — hosted by ${host}`}</p>
+      <p class="g-live-subtitle">
+        ${playerAvatar(g.hostUid, host)}${`Live Gathering — hosted by ${host}`}
+      </p>
       ${isHost ? html`<button id="endGatheringBtn" class="ghost g-full g-mb16 g-danger-button g-f125" @click=${end}>End Gathering</button>` : nothing}
       <div id="gatheringSeatsArea">${seatViews(podId, g, members, isHost, actions)}</div>
       ${

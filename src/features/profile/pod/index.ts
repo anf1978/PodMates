@@ -3,6 +3,8 @@ import { artCredit, fetchCardImagesBatch } from "../../../services/card-art.ts";
 import { loadAllChronicles } from "../../../services/cloud/chronicles.ts";
 import { loadPodMembers } from "../../../services/cloud/members.ts";
 import { reportError } from "../../../services/report-error.ts";
+import { avatarArt } from "../../../ui/avatar.ts";
+import { avatarFor } from "../../../ui/avatar-model.ts";
 import { countUpsIn } from "../../../ui/count-up.ts";
 import { applyDeckColors } from "../../../ui/deck-colors.ts";
 import { html, nothing, render } from "../../../ui/html.ts";
@@ -16,7 +18,7 @@ import { openDeckCard } from "./deck-card.ts";
 import { revealSections } from "./reveal.ts";
 import { decksTab, overviewTab, styleTab } from "./sections.ts";
 import { openPodCard } from "./share-card.ts";
-import { POD_TABS, type PodActions, type PodState } from "./state.ts";
+import { playerColor, POD_TABS, type PodActions, type PodState } from "./state.ts";
 import { averageSpark, petCards, podFavourites, toPodDeck, type PodDeck } from "./stats.ts";
 import { versusTab } from "./versus.ts";
 
@@ -51,6 +53,13 @@ const figure = (label: string, value: number | null, decimals = 0) =>
     }<span>${label}</span>
   </div>`;
 
+/** The cards whose art podmates use as their avatar; their artists are credited too. */
+const avatarCards = (state: PodState): string[] =>
+  state.members.flatMap(({ uid }) => {
+    const avatar = avatarFor(uid);
+    return avatar?.kind === "art" ? [avatar.card] : [];
+  });
+
 function podTemplate(state: PodState, actions: PodActions) {
   const { decks, battles, art } = state;
   const banner = state.headliners
@@ -63,7 +72,7 @@ function podTemplate(state: PodState, actions: PodActions) {
       ...(decks || []).map((deck) => deck.commander),
     ]),
   ].filter((name) => art.get(name));
-  const credit = artCredit(shown);
+  const credit = artCredit([...shown, ...avatarCards(state)]);
   return html`<div class="pp-header pod-banner">
       <div class=${`pod-banner-art pod-reel-${banner.length}`} aria-hidden="true">
         ${banner.map((url) => html`<img src=${url} alt="" />`)}
@@ -178,6 +187,7 @@ export async function renderPodProfileContent(
         state.players.length > 1
           ? () => update({ tab: "decks", highlighted: deck.owner })
           : undefined,
+        playerColor(state, deck.owner),
       ),
     share: () =>
       openPodCard({
@@ -188,6 +198,7 @@ export async function renderPodProfileContent(
         headliners: state.headliners,
         art: state.headliners.map((name) => state.art.get(name) || "").filter(Boolean),
         date: new Date(),
+        colorOf: (key) => playerColor(state, key),
       }),
   };
   update({});
@@ -212,6 +223,7 @@ export async function renderPodProfileContent(
     );
   countUpsIn(container, "pod-counting");
 
+  await Promise.all(avatarCards(state).map(avatarArt));
   const names = [
     ...new Set([
       ...state.headliners,
@@ -251,7 +263,7 @@ async function loadDecks(
     (read) => update({ read }),
     () => container.isConnected,
   );
-  const { colorMap, owners } = assignPlayerColors(analyzed, runtime.podColors);
+  const { colorMap, owners } = assignPlayerColors(analyzed);
   const indexes = runtime.getIndexes();
   const identityOf = (name: string): string | undefined => {
     const key = name.trim().toLowerCase();

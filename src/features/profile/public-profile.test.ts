@@ -107,7 +107,6 @@ beforeEach(() => {
     openTadOverlay: () => ({ modal }),
     closeTryADeckModal: vi.fn(),
     chartDeck: vi.fn(),
-    podColors: ["red", "blue"],
   };
   configurePublicProfileRuntime(runtime);
   vi.mocked(loadAllChronicles).mockResolvedValue([]);
@@ -156,16 +155,14 @@ describe("public profile collection analytics", () => {
   });
 
   it("keeps repeated owners one color but disambiguates accounts sharing a name", () => {
-    const result = assignPlayerColors(
-      [
-        { _ownerUid: "a", _ownerName: "Alex" },
-        { _ownerUid: "a", _ownerName: "Alex" },
-        { _ownerUid: "b", _ownerName: "Alex" },
-        { _ownerUid: "c", _ownerName: "Sam" },
-      ],
-      ["red", "blue"],
-    );
-    expect(result.colorMap).toEqual({ a: "red", b: "blue", c: "red" });
+    const result = assignPlayerColors([
+      { _ownerUid: "a", _ownerName: "Alex" },
+      { _ownerUid: "a", _ownerName: "Alex" },
+      { _ownerUid: "b", _ownerName: "Alex" },
+      { _ownerUid: "c", _ownerName: "Sam" },
+    ]);
+    expect(Object.keys(result.colorMap)).toEqual(["a", "b", "c"]);
+    expect(new Set(Object.values(result.colorMap)).size).toBe(3);
     expect(result.owners).toHaveLength(3);
   });
 });
