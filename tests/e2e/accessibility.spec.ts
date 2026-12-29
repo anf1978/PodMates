@@ -52,7 +52,7 @@ test("main views have no serious or critical axe violations", async ({ page }) =
   await page.getByRole("button", { name: /Browse by Archetype/ }).click();
   await expectAccessible(page, "try-a-deck");
   await page.getByRole("button", { name: /^Voltron\b/ }).click();
-  await page.getByRole("button", { name: /Commander:.*Uril, the Miststalker/ }).click();
+  await page.getByRole("button", { name: /Uril, the Miststalker/ }).click();
   await page.getByRole("button", { name: "Chart Deck", exact: true }).click();
   await expect(page.locator("#status")).toContainText(/^Charted /);
   for (const details of await page.locator("#resultsSection details").all()) {

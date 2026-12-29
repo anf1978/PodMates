@@ -34,7 +34,7 @@ test("Try-a-Deck navigates releases, styles and blends and loads a deck", async 
   await screenshot(page, info, "try-archetypes");
   await page.getByRole("button", { name: /^Voltron\b/ }).click();
   await screenshot(page, info, "try-decks");
-  await page.getByRole("button", { name: /Commander:.*Uril, the Miststalker/ }).click();
+  await page.getByRole("button", { name: /Uril, the Miststalker/ }).click();
   await expect(page.locator("#tadOverlay")).toHaveCount(0);
   await expect(page.locator("#commanderInput")).toHaveValue("Uril, the Miststalker");
   await expect(page.locator("#chartBtn")).toHaveClass(/tad-pulsing/);

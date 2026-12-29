@@ -26,7 +26,7 @@ test("first visit: welcome card, then the first-chart tour through to the end", 
   await expect(page.locator("#pmTutorial")).toBeHidden();
   await page.getByRole("button", { name: /Browse by Archetype/ }).click();
   await page.getByRole("button", { name: /^Voltron\b/ }).click();
-  await page.getByRole("button", { name: /Commander:.*Uril, the Miststalker/ }).click();
+  await page.getByRole("button", { name: /Uril, the Miststalker/ }).click();
 
   await expect(tip.getByRole("heading", { name: "Chart it" })).toBeVisible();
   await page.getByRole("button", { name: "Chart Deck", exact: true }).click();

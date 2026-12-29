@@ -58,7 +58,7 @@ test("card DB loads, a sample deck charts, and a pasted decklist analyses", asyn
   await expect(page.getByRole("heading", { name: "Try a Deck", exact: true })).toBeVisible();
   await page.getByRole("button", { name: /Browse by Archetype/ }).click();
   await page.getByRole("button", { name: /^Voltron\b/ }).click();
-  await page.getByRole("button", { name: /Commander:.*Uril, the Miststalker/ }).click();
+  await page.getByRole("button", { name: /Uril, the Miststalker/ }).click();
   await expect(page.locator("#decklistInput")).not.toHaveValue("");
   await chartButton.click();
   await expect(page.locator("#status")).toContainText(/^Charted \d+ cards/);

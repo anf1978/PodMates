@@ -14,7 +14,7 @@ async function chartSample(page: Page) {
   await page.getByRole("button", { name: "Try a Deck", exact: true }).click();
   await page.getByRole("button", { name: /Browse by Archetype/ }).click();
   await page.getByRole("button", { name: /^Voltron\b/ }).click();
-  await page.getByRole("button", { name: /Commander:.*Uril, the Miststalker/ }).click();
+  await page.getByRole("button", { name: /Uril, the Miststalker/ }).click();
   await expect(page.getByRole("dialog")).toHaveCount(0);
   await page.getByRole("button", { name: "Chart Deck", exact: true }).click();
   await expect(page.locator("#status")).toContainText(/^Charted \d+ cards/);
