@@ -217,7 +217,7 @@
 }
 .g-table-top strong {
   color: var(--gold-bright);
-  font-family: "Cinzel", Georgia, serif;
+  font-family: var(--font-heading);
   font-size: 19px;
 }
 .g-table-top span {
@@ -380,7 +380,7 @@
 }
 .g-night .g-night-title {
   color: var(--text-primary);
-  font-family: "Cinzel", Georgia, serif;
+  font-family: var(--font-heading);
   font-size: 19px;
   overflow-wrap: anywhere;
 }

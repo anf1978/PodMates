@@ -8,7 +8,7 @@
   background: var(--bg-main);
 }
 .tad-modal h3.dn-primer-title {
-  font-family: "Cinzel", Georgia, serif;
+  font-family: var(--font-heading);
   font-size: 13px;
   letter-spacing: 0.05em;
   color: var(--gold);

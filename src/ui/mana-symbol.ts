@@ -40,7 +40,7 @@ export function manaSymbolHtml(color: string, size?: number): string {
   }
   // Fallback (shouldn't normally trigger -- kept in case a colour is ever missing artwork)
   const style = MANA_COLOR_STYLE[color];
-  return `<span style="display:inline-flex; align-items:center; justify-content:center; width:${px}px; height:${px}px; border-radius:50%; background:${style.bg}; color:${style.text}; font-family:'Cinzel',Georgia,serif; font-weight:700; font-size:${Math.round(px * 0.55)}px; border:1px solid rgba(0,0,0,0.25); flex-shrink:0;">${color}</span>`;
+  return `<span style="display:inline-flex; align-items:center; justify-content:center; width:${px}px; height:${px}px; border-radius:50%; background:${style.bg}; color:${style.text}; font-family:var(--font-heading); font-weight:700; font-size:${Math.round(px * 0.55)}px; border:1px solid rgba(0,0,0,0.25); flex-shrink:0;">${color}</span>`;
 }
 
 /** The same symbol for features that render with lit-html. */

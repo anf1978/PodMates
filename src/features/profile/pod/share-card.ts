@@ -9,6 +9,7 @@ import {
   fitText,
   loadArt,
   PICTURE_SERIF,
+  pictureFonts,
   pictureName,
   sharePicture,
 } from "../../../ui/share-picture.ts";
@@ -182,13 +183,13 @@ export function openPodCard(card: PodCard): void {
   const avatarArts = new Map<string, HTMLImageElement>();
   void Promise.all([
     Promise.all(card.art.map(loadArt)),
+    pictureFonts(),
     ...[...new Set(avatarCards)].map(async (name) => {
       const image = await loadArt(await avatarArt(name));
       if (image) avatarArts.set(name, image);
     }),
   ]).then(([loaded]) => {
     const images = loaded.filter((image): image is HTMLImageElement => image !== null);
-    if ((images.length || avatarArts.size) && handle.isOpen)
-      drawPodCard(canvas(), card, images, avatarArts);
+    if (handle.isOpen) drawPodCard(canvas(), card, images, avatarArts);
   });
 }

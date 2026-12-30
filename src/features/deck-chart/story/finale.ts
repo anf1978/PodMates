@@ -57,12 +57,12 @@ export function renderFinale(ports: FinalePorts, story: Omit<ShareCard, "credit"
     area,
   );
   drawShareCard(canvas(), card, null);
-  if (!commander) return;
-  void fetchCardImageUrl(commander, "art_crop")
+  // Again once the fonts are here, and the art if there is any.
+  void (commander ? fetchCardImageUrl(commander, "art_crop") : Promise.resolve(null))
     .then(loadArt)
     .then((art) => {
-      if (!art || run !== latest) return;
-      card.credit = artCredit([commander]);
+      if (run !== latest) return;
+      if (art && commander) card.credit = artCredit([commander]);
       drawShareCard(canvas(), card, art);
     });
 }

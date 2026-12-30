@@ -32,6 +32,11 @@ async function codeBytes(directory) {
   return bytes;
 }
 
+// The page's fonts (164) are part of the first visit, not of the code. They are compressed already.
+let fonts = 0;
+for (const name of await readdir(join(root, "fonts")))
+  if (name.endsWith(".woff2")) fonts += (await readFile(join(root, "fonts", name))).length;
+
 // Count all chunks (even lazy ones), the uncached DB worker and the full inline HTML.
 const code = await codeBytes(root);
 const gzipped = async (names) => {
@@ -40,10 +45,10 @@ const gzipped = async (names) => {
     bytes += gzipSync(await readFile(join(root, "data", `${name}.json`))).length;
   return bytes;
 };
-const first = code + (await gzipped(firstLoadData));
+const first = code + fonts + (await gzipped(firstLoadData));
 const total = first + (await gzipped(chartData));
 console.log(
-  `Code including inline HTML: ${code}; first load (code + card core + small data): ${first}`,
+  `Code including inline HTML: ${code}; first load (code + ${fonts} of fonts + card core + small data): ${first}`,
 );
 console.log(`Ready to chart (first load + card text + Spellbook): ${total} gzip bytes`);
 console.log(`Plan §10 first-load target: <1500000; headroom: ${1_499_999 - first} bytes`);

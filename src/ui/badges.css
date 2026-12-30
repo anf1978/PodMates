@@ -8,12 +8,12 @@
   justify-content: space-between;
   margin: 0 0 10px;
   color: var(--gold);
-  font-family: "Cinzel", Georgia, serif;
+  font-family: var(--font-heading);
   font-size: 16px;
 }
 .badge-count {
   color: var(--text-soft);
-  font-family: "Crimson Pro", Georgia, serif;
+  font-family: var(--font-text);
   font-size: 14px;
   font-weight: 400;
 }
@@ -103,7 +103,7 @@
 .badge-group {
   margin: 16px 0 8px;
   color: var(--text-primary);
-  font-family: "Cinzel", Georgia, serif;
+  font-family: var(--font-heading);
   font-size: 14px;
 }
 .tad-modal .badge-give-title {

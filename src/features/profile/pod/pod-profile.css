@@ -31,7 +31,7 @@
 }
 .pod-figures strong {
   display: block;
-  font-family: "Cinzel", Georgia, serif;
+  font-family: var(--font-heading);
   font-size: 21px;
 }
 .pod-figures span {
@@ -109,7 +109,7 @@
 .pod-heading {
   margin: 0 0 4px;
   color: var(--gold);
-  font-family: "Cinzel", Georgia, serif;
+  font-family: var(--font-heading);
   font-size: 15px;
 }
 .pod-note {
@@ -237,7 +237,7 @@
   list-style: none;
 }
 .pod-rung > strong {
-  font-family: "Cinzel", Georgia, serif;
+  font-family: var(--font-heading);
   font-size: 17px;
 }
 .pod-rung-name {
@@ -345,7 +345,7 @@
 }
 .pod-pace-corner {
   fill: var(--text-soft);
-  font-family: "Cinzel", Georgia, serif;
+  font-family: var(--font-heading);
   font-size: 12.5px;
 }
 .pod-pace-axis,

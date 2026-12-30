@@ -14,7 +14,7 @@
   margin-bottom: 14px;
 }
 .comparison-detail-label {
-  font-family: "Cinzel", Georgia, serif;
+  font-family: var(--font-heading);
   font-size: 12px;
   letter-spacing: 0.05em;
   color: var(--gold);

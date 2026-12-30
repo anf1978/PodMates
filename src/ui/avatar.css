@@ -56,7 +56,7 @@ pm-avatar.pm-av-l {
 .pm-av-initials .pm-av-in::before {
   content: attr(data-initials);
   color: var(--av-color);
-  font-family: "Cinzel", Georgia, serif;
+  font-family: var(--font-heading);
   font-size: 46cqw;
   font-weight: 700;
   line-height: 1;

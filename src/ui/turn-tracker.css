@@ -161,7 +161,7 @@
 }
 /* Turn clocks (101): each player's cumulative turn time, and the whole game's. */
 .mm-clock {
-  font-variant-numeric: tabular-nums;
+  font-variant-numeric: lining-nums tabular-nums;
   color: var(--text-dim);
   font-weight: 400;
 }

@@ -14,6 +14,7 @@ it("gates code, the first load and the ready-to-chart data, and rejects missing 
     });
   try {
     mkdirSync(join(root, "data"));
+    mkdirSync(join(root, "fonts"));
     for (const name of [
       "manifest",
       "cards-core",
@@ -39,6 +40,10 @@ it("gates code, the first load and the ready-to-chart data, and rejects missing 
     writeFileSync(join(root, "data", "cards-core.json"), randomBytes(1_500_000));
     expect(run).toThrow("Bundle budget exceeded");
     writeFileSync(join(root, "data", "cards-core.json"), "{}");
+    // Fonts are part of the first load, not of the code (164).
+    writeFileSync(join(root, "fonts", "text.woff2"), randomBytes(1_500_000));
+    expect(run).toThrow("Bundle budget exceeded");
+    rmSync(join(root, "fonts", "text.woff2"));
     writeFileSync(join(root, "data", "cards-text.json"), randomBytes(3_500_000));
     expect(run).toThrow("Bundle budget exceeded");
     rmSync(join(root, "data", "cards-core.json"));

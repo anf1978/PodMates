@@ -279,7 +279,7 @@
   margin-bottom: 12px;
 }
 .syn-h {
-  font-family: "Cinzel", Georgia, serif;
+  font-family: var(--font-heading);
   font-size: 12px;
   letter-spacing: 0.05em;
   color: var(--gold);
@@ -452,7 +452,7 @@
   border-bottom: 1px dashed var(--line);
 }
 .tr-tier {
-  font-family: "Cinzel", Georgia, serif;
+  font-family: var(--font-heading);
   font-size: 20px;
   font-weight: 700;
   color: var(--text-primary);
@@ -542,7 +542,7 @@
   background: var(--bg-panel-raised);
 }
 .cc-key-h {
-  font-family: Cinzel, Georgia, serif;
+  font-family: var(--font-heading);
   font-size: 13px;
   letter-spacing: 0.05em;
   color: var(--gold);
@@ -584,7 +584,7 @@
   margin-top: 14px;
 }
 .ex-section-title {
-  font-family: "Cinzel", Georgia, serif;
+  font-family: var(--font-heading);
   font-size: 13px;
   letter-spacing: 0.05em;
   color: var(--gold);

@@ -7,7 +7,7 @@ import {
   type Avatar,
 } from "./avatar-model.ts";
 import { AVATAR_SYMBOLS } from "./avatar-symbols.ts";
-import { PICTURE_SERIF } from "./share-picture.ts";
+import { PICTURE_HEADING } from "./share-picture.ts";
 
 const GROUND = "#12100c";
 
@@ -60,7 +60,7 @@ export function drawAvatar(
     ctx.scale(scale, scale);
     ctx.fill(new Path2D(symbol.path), "evenodd");
   } else {
-    ctx.font = `bold ${inner * 0.46}px ${PICTURE_SERIF}`;
+    ctx.font = `bold ${inner * 0.46}px ${PICTURE_HEADING}`;
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
     ctx.fillText(initialsOf(name), inner / 2, inner * 0.53);

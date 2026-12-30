@@ -270,6 +270,9 @@ After `099` (setup needs): code 758,373, code + boot data 3,471,490 (28,510 byte
 (about 301 KB left). The card build writes the column layout (`105`, `106`); the first build after that takes `cards.json` from about 2,213,600 to about 1,930,400 gzip bytes, leaving about 584 KB under
 the total limit.
 
+**Fonts (2026-12-30, `164`):** the 83 KB in `public/fonts` count towards the first load, not the code. First load is now
+1,353,980 of 1,500,000.
+
 **Headroom (2026-12-17, after `119`):** code 488,648 of 800,000; first load 1,119,953 of 1,500,000 (about 380 KB
 left); ready to chart 2,903,882 of 3,500,000 (about 596 KB left).
 

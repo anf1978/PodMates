@@ -41,7 +41,7 @@
   padding-bottom: 4px;
   border-bottom: 1px solid var(--line-strong);
   color: var(--gold);
-  font-family: "Cinzel", Georgia, serif;
+  font-family: var(--font-heading);
   font-size: 16px;
 }
 /* A battle: the winner's art over a page of the story (story-view.ts). */
@@ -86,7 +86,7 @@
   gap: 10px;
   margin: 6px 0 2px;
   color: var(--gold-bright);
-  font-family: "Cinzel", Georgia, serif;
+  font-family: var(--font-heading);
   font-size: 17px;
   line-height: 1.25;
   overflow-wrap: anywhere;
@@ -284,7 +284,7 @@
   margin: 0;
 }
 .chronicles-battle-heading {
-  font-family: "Cinzel", Georgia, serif;
+  font-family: var(--font-heading);
   font-size: 15.5px;
   color: var(--gold);
   margin: 0 0 12px;
@@ -350,7 +350,7 @@
   background: var(--bg-panel-raised);
 }
 .chronicles-surveys-heading {
-  font-family: "Cinzel", Georgia, serif;
+  font-family: var(--font-heading);
   font-size: 13px;
   letter-spacing: 0.05em;
   color: var(--gold);
@@ -410,7 +410,7 @@
 .finish-question {
   margin: 18px 0 8px;
   color: var(--text-primary);
-  font-family: "Cinzel", Georgia, serif;
+  font-family: var(--font-heading);
   font-size: 19px;
 }
 .finish-fun button {

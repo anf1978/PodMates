@@ -30,7 +30,7 @@
 }
 .ps-title {
   flex: 1;
-  font-family: "Cinzel", "Trajan Pro", Georgia, serif;
+  font-family: var(--font-heading);
   font-size: 24px;
   font-weight: 700;
   color: var(--gold-bright);
@@ -380,7 +380,7 @@
   color: var(--text-dim);
 }
 .ps-card-title {
-  font-family: "Cinzel", Georgia, serif;
+  font-family: var(--font-heading);
   color: var(--gold-bright);
   font-size: 21px;
   margin: 10px 0 4px;

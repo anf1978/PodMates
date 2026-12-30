@@ -14,7 +14,7 @@
   box-shadow: none;
   clip-path: none; /* the site's bevelled buttons would clip the rule's left end */
   color: var(--gold);
-  font-family: "Cinzel", "Trajan Pro", Georgia, serif;
+  font-family: var(--font-heading);
   font-size: 13px;
   letter-spacing: 0.05em;
   text-align: left;

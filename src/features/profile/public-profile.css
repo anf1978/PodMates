@@ -27,7 +27,7 @@
   text-align: center;
 }
 .public-profile .pp-player-name {
-  font-family: "Cinzel", Georgia, serif;
+  font-family: var(--font-heading);
   font-size: 16px;
 }
 .public-profile .pp-commander-name {
@@ -54,7 +54,7 @@
   color: var(--gold);
 }
 .public-profile .pp-type-name {
-  font-family: "Cinzel", Georgia, serif;
+  font-family: var(--font-heading);
   font-size: 17px;
   margin-top: 2px;
 }
@@ -115,7 +115,7 @@
   font-size: 13px;
 }
 .public-profile .pp-pod-name {
-  font-family: "Cinzel", Georgia, serif;
+  font-family: var(--font-heading);
   font-size: 17px;
 }
 .public-profile .pp-deck-stats {

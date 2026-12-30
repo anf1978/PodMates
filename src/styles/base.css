@@ -21,13 +21,18 @@ body {
     ),
     var(--bg-main);
   color: var(--text-primary);
-  font-family: "Crimson Pro", "Palatino Linotype", "Iowan Old Style", Georgia, serif;
+  font-family: var(--font-text);
   min-height: 100vh;
   padding: 32px 20px 60px;
 }
 .wrap {
   max-width: 1200px;
   margin: 0 auto;
+}
+
+/* Numbers all stand at one height (Alegreya's own rise and fall). Controls don't inherit this by themselves. */
+:where(html, button, input, select, textarea) {
+  font-variant-numeric: lining-nums;
 }
 
 ::selection {

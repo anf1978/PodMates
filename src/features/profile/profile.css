@@ -196,7 +196,7 @@
   text-align: center;
 }
 .tad-modal .profile-spark {
-  font-family: "Cinzel", Georgia, serif;
+  font-family: var(--font-heading);
   font-size: 28px;
   font-weight: 700;
   color: var(--text-primary);

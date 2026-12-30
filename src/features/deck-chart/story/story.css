@@ -120,7 +120,7 @@
 .tc-name {
   max-width: 100%;
   margin: 4px 0 0;
-  font-family: "Cinzel", "Trajan Pro", Georgia, serif;
+  font-family: var(--font-heading);
   font-size: clamp(17px, 3vw, 28px);
   line-height: 1.15;
   color: var(--gold-bright);
@@ -140,7 +140,7 @@
   color: var(--text-primary);
 }
 .tc-spark-value {
-  font-family: "Cinzel", "Trajan Pro", Georgia, serif;
+  font-family: var(--font-heading);
   font-size: 44px;
   line-height: 1.1;
   color: var(--gold-bright);
@@ -185,13 +185,13 @@
   grid-row: span 2;
   min-width: 34px;
   text-align: center;
-  font-family: "Cinzel", Georgia, serif;
+  font-family: var(--font-heading);
   font-size: 30px;
   color: var(--gold-bright);
 }
 .chapter-title {
   margin: 0;
-  font-family: "Cinzel", "Trajan Pro", Georgia, serif;
+  font-family: var(--font-heading);
   font-size: 20px;
   letter-spacing: 0.05em;
   color: var(--text-primary);

@@ -110,7 +110,7 @@
   background: var(--bg-panel);
 }
 .tad-nav-label {
-  font-family: "Cinzel", Georgia, serif;
+  font-family: var(--font-heading);
   color: var(--gold-bright);
   font-size: 13.5px;
   font-weight: 600;

@@ -21,7 +21,7 @@
 }
 .tad-modal h2 {
   color: var(--gold);
-  font-family: "Cinzel", Georgia, serif;
+  font-family: var(--font-heading);
   font-size: 19px;
   margin: 0 0 6px;
   letter-spacing: 0.03em;

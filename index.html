@@ -10,6 +10,8 @@
 <meta name="apple-mobile-web-app-title" content="PodMates">
 <meta name="theme-color" content="#0F0C0A">
 <title>PodMates — Playgroup Companion for Commander</title>
+<link rel="preload" href="fonts/alegreya-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/stix-two-text-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="./src/styles/tokens.css">
 <link rel="stylesheet" href="./src/styles/base.css">
 <link rel="stylesheet" href="./src/features/deck-chart/deck-chart.css">
@@ -67,9 +69,14 @@
 <link rel="stylesheet" href="./src/features/pricescry/pricescry.css">
 <script type="module" src="./src/main.ts"></script>
 <style>
+  /* Files in public/fonts (164). size-adjust: they run smaller than the Georgia the page was laid out in. */
+  @font-face{font-family:"Alegreya"; src:url(fonts/alegreya-700.woff2) format("woff2"); font-weight:400 900; font-style:normal; size-adjust:110%; font-display:swap;}
+  @font-face{font-family:"STIX Two Text"; src:url(fonts/stix-two-text-400.woff2) format("woff2"); font-weight:400 500; font-style:normal; size-adjust:103%; font-display:swap;}
+  @font-face{font-family:"STIX Two Text"; src:url(fonts/stix-two-text-700.woff2) format("woff2"); font-weight:600 900; font-style:normal; size-adjust:103%; font-display:swap;}
+  @font-face{font-family:"STIX Two Text"; src:url(fonts/stix-two-text-400-italic.woff2) format("woff2"); font-weight:400 900; font-style:italic; size-adjust:103%; font-display:swap;}
   header{text-align:center; margin-bottom:30px;}
   .eyebrow{
-    font-family:'Cormorant SC', 'Trajan Pro', Georgia, serif;
+    font-family:var(--font-heading);
     letter-spacing:0.05em;
     font-size:13px;
     color:var(--gold);
@@ -78,7 +85,7 @@
   .eyebrow::before{content:'✦ '; color:var(--wine-bright);}
   .eyebrow::after{content:' ✦'; color:var(--wine-bright);}
   h1{
-    font-family:'Cinzel', 'Trajan Pro', Georgia, serif;
+    font-family:var(--font-heading);
     font-weight:700;
     font-size:clamp(28px, 4.2vw, 42px);
     margin:0 0 8px;
@@ -174,7 +181,7 @@
     table-layout:auto;
   }
   .panel h2{
-    font-family:'Cinzel', 'Trajan Pro', Georgia, serif;
+    font-family:var(--font-heading);
     font-size:15px;
     letter-spacing:0.05em;
     margin:0 0 14px;
@@ -185,7 +192,7 @@
   .panel h2::before{content:'❦'; color:var(--wine-bright); font-size:13px;}
 
   .panel summary.panel-toggle {
-    font-family:'Cinzel', 'Trajan Pro', Georgia, serif;
+    font-family:var(--font-heading);
     font-size:15px;
     letter-spacing:0.05em;
     font-weight:600;
@@ -219,7 +226,7 @@
     border:1px solid var(--bronze);
     border-radius:2px;
     padding:14px;
-    font-family:'Crimson Pro', 'Palatino Linotype', Georgia, serif;
+    font-family:var(--font-text);
     font-size:15px;
     line-height:1.55;
     color:var(--text-primary);
@@ -230,7 +237,7 @@
 
   .row{display:flex; gap:10px; margin-top:14px; flex-wrap:wrap;}
   button{
-    font-family:'Cinzel', 'Trajan Pro', Georgia, serif;
+    font-family:var(--font-heading);
     font-size:13px; letter-spacing:0.05em; 
     padding:11px 22px; border:1px solid var(--bronze);
     background:linear-gradient(180deg, var(--gold-bright), var(--gold));
@@ -265,7 +272,7 @@
     padding:16px 18px;
   }
   .callout .label{
-    font-family:'Cinzel', 'Trajan Pro', Georgia, serif;
+    font-family:var(--font-heading);
     font-size:13px; letter-spacing:0.05em; 
     color:var(--gold); margin-bottom:6px;
   }
@@ -287,20 +294,20 @@
   .command-spark:hover{border-color:var(--gold);}
   .command-spark .spark-main{display:flex; align-items:baseline; gap:8px;}
   .command-spark .num{
-    font-family:'Cinzel', 'Trajan Pro', Georgia, serif;
+    font-family:var(--font-heading);
     font-size:20px; font-weight:700; color:var(--text-primary); line-height:1;
   }
   .command-spark .lbl{
-    font-family:'Cinzel', 'Trajan Pro', Georgia, serif;
+    font-family:var(--font-heading);
     font-size:12px; letter-spacing:0.05em; color:var(--gold);
   }
   .command-spark .spark-percentile{
     display:block; margin-top:4px; font-size:11.5px; color:var(--text-soft);
-    font-family:'Crimson Pro', 'Palatino Linotype', Georgia, serif; letter-spacing:0.02em;
+    font-family:var(--font-text); letter-spacing:0.02em;
   }
   /* Commander Centrality: heat grid + support bars */
   .cc-head{display:flex; align-items:center; gap:8px; flex-wrap:wrap;}
-  .cc-band{font-family:'Cinzel','Trajan Pro',Georgia,serif; font-size:20px; font-weight:700; color:var(--gold-bright);}
+  .cc-band{font-family:var(--font-heading); font-size:20px; font-weight:700; color:var(--gold-bright);}
   .cc-strip{display:flex; gap:3px; margin:8px 0 6px; max-width:340px;}
   .cc-strip span{flex:1; height:6px; border-radius:2px; background:var(--bg-panel-raised); border:1px solid var(--line);}
   .cc-strip span.on{background:var(--gold); border-color:var(--gold);}
@@ -323,7 +330,7 @@
   .cc-keybtn{background:none; border:1px solid var(--line); color:var(--gold); border-radius:12px; font-size:12px; padding:3px 10px; cursor:pointer; margin-top:2px;}
   .cc-legend{display:flex; flex-wrap:wrap; gap:4px 12px; font-size:11px; color:var(--text-soft); margin-bottom:12px;}
   .cc-legend i{display:inline-block; width:10px; height:10px; border-radius:2px; margin-right:4px; vertical-align:-1px; border:1px solid var(--line);}
-  .cc-bars-title{font-family:'Cinzel',Georgia,serif; font-size:12px; letter-spacing:0.05em; color:var(--gold); margin:4px 0 6px;}
+  .cc-bars-title{font-family:var(--font-heading); font-size:12px; letter-spacing:0.05em; color:var(--gold); margin:4px 0 6px;}
   .cc-bar-row{display:flex; align-items:center; gap:8px; margin-bottom:6px; font-size:12.5px;}
   .cc-bar-label{width:118px; flex-shrink:0; color:var(--text-primary);}
   .cc-bar-track{position:relative; flex:1; height:10px; background:var(--bg-panel-raised); border:1px solid var(--line); border-radius:2px;}
@@ -336,7 +343,7 @@
     font-size:11.5px; color:var(--text-dim); line-height:1.4; font-style:italic;
   }
 
-  svg text{font-family:'Crimson Pro', 'Palatino Linotype', Georgia, serif;}
+  svg text{font-family:var(--font-text);}
   .axis-label{font-size:16px; fill:var(--text-primary); font-weight:600;}
   .axis-value{font-size:31.5px; fill:var(--gold-bright); font-weight:700;}
   .axis-percentile{font-size:12.5px; fill:var(--text-soft); font-weight:400; letter-spacing:0.02em;}
@@ -361,12 +368,12 @@
     border:1px solid var(--line); border-bottom:2px solid var(--bronze); border-radius:2px;
     background:var(--bg-panel-raised);
   }
-  .stat .num{font-family:'Cinzel', 'Trajan Pro', Georgia, serif; font-size:19px; display:block; color:var(--gold-bright);}
+  .stat .num{font-family:var(--font-heading); font-size:19px; display:block; color:var(--gold-bright);}
   .stat .lbl{font-size:11.5px; letter-spacing:0.05em; color:var(--text-soft);}
 
   /* Bracket detail box */
   .bracket-num{
-    font-family:'Cinzel', 'Trajan Pro', Georgia, serif;
+    font-family:var(--font-heading);
     font-size:23px; font-weight:700; margin-bottom:4px;
     color:var(--gold-bright);
   }
@@ -383,7 +390,7 @@
     text-align:left; padding:9px 10px; border-bottom:1px solid var(--line); font-size:14px;
   }
   table.type-table th{
-    font-family:'Cinzel', 'Trajan Pro', Georgia, serif; font-size:12px; letter-spacing:0.05em;
+    font-family:var(--font-heading); font-size:12px; letter-spacing:0.05em;
     color:var(--gold);
     border-bottom:2px solid var(--bronze);
   }
@@ -403,7 +410,7 @@
     width:18px; height:18px; min-height:0; padding:0; margin:0 0 0 2px; position:relative;
     border-radius:50%; border:1px solid var(--gold);
     background:var(--bg-panel-raised); color:var(--gold);
-    font-family:'Crimson Pro', Georgia, serif; font-size:12px; font-weight:700;
+    font-family:var(--font-text); font-size:12px; font-weight:700;
     line-height:1; text-transform:none; letter-spacing:normal;
     cursor:pointer; vertical-align:middle;
   }
@@ -478,7 +485,7 @@ body {
     radial-gradient(ellipse 1000px 700px at 50% 110%, rgba(0,0,0,0.5), transparent 60%),
     var(--bg-main);
   color: var(--text-primary);
-  font-family: 'Crimson Pro', 'Palatino Linotype', 'Iowan Old Style', Georgia, serif;
+  font-family: var(--font-text);
   min-height: 100vh;
   padding: 28px 16px 56px;
 }
@@ -501,7 +508,7 @@ body {
 header { text-align: center; margin-bottom: 28px; }
 
 .eyebrow {
-  font-family: 'Cormorant SC', 'Trajan Pro', Georgia, serif;
+  font-family: var(--font-heading);
   letter-spacing: 0.05em;
   font-size: 13.5px;
   color: var(--gold);
@@ -511,7 +518,7 @@ header { text-align: center; margin-bottom: 28px; }
 .eyebrow::after { content: ' ◆'; color: var(--cyan); }
 
 h1 {
-  font-family: 'Cinzel', 'Trajan Pro', Georgia, serif;
+  font-family: var(--font-heading);
   font-weight: 700;
   font-size: clamp(26px, 4vw, 40px);
   margin: 0 0 8px;
@@ -584,7 +591,7 @@ h1 {
 .panel > * { position: relative; z-index: 1; }
 
 .panel h2 {
-  font-family: 'Cinzel', 'Trajan Pro', Georgia, serif;
+  font-family: var(--font-heading);
   font-size: 14px;
   letter-spacing: 0.05em;
   margin: 0 0 14px;
@@ -602,7 +609,7 @@ h1 {
 
 /* Collapsible headers */
 .panel summary.panel-toggle {
-  font-family: 'Cinzel', 'Trajan Pro', Georgia, serif;
+  font-family: var(--font-heading);
   font-size: 14px;
   letter-spacing: 0.05em;
   font-weight: 600;
@@ -662,7 +669,7 @@ input::placeholder { color: var(--text-dim); }
 
 /* Buttons → hotbar / item-button style */
 button {
-  font-family: 'Cinzel', 'Trajan Pro', Georgia, serif;
+  font-family: var(--font-heading);
   font-size: 13.5px;
   letter-spacing: 0.05em;
   padding: 11px 20px;
@@ -725,7 +732,7 @@ button:disabled {
   border: 1px solid var(--slot-border-hi);
   padding: 5px 10px;
   border-radius: 3px;
-  font-family: Georgia, serif;
+  font-family: var(--font-text);
   font-size: 12px;
   letter-spacing: normal;
   text-transform: none;
@@ -807,7 +814,7 @@ button:disabled {
   padding: 14px 16px;
 }
 .callout .label {
-  font-family: 'Cinzel', Georgia, serif;
+  font-family: var(--font-heading);
   font-size: 12.5px;
   letter-spacing: 0.05em;
   color: var(--gold);
@@ -837,7 +844,7 @@ button:disabled {
   border-bottom: 3px solid var(--bronze);
 }
 .stat .num {
-  font-family: 'Cinzel', Georgia, serif;
+  font-family: var(--font-heading);
   font-size: 18px;
   display: block;
   color: var(--gold-bright);
@@ -862,7 +869,7 @@ table.type-table td {
   font-size: 13.5px;
 }
 table.type-table th {
-  font-family: 'Cinzel', Georgia, serif;
+  font-family: var(--font-heading);
   font-size: 12px;
   letter-spacing: 0.05em;
   color: var(--gold);
@@ -1148,8 +1155,8 @@ h1 {
 
   <div style="border:1px solid var(--line-strong); border-radius:6px; padding:10px; margin-bottom:20px; background:var(--bg-panel, rgba(255,255,255,0.02));">
     <div class="mode-tabs" style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
-      <button id="modeSingleBtn" class="mode-btn active" style="font-family:'Cinzel',Georgia,serif; font-size:14.5px; letter-spacing:0.05em; padding:14px 24px; border-radius:5px; border:1.5px solid var(--gold); background:var(--gold); color:var(--bg-main); cursor:pointer; font-weight:700; box-shadow:0 0 14px rgba(var(--gold-rgb),0.45); transition:all 0.15s ease;">Deck chart</button>
-      <button id="modePodBtn" class="mode-btn ghost" style="font-family:'Cinzel',Georgia,serif; font-size:14.5px; letter-spacing:0.05em; padding:14px 24px; border-radius:5px; border:1.5px solid var(--line-strong); background:rgba(var(--gold-rgb),0.06); color:var(--text-primary); cursor:pointer; font-weight:700; transition:all 0.15s ease;">MyPods</button>
+      <button id="modeSingleBtn" class="mode-btn active" style="font-family:var(--font-heading); font-size:14.5px; letter-spacing:0.05em; padding:14px 24px; border-radius:5px; border:1.5px solid var(--gold); background:var(--gold); color:var(--bg-main); cursor:pointer; font-weight:700; box-shadow:0 0 14px rgba(var(--gold-rgb),0.45); transition:all 0.15s ease;">Deck chart</button>
+      <button id="modePodBtn" class="mode-btn ghost" style="font-family:var(--font-heading); font-size:14.5px; letter-spacing:0.05em; padding:14px 24px; border-radius:5px; border:1.5px solid var(--line-strong); background:rgba(var(--gold-rgb),0.06); color:var(--text-primary); cursor:pointer; font-weight:700; transition:all 0.15s ease;">MyPods</button>
     </div>
   </div>
 

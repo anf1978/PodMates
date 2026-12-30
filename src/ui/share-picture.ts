@@ -4,11 +4,22 @@ import { showToast } from "./toast.ts";
 
 type Ctx = CanvasRenderingContext2D;
 
-export const PICTURE_SERIF = "Georgia, 'Times New Roman', serif";
+/** The page's fonts (tokens.css). Numbers use the text font, where they all stand at one height. */
+export const PICTURE_SERIF = "'STIX Two Text', Georgia, 'Times New Roman', serif";
+export const PICTURE_HEADING = "Alegreya, Georgia, serif";
 
-/** Art the canvas may export. The extra query keeps it apart from copies cached without CORS. */
-export function loadArt(url: string | null): Promise<HTMLImageElement | null> {
-  if (!url) return Promise.resolve(null);
+/** A canvas draws with whatever has arrived, so pictures wait for the fonts. */
+export async function pictureFonts(): Promise<void> {
+  const faces = [`bold 20px ${PICTURE_HEADING}`].concat(
+    ["", "bold ", "italic "].map((style) => `${style}20px ${PICTURE_SERIF}`),
+  );
+  await Promise.allSettled(faces.map((face) => document.fonts?.load(face)));
+}
+
+/** Art the canvas may export, once the fonts to write on it are here too. The extra query keeps it apart from copies cached without CORS. */
+export async function loadArt(url: string | null): Promise<HTMLImageElement | null> {
+  await pictureFonts();
+  if (!url) return null;
   return new Promise((resolve) => {
     const image = new Image();
     image.crossOrigin = "anonymous";
@@ -48,7 +59,8 @@ export function fitText(
   weight = "bold",
 ): string {
   let px = size;
-  const font = () => (ctx.font = `${weight} ${px}px ${PICTURE_SERIF}`);
+  const family = weight === "bold" && !/^[\d.–-]+$/.test(text) ? PICTURE_HEADING : PICTURE_SERIF;
+  const font = () => (ctx.font = `${weight} ${px}px ${family}`);
   font();
   while (ctx.measureText(text).width > width && px > size * 0.6) {
     px -= 2;

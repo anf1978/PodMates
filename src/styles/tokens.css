@@ -1,5 +1,9 @@
 /* Design tokens: colours, fonts and shared radii used across the app. Themes override these. */
 :root {
+  /* Fonts near the ones on Magic cards (164): names and buttons, then everything else. Files: public/fonts. */
+  --font-heading: "Alegreya", Georgia, serif;
+  --font-text: "STIX Two Text", Georgia, "Times New Roman", serif;
+
   /* Deep earthy / cave backgrounds */
   --bg-main: #0f0c0a;
   --bg-panel: #1a1510;

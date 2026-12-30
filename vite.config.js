@@ -159,7 +159,7 @@ export default defineConfig({
       // The page logo and favicon are files (104), cached with the icons for offline use.
       includeAssets: ["manifest.webmanifest", "*.png", "*.jpg"],
       workbox: {
-        globPatterns: ["**/*.{html,js,css}"],
+        globPatterns: ["**/*.{html,js,css,woff2}"],
         globIgnores: ["**/db.worker-*.js"],
         maximumFileSizeToCacheInBytes: 4_000_000,
         cleanupOutdatedCaches: true,

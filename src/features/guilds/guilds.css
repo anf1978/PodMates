@@ -364,7 +364,7 @@
 .wg-quote {
   margin: 0 0 10px;
   padding: 18px 16px;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-text);
   font-size: 21px;
   line-height: 1.4;
   border-radius: 8px;
@@ -491,7 +491,7 @@
 }
 .wg-task {
   margin: 8px 0;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-text);
   font-size: 20px;
   line-height: 1.35;
 }
@@ -820,7 +820,7 @@
 }
 .wg-table .wg-last-rumour {
   margin: 3px 0;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-text);
   font-size: 14px;
   font-style: italic;
 }

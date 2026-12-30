@@ -111,7 +111,7 @@ button.deck-tile.deck-tile:hover {
 }
 .deck-text > b {
   color: var(--gold-bright);
-  font-family: "Cinzel", Georgia, serif;
+  font-family: var(--font-heading);
   font-size: 13.5px;
   line-height: 1.2;
 }
@@ -279,7 +279,7 @@ header > :not(#frontArt) {
   bottom: 10px;
   left: 12px;
   max-width: 42%;
-  font-family: "Cinzel", Georgia, serif;
+  font-family: var(--font-heading);
   font-size: 16px;
   line-height: 1.2;
   overflow-wrap: anywhere;
@@ -314,7 +314,7 @@ header > :not(#frontArt) {
   border-radius: 50%;
   background: var(--bg-slot);
   color: var(--gold);
-  font-family: "Cinzel", Georgia, serif;
+  font-family: var(--font-heading);
   font-size: 18px;
   transform: translate(-50%, -50%);
   animation: vs-stamp 0.4s ease-out 0.45s backwards;
@@ -543,7 +543,7 @@ header > :not(#frontArt) {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-family: Georgia, serif;
+  font-family: var(--font-text);
   font-size: 14px;
   font-weight: 400;
   letter-spacing: 0;

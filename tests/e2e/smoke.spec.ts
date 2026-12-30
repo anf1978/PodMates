@@ -48,6 +48,14 @@ async function expectAnalysis(page: Page) {
 test("card DB loads, a sample deck charts, and a pasted decklist analyses", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator("#dbStatus")).toContainText(/^Ready .* cards.*loaded/);
+  // The page's own fonts arrive (164); a wrong path would only show as a different typeface.
+  expect(
+    await page.evaluate(async () => {
+      const faces = ["bold 16px Alegreya", "16px 'STIX Two Text'"];
+      const loaded = await Promise.all(faces.map((face) => document.fonts.load(face)));
+      return loaded.map((found) => found.map((face) => face.status));
+    }),
+  ).toEqual([["loaded"], ["loaded"]]);
   await expect(page.locator("#dataFreshness")).toContainText(
     /Card data as of \d{4}-\d{2}-\d{2} · Win-rates as of \d{4}-\d{2}-\d{2}/,
   );

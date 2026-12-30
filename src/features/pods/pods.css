@@ -27,7 +27,7 @@
 .pods-try-title {
   margin: 0 0 6px;
   color: var(--text-primary);
-  font-family: "Cinzel", Georgia, serif;
+  font-family: var(--font-heading);
   font-size: 20px;
 }
 .pods-main {
@@ -87,7 +87,7 @@
 .pods-card .pods-card-name {
   display: block;
   color: var(--gold-bright);
-  font-family: "Cinzel", Georgia, serif;
+  font-family: var(--font-heading);
   font-size: 20px;
   overflow-wrap: anywhere;
 }
@@ -229,7 +229,7 @@ button.pods-person:hover {
 }
 .pods-door-text b {
   color: var(--gold-bright);
-  font-family: "Cinzel", Georgia, serif;
+  font-family: var(--font-heading);
   font-size: 14px;
 }
 .pods-door-first .pods-door-text b {

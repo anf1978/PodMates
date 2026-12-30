@@ -45,7 +45,7 @@
   border-radius: 50%;
   background: var(--bg-slot);
   color: var(--gold);
-  font-family: "Cinzel", Georgia, serif;
+  font-family: var(--font-heading);
   font-size: 16px;
   font-weight: 700;
   transform: translate(-50%, -50%);
@@ -134,7 +134,7 @@
   margin-bottom: 10px;
 }
 .mu-badge {
-  font-family: "Cinzel", Georgia, serif;
+  font-family: var(--font-heading);
   font-size: 13px;
   letter-spacing: 0.05em;
   padding: 5px 10px;
@@ -241,7 +241,7 @@
 .mu-card-name {
   flex: 1 1 auto;
   min-width: 0;
-  font-family: "Cinzel", Georgia, serif;
+  font-family: var(--font-heading);
   font-size: 13.5px;
   overflow-wrap: anywhere;
 }
@@ -326,7 +326,7 @@
   border-top: 1px solid var(--line);
 }
 .mu-section-title {
-  font-family: "Cinzel", Georgia, serif;
+  font-family: var(--font-heading);
   font-size: 15px;
   color: var(--gold);
   margin: 0 0 4px;

@@ -9,6 +9,7 @@ import {
   fitText,
   loadArt,
   PICTURE_SERIF,
+  pictureFonts,
   pictureName,
   sharePicture,
 } from "../../ui/share-picture";
@@ -163,12 +164,13 @@ export function openBattlePicture(entry: Chronicle): void {
   drawBattle(canvas, entry, new Map());
   const art = new Map<string, HTMLImageElement>();
   const cards = new Set(text.decks.map((deck) => cardOf(deck.commander)).filter(Boolean));
-  void Promise.all(
-    [...cards].map(async (card) => {
+  void Promise.all([
+    pictureFonts(),
+    ...[...cards].map(async (card) => {
       const image = await loadArt(await avatarArt(card));
       if (image) art.set(card, image);
     }),
-  ).then(() => {
-    if (art.size && handle.isOpen) drawBattle(canvas, entry, art);
+  ]).then(() => {
+    if (handle.isOpen) drawBattle(canvas, entry, art);
   });
 }

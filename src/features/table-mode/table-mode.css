@@ -28,7 +28,7 @@
 }
 .tm-turn {
   color: var(--gold-bright);
-  font-family: "Cinzel", Georgia, serif;
+  font-family: var(--font-heading);
   font-size: 18px;
 }
 .tm-soft {
@@ -65,7 +65,7 @@
 }
 .tm-who {
   color: var(--text-primary);
-  font-family: "Cinzel", Georgia, serif;
+  font-family: var(--font-heading);
   font-size: 34px;
   font-weight: 700;
   line-height: 1.15;

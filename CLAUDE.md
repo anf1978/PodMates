@@ -172,7 +172,7 @@ origin/main` first (it drops the commits already merged), then work and push as 
    Cross-feature wiring goes in `src/app/` (ports) or through `src/services/events.ts`. Only `src/services/cloud`
    imports Firebase; only `src/ui/html.ts` imports lit-html.
 8. **Keep files under ~400 lines** (lint errors at 500; curated `src/data` tables exempt). Split by responsibility.
-9. **Styles:** CSS variables from `src/styles/tokens.css`; no inline `style=` except truly dynamic values.
+9. **Styles:** CSS variables from `src/styles/tokens.css`; fonts only through `--font-heading` and `--font-text` (files in `public/fonts`, 164); no inline `style=` except truly dynamic values.
    **Wording:** UK English. Headings, buttons and labels use sentence case ("Load a deck", "Mana curve"), never
    all capitals (`tests/static-shell.test.ts`). Only names keep capitals: MyPods, PriceScry, Mana Maelstrom, War of the
    Guilds, Spoiler Bait, Command Spark, Rule Zero, Game Changer, Commander, Boon, Steward.

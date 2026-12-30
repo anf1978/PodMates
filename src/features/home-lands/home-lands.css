@@ -194,7 +194,7 @@ html[data-home-lands] :is(header .eyebrow, #landCredit) {
 .hl-follow small {
   display: block;
   color: var(--text-soft);
-  font-family: "Crimson Pro", Georgia, serif;
+  font-family: var(--font-text);
   font-size: 13px;
   font-weight: 400;
 }
