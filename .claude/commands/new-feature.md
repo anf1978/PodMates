@@ -30,8 +30,8 @@ Features may use services, engine, cards and UI but never import another feature
 directly. Only cloud services may import Firebase; engine/cards stay pure.
 Do not install a rendering framework or invent missing shared abstractions.
 Write the feature's first change doc, `docs/changes/NNN_feature_<name>.md` (next free
-number; template and rules in `docs/changes/README.md`), and add the feature to the
-`CLAUDE.md` map (one line) and `docs/architecture.md` in the same commit. Once players can
+number; template and rules in `docs/changes/README.md`), and in the same commit add the feature's
+name to the `CLAUDE.md` Map and its section to `docs/architecture-features.md`. Once players can
 use it, also add its line to `docs/overview.md` §2, any new terms to `docs/glossary.md` and a
 first-use tip in `src/features/tutorials/tips.ts`.
 Run `npm run check`, inspect the diff and report exactly what was scaffolded.
