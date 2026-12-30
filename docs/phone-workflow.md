@@ -55,7 +55,9 @@ A round trip takes about 10–15 minutes: CI on the branch (~5), CI on `main` (~
    goes live**, so the session only pushes finished work.
 3. Want to look before it ships? Say "don't ship it yet". The session marks its commit `[wip]`, so CI runs but
    nothing merges. When you're happy, say "ship it" (it pushes a commit without `[wip]`), or tap **Merge** on a PR.
-4. Keep the session open until it says the change is deployed. If you close it early, the merge and deploy still
+4. Not sure what to do? Type `/backlog` for what is open and what to do next, or "do BL-6" to start on an item. To save an idea
+   for later, say "add this to the backlog" ([backlog](backlog.md)).
+5. Keep the session open until it says the change is deployed. If you close it early, the merge and deploy still
    happen; only fixing a red CI needs a session.
 
 ## What "done" looks like

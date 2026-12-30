@@ -3,7 +3,8 @@
 Commander (MTG) playgroup companion: deck analysis ("Deck Chart"), pod social features (MyPods) and the PriceScry price
 tool. Static web app (Vite + TypeScript) on GitHub Pages; Firebase Auth/Firestore; data built by GitHub Actions.
 
-**Start of a session:** read [docs/todo.md](docs/todo.md) and mention any open items to the owner before other work.
+**Start of a session:** read **Next** in [docs/backlog.md](docs/backlog.md) and mention it to the owner in a line or two before
+other work. Raise a Parked item only when its condition is met.
 
 | For…                                       | Read                                                                                  |
 | ------------------------------------------ | ------------------------------------------------------------------------------------- |
@@ -30,7 +31,7 @@ Node.js 22.18+. `npm ci` installs. CI runs all of these on every pushed branch, 
 - `npx prettier --write <files>` on the files you changed; never `npm run format`, and never on `index.html`.
 - `node scripts/ci-status.mjs <branch>`: where a pushed branch is, failing tests and the next step.
 
-Claude commands: `/check`, `/new-feature <name>`, `/engine-change`. There are no hooks; don't add any.
+Claude commands: `/backlog`, `/check`, `/new-feature <name>`, `/engine-change`. There are no hooks; don't add any.
 
 ## Map
 
@@ -101,7 +102,10 @@ The docs are the record. Every change except typos, formatting and minor depende
 | changes commands, workflows, deploy or CI                   | Commands above, `docs/deploy.md`; `docs/phone-workflow.md` if the owner's steps change           |
 | makes a lasting decision                                    | a new ADR, listed in `docs/adr/README.md`                                                        |
 | alters what an earlier change doc describes                 | `Later changes: NNN` at the bottom of that doc                                                   |
-| finishes an open item                                       | remove it from `docs/todo.md` (add items only when the owner asks)                               |
+| finishes a backlog item                                     | take it out of `docs/backlog.md`; name its id in the change doc and commit                       |
+
+**Future work goes only in `docs/backlog.md`,** never in a change doc. When you find something worth doing later, offer it to the
+owner for the backlog in the same session; add it only if they say yes.
 
 **Living docs say how things are now:** correct the wrong sentence in place, with no dated note after it. Fix anything else
 you find wrong in the same push. Leave out facts that keep changing (how many decks, cards or tests there are, current
