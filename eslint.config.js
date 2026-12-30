@@ -61,6 +61,34 @@ function engineBoundary(files, up) {
   ];
 }
 
+// `up` is the relative prefix from the linted folder back to src/features/, so `up` plus a name is another feature.
+function featureBoundary(files, up) {
+  const noOtherFeature =
+    "Features must not import each other; connect them in src/app or lift shared code into src/ui.";
+  return [
+    {
+      files: [files],
+      rules: {
+        "no-restricted-imports": [
+          "error",
+          {
+            patterns: [
+              { regex: `^${up.replaceAll(".", "\\.")}(?!\\.\\./)`, message: noOtherFeature },
+              { group: [`${up}../features/**`], message: noOtherFeature },
+              {
+                group: [`${up}../app/**`],
+                message: "Features receive their ports from src/app; never import it.",
+              },
+              firebaseOnlyInCloud,
+              litHtmlOnlyViaUi,
+            ],
+          },
+        ],
+      },
+    },
+  ];
+}
+
 export default tseslint.config(
   {
     ignores: [
@@ -208,31 +236,11 @@ export default tseslint.config(
       ],
     },
   },
-  {
-    // Features own one area of the app each. A feature may use the UI primitives, the
-    // engine, the card modules, the cloud repositories and the static data -- but never
-    // another feature, so the boundaries stay one-way and each can move on its own.
-    files: ["src/features/**/*.{ts,js,mjs}"],
-    rules: {
-      "no-restricted-imports": [
-        "error",
-        {
-          patterns: [
-            {
-              group: ["../../features/*/**", "../../../features/*/**"],
-              message: "Features must not import each other; lift shared code into src/ui.",
-            },
-            {
-              group: ["../../app/**", "../../../app/**", "../../../../app/**"],
-              message: "Features receive their ports from src/app; never import it.",
-            },
-            firebaseOnlyInCloud,
-            litHtmlOnlyViaUi,
-          ],
-        },
-      ],
-    },
-  },
+  // Features own one area of the app each. A feature may use the UI primitives, the
+  // engine, the card modules, the cloud repositories and the static data -- but never
+  // another feature, so the boundaries stay one-way and each can move on its own.
+  ...featureBoundary("src/features/*/*.{ts,js,mjs}", "../"),
+  ...featureBoundary("src/features/*/*/**/*.{ts,js,mjs}", "../../"),
   {
     // Services sit below the features and the composition root (src/app), which wires features
     // to each other; a service never reaches up into either.
@@ -250,7 +258,7 @@ export default tseslint.config(
     rules: { "no-restricted-imports": ["error", { patterns: [servicesLayer, litHtmlOnlyViaUi] }] },
   },
   ...engineBoundary("src/engine/*.{ts,js,mjs}", "../"),
-  ...engineBoundary("src/engine/axes/**/*.{ts,js,mjs}", "../../"),
+  ...engineBoundary("src/engine/*/**/*.{ts,js,mjs}", "../../"),
   {
     // Static data tables sit below the engine and features.
     files: ["src/data/**/*.{ts,js,mjs}"],

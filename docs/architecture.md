@@ -181,8 +181,8 @@ published, offline use, updates and the size limits: [deploy.md](deploy.md#build
 
 `eslint.config.js` makes every rule an error:
 
-- The imports in the table above, Firebase only in `services/cloud`, and lit-html only in `src/ui/html.ts`. Two gaps: a feature
-  importing another as `../other/…`, and imports made in `src/engine/matchup/` and `src/engine/opening-hand/`, are not caught.
+- The imports in the table above, Firebase only in `services/cloud`, and lit-html only in `src/ui/html.ts`.
+  `tests/layer-lint.test.ts` tries the forbidden imports. Lint does not look at `import()` calls.
 - No writes to `window`, `globalThis` or `self` in `src/`.
 - `max-lines` 500, without blank lines and comments, for `src/` and `tests/`. `src/data` is exempt.
 - The pipelines and the Worker are plain JavaScript under the recommended rules.

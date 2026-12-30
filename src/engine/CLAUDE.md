@@ -29,8 +29,7 @@ so a change to a pattern, weight, threshold or curated table moves every deck. N
 ## Purity rules
 
 - No DOM, network, storage or page globals, and no module-level mutable state: top-level bindings are `const` (lint).
-- Imports: own files, `src/cards`, `src/data` (not the dataset loader) and `src/shared`. Lint checks this only for the top
-  folder and `axes/`, so check your own imports in `matchup/` and `opening-hand/`.
+- Imports: own files, `src/cards`, `src/data` (not the dataset loader) and `src/shared`. Lint checks this.
 - Everything besides the deck arrives through an `EngineContext`: the card database, the Spellbook index (`null` means curated
   combos only) and commander win rates. Make one with `createEngineContext()`; caches live on it. The page's is
   `pageContext()` in `src/services/card-data.ts`. `reference.ts` and `benchmarks.ts` take their datasets as arguments.

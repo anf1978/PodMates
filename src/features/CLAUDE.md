@@ -9,7 +9,7 @@ How each feature works: [docs/architecture-features.md](../../docs/architecture-
   `<name>.css` the styles and `*.test.ts` the tests. Not every feature needs them all.
 - A feature may use `ui`, `engine`, `cards`, `services`, `data` and `shared`. It never imports another feature or `src/app`:
   what it needs from elsewhere arrives through ports from `src/app/<name>.ts`, or as an event (`src/services/events.ts`).
-  Lint does not catch every way of writing such an import, so check yours.
+  Lint checks this, except in `import()` calls.
 - Read and write Firestore through the repositories in `src/services/cloud`.
 - No DOM work when the module is imported; do it in the mount call.
 - A new feature starts with `/new-feature <name>` and needs a `docs/changes/NNN_feature_<name>.md` (a test checks).
