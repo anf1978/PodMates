@@ -31,6 +31,8 @@ trivial: it gets an `ops` doc.)
 - When a change alters something an earlier doc describes, add a last line `Later changes: NNN` to that earlier
   doc (append numbers, comma-separated, if the line already exists) so a reader can follow the chain. Don't
   rewrite old docs otherwise; they're history.
+- The change doc is the history; the living docs say how things are **now**. Update those too: the table in
+  [CLAUDE.md](../../CLAUDE.md), "Docs ship with every change", says which.
 - Write the Summary for a non-programmer. The rest can be technical.
 - Use `None.` for a section with nothing to say; don't delete the heading.
 - An engine change that alters golden snapshots says in **Testing** why the diff is expected (`/engine-change`).

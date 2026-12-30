@@ -3,7 +3,7 @@ import { resolve, join, relative } from "node:path";
 import { gzipSync } from "node:zlib";
 
 const root = resolve(process.argv[2] ?? "dist");
-// What the page fetches before a visitor can search for cards (plan §10 "first load"), and what it fetches
+// What the page fetches before a visitor can search for cards ("first load", ADR 0011), and what it fetches
 // right after to chart decks: the card text split from cards.json and the Spellbook (119, ADR 0011).
 const firstLoadData = [
   "manifest",
@@ -51,7 +51,7 @@ console.log(
   `Code including inline HTML: ${code}; first load (code + ${fonts} of fonts + card core + small data): ${first}`,
 );
 console.log(`Ready to chart (first load + card text + Spellbook): ${total} gzip bytes`);
-console.log(`Plan §10 first-load target: <1500000; headroom: ${1_499_999 - first} bytes`);
+console.log(`First-load limit (ADR 0011): <1500000; headroom: ${1_499_999 - first} bytes`);
 if (code >= 800_000 || first >= 1_500_000 || total >= 3_500_000) {
   throw new Error(
     "Bundle budget exceeded: code <800000, first load <1500000 and ready-to-chart total <3500000 gzip bytes",

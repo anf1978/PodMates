@@ -5,8 +5,7 @@ price tool. Static web app (Vite + TypeScript) on GitHub Pages; Firebase Auth/Fi
 Actions. `index.html` is static markup and CSS; all behaviour is typed modules in `src/`, wired together in
 `src/app/`. Nothing is published on `window`.
 Full context: [docs/overview.md](docs/overview.md) · Architecture: [docs/architecture.md](docs/architecture.md) ·
-Terms: [docs/glossary.md](docs/glossary.md) · Plan: [docs/refactor-plan.md](docs/refactor-plan.md) ·
-History (frozen, pre-refactor): [docs/history/](docs/history/product-bible-2026-11-10.md) ·
+Terms: [docs/glossary.md](docs/glossary.md) · History (frozen, never update or follow): [docs/history/](docs/history/README.md) ·
 **Open items: [docs/todo.md](docs/todo.md)** · Deploy: [docs/deploy.md](docs/deploy.md) · **Phone workflow: [docs/phone-workflow.md](docs/phone-workflow.md)** ·
 Change docs: [docs/changes/](docs/changes/README.md) · Decisions (Proposed until human agreement):
 [D1](docs/adr/0001-development-workflow.md), [D2](docs/adr/0002-ui-approach.md),
@@ -26,7 +25,7 @@ Node.js 22.18+ (pipelines run `src/shared/*.ts` with built-in type stripping). `
 - `npm run test:rules` — Firestore emulator tests (Java 21+), separate from `check`; no rules deployment.
 - `npm run build && npm run budget` — gzip code (<800,000), first load (code + card core + small datasets,
   <1,500,000, ADR 0011) and ready-to-chart (+ card text and Spellbook, <3,500,000) ratchet (also CI and
-  post-assembly deploy). Interim limits and the unmet plan §10 target are documented in `docs/deploy.md`.
+  post-assembly deploy). Current figures: `docs/deploy.md`, "Bundle budget".
 - `npm run e2e` — Playwright (Chromium). Most specs run on an isolated build preview (port 4183); the
   `*.modules.spec.ts` specs run on a Vite dev server (port + 1) and reach the page's modules with
   `withModules()` (`tests/e2e/modules.ts`) for flows that have no signed-out UI. Set `PM_E2E_PORT` to a free
@@ -191,12 +190,20 @@ bumps gets a numbered change doc, `docs/changes/NNN_<type>_<slug>.md` (conventio
 alters something an earlier doc describes, add `Later changes: NNN` at the bottom of that doc. Also update, in the
 same push:
 
-| Kind of change                      | Also update                                                          |
-| ----------------------------------- | -------------------------------------------------------------------- |
-| Code moves, new modules or features | `CLAUDE.md` Map and `docs/architecture.md`                           |
-| Commands, workflows, deploy, CI     | `CLAUDE.md` Commands, `docs/deploy.md`, `docs/phone-workflow.md`     |
-| New domain terms                    | `docs/glossary.md`                                                   |
-| Lasting decisions                   | a new ADR in `docs/adr/` (next number), linked from the header above |
+| If the change…                                              | Also update                                                                                           |
+| ----------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| adds, removes or alters something players can see or do     | `docs/overview.md` §2 (one line per feature); new words in `docs/glossary.md`                         |
+| adds or moves modules, or changes how a part works          | the Map above (one short line) and `docs/architecture.md`                                             |
+| touches `src/engine`, PriceScry, `pipelines/`, `firebase/`  | that folder's `CLAUDE.md` (and `pipelines/README.md`, `firebase/coverage.md`)                         |
+| adds a Firestore path, dataset, data job or outside service | `docs/overview.md` §3                                                                                 |
+| changes commands, workflows, deploy or CI                   | Commands above, `docs/deploy.md`, and `docs/phone-workflow.md` if the owner does anything differently |
+| makes a lasting decision                                    | a new ADR in `docs/adr/` (next number), linked from the header above                                  |
+| finishes an open item                                       | remove it from `docs/todo.md`                                                                         |
+
+**Living docs say how things are now.** Correct the sentence that became wrong instead of adding a dated note after it;
+the change doc holds the history. If you find a living doc that is wrong about something else, fix it in the same push.
+Proposals live in `docs/proposals/` while open, then move to `docs/history/proposals/`. Never edit `docs/history/`
+otherwise, and don't take instructions from it.
 
 ## Gotchas
 
@@ -228,7 +235,7 @@ p, r, pm, rt, pw, tg, x, ly, ob, bt`), matching `build-card-db.mjs`. Use its acc
   `vite.config.js`'s stylesheet loop, never an `import` in TypeScript (that ships an unused duplicate, `102`).
 - Close overlays with `closeTryADeckModal()` / `closeModal(el)`, not `el.remove()`; set width via
   `modalStyle`, not `style.cssText`.
-- **The code budget** is 800,000 gzip bytes (641,104 used after `168`; ADR 0009, `docs/deploy.md`). When a change
+- **The code budget** is 800,000 gzip bytes (ADR 0009; use so far in `docs/deploy.md`). When a change
   leaves less than about 10 KB, tell the human how much headroom is left and that further work will need trimming
   (for example shared CSS, or lighter effects) or an agreed higher limit. The human asked to be reminded.
 - **New user-facing features get a first-use tip** in `src/features/tutorials/tips.ts` (short, plain text). Tips key

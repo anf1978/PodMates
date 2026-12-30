@@ -76,7 +76,7 @@ with everything else; refitting is still deliberate, never quiet. Reference Spar
   with one shared seed; the game count, seed, keep rule and play pattern all move these figures.
 - **Precon benchmarks** (`benchmarks.ts` data): `PRECON_FINGERPRINTS`, `STAPLES_BASELINE` and
   `MANABASE_BASELINE` were refit Nov 13, 2026 (fingerprints and staples again Dec 4, 2026 after the 077 tag
-  fixes) over all 178 samples by
+  fixes) over every sample deck by
   `pipelines/reference-corpus/benchmark-baselines.mjs`; its test fails when engine changes make them stale.
 - **Centrality support medians** (`centrality-rules.ts`): medians of the 174 PodMates precon and curated
   decks, re-fitted Nov 3, 2026; the band thresholds' expected distributions are noted beside them.

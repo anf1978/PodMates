@@ -1,8 +1,7 @@
 # Architecture (as built)
 
-How PodMates is put together today, layer by layer. The target is the [refactor plan](refactor-plan.md) §4;
-this page describes what exists. Contributor rules
-are in [CLAUDE.md](../CLAUDE.md); domain terms in the [glossary](glossary.md).
+How PodMates is put together today, layer by layer. Contributor rules are in [CLAUDE.md](../CLAUDE.md); what the app
+does and the data it keeps in the [overview](overview.md); domain terms in the [glossary](glossary.md).
 
 ## Big picture
 
@@ -55,7 +54,7 @@ caches survive code deployments: NetworkFirst for the manifest, StaleWhileRevali
 dataset URLs, CacheFirst with expiry/size limits for Scryfall card art only. No cloud/Worker API is cached.
 Offline DB boot uses the existing main-thread codec because its web worker is deliberately uncached.
 Only previously requested lazy datasets are available offline. See [recovery and budget](deploy.md#emergency-kill-switch);
-since `119` (ADR 0011) the first load (code, card core and small datasets) meets the plan's 1.5 MB target; the
+the first load (code, card core and small datasets) stays under 1.5 MB ([ADR 0011](adr/0011-first-load-card-split.md)); the
 card text and Spellbook follow before the first chart, within 3.5 MB in all.
 
 ### Accessibility
@@ -123,7 +122,7 @@ deployed and checked live the same day).
 | Folder                 | Owns                                                                                             | May import                                                                   |
 | ---------------------- | ------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------- |
 | `src/engine/`          | Pure deck analysis and scoring ([rules](../src/engine/CLAUDE.md))                                | own files, `cards`, `data` (not the loader), `shared`                        |
-| `src/cards/`           | Card tuples, DB worker/codec, lookup, decklist parser                                            | own files, `shared`, `data/load-dataset` (until p5-3)                        |
+| `src/cards/`           | Card tuples, DB worker/codec, lookup, decklist parser                                            | own files, `shared`, `data/load-dataset`                                     |
 | `src/data/`            | Curated tables and the dataset loader                                                            | not `engine` or `features`                                                   |
 | `src/services/cloud/`  | Firebase Auth/Firestore, one repository per area                                                 | the Firebase SDK (only here)                                                 |
 | `src/ui/`              | Shared primitives: `html`, modal, toast, status, tooltip, tabs, radar, mana symbols, card names  | own files, `shared`                                                          |
@@ -153,7 +152,7 @@ Their separate `tsconfig.json` enables JSDoc `checkJs` through `npm run typechec
 builder fixtures and the former PriceScry self-tests run in `npm run check`. Inputs,
 outputs, schedules, named secrets and production-write cautions are in
 [`pipelines/README.md`](../pipelines/README.md). Builders write data, never application source.
-The knowledge, Impact-candidate and reference-score builders are still unrecovered and have not been fabricated.
+The knowledge (`KNOW_JSON`) and Impact-candidate (`IMPACT_CANDS`) builders were never recovered; their data is frozen.
 All Scryfall bulk workflows use the shared composite action in
 `.github/actions/scryfall-bulk/` and its streaming `pipelines/lib/scryfall-bulk.mjs`
 helper. Current upstream revisions are cached without stale fallback; consumers
@@ -224,7 +223,7 @@ handling stay in `cards/load-db.ts`.
 
 `public/data/<CONSTANT>.json` holds `SPELLBOOK_SNAPSHOT_B64`, `KNOW_JSON`, `IMPACT_CANDS`,
 `REFERENCE_SCORES`, `REFERENCE_TIERS`, `PRECON_FINGERPRINTS`, `STAPLES_BASELINE`, `MANABASE_BASELINE`
-and `TRY_A_DECK_OPTIONS` (178 decklists). Spellbook keeps its exact gzip/base64 encoding inside a JSON
+and `TRY_A_DECK_OPTIONS` (the sample decklists). Spellbook keeps its exact gzip/base64 encoding inside a JSON
 string; the other files contain their original runtime values. `scripts/extract-static-datasets.mjs` reproduces
 these files from pre-extraction HTML.
 
@@ -707,7 +706,7 @@ the pipelines and the Worker are still JavaScript.
 - **Golden** (`tests/golden`): `harness.ts` imports `src/engine` directly and builds an `EngineContext` from pinned
   card, Spellbook and win-rate fixtures (9,377 cards, 6,989 Spellbook rows including one-card-away candidates and the cards that fill their fill-in pieces,
   covering the samples and the 50 tuned/cEDH reference decks, which the reference-set builder scores from them;
-  the first 7,621 cards are the original pin; `fixtures/winrates.json`, never the weekly publication). It analyses all 178 Try-a-Deck samples and snapshots
+  the first 7,621 cards are the original pin; `fixtures/winrates.json`, never the weekly publication). It analyses every Try-a-Deck sample and snapshots
   the full analysis plus all five axes; JSON keys are sorted recursively, array order and floats preserved.
   `harness.test.ts` re-runs every sample with deep-frozen inputs in reverse order and requires identical results.
   No app start-up, DOM or network runs. Regenerate fixtures only deliberately; weekly data refreshes must not move
@@ -731,14 +730,5 @@ the pipelines and the Worker are still JavaScript.
 
 ## What is not done yet
 
-R14 (p3-6) finished: every strangler shim and inline script is gone, `index.html` is static markup, nothing
-is published on `window`, and lint has no shim exceptions. Phase 3's exit criteria hold: no hand-written source
-file over ~500 lines, no globals, all Firestore access through `services/cloud`, and no `innerHTML` with
-interpolated data (`grep -rn innerHTML src` finds only comments).
-
-Still open, outside p3-6:
-
 - Some `src/app/` ports cast between structurally different feature types (Try-a-Deck and Gathering library
-  rows, comparison and Gathering decks) where the old untyped globals hid the difference; a shared typed model
-  would remove the casts.
-- Plan §10's boot-size target is unmet; see [deploy.md](deploy.md).
+  rows, comparison and Gathering decks); a shared typed model would remove the casts.

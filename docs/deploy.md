@@ -1,7 +1,7 @@
 # Deploying PodMates
 
-The site stays at <https://anf1978.github.io/PodMates/>. Switching the Pages source is a human-only
-step; adding these workflows does not change the repository's Pages settings.
+The site is <https://anf1978.github.io/PodMates/>, published by GitHub Actions (Settings → Pages → Source: **GitHub
+Actions**; a human-only setting that must stay that way, because the source needs a Vite build to run).
 
 ## CI and deployment
 
@@ -134,8 +134,7 @@ and copies the three bot datasets into `dist/data/`. It merges their metadata in
 preserving static-dataset entries. `dist/data/build-manifest.json` and the Actions summary
 record the revision and hashes. If the branch does not exist yet, validated committed fallback snapshots
 are used; a malformed existing publication fails rather than silently reverting data. No PAT, additional secret or
-write permission on the rebuild token is needed. Both workflow files must first be on the default
-branch for this trigger to work. Keep the workflow names in sync if renaming either rebuild.
+write permission on the rebuild token is needed. Keep the workflow names in sync if renaming either rebuild.
 
 Both publishers share a concurrency group, preserve the other dataset files, and use an explicit push lease
 to reject concurrent updates. Every published revision is an orphan commit, avoiding weekly data history.
@@ -160,35 +159,21 @@ preserving dates of byte-identical snapshots. Both extraction scripts also write
 See GitHub's [token-trigger rules](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow#triggering-a-workflow-from-a-workflow)
 and [`workflow_run` documentation](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#workflow_run).
 
-## Build contents and URL parity
+## Build contents
 
 The Vite `page-html` plugin keeps the markup (the logo `podmates-logo.jpg` and `favicon-64.png` are `public/`
 files, precached for offline use, `104`), inlines the theme pre-paint script and
-substitutes the bundled `src/main.ts` URL. Vite copies `public/` verbatim too, including the fallback datasets. The files used by the branch-served site
-are preserved at the same relative URLs under `/PodMates/`:
+substitutes the bundled `src/main.ts` URL. Vite copies `public/` verbatim too, including the fallback datasets. The web
+manifest, `apple-touch-icon.png` and the three `icon-*.png` files keep their URLs under `/PodMates/`: installed apps
+use them, so never move or rename them.
 
-| Before (repository root) | Source now                     | Build output                 |
-| ------------------------ | ------------------------------ | ---------------------------- |
-| `index.html`             | `index.html`                   | `dist/index.html`            |
-| `manifest.webmanifest`   | `public/manifest.webmanifest`  | `dist/manifest.webmanifest`  |
-| `apple-touch-icon.png`   | `public/apple-touch-icon.png`  | `dist/apple-touch-icon.png`  |
-| `icon-192.png`           | `public/icon-192.png`          | `dist/icon-192.png`          |
-| `icon-512.png`           | `public/icon-512.png`          | `dist/icon-512.png`          |
-| `icon-maskable-512.png`  | `public/icon-maskable-512.png` | `dist/icon-maskable-512.png` |
-
-The manifest's three icon URLs, `start_url` and `scope` remain relative and byte-identical.
+The web manifest's icon URLs, `start_url` and `scope` are relative.
 The bundled loader fetches `data/*.json` relative to the app base; the deployment assembly replaces
 only `cards.json`, `tags.json` and `winrates.json`. The Firebase SDK is bundled
-into `dist/assets/`; Firebase's Auth/Firestore services, Google Fonts, Scryfall art/API, Tesseract CDN assets, the deployed deck-sync Worker and
+into `dist/assets/`; Firebase's Auth/Firestore services, Scryfall art/API, Tesseract CDN assets, the deployed deck-sync Worker and
 PriceScry's raw `pricescry-data` branch URLs remain external; they are not part of `dist/`.
 `deck-link-sync-worker.js` is Worker deployment source, not a browser-loaded script. Repository docs,
 Firestore rules and data-builder scripts are not application assets.
-
-To recheck before switching, run `npm ci`, `npm run check`, `npm run build` and `npm run e2e`.
-Compare each `public/` file byte-for-byte with its `dist/` counterpart and with the corresponding
-file on the branch-served `main`; compare `dist/index.html` with the checked-out source, not the
-older `main` HTML. Check the HTML's `src`/`href`, CSS `url(...)`, runtime fetch/import URLs and the
-manifest again whenever adding a new asset.
 
 ## Service worker, offline use and updates
 
@@ -241,7 +226,7 @@ unregistration, cache isolation and lack of forced reload. For immediate individ
 DevTools → Application → Service Workers → Unregister, then clear the app's Cache Storage and reload
 online. Removing registration alone does not clear local saved decks.
 
-### Bundle budget and the plan target gap
+### Bundle budget
 
 Run `npm run build && npm run budget`. CI runs it on every PR; deployment repeats the budget **after**
 assembling published datasets, so weekly growth cannot bypass the gate. The script gzips every emitted
@@ -249,89 +234,26 @@ JS/CSS file plus the full HTML (including its inline CSS; images are not counted
 and their manifest. Counting all chunks, including lazy chunks and the uncached worker, is conservative.
 Missing inputs fail rather than being counted as zero.
 
-The gates are **code <800,000 gzip bytes**, **first load <1,500,000** (the plan §10 target: code, manifest,
+The gates are **code <800,000 gzip bytes**, **first load <1,500,000** (code, fonts, manifest,
 `cards-core.json`, tags, win-rates and the four reference files; ADR 0011, `119`) and **ready to chart
 <3,500,000** (first load plus `cards-text.json` and the Spellbook). The build and the deploy's assembly split
 `cards-core.json` and `cards-text.json` from `cards.json` (`pipelines/lib/split-card-db.mjs`), which is still
 published for older cached pages. The script prints each total and its headroom.
 
-**Headroom (2026-12-05, after `082`):** code is 749,559 of 800,000 gzip bytes, about 50 KB left. The owner
-raised the code limit from 750,000 ([ADR 0009](adr/0009-code-budget-800k.md), `083`) once Mana Maelstrom had
-filled it, and asked to be reminded when headroom runs low (under about 10 KB). Raising it again is their
-decision; trimming (shared CSS for the storm effects, fewer layers) is the alternative.
+| Gate (gzip bytes, measured 2026-12-30) | Used      | Limit     | Left    |
+| -------------------------------------- | --------- | --------- | ------- |
+| Code                                   | 641,104   | 800,000   | 158,896 |
+| First load                             | 1,355,586 | 1,500,000 | 144,414 |
+| Ready to chart                         | 3,139,515 | 3,500,000 | 360,485 |
 
-**Headroom (2026-12-07, after `097`):** code is 756,728 of 800,000 (about 43 KB left); code + boot data is 3,462,292
-of 3,500,000 (37,708 bytes left). The Spellbook refresh with fill-in pieces took most of the boot-data room; its
-`MAX_CARDS` cap (`pipelines/spellbook/resolve-templates.mjs`) is the lever if a later refresh runs over.
-After `099` (setup needs): code 758,373, code + boot data 3,471,490 (28,510 bytes left).
-
-**Headroom (2026-12-08, after `102`–`105`):** minifying (`102`), dropping re2js (`103`) and moving the images out of
-`index.html` (`104`) cut code to 485,712 of 800,000 (about 314 KB left); code + boot data is about 3,199,000
-(about 301 KB left). The card build writes the column layout (`105`, `106`); the first build after that takes `cards.json` from about 2,213,600 to about 1,930,400 gzip bytes, leaving about 584 KB under
-the total limit.
-
-**Fonts (2026-12-30, `164`):** the 83 KB in `public/fonts` count towards the first load, not the code. First load is now
-1,353,980 of 1,500,000.
-
-**Headroom (2026-12-17, after `119`):** code 488,648 of 800,000; first load 1,119,953 of 1,500,000 (about 380 KB
-left); ready to chart 2,903,882 of 3,500,000 (about 596 KB left).
+Replace these figures when they move noticeably; don't add a dated paragraph (change docs keep the history). The owner
+set the code limit ([ADR 0009](adr/0009-code-budget-800k.md)) and asked to be reminded when less than about 10 KB is
+left. Raising it is their decision; trimming (shared CSS, lighter effects) is the alternative. If a Spellbook refresh
+runs over, `MAX_CARDS` in `pipelines/spellbook/resolve-templates.mjs` is the lever.
 
 The PWA e2e reports first-install and update gzip response-body bytes with a gzip/ETag local server.
 First install includes icons, shell precaching and duplicate initial uncontrolled requests; it is larger
 than the budget's JS/CSS + boot-data metric. A code-change test builds a genuinely changed `main` chunk
 without editing source, verifies that unchanged chunks and dataset bodies are not transferred, and
-requires explicit Reload. The changed HTML shell and SW update machinery also transfer while the legacy
-HTML still embeds code. Headers/TLS and fulfilled external art are excluded; these are reproducible local
+requires explicit Reload. The changed HTML shell and SW update machinery also transfer. Headers/TLS and fulfilled external art are excluded; these are reproducible local
 measurements, not a claim about production CDN transfer or rollout.
-
-## Switch Pages to GitHub Actions (human)
-
-1. Merge through checkpoint A after green CI and review. Do not switch while the workflows and
-   `public/` assets exist only in a stacked branch.
-2. Before switching, run **Actions → Deploy Pages → Run workflow**, select `main`, and leave
-   **deploy** unchecked. Confirm the build succeeds and inspect the `github-pages` artifact.
-   This exercises the build/upload path without publishing or requiring a Pages source change.
-3. Open **Settings → Pages → Build and deployment → Source**, select **GitHub Actions**.
-   Do not change the site URL or custom-domain settings.
-4. Run **Deploy Pages** on `main` with **deploy** checked. If the `github-pages` environment
-   requires approval, approve it; its deployment branch policy must allow `main`.
-5. Confirm the deployment URL, DB-ready indicator, Try a Deck chart, manifest and icons. Then
-   confirm a successful weekly rebuild is followed by a successful **Deploy Pages** run.
-
-A production deployment before step 3 can fail because Pages still uses its legacy source; it does
-not switch the source automatically. Branch protection and any bot push exemptions remain human
-administration tasks.
-
-## Roll back to Deploy from branch (human)
-
-First disable **Deploy Pages** in Actions so later pushes or rebuild completions cannot compete with
-the rollback. In **Settings → Pages**, change Source to **Deploy from a branch**, select `main`
-and **/ (root)**, then save. This restores the original branch-based publishing mechanism.
-
-The tooling session moved the five static assets into `public/`. Before or alongside this rollback,
-restore those files to the repository root in a reviewed recovery PR (keep `public/` intact):
-
-```powershell
-Copy-Item public\manifest.webmanifest, public\apple-touch-icon.png, public\icon-192.png, public\icon-512.png, public\icon-maskable-512.png .
-```
-
-Without those root copies, branch publishing serves the HTML but its manifest and icons return 404.
-Do not roll back by replacing `index.html` with an old download: that can revert current bot data.
-If rolling back an application bug rather than the publishing mechanism, use the one-tap rollback above
-and `git revert` the offending commit on `main`. With branch publishing, wait for the branch Pages build and recheck the live URLs. To return to Actions,
-repeat the switch procedure and re-enable **Deploy Pages**.
-
-## Verification boundary
-
-The implementation PR records the actual local checks and its own CI result. Until the workflows
-land on the default branch, GitHub does not expose their new `workflow_dispatch` or `workflow_run`
-triggers normally. A local production build and PR CI do **not** prove Pages publication, environment
-approval/policies, or weekly cross-workflow triggering. The human build-only dispatch, first publish
-and first rebuild-to-deploy checks above are required rollout evidence; no production settings
-should be changed merely to validate this PR.
-
-The CI deploy gate (p6-1) was verified on its first merge: the merge commit's `CI` run started Deploy Pages,
-whose Summary said "Deploy gate: deploying 5c85862 … CI passed on main". Auto-merge and Update Snapshots only run
-once they are on `main`. Their first real use is the next session (R17): check that its `ccr-` branch is merged,
-CI runs on `main` and Deploy Pages follows. A `CI` run dispatched with the Actions token may or may not also start
-Deploy Pages through `workflow_run`; Auto-merge dispatches Deploy Pages itself, so at worst a commit deploys twice.

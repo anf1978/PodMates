@@ -25,7 +25,7 @@ const servicesLayer = {
   message: "Services must not import features or src/app; pass behaviour in through ports.",
 };
 
-// Layer boundary (refactor plan 4.2): the engine may import only its own files, the card
+// Layer boundary (docs/architecture.md, "Layers"): the engine may import only its own files, the card
 // modules, the static data tables and src/shared -- never features, the page or the dataset
 // loader. `up` is the relative prefix from the linted folder back to src/.
 function engineBoundary(files, up) {
@@ -104,10 +104,9 @@ export default tseslint.config(
     rules: { "no-restricted-imports": ["error", { patterns: [firebaseOnlyInCloud] }] },
   },
   {
-    // Layer boundary (refactor plan 4.2): src/cards is imported by the engine and the
+    // Layer boundary (docs/architecture.md, "Layers"): src/cards is imported by the engine and the
     // features, so it may only reach sideways into its own folder or down into
-    // src/shared. The dataset loader is the one documented exception, pending the
-    // shared-code move in p5-3.
+    // src/shared. The dataset loader is the one documented exception.
     files: ["src/cards/**/*.{ts,js,mjs}"],
     rules: {
       "no-restricted-imports": [
@@ -299,7 +298,7 @@ export default tseslint.config(
     },
   },
   {
-    // Hand-written files stay small (refactor plan 5.2). Curated data tables are exempt.
+    // Hand-written files stay small (CLAUDE.md, rule 8). Curated data tables are exempt.
     files: ["src/**/*.{ts,js,mjs}", "tests/**/*.{ts,js,mjs}"],
     ignores: ["src/data/**"],
     rules: {
