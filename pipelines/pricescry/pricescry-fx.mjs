@@ -11,6 +11,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "fs";
 import { join } from "path";
 import { dayIndex, isoFromDayIndex, applyPoint } from "../lib/pricescry-lib.mjs";
+import { isMain } from "../lib/cli.mjs";
 
 const UA = "PodMatesPriceScry/1.0 (+https://github.com/anf1978/PodMates)";
 const BASES = ["https://api.frankfurter.dev/v1", "https://api.frankfurter.app"];
@@ -76,7 +77,7 @@ export async function updateFx(dataDir) {
   };
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (isMain(import.meta.url)) {
   const dataDir = process.argv[2];
   if (!dataDir) {
     console.error("Usage: node pricescry-fx.mjs <data-dir>");

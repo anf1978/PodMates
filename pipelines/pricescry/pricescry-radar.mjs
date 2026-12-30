@@ -33,6 +33,7 @@ import {
   marketCentsAt,
   makeEurUsd,
 } from "../lib/pricescry-lib.mjs";
+import { isMain } from "../lib/cli.mjs";
 import { gunzipSync } from "zlib";
 import { buildIndex, linksFor, strongestType } from "./pricescry-links.mjs";
 import { tuplesFromBulk } from "./pricescry-shadow.mjs";
@@ -449,7 +450,7 @@ export async function runRadar({ bulkPath, dataDir, env = process.env, nowMs = D
   return out;
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (isMain(import.meta.url)) {
   const [, , a, b] = process.argv;
   if (!a || !b) {
     console.log("Usage: node pricescry-radar.mjs <scryfall-default-cards.jsonl[.gz]> <data-dir>");

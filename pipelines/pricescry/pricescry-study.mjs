@@ -31,6 +31,7 @@ import { existsSync, readFileSync, readdirSync, writeFileSync } from "fs";
 import { gunzipSync } from "zlib";
 import { join } from "path";
 import { dayIndex, marketCentsAt, makeEurUsd } from "../lib/pricescry-lib.mjs";
+import { isMain } from "../lib/cli.mjs";
 
 export const DEFAULTS = {
   horizons: [1, 3, 7, 14], // days after the event to measure
@@ -471,7 +472,7 @@ export function formatReport(table, wf) {
   );
   return L.join("\n");
 }
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (isMain(import.meta.url)) {
   const [, , dataDir, eventsFile, outFile] = process.argv;
   if (!dataDir || !eventsFile) {
     console.error("Usage: node pricescry-study.mjs <data-dir> <events.json> [report.json]");

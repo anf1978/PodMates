@@ -30,6 +30,7 @@ import {
   RANK_JUMP,
   SIGNAL_KEEP_DAYS,
 } from "../lib/pricescry-lib.mjs";
+import { isMain } from "../lib/cli.mjs";
 
 const MIN_PLAUSIBLE_PRINTINGS = 40000; // the real file has well over 100,000
 const SKIP_LAYOUTS = new Set(["token", "double_faced_token", "emblem", "art_series"]);
@@ -283,7 +284,7 @@ export async function runSnapshot({ bulkPath, dataDir, dayIso }) {
 }
 
 // CLI
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (isMain(import.meta.url)) {
   const [, , bulkPath, dataDir, dayArg] = process.argv;
   if (!bulkPath || !dataDir) {
     console.error("Usage: node pricescry-snapshot.mjs <bulk.json[.gz]> <data-dir> [YYYY-MM-DD]");

@@ -18,6 +18,7 @@ import {
   hasMjSeries,
   firstDayAnySource,
 } from "../lib/pricescry-lib.mjs";
+import { isMain } from "../lib/cli.mjs";
 
 const WINDOWS = [7, 30],
   MIN_CENTS = 200,
@@ -107,7 +108,7 @@ export function computeMovers(dataDir) {
   };
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (isMain(import.meta.url)) {
   const dataDir = process.argv[2];
   if (!dataDir) {
     console.error("Usage: node pricescry-movers.mjs <data-dir>");
