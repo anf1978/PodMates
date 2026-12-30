@@ -44,6 +44,7 @@ session loads must be short, true, and say where each fact lives and which doc t
 | `pipelines/README.md`      | How each dataset is built and published                   |
 | `docs/adr/README.md`       | The list of decisions                                     |
 | `docs/changes/`            | History: what changed and why                             |
+| `docs/backlog.md`          | Work that is not done yet                                 |
 
 - [x] `CLAUDE.md` is half its length; the details are in the docs above.
 - [x] New `CLAUDE.md` files for `src/features`, `src/services` and `src/ui`; `src/engine/CLAUDE.md` rewritten.
@@ -53,23 +54,15 @@ session loads must be short, true, and say where each fact lives and which doc t
 - [x] The glossary's first lines say what it is for.
 - [x] `tests/doc-links.test.ts` fails on a broken file or heading link in any Markdown file.
 
-### 4. Todo and workflow
+### 4. Backlog and workflow: done (`171`)
 
-- [ ] Split `docs/todo.md` into **Next** (a session mentions these first) and **Parked** (with the condition that brings each
-      one back). The Firestore rules item is parked. Update the "Start of a session" line in `CLAUDE.md` to match.
-- [ ] Go through the Follow-ups of the change docs **with the human**: 81 docs list some, many since done or declined.
-      Only the ones they choose go in the todo. Then add a rule: a follow-up worth doing is offered for the todo in the same
-      session. Good candidates:
-  - Deleting a pod leaves its battles, gatherings and activity in Firestore (`168`).
-  - Major upgrades: Firebase 13, Vite 8, Vitest 5, Firebase tools 16 (`168`).
-  - `ci-status.mjs` prints a stack trace when GitHub rate-limits it (`027`).
-  - Auto-merge does not re-check change-doc numbers after rebasing (`027`).
-  - The knowledge and Impact-candidate datasets cannot be refreshed (`020`).
-- [ ] Leftover branches, for a human to delete in GitHub → Branches after a last look. Every commit is already on `main`:
-      `wip/setup-needs` (content re-done in `099`), `claude/ccr-auto-merge`, `claude/todo-list`, and four merged
-      `dependabot/npm_and_yarn/…` ones. Test output from the refactor, not yet inspected: `data-p2-2-cutover-bot-datasets`,
-      `data-p5-1-pipelines-move`, `data-p5-2-workflows-tidy`. **Keep** `data`, `pricescry-data`, `wip/spellbook-refresh`
-      and `wip/card-db-refresh`. Then drop item 1 from the todo.
+- [x] `docs/todo.md` is now [docs/backlog.md](../backlog.md), the only place for future work: Next, Parked (with what brings each
+      item back) and Dropped, with permanent ids. The Firestore rules item is parked.
+- [x] The follow-ups of every change doc were checked against the code. What is left is in the backlog, sorted by Claude's
+      suggestions; the owner still has to look at it.
+- [x] New change docs have no Follow-ups section. Something worth doing later is offered for the backlog in the same session.
+- [x] `/backlog` shows what is open and what to do next.
+- [x] Leftover branches are deleted. Only `main`, `data`, `pricescry-data`, `wip/spellbook-refresh` and `wip/card-db-refresh` stay.
 
 ### 5. Code, tests and workflow files
 
