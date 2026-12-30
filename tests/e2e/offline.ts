@@ -42,9 +42,6 @@ export const test = base.extend({
       if (request.resourceType() === "image" || url.hostname === "cards.scryfall.io") {
         return route.fulfill({ contentType: "image/svg+xml", body: placeholderImage });
       }
-      if (url.hostname === "fonts.googleapis.com") {
-        return route.fulfill({ contentType: "text/css", body: "" });
-      }
 
       // Fail closed without sending traffic. The bundled Firebase SDK runs for real but signed out,
       // so any Firebase RPC here (auth, Firestore) is unexpected, as are deck-import/price APIs.

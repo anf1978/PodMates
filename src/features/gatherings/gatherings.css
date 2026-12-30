@@ -42,9 +42,6 @@
 .g-f13 {
   font-size: 13px;
 }
-.g-f135 {
-  font-size: 13.5px;
-}
 .tad-modal h2.g-mb2 {
   margin-bottom: 2px;
 }
@@ -95,9 +92,6 @@
 }
 .g-gold-border {
   border-color: var(--gold);
-}
-.g-weight600 {
-  font-weight: 600;
 }
 .g-label {
   font-size: 12.5px;
