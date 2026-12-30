@@ -19,9 +19,9 @@ pm-lands::after {
   position: absolute;
   inset: 0;
   background: linear-gradient(
-    color-mix(in srgb, var(--bg-main) 58%, transparent),
-    color-mix(in srgb, var(--bg-main) 74%, transparent) 60%,
-    color-mix(in srgb, var(--bg-main) 86%, transparent)
+    color-mix(in srgb, var(--bg-main) 34%, transparent),
+    color-mix(in srgb, var(--bg-main) 46%, transparent) 60%,
+    color-mix(in srgb, var(--bg-main) 56%, transparent)
   );
 }
 #pageLands::before {
@@ -34,12 +34,13 @@ pm-lands::after {
   transition: opacity 0.5s;
 }
 html[data-lands-deep] #pageLands::before {
-  opacity: 0.5;
+  opacity: 0.15;
 }
 .lands-scene {
   position: absolute;
   inset: 0;
   display: flex;
+  filter: saturate(1.25);
   animation: lands-in 0.9s ease-out;
 }
 /* Cut in a little: some sets' pictures end in a frame or a mana symbol. */
@@ -81,7 +82,7 @@ html[data-lands-deep] #pageLands::before {
 html[data-home-lands] .panel {
   background:
     linear-gradient(165deg, rgba(var(--cyan-rgb), 0.04), transparent 45%),
-    color-mix(in srgb, var(--bg-panel) 88%, transparent);
+    color-mix(in srgb, var(--bg-panel) 84%, transparent);
 }
 html[data-home-lands] #frontArt {
   display: none;
@@ -104,6 +105,31 @@ html[data-home-lands]
     .tm-order > div > .tm-soft
   ) {
   color: var(--text-primary);
+}
+/* A soft shade behind those words only, so the art around them keeps its colours. */
+html[data-home-lands]
+  :is(
+    #authStatusText,
+    header .eyebrow,
+    header .sub,
+    #dbStatus,
+    footer,
+    #landCredit,
+    .tm-top,
+    .tm-title,
+    .tm-order > div > .tm-soft,
+    .tm-modal .art-credits
+  ) {
+  --shade: color-mix(in srgb, var(--bg-main) 66%, transparent);
+  border-radius: 8px;
+  background: var(--shade);
+  box-shadow: 0 0 10px 6px var(--shade);
+}
+html[data-home-lands] :is(header .eyebrow, #landCredit, .tm-title, .tm-order > div > .tm-soft) {
+  width: fit-content;
+}
+html[data-home-lands] :is(header .eyebrow, #landCredit) {
+  margin-inline: auto;
 }
 #landCredit {
   margin-top: 28px;
