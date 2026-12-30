@@ -1,7 +1,7 @@
 # PodMates glossary
 
-Terms used in [the overview](overview.md) and the current `index.html` UI.
-These describe current behaviour, not promises about the refactored architecture.
+What PodMates' own words, and the Magic words it leans on, mean in the app, in these docs and in the code. Add a row when a
+change brings in a new word; what each feature does is in the [overview](overview.md).
 
 | Term                     | Meaning                                                                                                                               |
 | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------- |
@@ -28,7 +28,7 @@ These describe current behaviour, not promises about the refactored architecture
 | Bank (War of the Guilds) | Where a player saves one secret Boon until they use it; they may also use it as soon as they win it.                                  |
 | Chronicle                | A pod's saved match record: results, notes, lessons and feedback; the UI also calls these Chronicles & Stories.                       |
 | Bracket                  | Official Commander Bracket (1–2 Exhibition/Battlecruiser, 3 Clash, 4 High-Power, 5 Unlimited) read from the cards.                    |
-| Game Changer             | One of the 59 cards (Dec 2026) on the official Game Changers list, used in bracket checks; not an Impact card.                        |
+| Game Changer             | A card on Wizards' official Game Changers list, used in bracket checks; not an Impact card.                                           |
 | Extra-turn chain         | More than one extra turn in a row: several extra-turn cards, a multi-turn or repeatable card, recurring or copying one, a loop.       |
 | Permanent Fast Mana      | The official Game Changer category of 12 fast-mana permanents: none in Bracket 3, at most three in Bracket 4.                         |
 | Impact card              | A default or pod-nominated high-impact card. Pod customisations affect only the separate Pod view, never the main scores.             |

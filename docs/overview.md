@@ -126,18 +126,18 @@ flowchart LR
 ### 3.2 Datasets
 
 Generated files in `public/data/` (never edited by hand). `manifest.json` lists each one's version, date and hash. How
-they load: [architecture.md](architecture.md), "Data". How they are built: [`pipelines/README.md`](../pipelines/README.md).
+they load: [architecture.md](architecture.md#data). How they are built: [`pipelines/README.md`](../pipelines/README.md).
 
-| File                                                           | Source                                             | Refreshed by                                                       |
-| -------------------------------------------------------------- | -------------------------------------------------- | ------------------------------------------------------------------ |
-| `cards.json` (split into `cards-core`, `cards-text` at build)  | Scryfall oracle bulk data                          | `rebuild-card-database.yml` (weekly, on the `data` branch)         |
-| `tags.json`                                                    | Scryfall Tagger function tags                      | same workflow                                                      |
-| `winrates.json`                                                | Playgroup.gg win rates                             | `rebuild-winrate-database.yml` (weekly, on the `data` branch)      |
-| `SPELLBOOK_SNAPSHOT_B64.json`                                  | Commander Spellbook export                         | `spellbook-snapshot-probe.yml` (on request)                        |
-| `TRY_A_DECK_OPTIONS.json`, `TRY_A_DECK_METADATA.json`          | precons, curated and showcase decklists            | `precon-import.yml` (weekly proposal), `pipelines/showcase-decks/` |
-| `REFERENCE_SCORES.json`, `REFERENCE_TIERS.json`                | the engine over the samples and 50 reference decks | `pipelines/reference-corpus/benchmark-baselines.mjs` (by hand)     |
-| `PRECON_FINGERPRINTS`, `STAPLES_BASELINE`, `MANABASE_BASELINE` | the engine over the sample decks                   | same script                                                        |
-| `KNOW_JSON.json`, `IMPACT_CANDS.json`                          | ranked community card lists; lists + precons       | nothing: their build scripts were never recovered                  |
+| File                                                           | Source                                          | Refreshed by                                                       |
+| -------------------------------------------------------------- | ----------------------------------------------- | ------------------------------------------------------------------ |
+| `cards.json` (split into `cards-core`, `cards-text` at build)  | Scryfall oracle bulk data                       | `rebuild-card-database.yml` (weekly, on the `data` branch)         |
+| `tags.json`                                                    | Scryfall Tagger function tags                   | same workflow                                                      |
+| `winrates.json`                                                | Playgroup.gg win rates                          | `rebuild-winrate-database.yml` (weekly, on the `data` branch)      |
+| `SPELLBOOK_SNAPSHOT_B64.json`                                  | Commander Spellbook export                      | `spellbook-snapshot-probe.yml` (on request)                        |
+| `TRY_A_DECK_OPTIONS.json`, `TRY_A_DECK_METADATA.json`          | precons, curated and showcase decklists         | `precon-import.yml` (weekly proposal), `pipelines/showcase-decks/` |
+| `REFERENCE_SCORES.json`, `REFERENCE_TIERS.json`                | the engine over the samples and reference decks | `pipelines/reference-corpus/benchmark-baselines.mjs` (by hand)     |
+| `PRECON_FINGERPRINTS`, `STAPLES_BASELINE`, `MANABASE_BASELINE` | the engine over the sample decks                | same script                                                        |
+| `KNOW_JSON.json`, `IMPACT_CANDS.json`                          | ranked community card lists; lists + precons    | nothing: their build scripts were never recovered                  |
 
 Small hand-edited tables (`HARD_COMBOS`, `SOFT_SYNERGIES`, `DEFAULT_IMPACT_CARDS`, `GAME_CHANGER_REASONS`…) are code, in
 `src/data/`.

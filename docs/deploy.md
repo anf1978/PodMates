@@ -85,39 +85,13 @@ it was started on when that's a `ccr-`, `claude/` or `wip/` branch, otherwise to
 It then dispatches and waits for `CI` on that branch and, for `ccr-`/`claude/` branches, dispatches Auto-merge. Use it only
 for an intended engine change whose change doc explains the golden diff (`/engine-change`).
 
-### Precon import (proposals a human merges)
+### Data changes that wait for a person
 
-`.github/workflows/precon-import.yml` runs after each successful `Rebuild Card Database` on `main` (and on demand).
-`pipelines/precons/import-precons.mjs` reads MTGJSON's `DeckList.json`/`SetList.json` and, for Commander decks
-released on or after `IMPORT_SINCE` that Try a Deck lacks and whose every card is in the `data` branch's
-`cards.json`, appends Try-a-Deck entries (`addedAt` = today; suggested archetype, style and tagline) and writes a
-numbered change doc. The workflow then extends the golden fixtures with `generate-fixture.mjs --add` (pinned cards
-kept first and unchanged), rebuilds the precon benchmarks and reference set from the fixtures, writes golden
-snapshots for the new decks and runs `snapshot-guard.mjs` (any changed existing snapshot fails the run), then
-`npm run check`. It force-pushes the proposal to its own `wip/precon-import` branch, opens or updates a pull request
-that requests the repository owner's review, and dispatches CI on it. `wip/` branches never auto-merge: a human
-reviews the labels and taps **Merge**, which deploys through the gate as usual. With nothing new, it ends after the
-report on its Summary page. Permissions: `contents`, `pull-requests` and `actions` write; no secrets.
-
-### Commander Spellbook refresh (manual)
-
-`.github/workflows/spellbook-snapshot-probe.yml` runs only on demand. It downloads Spellbook's `variants.json` export
-and Scryfall's `oracle_cards` bulk data (the shared `scryfall-bulk` action), builds the full snapshot with
-`pipelines/spellbook/spellbook-snapshot.mjs`, finds the cards that fill each fill-in piece and writes
-`public/data/SPELLBOOK_SNAPSHOT_B64.json` with `build-app-snapshot.mjs` (097), then force-pushes the data file, its
-manifest entry and the reports to its own `wip/spellbook-refresh` branch. It opens no pull request and dispatches no
-CI: the golden fixtures and reference set must be re-pinned with it, so a session takes the data file into its own
-branch and ships it with a change doc. Permissions: `contents: write`; no secrets.
-
-### Committed card database refresh (manual)
-
-`.github/workflows/card-db-fallback-refresh.yml` runs only on demand. It copies the `cards.json` that **Rebuild Card
-Database** last published on the `data` branch into the committed fallback `public/data/cards.json` with
-`pipelines/card-db/take-published-db.mjs` (checked against the published manifest), and force-pushes it with its
-manifest entry to its own `wip/card-db-refresh` branch. It calls no outside service, opens no pull request and
-dispatches no CI: the golden fixtures, default impact cards and reference set are pinned to that file, so a session
-takes it into its own branch and ships them together with a change doc (`114`). Permissions: `contents: write`; no
-secrets.
+Three workflows prepare new data without touching the live site. Each pushes to its own `wip/` branch, which Auto-merge
+ignores. **Precon Import** opens a pull request, with CI run, for a human to merge. **Spellbook Snapshot Build** and **Card
+Database Fallback Refresh** only push their branch: the tests are pinned to the data they replace, so a session takes the files
+into its own branch, re-pins the tests and ships both with a change doc. When each runs:
+[overview.md](overview.md#34-scheduled-and-manual-data-jobs). What it builds: [`pipelines/README.md`](../pipelines/README.md).
 
 ### Weekly data refreshes
 
@@ -136,25 +110,10 @@ record the revision and hashes. If the branch does not exist yet, validated comm
 are used; a malformed existing publication fails rather than silently reverting data. No PAT, additional secret or
 write permission on the rebuild token is needed. Keep the workflow names in sync if renaming either rebuild.
 
-Both publishers share a concurrency group, preserve the other dataset files, and use an explicit push lease
-to reject concurrent updates. Every published revision is an orphan commit, avoiding weekly data history.
-Optional tag-fetch failures retain the previous validated tags with a warning; invalid supplied tags abort.
-Manual rebuilds on non-main branches publish to `data-<source-branch>`, never production `data`.
-For build-only verification, dispatch Deploy Pages on the source branch with **data_ref** set to that
-test data branch. Main deployments always use `data`, regardless of the input.
-
-Every dataset manifest entry has a content-addressed `version`, ISO `generatedAt`, `sha256`, `bytes` and
-`source`. Publishers update dates for fetched datasets even when the content is unchanged, and preserve
-untouched sibling dates (including tags when their fetch fails). Older hash-only publications are validated
-and upgraded using their stable Git commit time, explicitly labelled as a legacy publication timestamp;
-repeated deploys never make them look newer. New rebuilds replace that legacy metadata with fetch time.
-Committed fallbacks initially use extraction time, not an inferred upstream generation date.
-
-The browser revalidates the manifest first, then fetches each dataset with `?v=<sha256>`. The footer shows
-the card and win-rate dates; card data older than 14 days adds quiet footer text and a console warning.
-Do not regenerate the manifest merely to silence a stale warning: run the relevant refresh pipeline.
-`node scripts/generate-data-manifest.mjs` bootstraps committed snapshot metadata and chart-only deck metadata,
-preserving dates of byte-identical snapshots. Both extraction scripts also write manifest entries.
+For build-only verification, dispatch Deploy Pages on the source branch with **data_ref** set to a test data branch
+(`data-<source-branch>`, where manual rebuilds on other branches publish). Main deployments always use `data`, regardless of
+the input. How the rebuilds publish, and what the manifest's dates mean:
+[`pipelines/README.md`](../pipelines/README.md#publication-assembly-and-shared-helpers-lib).
 
 See GitHub's [token-trigger rules](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow#triggering-a-workflow-from-a-workflow)
 and [`workflow_run` documentation](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#workflow_run).
@@ -238,18 +197,12 @@ The gates are **code <800,000 gzip bytes**, **first load <1,500,000** (code, fon
 `cards-core.json`, tags, win-rates and the four reference files; ADR 0011, `119`) and **ready to chart
 <3,500,000** (first load plus `cards-text.json` and the Spellbook). The build and the deploy's assembly split
 `cards-core.json` and `cards-text.json` from `cards.json` (`pipelines/lib/split-card-db.mjs`), which is still
-published for older cached pages. The script prints each total and its headroom.
+published for older cached pages.
 
-| Gate (gzip bytes, measured 2026-12-30) | Used      | Limit     | Left    |
-| -------------------------------------- | --------- | --------- | ------- |
-| Code                                   | 641,104   | 800,000   | 158,896 |
-| First load                             | 1,355,586 | 1,500,000 | 144,414 |
-| Ready to chart                         | 3,139,515 | 3,500,000 | 360,485 |
-
-Replace these figures when they move noticeably; don't add a dated paragraph (change docs keep the history). The owner
-set the code limit ([ADR 0009](adr/0009-code-budget-800k.md)) and asked to be reminded when less than about 10 KB is
-left. Raising it is their decision; trimming (shared CSS, lighter effects) is the alternative. If a Spellbook refresh
-runs over, `MAX_CARDS` in `pipelines/spellbook/resolve-templates.mjs` is the lever.
+`npm run budget` prints what is used and what is left. The owner set the code limit
+([ADR 0009](adr/0009-code-budget-800k.md)) and asked to be told when less than about 10 KB is left. Raising it is their decision;
+trimming (shared CSS, lighter effects) is the alternative. If a Spellbook refresh runs over, `MAX_CARDS` in
+`pipelines/spellbook/resolve-templates.mjs` is the lever.
 
 The PWA e2e reports first-install and update gzip response-body bytes with a gzip/ETag local server.
 First install includes icons, shell precaching and duplicate initial uncontrolled requests; it is larger
