@@ -3,6 +3,7 @@ import { execFileSync } from "node:child_process";
 import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { addVariant, emptyReport, formatReport } from "./template-report.mjs";
 
@@ -69,7 +70,7 @@ describe("Spellbook template report", () => {
     execFileSync(
       process.execPath,
       [
-        new URL("./spellbook-snapshot.mjs", import.meta.url).pathname,
+        fileURLToPath(new URL("./spellbook-snapshot.mjs", import.meta.url)),
         join(dir, "variants.json"),
         join(dir, "out"),
       ],

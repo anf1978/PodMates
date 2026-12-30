@@ -3,7 +3,10 @@ import { execFileSync, spawnSync } from "node:child_process";
 import { chmodSync, mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+
+// Every test runs dozens of git processes, which start slowly on Windows.
+vi.setConfig({ testTimeout: 60_000, hookTimeout: 60_000 });
 
 // On Windows use Git's bash (a bare `bash` may be WSL's); CI runs on Linux.
 const bash =
