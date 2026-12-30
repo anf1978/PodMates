@@ -15,6 +15,7 @@ session loads must be short, true, and say where each fact lives and which doc t
 - No behaviour, score or data changes in stages 1–4. Golden stays byte-identical.
 - Moving a warning is fine, losing one is not: before deleting a line from `CLAUDE.md`, check that the fact is in the doc
   that now owns it, or is no longer true.
+- No facts that keep changing (counts, current sizes) in the living docs: limits and settings only.
 - One commit per logical change. Stages 1 and 2 share change doc `169`; each later stage gets its own.
 
 ## Stages
@@ -29,38 +30,33 @@ session loads must be short, true, and say where each fact lives and which doc t
 - [x] `CLAUDE.md` says which doc each kind of change updates; `/check` and `/new-feature` follow it.
 - [x] ADRs 0002–0008 accepted (0006 as deferred). ADR 0010's points 2–4 are still for the owner.
 
-### 3. One job per doc
+### 3. One job per doc: done (`170`)
 
-| Doc                 | Its one job                                               |
-| ------------------- | --------------------------------------------------------- |
-| `CLAUDE.md`         | Rules, commands, where things are, which doc to update    |
-| `overview.md`       | What players can do; the data and services                |
-| `architecture.md`   | How each part works                                       |
-| `deploy.md`         | How CI, Auto-merge, deploys, offline use and budgets work |
-| `phone-workflow.md` | What the owner does, step by step                         |
-| Folder `CLAUDE.md`s | Rules and facts for that folder only                      |
-| `docs/changes/`     | History: what changed and why                             |
+| Doc                        | Its one job                                               |
+| -------------------------- | --------------------------------------------------------- |
+| `CLAUDE.md`                | Rules, commands, where things are, which doc to update    |
+| `overview.md`              | What players can do; the data and services                |
+| `architecture.md`          | How the shared parts work                                 |
+| `architecture-features.md` | How each feature works: owns, files, events, traps        |
+| `deploy.md`                | How CI, Auto-merge, deploys, offline use and budgets work |
+| `phone-workflow.md`        | What the owner does, step by step                         |
+| Folder `CLAUDE.md`s        | Rules and file list for that folder only                  |
+| `pipelines/README.md`      | How each dataset is built and published                   |
+| `docs/adr/README.md`       | The list of decisions                                     |
+| `docs/changes/`            | History: what changed and why                             |
 
-- [ ] **`CLAUDE.md` to about 150 lines** (250 lines, 25,700 characters on 2026-12-30; loaded by every session). The Map is
-      the largest part (9,500 characters): cut it to one short line per folder and move the file-by-file detail to
-      `architecture.md` or the folder's own `CLAUDE.md`. Keep in `CLAUDE.md` the warnings a session needs before it knows
-      where to look (saved ids and content order are permanent, import order is behaviour, Firestore paths never change).
-      Rule 1 and `phone-workflow.md` tell the same delivery story: keep the steps in Rule 1, the explanation in the guide.
-- [ ] Consider `CLAUDE.md` files for busy folders (`src/ui`, `src/services`, `src/features/deck-chart`), which load only when
-      a session works there. Add their names to the docs table.
-- [ ] **`architecture.md`** (734 lines): drop the "Moved so far" / "Also moved" / "unchanged" migration wording; give each
-      feature a short section under its own heading with what it owns, its files, its events and its traps. Leave out
-      what the change docs already say. Split the features into a second file if it is still over about 400 lines.
-- [ ] Remove what is said twice between `overview.md`, `architecture.md`, `deploy.md` and `pipelines/README.md`: keep it in the
-      doc whose job it is and link to it.
-- [ ] Update `docs/glossary.md`'s first lines, which describe "the refactored architecture".
-- [ ] A small Vitest file next to `tests/change-docs.test.ts` that fails when a relative link or `#heading` link in any
-      committed Markdown file does not resolve, so CI keeps phone sessions honest.
+- [x] `CLAUDE.md` is half its length; the details are in the docs above.
+- [x] New `CLAUDE.md` files for `src/features`, `src/services` and `src/ui`; `src/engine/CLAUDE.md` rewritten.
+- [x] `architecture.md` covers the shared parts, `architecture-features.md` has a section per feature. No migration wording.
+- [x] What was said twice between the living docs is in one place, with links.
+- [x] Counts and "as of" figures that keep changing are out of the living docs, and `CLAUDE.md` says to leave them out.
+- [x] The glossary's first lines say what it is for.
+- [x] `tests/doc-links.test.ts` fails on a broken file or heading link in any Markdown file.
 
 ### 4. Todo and workflow
 
 - [ ] Split `docs/todo.md` into **Next** (a session mentions these first) and **Parked** (with the condition that brings each
-      one back). The Firestore rules item is parked. Update rule 12 to match.
+      one back). The Firestore rules item is parked. Update the "Start of a session" line in `CLAUDE.md` to match.
 - [ ] Go through the Follow-ups of the change docs **with the human**: 81 docs list some, many since done or declined.
       Only the ones they choose go in the todo. Then add a rule: a follow-up worth doing is offered for the todo in the same
       session. Good candidates:
@@ -82,12 +78,18 @@ Look before planning: this stage has had only a first glance. Start with a read-
 - [ ] `rebuild-winrate-database.yml` and `rebuild-card-database.yml` have no `timeout-minutes` (a win-rate run hung for
       six hours on 28 December, `168`).
 - [ ] `npm test` on a Windows PC with Node 26: 67 failures because Node's own `localStorage` hides the test browser's
-      (`NODE_OPTIONS=--no-experimental-webstorage` clears them), and `pipelines/spellbook/template-report.test.mjs` builds a path
-      with `.pathname` (use `fileURLToPath`).
+      (`NODE_OPTIONS=--no-experimental-webstorage` clears them), and `pipelines/spellbook/template-report.test.mjs` and
+      `tests/firestore-indexes.test.ts` build a path with `.pathname` (use `fileURLToPath`).
 - [ ] Twelve `pipelines/pricescry/*.mjs` scripts compare `import.meta.url` with `` `file://${process.argv[1]}` ``, which never
       matches on Windows, so they silently do nothing there. `scripts/ci-status.mjs` has the right form (`pathToFileURL`).
 - [ ] Header comments that still describe the refactor: `src/features/comparison/index.ts`, `deck-crafter/index.ts`,
       `gatherings/view.ts`, `pods/integration.ts`, `pricescry/runtime.ts`, `saved-decks/ports.ts` (all under `src/features/`).
+- [ ] Lint misses two layer rules the docs state (found in `170`; nothing breaks them today): a feature importing another as
+      `../other/…`, and any import made in `src/engine/matchup/` or `src/engine/opening-hand/`. Then drop the notes about it in
+      `architecture.md`, `src/features/CLAUDE.md` and `src/engine/CLAUDE.md`.
+- [ ] Two leftovers found in `170`: a comment in `src/engine/axes/speed.ts` gives the wrong number of simulated hands, and
+      `tests/e2e/offline.ts` still answers Google Fonts, which the app no longer uses.
+- [ ] Dated fit results in engine comments (`spark.ts`, `brackets.ts`): keep how a number was chosen, drop the running log.
 - [ ] The casts between feature types in `src/app/` (`architecture.md`, "What is not done yet").
 - [ ] Survey: slow or overlapping tests, files near the 500-line limit, unused exports and CSS, and workflows nobody runs.
 
