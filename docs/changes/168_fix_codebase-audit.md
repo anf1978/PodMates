@@ -39,8 +39,8 @@ commit to undo it.
 
 ## Follow-ups
 
-- The Firestore rules gaps listed in `firebase/coverage.md` are still open; closing them needs the owner's agreement and a publish in the
-  Firebase console.
+- The Firestore rules gaps listed in `firebase/coverage.md` are still open; the owner chose to
+  leave them until the app opens beyond their own group (`docs/todo.md`, item 2).
 - Deleting a pod leaves its battles, gatherings and activity in Firestore, where the app can no longer reach them.
 - Firebase 13, Vite 8, Vitest 5 and Firebase tools 16 are major upgrades that clear the remaining `npm audit` warnings.
 - `rebuild-winrate-database.yml` has no `timeout-minutes`.
