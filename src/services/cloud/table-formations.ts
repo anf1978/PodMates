@@ -6,6 +6,9 @@ import { requireUser } from "./session";
 import { actorName, countDocs, docExistsSafe, requireText, safeDocId } from "./shared";
 import type { TableFormationDoc } from "./types";
 
+/** Saved lineups by name. */
+export type SavedLineups = Record<string, Pick<TableFormationDoc, "seats" | "savedAt" | "savedBy">>;
+
 export const formationsCol = (podId: string) => collection(db, "pods", podId, "tableFormations");
 const formationRef = (podId: string, name: string) =>
   doc(db, "pods", podId, "tableFormations", safeDocId(name));
@@ -42,13 +45,11 @@ export async function deleteTableFormation(podId: string, name: string): Promise
   await deleteDoc(formationRef(podId, name));
 }
 
-export async function loadAllTableFormations(
-  podId: string,
-): Promise<Record<string, Pick<TableFormationDoc, "seats" | "savedAt" | "savedBy">>> {
+export async function loadAllTableFormations(podId: string): Promise<SavedLineups> {
   requireUser();
   if (!podId) return {};
   const snap = await getDocs(formationsCol(podId));
-  const out: Record<string, Pick<TableFormationDoc, "seats" | "savedAt" | "savedBy">> = {};
+  const out: SavedLineups = {};
   snap.forEach((docSnap) => {
     const d = docSnap.data() as TableFormationDoc;
     out[d.name] = { seats: d.seats, savedAt: d.savedAt, savedBy: d.savedBy };

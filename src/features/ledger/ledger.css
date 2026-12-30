@@ -23,7 +23,7 @@
 }
 .ps-mini {
   background: none;
-  border: 1px solid var(--border, var(--ledger-sale-border));
+  border: 1px solid var(--ledger-sale-border);
   border-radius: 6px;
   font-size: 11px;
   padding: 1px 7px;

@@ -51,7 +51,6 @@ export interface CreateGatheringOptions {
 export const gatheringsCol = (podId: string) => collection(db, "pods", podId, "gatherings");
 const gatheringRef = (podId: string, gatheringId: string) =>
   doc(db, "pods", podId, "gatherings", gatheringId);
-const liveQuery = (podId: string) => query(gatheringsCol(podId), where("status", "==", "live"));
 const openQuery = (podId: string) =>
   query(gatheringsCol(podId), where("status", "in", ["proposed", "live"]));
 
@@ -144,7 +143,7 @@ export function watchGathering(
 }
 
 function watchList(
-  q: ReturnType<typeof liveQuery>,
+  q: ReturnType<typeof openQuery>,
   onData: (list: Gathering[]) => void,
   onError: OnError,
 ): Unsubscribe {
@@ -162,27 +161,11 @@ function watchList(
   );
 }
 
-async function loadList(q: ReturnType<typeof liveQuery>): Promise<Gathering[]> {
+async function loadList(q: ReturnType<typeof openQuery>): Promise<Gathering[]> {
   const snap = await getDocs(q);
   const out: Gathering[] = [];
   snap.forEach((d) => out.push({ id: d.id, ...(d.data() as GatheringDoc) }));
   return out;
-}
-
-export function watchLiveGatherings(
-  podId: string,
-  onData: (list: Gathering[]) => void,
-  onError?: OnError,
-): Unsubscribe {
-  requireUser();
-  if (!podId) return () => {};
-  return watchList(liveQuery(podId), onData, onError);
-}
-
-export async function loadLiveGatherings(podId: string): Promise<Gathering[]> {
-  requireUser();
-  if (!podId) return [];
-  return loadList(liveQuery(podId));
 }
 
 // Waiting and live gatherings together (what the landing page shows).

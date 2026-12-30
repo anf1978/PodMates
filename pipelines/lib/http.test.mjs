@@ -23,6 +23,7 @@ it("identifies traffic and waits before retrying transient failures", async () =
   await expect(request).resolves.toEqual({ cards: [] });
   expect(fetch).toHaveBeenLastCalledWith("https://example.invalid/cards", {
     headers: { "User-Agent": "PodMates-test", Accept: "application/json" },
+    signal: expect.any(AbortSignal),
   });
 });
 
@@ -61,4 +62,25 @@ it("distinguishes a missing record from refusal and malformed JSON without retry
   await expect(getJson("https://example.invalid/refused", options)).rejects.toThrow(/HTTP 403/);
   await expect(getJson("https://example.invalid/broken", options)).rejects.toThrow();
   expect(fetch).toHaveBeenCalledTimes(3);
+});
+
+it("gives up on a request that hangs and tries again", async () => {
+  const fetch = vi
+    .fn()
+    .mockImplementationOnce(
+      (_url, { signal }) =>
+        new Promise((_resolve, reject) =>
+          signal.addEventListener("abort", () => reject(signal.reason)),
+        ),
+    )
+    .mockResolvedValueOnce(Response.json({ ok: true }));
+  vi.stubGlobal("fetch", fetch);
+  await expect(
+    getJson("https://example.invalid/slow", {
+      userAgent: "PodMates-test",
+      timeout: 20,
+      retryDelay: () => 1,
+    }),
+  ).resolves.toEqual({ ok: true });
+  expect(fetch).toHaveBeenCalledTimes(2);
 });

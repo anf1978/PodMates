@@ -142,7 +142,12 @@ export async function joinPodByInviteCode(
       error: `"${podData.name}" already has a member called "${sameName.displayName}". Change your display name in your Profile, then use the invite again, so nobody gets mixed up.`,
     };
   }
-  await setDoc(podRef(podId), { memberIds: arrayUnion(user.uid) }, { merge: true });
+  // A pod they left before 168 may still list them as a co-leader; everyone joins as a plain member.
+  await setDoc(
+    podRef(podId),
+    { memberIds: arrayUnion(user.uid), coLeaderIds: arrayRemove(user.uid) },
+    { merge: true },
+  );
   const member: MemberDoc = {
     displayName: myJoinName,
     role: "member",
@@ -168,27 +173,26 @@ export async function loadMyPods(): Promise<Array<WithId<PodDoc>>> {
   return pods;
 }
 
-// Same podIds write loadMyPods does quietly, but this version does NOT swallow a failure.
-export async function forceSyncMyPodIds(): Promise<string[]> {
-  const user = requireUser();
-  const snap = await getDocs(myPodsQuery(user.uid));
-  const podIds: string[] = [];
-  snap.forEach((d) => podIds.push(d.id));
-  await setMyPodIds(user.uid, podIds);
-  return podIds;
-}
-
+// Leaving or being removed also ends any co-leader role: the rules grant powers by `coLeaderIds` alone (168).
 export async function leavePod(podId: string): Promise<void> {
   const user = requireUser();
   await deleteDoc(memberRef(podId, user.uid));
-  await setDoc(podRef(podId), { memberIds: arrayRemove(user.uid) }, { merge: true });
+  await setDoc(
+    podRef(podId),
+    { memberIds: arrayRemove(user.uid), coLeaderIds: arrayRemove(user.uid) },
+    { merge: true },
+  );
   emit("pods:membership", undefined);
 }
 
 export async function removePodMember(podId: string, uid: string): Promise<void> {
   requireUser();
   await deleteDoc(memberRef(podId, uid));
-  await setDoc(podRef(podId), { memberIds: arrayRemove(uid) }, { merge: true });
+  await setDoc(
+    podRef(podId),
+    { memberIds: arrayRemove(uid), coLeaderIds: arrayRemove(uid) },
+    { merge: true },
+  );
   emit("pods:membership", undefined);
 }
 

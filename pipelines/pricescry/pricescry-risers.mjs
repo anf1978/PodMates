@@ -486,27 +486,6 @@ export function summarizeScreen(rows, o, cost) {
   };
 }
 
-export function formatScreen(result, src, limit = 15) {
-  const L = [
-    `Considered ${result.summary.considered} linked cards; ${result.summary.shown} passed the gate.`,
-  ];
-  const s = result.summary;
-  L.push(
-    `Base rate of doubling: ${s.baseRate == null ? "n/a" : (100 * s.baseRate).toFixed(1) + "%"}; shown cards doubled: ${s.shownRate == null ? "n/a" : (100 * s.shownRate).toFixed(1) + "%"} (they were given ${s.meanPredictedShown == null ? "n/a" : (100 * s.meanPredictedShown).toFixed(0) + "%"} on average, after correcting for the model's own track record).`,
-  );
-  for (const r of result.rows
-    .filter((r) => r.shown)
-    .sort((a, b) => b.P - a.P)
-    .slice(0, limit))
-    L.push(
-      `  ${String(src.keys[r.card]).padEnd(28)} ${r.linkType.padEnd(18)} chance ${(100 * r.P).toFixed(0)}%  past similar: ${r.analogDoubled}/${r.analogN} doubled  profit if it doubles: ¥${Math.round(r.netYenIfDoubled).toLocaleString()}` +
-        (r.examples && r.examples.length
-          ? `  e.g. ${r.examples.map((e) => e.card + " x" + e.peak).join(", ")}`
-          : ""),
-    );
-  return L.join("\n");
-}
-
 // ---- CLI (real data) ---------------------------------------------------------------------
 // node pricescry-risers.mjs <data-dir> <past-events.json> <new-events.json> [out.json]
 // Writes only the cards that PASSED the gate (the list the riser screen displays).

@@ -551,57 +551,46 @@
 .wg-scroll {
   --wg-wax: #9c2f2a;
   --wg-wax-hi: #c9564a;
-  --wg-wax-lo: #621a18;
 }
 .wg-scroll-azorius {
   --wg-wax: #33639c;
   --wg-wax-hi: #6b9bd0;
-  --wg-wax-lo: #1c3b63;
 }
 .wg-scroll-dimir {
   --wg-wax: #2c2f52;
   --wg-wax-hi: #575b8a;
-  --wg-wax-lo: #14162c;
 }
 .wg-scroll-gruul {
   --wg-wax: #a4502a;
   --wg-wax-hi: #cf7c4d;
-  --wg-wax-lo: #652c13;
 }
 .wg-scroll-selesnya {
   --wg-wax: #477a37;
   --wg-wax-hi: #7bab66;
-  --wg-wax-lo: #28491e;
 }
 .wg-scroll-orzhov {
   --wg-wax: #383338;
   --wg-wax-hi: #6b636b;
-  --wg-wax-lo: #18151a;
 }
 .wg-scroll-izzet {
   --wg-wax: #b2472a;
   --wg-wax-hi: #4b8ec9;
-  --wg-wax-lo: #5e2212;
 }
 .wg-scroll-golgari {
   --wg-wax: #56602c;
   --wg-wax-hi: #88935a;
-  --wg-wax-lo: #2d3315;
 }
 .wg-scroll-boros {
   --wg-wax: #b5382a;
   --wg-wax-hi: #e58a48;
-  --wg-wax-lo: #6d1b12;
 }
 .wg-scroll-simic {
   --wg-wax: #22786a;
   --wg-wax-hi: #56ab9b;
-  --wg-wax-lo: #104339;
 }
 .wg-scroll-gateless {
   --wg-wax: #6b635a;
   --wg-wax-hi: #989084;
-  --wg-wax-lo: #3b362f;
 }
 /* What each guild writes on. */
 .wg-scroll-dimir,

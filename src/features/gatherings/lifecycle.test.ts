@@ -19,6 +19,7 @@ const fake = vi.hoisted(() => ({
   end: vi.fn(),
   lineups: vi.fn(),
   saveLineup: vi.fn(),
+  deleteLineup: vi.fn(),
   off: vi.fn(),
   update: undefined as
     undefined | ((g: Gathering | null, metadata: { hasPendingWrites: boolean }) => void),
@@ -47,6 +48,7 @@ vi.mock("../../services/cloud/activity", () => ({ notify: fake.notify }));
 vi.mock("../../services/cloud/table-formations", () => ({
   loadAllTableFormations: fake.lineups,
   saveTableFormation: fake.saveLineup,
+  deleteTableFormation: fake.deleteLineup,
 }));
 
 let runtime: GatheringRuntime;
@@ -141,6 +143,29 @@ it("hosts an invited gathering with distinct member picks and named guest seats"
   expect(document.body.textContent).toContain("guest, no invite needed");
   click("invOpenBtn");
   expect(open).toHaveBeenCalledWith("pod", "new-g");
+});
+
+it("deletes a saved lineup after asking, without losing the form", async () => {
+  const seats = [{ uid: "me" }, { uid: "friend" }];
+  fake.lineups.mockResolvedValue({ Friday: { seats }, Late: { seats } });
+  await openHostGatheringOverlay({ id: "pod" }, await fake.members(), vi.fn());
+  query<HTMLInputElement>("#gatheringTitleInput").value = "Our night";
+  click("deleteLineupBtn");
+  expect(document.querySelector("#confirmDeleteLineupBtn")).toBeNull();
+  query<HTMLSelectElement>("#loadLineupSelect").value = "Friday";
+  click("deleteLineupBtn");
+  click("keepLineupBtn");
+  expect(fake.deleteLineup).not.toHaveBeenCalled();
+  query<HTMLSelectElement>("#loadLineupSelect").value = "Friday";
+  click("deleteLineupBtn");
+  click("confirmDeleteLineupBtn");
+  await vi.waitFor(() => expect(document.querySelector("#loadLineupSelect")).not.toBeNull());
+  expect(fake.deleteLineup).toHaveBeenCalledWith("pod", "Friday");
+  expect([...query<HTMLSelectElement>("#loadLineupSelect").options].map((o) => o.value)).toEqual([
+    "",
+    "Late",
+  ]);
+  expect(query<HTMLInputElement>("#gatheringTitleInput").value).toBe("Our night");
 });
 
 it("shows unconfirmed invite delivery rather than claiming success", async () => {

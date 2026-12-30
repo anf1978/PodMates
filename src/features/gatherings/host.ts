@@ -19,6 +19,7 @@ import {
   type GatheringDetails,
 } from "./state";
 import { copyInvite, inviteMessage, errorMessage, inputValue } from "./controls";
+import { renderLineupPicker } from "./lineup-picker";
 import { gatheringRuntime } from "./runtime";
 
 type OpenGathering = (podId: string, gatheringId: string) => Promise<void>;
@@ -40,7 +41,6 @@ export async function openHostGatheringOverlay(
     reportError(error, { operation: "gatherings" });
   }
   const { modal } = openTadOverlay();
-  const names = Object.keys(lineups).sort();
   const status = (message: string): void => {
     const el = modal.querySelector<HTMLElement>("#hostGatheringStatus")!;
     el.textContent = message;
@@ -163,6 +163,17 @@ export async function openHostGatheringOverlay(
           : "Start now (everyone is already here)";
     }
   };
+  const picker = (): void =>
+    renderLineupPicker(modal.querySelector<HTMLElement>("#lineupPicker")!, {
+      podId: pod.id,
+      lineups,
+      load: (name) => {
+        assignments = restoreLineup(lineups[name].seats, members, user.uid);
+        seats();
+        showToast(`Loaded "${name}".`);
+      },
+      status,
+    });
   const save = async (): Promise<void> => {
     const input = modal.querySelector<HTMLInputElement>("#saveLineupNameInput")!;
     const name = input.value.trim();
@@ -185,6 +196,8 @@ export async function openHostGatheringOverlay(
     });
     try {
       await saveTableFormation(pod.id, name, { seats: saved, savedAt: Date.now() });
+      lineups[name] = { seats: saved, savedAt: Date.now(), savedBy: myName };
+      picker();
       showToast(`Saved lineup "${name}".`);
       input.value = "";
     } catch (error) {
@@ -195,29 +208,7 @@ export async function openHostGatheringOverlay(
   render(
     html` <button class="tad-close" id="tadCloseBtn" @click=${closeTryADeckModal}>Close ×</button>
       <h2 class="g-mb10">Host a gathering</h2>
-      ${
-        names.length
-          ? html`<div class="row g-gap8 g-mb14">
-              <select id="loadLineupSelect" class="g-input g-flex">
-                <option value="">— Load a saved lineup —</option>
-                ${names.map((n) => html`<option value=${n}>${n}</option>`)}
-              </select>
-              <button
-                id="loadLineupBtn"
-                class="ghost g-nowrap"
-                @click=${() => {
-                  const name = inputValue(modal, "loadLineupSelect");
-                  if (!name || !lineups[name]) return;
-                  assignments = restoreLineup(lineups[name].seats, members, user.uid);
-                  seats();
-                  showToast(`Loaded "${name}".`);
-                }}
-              >
-                Load
-              </button>
-            </div>`
-          : nothing
-      }
+      <div id="lineupPicker"></div>
       <div class="g-mb14">
         <label class="g-label">Name the gathering</label>
         <input
@@ -267,6 +258,7 @@ export async function openHostGatheringOverlay(
       <div id="hostGatheringStatus" class="g-host-status"></div>`,
     modal,
   );
+  picker();
   seats();
 }
 

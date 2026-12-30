@@ -1,34 +1,9 @@
 // Typed adaptation of the legacy shared picker: same ranking, touch handling and scroll anchoring.
+import { highlightName, keepInputInPlace } from "../../ui/card-search";
 import { html, nothing, render } from "../../ui/html";
 import { reportError } from "../../services/report-error";
 import type { CardRecord } from "../../cards/tuple";
 import type { CrafterPorts, SearchOptions } from "./ports";
-
-function anchored(input: HTMLInputElement, change: () => void): void {
-  const before = input.getBoundingClientRect().top;
-  change();
-  const delta = input.getBoundingClientRect().top - before;
-  if (!delta) return;
-  let el = input.parentElement;
-  while (el && el !== document.body) {
-    const overflow = getComputedStyle(el).overflowY;
-    if ((overflow === "auto" || overflow === "scroll") && el.scrollHeight > el.clientHeight) {
-      el.scrollTop += delta;
-      return;
-    }
-    el = el.parentElement;
-  }
-  window.scrollBy(0, delta);
-}
-
-function highlighted(name: string, query: string) {
-  const normalize = (s: string) => s.toLowerCase().replace(/[\u2018\u2019\u02BC\u00B4`]/g, "'");
-  const q = query.trim();
-  const i = q.length >= 2 ? normalize(name).indexOf(normalize(q)) : -1;
-  return i < 0
-    ? name
-    : html`${name.slice(0, i)}<mark>${name.slice(i, i + q.length)}</mark>${name.slice(i + q.length)}`;
-}
 
 export function wireSearch(
   input: HTMLInputElement,
@@ -56,7 +31,7 @@ export function wireSearch(
   function show(content: Parameters<typeof render>[0], next: string | null): void {
     if (signature === next) return;
     signature = next;
-    anchored(input, () => render(content, results));
+    keepInputInPlace(input, () => render(content, results));
   }
   async function search(): Promise<void> {
     const current = ++generation;
@@ -80,7 +55,7 @@ export function wireSearch(
         return;
       }
       show(
-        html`${cards.map((card, i) => html`<button type="button" class=${`pm-sr-row${i === 0 ? " pm-sr-best" : ""}`} data-pm-card=${card.n}><span class="pm-sr-name">${highlighted(card.n, q)}</span>${card.t ? html`<small>${card.t.split("—")[0].trim()}</small>` : nothing}</button>`).reverse()}`,
+        html`${cards.map((card, i) => html`<button type="button" class=${`pm-sr-row${i === 0 ? " pm-sr-best" : ""}`} data-pm-card=${card.n}><span class="pm-sr-name">${highlightName(card.n, q)}</span>${card.t ? html`<small>${card.t.split("—")[0].trim()}</small>` : nothing}</button>`).reverse()}`,
         `${q.trim().toLowerCase()}|${cards.map((c) => c.n).join("|")}`,
       );
     } catch (error) {
@@ -116,7 +91,7 @@ export function wireSearch(
     input.value = "";
     signature = null;
     const message = flash(card);
-    anchored(input, () =>
+    keepInputInPlace(input, () =>
       render(message ? html`<div class="pm-sr-flash">${message}</div>` : nothing, results),
     );
     if (message) {
@@ -124,7 +99,7 @@ export function wireSearch(
       flashTimer = setTimeout(() => {
         if (results.firstElementChild?.classList.contains("pm-sr-flash")) {
           signature = null;
-          anchored(input, () => render(nothing, results));
+          keepInputInPlace(input, () => render(nothing, results));
         }
       }, 1600);
     }

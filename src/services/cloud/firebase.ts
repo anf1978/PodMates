@@ -33,14 +33,7 @@ export {
   updateDoc,
   where,
 } from "firebase/firestore";
-export type {
-  DocumentData,
-  DocumentReference,
-  FieldValue,
-  Query,
-  SnapshotMetadata,
-  Unsubscribe,
-} from "firebase/firestore";
+export type { DocumentReference, Query, SnapshotMetadata, Unsubscribe } from "firebase/firestore";
 
 // The web apiKey is public by design; access is governed by firestore.rules.
 export const firebaseConfig = {

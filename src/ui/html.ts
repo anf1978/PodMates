@@ -5,7 +5,6 @@ import { unsafeHTML } from "lit-html/directives/unsafe-html.js";
 
 export { html, nothing, render, svg } from "lit-html";
 export type { TemplateResult } from "lit-html";
-export { classMap } from "lit-html/directives/class-map.js";
 export { styleMap } from "lit-html/directives/style-map.js";
 export { keyed } from "lit-html/directives/keyed.js";
 

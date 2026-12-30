@@ -37,4 +37,4 @@ None.
 
 ## Related
 
-[139](139_feature_profile-pod-stats.md), [143](143_feature_art-on-every-page.md)
+[139](139_feature_profile-pod-stats.md), [143](143_change_deck-art-and-game-night-visuals.md)

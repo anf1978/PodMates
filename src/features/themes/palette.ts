@@ -4,7 +4,6 @@
 // pushed (by buildTheme) to a safe contrast on every background it can sit on, and auditThemes()
 // re-checks all themes (theme.test.ts requires it to stay empty).
 
-export type ManaColor = "W" | "U" | "B" | "R" | "G";
 export type ThemeKind = "Classic" | "Guild" | "Triome" | "Four colours" | "Five colours";
 
 export interface Theme {

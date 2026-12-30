@@ -54,7 +54,7 @@ async function fetchCommander(id) {
   return getJson(`${API_BASE}/commanders/${id}`, {
     userAgent: USER_AGENT,
     retryDelay: (_attempt, response) => {
-      const seconds = Number(response.headers.get("Retry-After") || 5);
+      const seconds = Number(response?.headers.get("Retry-After") || 5);
       return Number.isFinite(seconds) && seconds >= 0 ? seconds * 1000 : 5000;
     },
   });

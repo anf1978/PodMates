@@ -1,15 +1,8 @@
 // Deck Chart view helpers: the pieces several panels share. Panels own their own markup;
 // this file only holds the render target lookup and small shared bits of template.
 
-import { html, render } from "../../ui/html.ts";
+import { html } from "../../ui/html.ts";
 import type { TemplateResult } from "../../ui/html.ts";
-
-/** Renders a template into one of the result panels' containers, if the page has it. */
-export function renderInto(id: string, template: unknown): HTMLElement | null {
-  const target = document.getElementById(id);
-  if (target) render(template, target);
-  return target;
-}
 
 /**
  * The "?" button that opens a panel's explainer; the page listens for [data-explain].

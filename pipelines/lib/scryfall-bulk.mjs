@@ -9,9 +9,9 @@ import { isMain } from "./cli.mjs";
 
 const USER_AGENT = "PodMatesPriceScry/1.0 (+https://github.com/anf1978/PodMates)";
 
-/** @param {number} attempt @param {Response} response */
+/** @param {number} attempt @param {Response} [response] */
 function retryDelay(attempt, response) {
-  const retryAfter = response.headers.get("retry-after");
+  const retryAfter = response?.headers.get("retry-after");
   const seconds = Number(retryAfter);
   const delay =
     retryAfter && !Number.isNaN(seconds)
