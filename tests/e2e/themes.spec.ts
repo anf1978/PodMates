@@ -78,6 +78,8 @@ test("background lands follow the deck, show while signed out and survive a relo
     "Background: Unhinged lands, art by John Avon",
   );
 
+  // Closing the dialog steps back in the history, which would cancel a reload started too soon.
+  await expect.poll(() => page.evaluate(() => history.state?.pmDepth ?? 0)).toBe(0);
   await page.reload();
   await expect(page.locator("#dbStatus")).toContainText(/^Ready /);
   await expect(lands).toHaveCount(1);
