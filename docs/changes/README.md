@@ -34,6 +34,8 @@ trivial: it gets an `ops` doc.)
 - The change doc is the history; the living docs say how things are **now**. Update those too: the table in
   [CLAUDE.md](../../CLAUDE.md), "Docs ship with every change", says which.
 - Write the Summary for a non-programmer. The rest can be technical.
+- **No future work here:** it goes in the [backlog](../backlog.md), if the owner wants it. Docs up to `170` have a
+  Follow-ups section; those lists are history and mostly done or declined, so don't work from them.
 - Use `None.` for a section with nothing to say; don't delete the heading.
 - An engine change that alters golden snapshots says in **Testing** why the diff is expected (`/engine-change`).
 
@@ -69,10 +71,6 @@ live site after the deploy, step by step.
 What could go wrong and who would notice. How to undo it: usually `git revert <sha>` and push; for an
 instant fix, Actions → Deploy Pages → Run workflow with an older `ref`. Mention data that a revert would
 not undo.
-
-## Follow-ups
-
-Deferred work or known gaps, or "None.".
 
 ## Related
 

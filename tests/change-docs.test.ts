@@ -12,7 +12,6 @@ const HEADINGS = [
   "## How it works",
   "## Testing",
   "## Risks and rollback",
-  "## Follow-ups",
   "## Related",
 ];
 
