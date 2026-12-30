@@ -68,12 +68,10 @@ export function comboIsEarly(
 
 // "Could function at a cEDH level": separate from the bracket. Since Dec 14, 2026 Bracket 5 is read from the cards
 // (mass land denial, more than six Game Changers or more than three Permanent Fast Mana), and Wizards expects a
-// Bracket 5 deck to hold its own in a cEDH pod; this flag only says the deck's numbers sit in the range of the 20 competitive lists in the
-// reference set. Fitted Oct 12, 2026: true for 18 of 20 cEDH lists, 10 of 36 tuned decks and 0 of 153 precons.
-// Re-checked Nov 28, 2026 on the re-sourced reference decks (055): 19 of 20 cEDH lists (not Etali), 11 of 36
-// tuned decks and 0 of 168 precons; unchanged by the opening-hand terms (057).
-// Re-fitted Dec 26, 2026 for the reworked axes (127), Power 9.5 -> 9.0: 19 of 20 cEDH lists (not Etali), 8 of 38
-// tuned decks and 0 of 172 precons (before: 18, 15 and 0).
+// Bracket 5 deck to hold its own in a cEDH pod; this flag only says the deck's numbers sit in the range of the
+// competitive lists in the reference set. Fitted so that nearly every cEDH list has it, a minority of the tuned
+// decks and no precon; Power went from 9.5 to 9.0 with the reworked axes (127). The figures behind this
+// are in change docs 170 and 172.
 export const CEDH_CAPABLE_MIN_SPARK = 8.0,
   CEDH_CAPABLE_MIN_POWER = 9.0,
   CEDH_CAPABLE_MIN_SIGNALS = 5;

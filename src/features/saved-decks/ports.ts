@@ -1,5 +1,5 @@
-// What Saved Decks needs from the page that is not a typed module yet (the deck form's flags, the
-// card DB gate and the shared analysis).
+// What Saved Decks needs from elsewhere: the deck form's flags, the card DB gate, the shared analysis and
+// the account guard.
 import type { AnalyzeDeck } from "../../services/deck-rows";
 
 export interface SavedDecksPorts {

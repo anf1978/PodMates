@@ -159,7 +159,7 @@ export function openModal(options: ModalOptions = {}): ModalHandle {
           dialog.removeAttribute("aria-labelledby");
         }
       }
-      // Legacy navigation replaces the focused control along with the dialog's contents.
+      // Some navigation replaces the focused control along with the dialog's contents.
       if (!doc.activeElement || doc.activeElement === doc.body) focusInto(dialog);
     });
     entry.contentObserver.observe(dialog, { childList: true, subtree: true });
@@ -218,7 +218,7 @@ function finish(entry: Entry) {
   target?.focus({ preventScroll: true });
 }
 
-// Legacy code still removes some layers directly (`overlay.remove()`); catch those so
+// A layer can also be removed directly (`overlay.remove()`); catch those so
 // focus, scroll lock and the stack stay right.
 function prune() {
   for (const entry of [...stack]) {

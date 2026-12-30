@@ -1,4 +1,4 @@
-// Gathering overlay lifecycle, live seats and handoff to the legacy chart.
+// Gathering overlay lifecycle, live seats and handoff of its decks to the comparison (runtime.ts).
 import { html, render, nothing, type TemplateResult } from "../../ui/html";
 import { playerAvatar } from "../../ui/avatar";
 import { artCredits } from "../../ui/deck-art";

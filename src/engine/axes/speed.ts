@@ -85,7 +85,7 @@ export function scoreSpeed(agg: DeckAnalysis, hasSpecificWinCon: boolean): numbe
   // produce it.
   //
   // Since change 057 that evidence comes from the Monte Carlo opening hands (opening-hand/): the mean
-  // mana actually SPENT on turns 1-4 over 2,000 simulated starts, mulligans, land screw, tapped lands
+  // mana actually SPENT on turns 1-4 over 1,000 simulated starts, mulligans, land screw, tapped lands
   // and colours included. A typical precon spends about 8.5 (the tier median is 8.4); every mana
   // above that is worth 0.3, up to +1.0 (the old bonus's cap, reached at about 11.8, the cEDH median),
   // and a deck that stumbles below it loses up to 0.6 (5.5 or less). Decks too small to simulate keep

@@ -1,4 +1,4 @@
-/* Trade-only layout; shared PriceScry controls still belong to the legacy shell. */
+/* Trade-only layout; the shared PriceScry controls (`ps-`) are in pricescry.css. */
 .trades-modal .trades-title {
   margin-bottom: 4px;
 }

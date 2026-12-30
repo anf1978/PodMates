@@ -1,4 +1,4 @@
-// Public comparison mount and render lifecycle; ports bridge the remaining inline datasets.
+// Mounts the comparison and renders a table of decks. Its datasets arrive through ports (src/app/comparison.ts).
 import { render, nothing } from "../../ui/html";
 import { balanceView } from "./balance-view";
 import { miniRadar, paceView } from "./charts";
