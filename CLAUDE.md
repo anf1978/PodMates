@@ -7,7 +7,7 @@ Actions. `index.html` is static markup and CSS; all behaviour is typed modules i
 Full context: [docs/overview.md](docs/overview.md) · Architecture: [docs/architecture.md](docs/architecture.md) ·
 Terms: [docs/glossary.md](docs/glossary.md) · History (frozen, never update or follow): [docs/history/](docs/history/README.md) ·
 **Open items: [docs/todo.md](docs/todo.md)** · Deploy: [docs/deploy.md](docs/deploy.md) · **Phone workflow: [docs/phone-workflow.md](docs/phone-workflow.md)** ·
-Change docs: [docs/changes/](docs/changes/README.md) · Decisions (Proposed until human agreement):
+Change docs: [docs/changes/](docs/changes/README.md) · Decisions (all accepted, except D10's points 2–4, still proposed):
 [D1](docs/adr/0001-development-workflow.md), [D2](docs/adr/0002-ui-approach.md),
 [D3](docs/adr/0003-pricescry-location.md), [D4](docs/adr/0004-hosting.md),
 [D5](docs/adr/0005-generated-data.md), [D6](docs/adr/0006-history-rewrite.md),

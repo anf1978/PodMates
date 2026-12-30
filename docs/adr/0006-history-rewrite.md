@@ -1,6 +1,6 @@
 # ADR 0006: Defer optional history cleanup (D6)
 
-**Status:** Proposed
+**Status:** Accepted (2026-12-30): deferred, no rewrite is planned
 
 ## Context
 
@@ -9,9 +9,8 @@ history while several extraction sessions run would disrupt branches and clones.
 
 ## Decision
 
-Propose deferring history cleanup until after the refactor, as a separate optional,
-explicitly coordinated operation. Do not rewrite shared history in these sessions.
-No human agreement was supplied; this records the recommendation, not approval.
+Defer history cleanup. If it is ever done, it is a separate, explicitly coordinated
+operation. Sessions never rewrite shared history.
 
 ## Consequences
 

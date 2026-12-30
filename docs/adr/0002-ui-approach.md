@@ -1,6 +1,6 @@
 # ADR 0002: Vanilla DOM with lit-html templates (D2)
 
-**Status:** Proposed
+**Status:** Accepted (2026-12-30)
 
 ## Context
 
@@ -9,9 +9,8 @@ would widen the scope of a behaviour-preserving extraction.
 
 ## Decision
 
-Propose keeping vanilla DOM orchestration and gradually adopting lit-html through
-a shared UI helper. Do not introduce React, Preact or Svelte as part of this refactor.
-No human agreement was supplied; this records the recommendation, not approval.
+Keep vanilla DOM orchestration, with lit-html templates through a shared UI helper
+(`src/ui/html.ts`). Do not introduce React, Preact or Svelte.
 
 ## Consequences
 

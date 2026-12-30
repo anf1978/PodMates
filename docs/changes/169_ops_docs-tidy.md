@@ -15,7 +15,7 @@ Nothing.
 
 ## How it works
 
-- **Archive:** `docs/refactor-plan.md`, `docs/refactor-plan/` and `docs/proposals/` moved into `docs/history/`, with the
+- **Archive:** `docs/refactor-plan.md`, `docs/refactor-plan/` and the two finished proposals moved into `docs/history/`, with the
   original overview (its health check is what the plan answers) and an index, `docs/history/README.md`.
 - **`docs/overview.md`** is rewritten as what the app does now: every current feature, the datasets, the Firestore paths and
   the data jobs that exist. Its pre-refactor development notes, health check and boot sequence are gone
@@ -26,6 +26,7 @@ Nothing.
 - **`CLAUDE.md`:** the docs table is by what a change does, and names `docs/overview.md`, which it never did before. It asks
   sessions to correct a sentence in place and to leave `docs/history/` alone. `/check` and `/new-feature` point at that
   table, and `/new-feature` no longer says to import CSS from TypeScript (`102`).
+- **ADRs 0002–0008** are marked Accepted (agreed 2026-12-30), 0006 as deferred.
 - Comments in `eslint.config.js`, `scripts/bundle-budget.mjs` and `src/data/maelstrom-boons.ts` point at the living docs. The
   budget script's last line names ADR 0011 instead of the plan. No app code or data changes.
 
@@ -43,11 +44,11 @@ Older change docs name the moved files by their old paths; `docs/history/README.
 
 ## Follow-ups
 
-- Shorten `CLAUDE.md` and `docs/architecture.md`, and remove what the living docs say twice.
+- The next stages (shorter `CLAUDE.md` and `docs/architecture.md`, the todo, then code, tests and workflow) are planned
+  in `docs/proposals/repo-tidy.md`.
 - Go through old change docs' follow-ups and split `docs/todo.md` into next and parked items.
 - A test that fails on a broken link in the docs.
 - Make `npm test` pass on Windows with a newer Node (see Testing).
-- ADRs 0002–0008 still say Proposed; the owner decides.
 
 ## Related
 

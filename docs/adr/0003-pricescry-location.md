@@ -1,6 +1,6 @@
 # ADR 0003: PriceScry stays in this repository (D3)
 
-**Status:** Proposed
+**Status:** Accepted (2026-12-30)
 
 ## Context
 
@@ -9,9 +9,8 @@ price datasets, pipelines and UI.
 
 ## Decision
 
-Propose one repository with a lazy-loaded `src/features/pricescry/` feature,
+Keep one repository with a lazy-loaded `src/features/pricescry/` feature,
 area-specific instructions and `pipelines/pricescry/` builders.
-No human agreement was supplied; this records the recommendation, not approval.
 
 ## Consequences
 

@@ -1,6 +1,6 @@
 # ADR 0005: Publish generated datasets on a data branch (D5)
 
-**Status:** Proposed
+**Status:** Accepted (2026-12-30)
 
 ## Context
 
@@ -9,9 +9,8 @@ and accidental data reversions. PriceScry already publishes to a data branch.
 
 ## Decision
 
-Propose publishing generated app datasets to a force-updated `data` branch and
-assembling them with the app at deploy time. Keep `pricescry-data` separate.
-No human agreement was supplied; this records the recommendation, not approval.
+Publish generated app datasets to a force-updated `data` branch and
+assemble them with the app at deploy time. Keep `pricescry-data` separate.
 
 ## Consequences
 
