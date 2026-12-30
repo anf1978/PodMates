@@ -17,4 +17,4 @@ No human agreement was supplied; this records the recommendation, not approval.
 
 Existing branches and review references remain usable; clone size is not fixed now.
 Any future cleanup needs backups, collaborator agreement and instructions for
-recreating affected clones. See [plan D6](../refactor-plan.md#9-decisions-for-review).
+recreating affected clones. See [plan D6](../history/refactor-plan.md#9-decisions-for-review).

@@ -18,4 +18,4 @@ No human agreement was supplied; existing tooling is not proof of human approval
 New public APIs need explicit types and no unexplained `any`.
 Legacy lint warnings and unchecked JavaScript remain migration debt, not a pattern
 for new modules. D7 concerns typing, not PriceScry access control.
-See [plan D7](../refactor-plan.md#9-decisions-for-review).
+See [plan D7](../history/refactor-plan.md#9-decisions-for-review).

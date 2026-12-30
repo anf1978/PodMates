@@ -17,4 +17,4 @@ No human agreement was supplied; this records the recommendation, not approval.
 
 Extraction can proceed feature by feature with escaped templates.
 Shared primitives and browser tests remain necessary; this does not retroactively
-make legacy `innerHTML` safe. See [plan D2](../refactor-plan.md#9-decisions-for-review).
+make legacy `innerHTML` safe. See [plan D2](../history/refactor-plan.md#9-decisions-for-review).

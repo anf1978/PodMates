@@ -18,4 +18,4 @@ No human agreement was supplied; this records the recommendation, not approval.
 Bots stop editing source after the coordinated Phase 2 cutover, not before.
 Deploys must record the exact data revision and manifest hashes for reproducibility;
 a moving branch name alone is insufficient. Generated files are never hand-edited.
-See [plan D5](../refactor-plan.md#9-decisions-for-review).
+See [plan D5](../history/refactor-plan.md#9-decisions-for-review).

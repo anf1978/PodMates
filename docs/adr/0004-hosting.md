@@ -18,4 +18,4 @@ No human agreement was supplied; this records the recommendation, not approval.
 Hosting stays familiar, but Pages cannot supply arbitrary cache headers.
 The service worker needs explicit update/offline tests. Switching the Pages source
 and enabling protection require human administration.
-See [plan D4](../refactor-plan.md#9-decisions-for-review).
+See [plan D4](../history/refactor-plan.md#9-decisions-for-review).

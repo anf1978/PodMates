@@ -39,8 +39,8 @@ workflows spliced in on `main`. GitHub Pages served the file as committed; there
   green session branches merge themselves (doc `001`, ADR 0001).
 
 Where everything lives: [docs/architecture.md](../architecture.md) and the `CLAUDE.md` map. How it was done, step
-by step: [docs/refactor-plan.md](../refactor-plan.md) and the session prompts in
-[docs/refactor-plan/](../refactor-plan/00-README.md) (R1–R17; stacked PRs up to #68, then #69 and #71).
+by step: [docs/history/refactor-plan.md](../history/refactor-plan.md) and the session prompts in
+[docs/history/refactor-plan/](../history/refactor-plan/00-README.md) (R1–R17; stacked PRs up to #68, then #69 and #71).
 
 No data changes: Firestore paths, field names and local storage keys are unchanged.
 

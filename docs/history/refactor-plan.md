@@ -1,6 +1,6 @@
 # PodMates — Refactor plan
 
-> **Status:** Draft for review · **Date:** 2026-11-08 · **Context:** [overview.md](./overview.md) (read §5 "Health
+> **Status:** Draft for review · **Date:** 2026-11-08 · **Context:** [overview.md](overview-2026-11-08.md) (read §5 "Health
 > check" first — this plan is the response to it).
 
 ## 1. Goals and non-goals
