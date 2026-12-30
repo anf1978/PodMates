@@ -3,7 +3,7 @@
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { NO_LANDS, type HomeLands } from "../../services/home-lands";
 import { html, render } from "../../ui/html";
-import { landBackdrop, setLandSource } from "../../ui/land-backdrop";
+import { LAND_MS, landBackdrop, setLandSource } from "../../ui/land-backdrop";
 import { mount } from "./index";
 
 let area: HTMLElement;
@@ -53,4 +53,30 @@ it("swaps the pictures once they have arrived, and keeps the old ones when they 
   await vi.waitFor(() => expect(shown()).toHaveLength(2));
   setLandSource(() => []);
   expect(shown()).toEqual([]);
+});
+
+it("shows a deck's lands in turn, from the first again after the last", async () => {
+  Object.defineProperty(HTMLImageElement.prototype, "decode", {
+    configurable: true,
+    value: async () => {},
+  });
+  vi.useFakeTimers();
+  try {
+    setLandSource((colors) => [...colors].map((color) => `https://cards.scryfall.io/${color}.jpg`));
+    render(html`${landBackdrop(["W", "U", "G"])}`, area);
+    await vi.advanceTimersByTimeAsync(0);
+    const now = () =>
+      [...area.querySelectorAll(".lands-now")].map((img) => img.getAttribute("src")!.at(-5));
+    const seen = [now()];
+    for (let i = 0; i < 3; i++) {
+      await vi.advanceTimersByTimeAsync(LAND_MS);
+      seen.push(now());
+    }
+    expect(seen).toEqual([["W"], ["U"], ["G"], ["W"]]);
+    expect(area.querySelector(".lands-was")!.getAttribute("src")).toContain("/G.jpg");
+    area.replaceChildren();
+    expect(vi.getTimerCount()).toBe(0);
+  } finally {
+    vi.useRealTimers();
+  }
 });

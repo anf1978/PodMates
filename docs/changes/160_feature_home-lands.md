@@ -48,4 +48,4 @@ None.
 
 [025](025_feature_themes.md), [143](143_change_deck-art-and-game-night-visuals.md), [156](156_feature_table-mode.md)
 
-Later changes: 162
+Later changes: 162, 163

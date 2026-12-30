@@ -53,19 +53,20 @@ html[data-lands-deep] #pageLands::before {
   transform: scale(1.18);
   transform-origin: 50% 25%;
 }
-/* Neighbours overlap and melt into each other. */
+/* A deck's lands take turns: the next one fades in over the last (LAND_MS in src/ui/land-backdrop.ts). */
 .lands-scene img:not(:only-child) {
-  margin: 0 -7%;
-  transform: scaleY(1.18);
-  mask-image: linear-gradient(90deg, transparent, #000 24%, #000 76%, transparent);
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
 }
-.lands-scene img:not(:only-child):first-child {
-  margin-left: 0;
-  mask-image: linear-gradient(90deg, #000 76%, transparent);
+.lands-scene img.lands-was:not(:only-child) {
+  opacity: 1;
 }
-.lands-scene img:not(:only-child):last-child {
-  margin-right: 0;
-  mask-image: linear-gradient(90deg, transparent, #000 24%);
+.lands-scene img.lands-now:not(:only-child) {
+  z-index: 1;
+  opacity: 1;
+  transition: opacity 2s ease-in-out;
 }
 @keyframes lands-in {
   from {
@@ -75,6 +76,23 @@ html[data-lands-deep] #pageLands::before {
 @media (prefers-reduced-motion: reduce) {
   .lands-scene {
     animation: none;
+  }
+  /* Nothing moves: the lands stand side by side and melt into each other. */
+  .lands-scene img:is(img, .lands-now):not(:only-child) {
+    position: static;
+    opacity: 1;
+    transition: none;
+    margin: 0 -7%;
+    transform: scaleY(1.18);
+    mask-image: linear-gradient(90deg, transparent, #000 24%, #000 76%, transparent);
+  }
+  .lands-scene img:not(:only-child):first-child {
+    margin-left: 0;
+    mask-image: linear-gradient(90deg, #000 76%, transparent);
+  }
+  .lands-scene img:not(:only-child):last-child {
+    margin-right: 0;
+    mask-image: linear-gradient(90deg, transparent, #000 24%);
   }
 }
 

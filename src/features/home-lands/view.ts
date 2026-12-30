@@ -56,8 +56,8 @@ export function homeLandsView(
                   choose({ follow: (event.target as HTMLInputElement).checked })}
               /><span
                 >Change with the deck<small
-                  >A deck's own colours when you open it, and each player's on their turn in Table
-                  mode.</small
+                  >A deck's own colours when you open it, one land fading into the next, and each
+                  player's on their turn in Table mode.</small
                 ></span
               ></label
             >
