@@ -127,8 +127,13 @@ function deckFact(deck: SavedDeck): DeckFact | null {
 async function deckFacts(decks: readonly SavedDeck[]): Promise<DeckFact[]> {
   const out: DeckFact[] = [];
   for (const deck of decks) {
-    const fact = deckFact(deck);
-    if (fact) out.push(fact);
+    // One deck that can't be read must not cost the player every deck badge (167).
+    try {
+      const fact = deck.list ? deckFact(deck) : null;
+      if (fact) out.push(fact);
+    } catch (error) {
+      reportError(error, { operation: "deck-library" });
+    }
     await new Promise((resolve) => setTimeout(resolve));
   }
   return out;
@@ -188,8 +193,13 @@ async function gather(
       const open = Object.values(await loadAllDecks()).filter((deck) => !deck.secret);
       const saved = dropLinkedDuplicates(open);
       facts.deckCount = saved.length;
-      if (wantsGroup("Crafting")) facts.craft = await attempt(() => craftFacts(uid, saved));
-      if (wantsGroup("Decks") && isDbReady()) facts.decks = await deckFacts(saved);
+      await Promise.all([
+        wantsGroup("Crafting") &&
+          attempt(async () => void (facts.craft = await craftFacts(uid, saved))),
+        wantsGroup("Decks") &&
+          isDbReady() &&
+          attempt(async () => void (facts.decks = await deckFacts(saved))),
+      ]);
     });
   await Promise.all([battles, hosted, decks]);
   return facts;
@@ -234,13 +244,15 @@ export async function checkMyBadges(): Promise<MyBadges | null> {
   const user = getCurrentUser();
   if (!user || user.isAnonymous) return null;
   if (running?.uid !== user.uid) {
+    const complete = isDbReady();
     const mine = { uid: user.uid, result: check(user.uid) };
     running = mine;
     const done = () => {
       if (running === mine) running = null;
     };
     mine.result.then(() => {
-      last = { uid: user.uid, at: Date.now() };
+      // Without the cards the deck badges were skipped, so the next background check is still due.
+      if (complete) last = { uid: user.uid, at: Date.now() };
       done();
     }, done);
   }

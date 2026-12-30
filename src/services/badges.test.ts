@@ -1,6 +1,10 @@
 // The whole check against the in-memory Firestore: what is read, saved and copied to the pods.
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
+import { buildLookupIndexes } from "../cards/lookup";
+import type { CardRecord } from "../cards/tuple";
+import { createEngineContext } from "../engine";
 import { checkMyBadges, loadMyBadges } from "./badges";
+import * as cardData from "./card-data";
 import { giveAward, takeBackAward } from "./cloud/badges";
 import { createPod } from "./cloud/pods";
 import { loadPodMembers } from "./cloud/members";
@@ -89,6 +93,28 @@ it("still finds the other badges when one kind of record can't be read", async (
 it("earns nothing from secret decks", async () => {
   fake.seed("users/u1/decks/d", { key: "K", list: "1 Sol Ring", commander: "C", secret: true });
   expect((await checkMyBadges())!.held.size).toBe(0);
+});
+
+it("finds the deck badges although one saved deck has no card list (167)", async () => {
+  const cards = [
+    { n: "Atog", t: "Legendary Creature", ci: "WUB" },
+    { n: "Btog", t: "Legendary Creature", ci: "RG" },
+  ].map((card) => ({ o: "", c: "", m: 2, p: "", r: "", ...card }) as CardRecord);
+  vi.spyOn(cardData, "isDbReady").mockReturnValue(true);
+  vi.spyOn(cardData, "lookupIndexes").mockReturnValue(buildLookupIndexes(cards));
+  vi.spyOn(cardData, "pageContext").mockReturnValue(
+    createEngineContext({ cards, spellbook: null, winRates: [] }),
+  );
+  vi.spyOn(console, "error").mockImplementation(() => {});
+  const deck = (name: string) => ({ key: name, list: `1 ${name}`, commander: name, secret: false });
+  fake.seed("users/u1/decks/a", deck("Atog"));
+  fake.seed("users/u1/decks/broken", { key: "Broken", secret: false });
+  fake.seed("users/u1/decks/left-over", { secret: false });
+  fake.seed("users/u1/decks/b", deck("Btog"));
+  const mine = await checkMyBadges();
+  expect(mine!.progress["full-spectrum"]?.have).toBe(5);
+  expect(mine!.held.has("full-spectrum")).toBe(true);
+  expect(mine!.progress.collector?.have).toBe(3);
 });
 
 it("lets a Steward give a podmate a badge and take it back, but not give themselves one", async () => {

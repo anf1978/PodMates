@@ -64,4 +64,4 @@ None.
 [142](142_feature_player-avatars.md), [139](139_feature_profile-pod-stats.md)
 
 Later changes: [165](165_fix_badge-names-one-line.md) (names on one line, fewer badges in a row, twelve newest), [166](166_feature_badge-tiers.md)
-(frames by tier, series)
+(frames by tier, series), [167](167_fix_deck-badges-and-secret-links.md) (unreadable decks)

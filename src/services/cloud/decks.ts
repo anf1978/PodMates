@@ -9,6 +9,7 @@ import {
   query,
   serverTimestamp,
   setDoc,
+  updateDoc,
   where,
 } from "./firebase";
 import { logActivity } from "./activity";
@@ -111,13 +112,14 @@ export async function saveDeck(
   return deckId;
 }
 
-export async function setDeckSecret(key: string, secret: unknown): Promise<void> {
+/** `docId` is the deck's real document id: a linked deck's is not made from its name. An update, not a merge, so
+ * that a wrong or deleted id fails instead of leaving a deck with no name or cards. */
+export async function setDeckSecret(key: string, secret: unknown, docId?: string): Promise<void> {
   const user = requireUser();
-  await setDoc(
-    deckRef(user.uid, safeDocId(key)),
-    { secret: secret === true, updatedAt: serverTimestamp() },
-    { merge: true },
-  );
+  await updateDoc(deckRef(user.uid, docId || safeDocId(key)), {
+    secret: secret === true,
+    updatedAt: serverTimestamp(),
+  });
 }
 
 // A docIdOverride is a REAL document id taken straight from Firestore, so it is already in its
@@ -164,6 +166,8 @@ export async function loadAllDecks(): Promise<Record<string, SavedDeck>> {
   const out: Record<string, SavedDeck> = {};
   snap.forEach((docSnap) => {
     const d = docSnap.data() as DeckDoc;
+    // Left by an earlier version's secret toggle (167): only a `secret` field, no deck.
+    if (!d.key && !d.list) return;
     out[d.key] = {
       list: d.list,
       commander: d.commander,
@@ -177,7 +181,7 @@ export async function loadAllDecks(): Promise<Record<string, SavedDeck>> {
     // `where('secret', '==', false)` query can never match. Backfill it the next time its OWNER
     // views their own decks (always a legal self-write).
     if (d.secret === undefined) {
-      setDoc(docSnap.ref, { secret: false }, { merge: true }).catch((err: unknown) =>
+      updateDoc(docSnap.ref, { secret: false }).catch((err: unknown) =>
         reportError(err, { operation: "cloud" }),
       );
     }
@@ -242,6 +246,7 @@ export async function loadPodmateDecksRaw(uid: string): Promise<Record<string, P
   const out: Record<string, PodmateDeck> = {};
   snap.forEach((docSnap) => {
     const d = docSnap.data() as DeckDoc;
+    if (!d.key && !d.list) return; // as in loadAllDecks()
     out[d.key] = {
       list: d.list,
       commander: d.commander,

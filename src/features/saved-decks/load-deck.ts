@@ -225,7 +225,7 @@ function toggleSecret(button: HTMLButtonElement): void {
   const newSecret = !entry.secret;
   button.disabled = true;
   cloud
-    .setDeckSecret(key, newSecret)
+    .setDeckSecret(key, newSecret, entry.docId)
     .then(async () => {
       await refreshSavedDecks();
       renderPlayerChips();

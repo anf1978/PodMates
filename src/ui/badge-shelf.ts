@@ -186,7 +186,11 @@ export function badgeSheet(badge: Badge, options: SheetOptions, close: () => voi
       <p class=${`badge-tier badge-tier-${tierOf(badge.id)}`}>${TIER_NAMES[tierOf(badge.id)]}</p>
       <p class="badge-how">
         <b>${badge.need ? "How to earn it" : "Given by a Steward"}</b>
-        ${badge.how}.
+        ${badge.how}.${
+          !holders.length && (badge.group === "Decks" || badge.group === "Crafting")
+            ? " Secret decks don't count."
+            : ""
+        }
       </p>
       ${ladder(badge, held)}
       ${goal && have !== undefined && have < goal.need ? progressLine(goal, have, goal !== badge) : nothing}

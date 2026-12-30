@@ -1,6 +1,7 @@
 // Decks linked or imported from Archidekt/Moxfield, against the in-memory Firestore fake.
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { addLinkedDeck, fetchDeckByLink, refreshLinkedDeck } from "./linked-decks";
+import { loadAllDecks, setDeckSecret } from "./decks";
 import * as fb from "./testing/fake-firebase";
 
 vi.mock("./firebase", () => import("./testing/fake-firebase"));
@@ -17,6 +18,21 @@ beforeEach(() => {
 afterEach(() => {
   vi.restoreAllMocks();
   vi.unstubAllGlobals();
+});
+
+it("keeps a linked deck itself secret, and leaves no nameless deck behind (167)", async () => {
+  fake.seed("users/u1/decks/linked-archidekt-123", {
+    key: "My Deck",
+    list: "1 Sol Ring",
+    secret: false,
+  });
+  const { docId } = (await loadAllDecks())["My Deck"]!;
+  await setDeckSecret("My Deck", true, docId);
+  expect(fake.get("users/u1/decks/linked-archidekt-123")?.secret).toBe(true);
+  expect(Object.keys(await loadAllDecks())).toEqual(["My Deck"]);
+  // One deleted meanwhile is not brought back as an empty deck.
+  await expect(setDeckSecret("Gone", false, "gone")).rejects.toThrow();
+  expect(fake.get("users/u1/decks/gone")).toBeUndefined();
 });
 
 describe("linked decks", () => {
