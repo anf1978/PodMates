@@ -206,8 +206,3 @@ TypeScript is strict. `allowJs` stays on because `db-codec.js`, the pipelines an
 - **Long tests must give way:** Vitest gives up on a worker that stays busy too long and fails the run with
   `Timeout calling "onTaskUpdate"`, even when every test passes. Use `await yieldToEventLoop()`
   (`pipelines/pricescry/yield-to-event-loop.mjs`) between simulations; a single `setImmediate` is not enough.
-
-## What is not done yet
-
-Some `src/app/` ports cast between feature types that differ in shape (Try a Deck and Gathering library rows, comparison and
-Gathering decks). A shared typed model would remove the casts.

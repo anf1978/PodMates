@@ -13,7 +13,7 @@ Workflow definitions stay in `.github/workflows/`; paths below are relative to t
   16-field tuple payload, as rows (`cards`) or as columns (`v: 2`, `cols`: one array per tuple position,
   about 13% smaller gzipped). Columns by default (`105`, `106`); `fetch-function-tags.mjs [tags.json]` writes sorted front-face names.
   Malformed JSON rows and implausible counts fail before overwriting output.
-- Schedule: `rebuild-card-database.yml`, Monday 06:00 UTC and `workflow_dispatch`.
+- Schedule: `rebuild-card-database.yml`, Monday 06:00 UTC and `workflow_dispatch`; stopped after 15 minutes.
 - Secrets: automatic `GITHUB_TOKEN` (`contents: write`) for publication. No provider keys.
   Publication uses `lib/publish-datasets.mjs`: `data` on main, otherwise `data-<source-branch>`,
   retaining validated sibling datasets and manifest dates.
@@ -36,7 +36,7 @@ Workflow definitions stay in `.github/workflows/`; paths below are relative to t
 - Outputs: `build-winrate-db.mjs [winrates.json]`, ranked `{n,t,w,g,r}` rows;
   500-5,000 qualifying commanders required before writing. Uses the same isolated
   publication helper as cards.
-- Schedule: `rebuild-winrate-database.yml`, Monday 07:00 UTC and `workflow_dispatch`.
+- Schedule: `rebuild-winrate-database.yml`, Monday 07:00 UTC and `workflow_dispatch`; stopped after 90 minutes.
 - Secrets: automatic `GITHUB_TOKEN` (`contents: write`), no Playgroup.gg key.
 - Traffic: descriptive User-Agent, 250 requests/minute (240 ms between IDs), bounded
   retries honoring numeric `Retry-After` seconds; an exhausted scan fails, never publishes partial output.
@@ -90,7 +90,7 @@ Workflow definitions stay in `.github/workflows/`; paths below are relative to t
   orphan data-only commit; `assemble-datasets.mjs [data-ref]` writes `dist/data/` and
   provenance without resetting sibling metadata, and adds `cards-core.json` and `cards-text.json` split
   from `cards.json` by `split-card-db.mjs` (`119`, ADR 0011; the Vite build does the same). `dataset-manifest.mjs` also supports
-  the extraction/generation tools under `scripts/`.
+  `scripts/generate-data-manifest.mjs`.
 - Schedule: publication follows the two Monday rebuilds; assembly runs in `deploy.yml`
   (when it runs: [deploy.md](../docs/deploy.md)).
 - Secrets: automatic `GITHUB_TOKEN` (write for publication, read for assembly);

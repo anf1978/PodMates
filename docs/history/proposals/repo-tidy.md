@@ -1,7 +1,6 @@
 # Repo tidy: plan
 
-Status: **open**, agreed 2026-12-30. Work happens on the `docs_tidy` branch and lands as one reviewed pull request.
-Update the checkboxes as stages finish. When the last one is done, move this file to `docs/history/proposals/`.
+Status: **finished** 2026-12-30 (`169` to `172`). The work is on the `docs_tidy` branch and lands as one reviewed pull request.
 
 **Goal:** the owner keeps building PodMates by describing changes to Claude from a phone, with nobody reviewing. So what a
 session loads must be short, true, and say where each fact lives and which doc to update.
@@ -56,7 +55,7 @@ session loads must be short, true, and say where each fact lives and which doc t
 
 ### 4. Backlog and workflow: done (`171`)
 
-- [x] `docs/todo.md` is now [docs/backlog.md](../backlog.md), the only place for future work: Next, Parked (with what brings each
+- [x] `docs/todo.md` is now [docs/backlog.md](../../backlog.md), the only place for future work: Next, Parked (with what brings each
       item back) and Dropped, with permanent ids. The Firestore rules item is parked.
 - [x] The follow-ups of every change doc were checked against the code. What is left is in the backlog, sorted by Claude's
       suggestions; the owner still has to look at it.
@@ -64,27 +63,17 @@ session loads must be short, true, and say where each fact lives and which doc t
 - [x] `/backlog` shows what is open and what to do next.
 - [x] Leftover branches are deleted. Only `main`, `data`, `pricescry-data`, `wip/spellbook-refresh` and `wip/card-db-refresh` stay.
 
-### 5. Code, tests and workflow files
+### 5. Code, tests and workflow files: done (`172`)
 
-Look before planning: this stage has had only a first glance. Start with a read-only survey, then agree the list.
-
-- [ ] `rebuild-winrate-database.yml` and `rebuild-card-database.yml` have no `timeout-minutes` (a win-rate run hung for
-      six hours on 28 December, `168`).
-- [ ] `npm test` on a Windows PC with Node 26: 67 failures because Node's own `localStorage` hides the test browser's
-      (`NODE_OPTIONS=--no-experimental-webstorage` clears them), and `pipelines/spellbook/template-report.test.mjs` and
-      `tests/firestore-indexes.test.ts` build a path with `.pathname` (use `fileURLToPath`).
-- [ ] Twelve `pipelines/pricescry/*.mjs` scripts compare `import.meta.url` with `` `file://${process.argv[1]}` ``, which never
-      matches on Windows, so they silently do nothing there. `scripts/ci-status.mjs` has the right form (`pathToFileURL`).
-- [ ] Header comments that still describe the refactor: `src/features/comparison/index.ts`, `deck-crafter/index.ts`,
-      `gatherings/view.ts`, `pods/integration.ts`, `pricescry/runtime.ts`, `saved-decks/ports.ts` (all under `src/features/`).
-- [ ] Lint misses two layer rules the docs state (found in `170`; nothing breaks them today): a feature importing another as
-      `../other/…`, and any import made in `src/engine/matchup/` or `src/engine/opening-hand/`. Then drop the notes about it in
-      `architecture.md`, `src/features/CLAUDE.md` and `src/engine/CLAUDE.md`.
-- [ ] Two leftovers found in `170`: a comment in `src/engine/axes/speed.ts` gives the wrong number of simulated hands, and
-      `tests/e2e/offline.ts` still answers Google Fonts, which the app no longer uses.
-- [ ] Dated fit results in engine comments (`spark.ts`, `brackets.ts`): keep how a number was chosen, drop the running log.
-- [ ] The casts between feature types in `src/app/` (`architecture.md`, "What is not done yet").
-- [ ] Survey: slow or overlapping tests, files near the 500-line limit, unused exports and CSS, and workflows nobody runs.
+- [x] The two weekly data jobs have a time limit.
+- [x] `npm test` passes on a Windows PC with Node 26, with no flag to set.
+- [x] The PriceScry scripts run on Windows, and a test starts each one.
+- [x] Comments that described the refactor, a wrong number of simulated hands and the dated fit results are corrected.
+- [x] Lint checks the imports of every feature and engine folder, and a test tries the forbidden ones.
+- [x] Survey: unused scripts, CSS rules and test code removed; the test file at the line limit split. No export is unused. The
+      slow tests check different things, so all of them stay.
+- [x] For the owner, in the backlog: the casts between feature types (BL-24), workflows nobody seems to run (BL-25) and two files
+      near the line limit (BL-26).
 
 ## Finishing
 
