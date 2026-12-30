@@ -12,8 +12,7 @@ export { keyed } from "lit-html/directives/keyed.js";
  * Inserts a raw HTML string without escaping it.
  *
  * Allowed only for markup this app generated itself from constants or already
- * escaped values (for example legacy `escapeHtml(...)` strings while a panel is
- * being migrated). Never pass user, pod, deck or network text through it: use an
+ * escaped values (for example `escapeHtml(...)` strings). Never pass user, pod, deck or network text through it: use an
  * ordinary `html` binding, which escapes automatically.
  */
 export function trustedHtml(markup: string) {

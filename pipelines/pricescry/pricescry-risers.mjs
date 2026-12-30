@@ -23,6 +23,7 @@
 //
 // Prices are read through the same interface as pricescry-study.mjs.
 
+import { isMain } from "../lib/cli.mjs";
 import { japanCostModel, planTrade } from "./pricescry-study.mjs";
 
 export const RISER_DEFAULTS = {
@@ -492,7 +493,7 @@ export function summarizeScreen(rows, o, cost) {
 import { shardSource, loadEvents } from "./pricescry-study.mjs";
 import { readFileSync, writeFileSync } from "fs";
 import { join } from "path";
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (isMain(import.meta.url)) {
   const [, , dataDir, pastFile, newFile, outFile] = process.argv;
   if (!dataDir || !pastFile || !newFile) {
     console.error(

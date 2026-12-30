@@ -1,4 +1,4 @@
-// Temporary ports for shared legacy dialogs and the not-yet-moved Gathering invitation painter.
+// What MyPods needs from outside: the shared dialogs, and the Gatherings feature's open invitations.
 import type { Gathering } from "../../services/cloud/gatherings";
 
 export type OpenGathering = Gathering & { podId: string; podName: string };

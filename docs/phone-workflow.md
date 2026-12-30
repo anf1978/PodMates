@@ -1,6 +1,6 @@
 # Working on PodMates from a phone
 
-The developer works only from a phone, through Claude Code cloud sessions in the Claude iOS app. Nobody reviews
+The owner works from a phone, through Claude Code cloud sessions in the Claude iOS app. Nobody reviews
 changes and the session may not be able to run tests, so **GitHub does the testing**. A session pushes its own
 branch: `ccr-<id>`, the branch a Claude cloud session starts on (or `claude/<topic>` elsewhere). If CI passes on it, the branch merges itself into `main`, CI runs again on `main`, and
 the site deploys. Nobody taps anything ([ADR 0001](adr/0001-development-workflow.md)).
@@ -47,8 +47,6 @@ A round trip takes about 10–15 minutes: CI on the branch (~5), CI on `main` (~
    gear → Notifications → allow push notifications. GitHub notifies the account that triggered a run, so it may
    skip runs started by the Actions token. The session following its own change (below) is the main safety net.
 
-These are unverified until the first session runs this way (R17). That session is also the phone trial.
-
 ## Start a session
 
 1. Claude app → **Code** → pick the PodMates repository (and the environment from step 3) → new session.
@@ -57,7 +55,9 @@ These are unverified until the first session runs this way (R17). That session i
    goes live**, so the session only pushes finished work.
 3. Want to look before it ships? Say "don't ship it yet". The session marks its commit `[wip]`, so CI runs but
    nothing merges. When you're happy, say "ship it" (it pushes a commit without `[wip]`), or tap **Merge** on a PR.
-4. Keep the session open until it says the change is deployed. If you close it early, the merge and deploy still
+4. Not sure what to do? Type `/backlog` for what is open and what to do next, or "do BL-6" to start on an item. To save an idea
+   for later, say "add this to the backlog" ([backlog](backlog.md)).
+5. Keep the session open until it says the change is deployed. If you close it early, the merge and deploy still
    happen; only fixing a red CI needs a session.
 
 ## What "done" looks like
@@ -92,6 +92,18 @@ Reload** banner.
   hour without a login, shared by everything on that network. Wait for the limit to reset (up to an hour), or use
   `gh run list` if `gh` is logged in. Polling every 3–5 minutes, as `CLAUDE.md` says, stays under it.
 - **A PR is waiting** for a change to `.github/workflows/`: if its CI is green, tap **Merge** in GitHub Mobile.
+
+## Keeping the docs true
+
+Sessions read `CLAUDE.md` first, and its table says which doc each kind of change must update. If an answer or a doc
+looks out of date, say "that's wrong, fix the doc too": the session corrects the text in place. Finished plans go to
+[history/](history/README.md), which nobody updates.
+
+## Working from a computer
+
+The same rules apply, on a `claude/<topic>` branch. For a larger piece of work that should land as one reviewed pull
+request, use a branch name that does not start with `claude/` or `ccr-`: Auto-merge ignores it, and CI runs once the
+pull request is open.
 
 ## Rolling back
 
@@ -150,7 +162,6 @@ Auto-merge. Run on `main`, it uses a new `claude/snapshots-<run>` branch.
 | Run the checks or e2e                | Not needed: CI runs them on every pushed branch                                                                                                                      |
 | Read a Playwright report             | Read the run's Summary or `node scripts/ci-status.mjs`; the zipped report is a fallback for a desktop                                                                |
 | Merge a PR (`gh pr merge`)           | Tap **Merge** in GitHub Mobile; session branches merge themselves                                                                                                    |
-| `gh stack merge` / `gh stack link`   | Not needed any more: the refactor stack is finished                                                                                                                  |
 | Deploy, rebuild data, Pages settings | Mobile browser: Actions → workflow → Run workflow; Settings → Pages                                                                                                  |
 | `firebase deploy` (rules, indexes)   | Never done from sessions or the repo; rules stay unchanged ([firebase/CLAUDE.md](../firebase/CLAUDE.md)). If ever decided, paste the rules into the Firebase console |
 

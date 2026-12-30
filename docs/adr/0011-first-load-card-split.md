@@ -1,7 +1,7 @@
 # ADR 0011: The first load is the code plus the card core; card text and the Spellbook follow
 
 **Status:** Accepted (2026-12-17: the owner chose option A of
-[docs/proposals/first-load-size.md](../proposals/first-load-size.md), "Do A")
+[docs/history/proposals/first-load-size.md](../history/proposals/first-load-size.md), "Do A")
 
 ## Context
 

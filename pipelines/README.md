@@ -13,7 +13,7 @@ Workflow definitions stay in `.github/workflows/`; paths below are relative to t
   16-field tuple payload, as rows (`cards`) or as columns (`v: 2`, `cols`: one array per tuple position,
   about 13% smaller gzipped). Columns by default (`105`, `106`); `fetch-function-tags.mjs [tags.json]` writes sorted front-face names.
   Malformed JSON rows and implausible counts fail before overwriting output.
-- Schedule: `rebuild-card-database.yml`, Monday 06:00 UTC and `workflow_dispatch`.
+- Schedule: `rebuild-card-database.yml`, Monday 06:00 UTC and `workflow_dispatch`; stopped after 15 minutes.
 - Secrets: automatic `GITHUB_TOKEN` (`contents: write`) for publication. No provider keys.
   Publication uses `lib/publish-datasets.mjs`: `data` on main, otherwise `data-<source-branch>`,
   retaining validated sibling datasets and manifest dates.
@@ -26,7 +26,7 @@ Workflow definitions stay in `.github/workflows/`; paths below are relative to t
   `wip/card-db-refresh` branch (never merged as it is). A session takes the two files, re-pins the fixtures
   (`npm run golden:fixture`), refits the default impact cards and reference set, and ships them with a change doc.
 - The manual `scryfall-tags.yml` research export runs `scryfall-tags.mjs`, preserving
-  all 19 tags and full printed names in `scryfall-tags.json`. It is not replaced by
+  all its tags and full printed names in `scryfall-tags.json`. It is not replaced by
   the two-tag, normalized front-face export used by the app.
 
 ## Commander win-rates (`winrates/`)
@@ -36,7 +36,7 @@ Workflow definitions stay in `.github/workflows/`; paths below are relative to t
 - Outputs: `build-winrate-db.mjs [winrates.json]`, ranked `{n,t,w,g,r}` rows;
   500-5,000 qualifying commanders required before writing. Uses the same isolated
   publication helper as cards.
-- Schedule: `rebuild-winrate-database.yml`, Monday 07:00 UTC and `workflow_dispatch`.
+- Schedule: `rebuild-winrate-database.yml`, Monday 07:00 UTC and `workflow_dispatch`; stopped after 90 minutes.
 - Secrets: automatic `GITHUB_TOKEN` (`contents: write`), no Playgroup.gg key.
 - Traffic: descriptive User-Agent, 250 requests/minute (240 ms between IDs), bounded
   retries honoring numeric `Retry-After` seconds; an exhausted scan fails, never publishes partial output.
@@ -90,12 +90,19 @@ Workflow definitions stay in `.github/workflows/`; paths below are relative to t
   orphan data-only commit; `assemble-datasets.mjs [data-ref]` writes `dist/data/` and
   provenance without resetting sibling metadata, and adds `cards-core.json` and `cards-text.json` split
   from `cards.json` by `split-card-db.mjs` (`119`, ADR 0011; the Vite build does the same). `dataset-manifest.mjs` also supports
-  the extraction/generation tools under `scripts/`.
+  `scripts/generate-data-manifest.mjs`.
 - Schedule: publication follows the two Monday rebuilds; assembly runs in `deploy.yml`
-  on main pushes, successful main rebuilds, or manual build-only dispatch.
-  `deploy=false` prevents feature-branch Pages publication.
+  (when it runs: [deploy.md](../docs/deploy.md)).
 - Secrets: automatic `GITHUB_TOKEN` (write for publication, read for assembly);
   production Pages deployment separately uses its existing OIDC permissions.
+- Both rebuilds share a concurrency group, keep the other dataset files and push with a lease, so two cannot overwrite each
+  other. Every published revision is an orphan commit, so weekly data leaves no history. A failed tag fetch keeps the
+  previous tags with a warning; invalid tags abort.
+- **Manifest entries** have a content-addressed `version`, ISO `generatedAt`, `sha256`, `bytes` and `source`. A publisher updates
+  the date of what it fetched, even when the content is the same, and leaves the others alone. Publications from before
+  the manifest are dated by their Git commit, never by the deploy. Committed fallbacks carry their extraction date.
+- `node scripts/generate-data-manifest.mjs` rewrites the metadata of the committed snapshots and the deck metadata, keeping the
+  dates of identical files. Never run it just to silence a stale-data warning: run the refresh.
 - `http.mjs` owns identified JSON requests with polite bounded retry delays;
   `io.mjs` owns gzip input and gzip/base64 JSON writing; `cli.mjs` guards import-safe CLIs.
 
@@ -110,11 +117,8 @@ and stops on refusal. Failed/empty
 downloads never enter the cache. Cache keys include type, upstream timestamp and URL;
 there is no stale restore-prefix fallback. HTTP Content-Encoding is decoded by fetch.
 
-The weekly rebuilds intentionally remain separate: routing two schedules through one
-workflow adds conditions without removing distinct builder/publication steps. Keeping
-them preserves Monday 06:00 cards/tags, 07:00 win-rates, manual selective rebuilds and
-the two existing `workflow_run` deployment triggers. Their shared publication lock
-continues to serialize writes.
+The weekly rebuilds stay two workflows on purpose: each can be run alone, and Deploy Pages and Precon Import listen for them by
+name.
 
 All third-party Actions are pinned to full commit SHAs with version comments.
 Permissions are explicit per job; data/report workflows have concurrency groups.
@@ -132,16 +136,15 @@ Their local pipeline scripts are retained; restoring a publishing workflow needs
 | `pricescry-tcgcsv-probe.yml` | One-off tcgcsv endpoints/network investigation; production collector is `pricescry/pricescry-tcgplayer.mjs`.           |
 | `pricescry-backfill.yml`     | Run-once MTGJSON historical import into production; `pricescry/pricescry-mtgjson.mjs` remains for deliberate recovery. |
 
-`spellbook-snapshot-probe.yml` is **not superseded**: it remains the only manual
-artifact builder for the Commander Spellbook snapshot, never a baseline publisher.
+`spellbook-snapshot-probe.yml` is still in use despite its name: see Commander Spellbook above.
 
 ## Precon benchmarks (`reference-corpus/`)
 
 - `benchmark-baselines.mjs <out-dir>` builds `PRECON_FINGERPRINTS`, `STAPLES_BASELINE` and
   `MANABASE_BASELINE` from all Try-a-Deck samples with the engine and the committed card DB;
   `--update-public-data` writes them into `public/data/` and refreshes their manifest entries.
-  The baselines' aggregation ports the recovered Nov 3, 2026 Python step (Python `statistics.median`
-  and `round(x, 3)` semantics); fingerprints are `buildFingerprintVector()` per sample.
+  The baselines round and take medians the way Python does (`statistics.median`, `round(x, 3)`), like the script they were
+  first built with; fingerprints are `buildFingerprintVector()` per sample.
 - `benchmark-baselines.test.mjs` requires the committed files to equal the builder's output (pinned
   golden fixtures). If an engine or sample-deck change breaks it, the benchmarks are stale: refitting
   moves the Deck Chart's Closest Match, staples and mana-base checks, so do it deliberately with a
@@ -152,9 +155,8 @@ artifact builder for the Commander Spellbook snapshot, never a baseline publishe
 - The same builder writes the reference set, `REFERENCE_SCORES` / `REFERENCE_TIERS`: one row of five
   one-decimal axis scores per sample (precons `p`, curated decks `t`; `NOT_IN_REFERENCE` lists samples
   not scored in yet), then one row per committed tuned and cEDH reference deck (`reference-decks.mjs` reads
-  them in manifest order: 30 tuned, then 20 cEDH). Their October lists had been lost and their rows frozen
-  until 055.
-- `fetch-reference-decks.mjs` re-sourced those 50 decks (054): `reference-decks.json` is the spec and record
+  them in manifest order: tuned, then cEDH).
+- `fetch-reference-decks.mjs` fetches those decks (054): `reference-decks.json` is the spec and record
   (tier, commander, archetype, source URL and fetch date, event for cEDH, primer links) and
   `decks/{tuned,cedh}/<key>.txt` the committed 100-card lists. Tuned: EDHREC optimized average decks; cEDH:
   EDHTop16's 20 most-played commanders, best finish each; primer links from the cEDH Decklist Database's
@@ -180,8 +182,11 @@ artifact builder for the Commander Spellbook snapshot, never a baseline publishe
   and manifest entries, and writes the report and a change doc. Decks still missing cards or not yet released are
   reported as waiting.
 - `snapshot-guard.mjs <before.snap> <after.snap>` allows golden snapshot additions only.
-- Schedule: `precon-import.yml`, after each successful main `Rebuild Card Database`, and manual. It opens a
-  `wip/precon-import` pull request for a human; it never merges. Secrets: none (`GITHUB_TOKEN` only).
+- Schedule: `precon-import.yml`, after each successful main `Rebuild Card Database`, and manual. It adds the new cards to the
+  golden fixtures (pinned cards stay first and unchanged), rebuilds the benchmarks and reference set from the fixtures, writes
+  snapshots for the new decks, runs the guard and `npm run check`, then force-pushes `wip/precon-import`, opens or updates a pull
+  request that asks the owner for a review, and runs CI on it. It never merges. With nothing new it stops after its report.
+  Secrets: none (`GITHUB_TOKEN` only).
 - Traffic: identified User-Agent (`PodMatesPreconImport/1.0`), two list files plus one deck file per new deck,
   1 s apart, bounded retries via `lib/http.mjs`; deck files are fetched only for new candidates.
 
@@ -201,6 +206,6 @@ artifact builder for the Commander Spellbook snapshot, never a baseline publishe
 ## Knowledge lists (not recovered)
 
 `know-build` (`KNOW_JSON`) and `impact-cands` (`IMPACT_CANDS`) are not in this repository; its full history
-(361 commits from 2026-09-07) and the owner's chat sessions were searched in November 2026. They also need
+and the owner's chat sessions were searched (`020`). They also need
 inputs that are not here (the ranked community card lists). The committed datasets are frozen: they work,
 but cannot be refreshed. Do not invent replacements or rewrite them.

@@ -46,6 +46,7 @@ import {
   mjKey,
   guardRetail,
 } from "../lib/pricescry-lib.mjs";
+import { isMain } from "../lib/cli.mjs";
 
 function readHead(file, n) {
   // only the first n bytes: the big files must never be loaded whole
@@ -325,7 +326,7 @@ export async function addPrices(pricesFile, dataDir, opts = {}) {
 }
 
 // ---- CLI ---------------------------------------------------------------------------------
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (isMain(import.meta.url)) {
   const [, , cmd, a, b] = process.argv;
   const usage = () => {
     console.error(

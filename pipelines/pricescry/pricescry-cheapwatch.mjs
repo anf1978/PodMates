@@ -29,6 +29,7 @@ import {
   makeEurUsd,
   valueAt,
 } from "../lib/pricescry-lib.mjs";
+import { isMain } from "../lib/cli.mjs";
 import { buildIndex, linksFor, strongestType } from "./pricescry-links.mjs";
 import { readBulk } from "./pricescry-backtest.mjs";
 import { colorsOf, cmcOf } from "./pricescry-radar.mjs";
@@ -515,7 +516,7 @@ export function evalCheap({ dataDir }) {
   return report;
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (isMain(import.meta.url)) {
   const [, , cmd, a, b, c] = process.argv;
   const run = async () => {
     if (cmd === "log" && a && b)

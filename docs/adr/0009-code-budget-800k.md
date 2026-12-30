@@ -12,8 +12,8 @@ owner was reminded of the headroom with each change (`073`) and chose to raise t
 ## Decision
 
 Raise the interim code limit from 750,000 to **800,000** gzip bytes. The code + boot-data limit stays at
-3,500,000. The plan §10 target (<1,500,000 for the first load) is still unmet and unchanged
-([deploy.md](../deploy.md#bundle-budget-and-the-plan-target-gap)).
+3,500,000. The first-load limit came later ([ADR 0011](0011-first-load-card-split.md)); how all three are
+measured is in [deploy.md](../deploy.md#bundle-budget).
 
 ## Consequences
 

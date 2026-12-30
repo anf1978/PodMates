@@ -73,7 +73,7 @@ casual visitors out, nothing more. Never put anything sensitive behind it; real 
   The Ledger and Spoiler Bait ports replace `#psBody`'s children themselves, so never keep a lit part on it.
 - Keep cached re-renders synchronous (no `await` when data is already loaded). The modal focus trap refocuses
   when the clicked chip disappears; if that happens while "Loading…" is showing, the screen scrolls to the top.
-- Inline text runs: one interpolation per run (see root Gotchas); `cardLink` is `prettier-ignore` for that reason.
+- Inline text runs: one interpolation per run (see `src/ui/CLAUDE.md`); `cardLink` is `prettier-ignore` for that reason.
 - `pricescry.css` loads before the main stylesheet. A selector that ties on specificity with an earlier global rule
   (e.g. `button:hover`) now loses, so restate it (see the tab/range button rules).
 - The planner's result lines use `.ps-lotline` from `ledger.css`; trade dialogs use `trades.css`.

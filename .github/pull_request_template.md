@@ -16,7 +16,3 @@ justification. Behaviour-preserving refactors must not update golden outputs. --
 ## Risks
 
 <!-- Data, compatibility, deployment or review concerns; "none" if appropriate. -->
-
-## Follow-ups
-
-<!-- Explicitly list deferred work, or "none". -->

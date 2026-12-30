@@ -34,6 +34,7 @@ import {
   marketCentsAt,
   makeEurUsd,
 } from "../lib/pricescry-lib.mjs";
+import { isMain } from "../lib/cli.mjs";
 import { buildIndex, linksFor, strongestType } from "./pricescry-links.mjs";
 import { evaluate } from "./pricescry-shadow.mjs";
 
@@ -230,7 +231,7 @@ export async function backtest({ bulkPath, dataDir, outDir, minLead = 14, maxEve
   return { report, summary: L.join("\n") };
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (isMain(import.meta.url)) {
   const [, , bulk, dataDir, outDir] = process.argv;
   if (!bulk || !dataDir || !outDir) {
     console.error("Usage: node pricescry-backtest.mjs <scryfall-bulk> <data-dir> <out-dir>");

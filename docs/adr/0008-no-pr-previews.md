@@ -1,6 +1,6 @@
 # ADR 0008: No PR preview deployments
 
-**Status:** Proposed (2026-11-12, p6-1)
+**Status:** Accepted (2026-12-30; proposed 2026-11-12)
 
 ## Context
 

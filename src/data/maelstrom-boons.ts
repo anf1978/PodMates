@@ -2,7 +2,7 @@
 // `{dN}` marks a die the player rolls at the table (real dice): each distinct die is rolled once
 // and its result used wherever it appears, so `-{d3}/-{d3}` is one roll. "The Archmage" is
 // named on the Boon card when it is drawn. Mythic Boons are rarer (a third of the weight) and can't be countered.
-// Design thesis and sizing: docs/proposals/mana-maelstrom.md.
+// Design thesis and sizing: docs/history/proposals/mana-maelstrom.md.
 
 export type BoonTier = "lesser" | "generous" | "extravagant";
 export type BoonFamily =

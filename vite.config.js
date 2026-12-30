@@ -209,6 +209,10 @@ export default defineConfig({
     // Firestore's Pipelines regex engine, which the app never uses (103).
     alias: { re2js: fileURLToPath(new URL("./scripts/re2js-stub.mjs", import.meta.url)) },
   },
+  test: {
+    // Newer Node versions have a `localStorage` of their own, which hides the test browser's (172).
+    poolOptions: { forks: { execArgv: ["--no-experimental-webstorage"] } },
+  },
   build: {
     // esbuild minification (102). It was off while index.html still held large inline scripts.
     minify: "esbuild",

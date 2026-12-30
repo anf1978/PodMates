@@ -20,7 +20,7 @@ branch. When it passes, the Auto-merge workflow rebases the branch onto `main` a
 pushes it, runs CI on `main`, and starts the deploy, which only publishes commits
 whose CI passed (p6-1, `docs/deploy.md`). Nobody approves anything. A `wip/` branch
 plus a pull request is the optional route when a human wants to look first. The
-stacked-PR refactor (`docs/refactor-plan/`, R1–R16) is finished. How-to:
+stacked-PR refactor (`docs/history/refactor-plan/`, R1–R16) is finished. How-to:
 [phone-workflow.md](../phone-workflow.md).
 
 ## Consequences
@@ -34,4 +34,4 @@ deletion is fine. The Actions token can't push workflow-file changes, so those g
 through a PR that a human merges. The weekly data bots don't touch `main`: they
 publish to the `data` and `pricescry-data` branches. With no reviewer, the change
 docs are the record of what changed and why. See
-[plan D1](../refactor-plan.md#9-decisions-for-review).
+[plan D1](../history/refactor-plan.md#9-decisions-for-review).

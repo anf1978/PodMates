@@ -1,4 +1,4 @@
-// Ports to code PriceScry does not own: the Ledger and Spoiler Bait tabs, the legacy card picker and card DB.
+// Ports to code PriceScry does not own: the Ledger and Spoiler Bait tabs, the shared card picker and the card DB.
 import type { CardRecord } from "../../cards/tuple";
 import type { Signal } from "./state";
 

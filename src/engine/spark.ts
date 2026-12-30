@@ -43,17 +43,11 @@ export function computeSpark(
   return Math.round(raw * 10) / 10;
 }
 
-/** Soft spirit band (Core / Focused / Tuned). Re-fitted Oct 12, 2026 against the three-tier reference set
- * (153 precons, 36 tuned decks, 20 cEDH lists): the old cut-offs (Spark 3.7 / 5.8, one / three signals) put
- * every precon in Focused or Tuned. The tool-signal count separates the tiers best (precons median 2 and never
- * above 4; tuned decks median 5; cEDH median 6), so it carries the bands together with Spark. With these
- * values: 123 of 153 precons Core, 30 Focused, none Tuned; 34 of 36 tuned decks Tuned; all 20 cEDH lists Tuned.
- * Re-checked Nov 28, 2026 on the re-sourced reference decks (055): 134 of 168 precons Core, 34 Focused, none
- * Tuned; 34 of 36 tuned decks Tuned; all 20 cEDH lists Tuned; signal medians unchanged (2 / 5 / 6).
- * After the opening-hand terms in Speed and Consistency (057): 136 of 168 precons Core, 32 Focused, none
- * Tuned; 35 of 36 tuned decks Tuned; all 20 cEDH lists Tuned. Thresholds unchanged.
- * After the axis rework (127): 142 of 172 precons Core, 30 Focused, none Tuned; 37 of 38 tuned decks Tuned; all
- * 20 cEDH lists Tuned. Thresholds unchanged.
+/** Soft spirit band (Core / Focused / Tuned). Fitted against the three-tier reference set (reference.ts) so that
+ * most precons are Core, the rest Focused and none Tuned, while nearly every tuned deck and every cEDH list is
+ * Tuned. The tool-signal count separates the tiers best (precons median 2 and never above 4; tuned decks median
+ * 5; cEDH median 6), so it carries the bands together with Spark. Looser cut-offs (Spark 3.7 / 5.8, one / three
+ * signals) put every precon in Focused or Tuned. The figures behind this are in change docs 170 and 172.
  * There is deliberately no cEDH band (see the "could function at a cEDH level" note in detectBracket). */
 export const SPIRIT_TUNED_SPARK = 6.0,
   SPIRIT_TUNED_SIGNALS = 5;

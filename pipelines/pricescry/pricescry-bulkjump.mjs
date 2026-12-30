@@ -29,6 +29,7 @@ import {
   makeEurUsd,
   valueAt,
 } from "../lib/pricescry-lib.mjs";
+import { isMain } from "../lib/cli.mjs";
 import { buildIndex, linksFor, strongestType } from "./pricescry-links.mjs";
 import { readBulk } from "./pricescry-backtest.mjs";
 
@@ -400,7 +401,7 @@ export async function bulkJump({ bulkPath, dataDir, outDir, minLead = 30, maxYen
   return lines.join("\n");
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (isMain(import.meta.url)) {
   const [, , bulk, dataDir, outDir] = process.argv;
   if (!bulk || !dataDir || !outDir) {
     console.error("Usage: node pricescry-bulkjump.mjs <scryfall-bulk> <data-dir> <out-dir>");

@@ -1,8 +1,8 @@
 # Refactor session prompts
 
 > **The stacked-PR workflow below is historical.** It ran R1–R16 (PRs #44–#68 and the p6-1 PR). From R17 on, every
-> session follows Rule 1 and "Docs ship with every change" in [`CLAUDE.md`](../../CLAUDE.md) and
-> [`docs/phone-workflow.md`](../phone-workflow.md): change doc, push the session branch, CI, Auto-merge, deploy. No
+> session follows Rule 1 and "Docs ship with every change" in [`CLAUDE.md`](../../../CLAUDE.md) and
+> [`docs/phone-workflow.md`](../../phone-workflow.md): change doc, push the session branch, CI, Auto-merge, deploy. No
 > `gh stack`, no waiting for predecessors. Only "Current status" and "Human-only tasks" below are still current.
 
 The [refactor plan](../refactor-plan.md) split into prompts that **one AI coding session can each finish as one
@@ -194,10 +194,10 @@ needed, a Claude cloud session can usually run it on the human's behalf.
 - **Done:** switch GitHub Pages to "GitHub Actions" (plan 1.5), merge the R1–R15 stack.
 - **Next Monday:** confirm the weekly rebuilds on `main` succeed and are each followed by a green **Deploy Pages**
   run (GitHub Mobile → Actions). They haven't run on `main` since the data-branch cutover.
-- **Now (after the p6-1 PR merges):** the one-time phone setup in [`docs/phone-workflow.md`](../phone-workflow.md)
+- **Now (after the p6-1 PR merges):** the one-time phone setup in [`docs/phone-workflow.md`](../../phone-workflow.md)
   (Claude app repo access incl. workflow files, environment setup script, network allowlist if needed, GitHub
   Mobile notifications for failed runs). Then check the first deploy after the merge as listed in
-  [`docs/deploy.md`](../deploy.md) "Verification boundary".
+  [`docs/deploy.md`](../../deploy.md) "Verification boundary".
 - **Any time:** recover the missing pieces (plan 0.3, Appendix B): Worker source, `know-build.cjs`,
   `impact-cands.cjs`, corpus scripts, Firestore indexes. Paste them into a session (phone) and ask it to commit them
   unchanged at the paths in plan §4.3.

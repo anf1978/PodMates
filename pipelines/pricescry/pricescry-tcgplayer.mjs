@@ -21,6 +21,7 @@ import { createInterface } from "readline";
 import { createGunzip, gzipSync, gunzipSync } from "zlib";
 import { join } from "path";
 import { SHARDS, dayIndex, isoFromDayIndex, shardFile, applyPoint } from "../lib/pricescry-lib.mjs";
+import { isMain } from "../lib/cli.mjs";
 
 const UA = "PodMatesPriceScry/1.0 (+https://github.com/anf1978/PodMates)";
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -271,7 +272,7 @@ export async function collect({
   return stats;
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (isMain(import.meta.url)) {
   const args = process.argv.slice(2);
   const flag = (n, d) => {
     const i = args.indexOf("--" + n);

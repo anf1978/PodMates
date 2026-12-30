@@ -25,6 +25,7 @@ import {
   marketCentsAt,
   makeEurUsd,
 } from "../lib/pricescry-lib.mjs";
+import { isMain } from "../lib/cli.mjs";
 import { buildIndex, linksFor, strongestType } from "./pricescry-links.mjs";
 
 const MIN_CENTS = 200; // only cards worth $2 or more are candidates (same bar as the movers list)
@@ -404,7 +405,7 @@ export function evaluate({ dataDir, horizons = HORIZONS, minEvents = 5, minCandi
   return report;
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (isMain(import.meta.url)) {
   const [, , cmd, a, b] = process.argv;
   const run = async () => {
     if (cmd === "log" && a && b)

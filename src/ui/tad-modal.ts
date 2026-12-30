@@ -1,4 +1,4 @@
-// Shared legacy-shaped dialogs; feature modules use this without depending on Try-a-Deck.
+// Shared dialogs in the style of Try a Deck, for any feature.
 import { closeModal, openModal, type ModalHandle, type ModalOptions } from "./modal";
 
 export interface TadOptions {

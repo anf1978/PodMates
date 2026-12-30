@@ -60,7 +60,7 @@ const explainerPorts: ExplainerPorts = {
   referenceSummary,
 };
 
-/** Wires Deck Chart to the page and returns the chart request for the remaining inline callers. */
+/** Wires Deck Chart to the page and returns the chart request, for src/app to share. */
 export function mount(page: DeckChartPorts): { runAnalysis(): Promise<void> } {
   const data = (): InteractionData => ({ cards: page.cards(), tags: page.tags() });
   const panels: ReportPorts = {

@@ -6,6 +6,7 @@
 // indexes, no exemptions and no composite indexes (console, 2026-11-13; firebase/coverage.md).
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 
 const cloudDir = new URL("../src/services/cloud/", import.meta.url);
@@ -13,7 +14,7 @@ const cloudDir = new URL("../src/services/cloud/", import.meta.url);
 function sourceFiles(dir: URL): { name: string; text: string }[] {
   return readdirSync(dir, { recursive: true, encoding: "utf8" })
     .filter((name) => name.endsWith(".ts") && !name.endsWith(".test.ts"))
-    .map((name) => ({ name, text: readFileSync(join(dir.pathname, name), "utf8") }));
+    .map((name) => ({ name, text: readFileSync(join(fileURLToPath(dir), name), "utf8") }));
 }
 
 /** Every `query(...)` call's argument text, with balanced parentheses. */

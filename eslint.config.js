@@ -25,7 +25,7 @@ const servicesLayer = {
   message: "Services must not import features or src/app; pass behaviour in through ports.",
 };
 
-// Layer boundary (refactor plan 4.2): the engine may import only its own files, the card
+// Layer boundary (docs/architecture.md, "Layers"): the engine may import only its own files, the card
 // modules, the static data tables and src/shared -- never features, the page or the dataset
 // loader. `up` is the relative prefix from the linted folder back to src/.
 function engineBoundary(files, up) {
@@ -50,6 +50,34 @@ function engineBoundary(files, up) {
               {
                 group: [`${up}data/load-dataset*`],
                 message: "The engine is pure; the app loads datasets and passes them in.",
+              },
+              firebaseOnlyInCloud,
+              litHtmlOnlyViaUi,
+            ],
+          },
+        ],
+      },
+    },
+  ];
+}
+
+// `up` is the relative prefix from the linted folder back to src/features/, so `up` plus a name is another feature.
+function featureBoundary(files, up) {
+  const noOtherFeature =
+    "Features must not import each other; connect them in src/app or lift shared code into src/ui.";
+  return [
+    {
+      files: [files],
+      rules: {
+        "no-restricted-imports": [
+          "error",
+          {
+            patterns: [
+              { regex: `^${up.replaceAll(".", "\\.")}(?!\\.\\./)`, message: noOtherFeature },
+              { group: [`${up}../features/**`], message: noOtherFeature },
+              {
+                group: [`${up}../app/**`],
+                message: "Features receive their ports from src/app; never import it.",
               },
               firebaseOnlyInCloud,
               litHtmlOnlyViaUi,
@@ -104,10 +132,9 @@ export default tseslint.config(
     rules: { "no-restricted-imports": ["error", { patterns: [firebaseOnlyInCloud] }] },
   },
   {
-    // Layer boundary (refactor plan 4.2): src/cards is imported by the engine and the
+    // Layer boundary (docs/architecture.md, "Layers"): src/cards is imported by the engine and the
     // features, so it may only reach sideways into its own folder or down into
-    // src/shared. The dataset loader is the one documented exception, pending the
-    // shared-code move in p5-3.
+    // src/shared. The dataset loader is the one documented exception.
     files: ["src/cards/**/*.{ts,js,mjs}"],
     rules: {
       "no-restricted-imports": [
@@ -209,31 +236,11 @@ export default tseslint.config(
       ],
     },
   },
-  {
-    // Features own one area of the app each. A feature may use the UI primitives, the
-    // engine, the card modules, the cloud repositories and the static data -- but never
-    // another feature, so the boundaries stay one-way and each can move on its own.
-    files: ["src/features/**/*.{ts,js,mjs}"],
-    rules: {
-      "no-restricted-imports": [
-        "error",
-        {
-          patterns: [
-            {
-              group: ["../../features/*/**", "../../../features/*/**"],
-              message: "Features must not import each other; lift shared code into src/ui.",
-            },
-            {
-              group: ["../../app/**", "../../../app/**", "../../../../app/**"],
-              message: "Features receive their ports from src/app; never import it.",
-            },
-            firebaseOnlyInCloud,
-            litHtmlOnlyViaUi,
-          ],
-        },
-      ],
-    },
-  },
+  // Features own one area of the app each. A feature may use the UI primitives, the
+  // engine, the card modules, the cloud repositories and the static data -- but never
+  // another feature, so the boundaries stay one-way and each can move on its own.
+  ...featureBoundary("src/features/*/*.{ts,js,mjs}", "../"),
+  ...featureBoundary("src/features/*/*/**/*.{ts,js,mjs}", "../../"),
   {
     // Services sit below the features and the composition root (src/app), which wires features
     // to each other; a service never reaches up into either.
@@ -251,7 +258,7 @@ export default tseslint.config(
     rules: { "no-restricted-imports": ["error", { patterns: [servicesLayer, litHtmlOnlyViaUi] }] },
   },
   ...engineBoundary("src/engine/*.{ts,js,mjs}", "../"),
-  ...engineBoundary("src/engine/axes/**/*.{ts,js,mjs}", "../../"),
+  ...engineBoundary("src/engine/*/**/*.{ts,js,mjs}", "../../"),
   {
     // Static data tables sit below the engine and features.
     files: ["src/data/**/*.{ts,js,mjs}"],
@@ -299,7 +306,7 @@ export default tseslint.config(
     },
   },
   {
-    // Hand-written files stay small (refactor plan 5.2). Curated data tables are exempt.
+    // Hand-written files stay small (CLAUDE.md, rule 8). Curated data tables are exempt.
     files: ["src/**/*.{ts,js,mjs}", "tests/**/*.{ts,js,mjs}"],
     ignores: ["src/data/**"],
     rules: {
