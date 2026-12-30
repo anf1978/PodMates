@@ -4,6 +4,7 @@ import { playerAvatar } from "./avatar.ts";
 import {
   BADGE_GROUPS,
   BADGES,
+  findBadge,
   latestBadges,
   type Badge,
   type Held,
@@ -11,6 +12,7 @@ import {
 } from "./badge-model.ts";
 import { emptyNote } from "./deck-art.ts";
 import { html, nothing, render, styleMap, type TemplateResult } from "./html.ts";
+import { ladderOf, TIER_NAMES, tierOf, TIERS } from "./badge-tiers.ts";
 import { openTadOverlay } from "./tad-modal.ts";
 
 /** Fills whole rows of two, three, four or six. */
@@ -28,6 +30,12 @@ export interface ShelfOptions {
 
 export const badgePicture = (badge: Badge): TemplateResult =>
   html`<img class="badge-art" src=${badge.art} alt="" loading="lazy" draggable="false" />`;
+
+/** The art in the frame of the badge's tier. */
+export const badgeSquare = (badge: Badge, large = false): TemplateResult =>
+  html`<span class=${`badge-square badge-${tierOf(badge.id)}${large ? " badge-large" : ""}`}
+    >${badgePicture(badge)}</span
+  >`;
 
 /** The name on one line: badges.css sizes it by its length and the width of the badge. */
 export const badgeName = (badge: Badge): TemplateResult =>
@@ -56,13 +64,22 @@ function tile(badge: Badge, { held, faces, open }: ShelfOptions): TemplateResult
     type="button"
     class=${`badge-tile${holders.length ? "" : " badge-locked"}`}
     data-badge=${badge.id}
-    aria-label=${`${badge.name}, ${who}`}
+    aria-label=${`${badge.name}, ${TIER_NAMES[tierOf(badge.id)].toLowerCase()}, ${who}`}
     @click=${() => open(badge)}
   >
-    <span class="badge-square">${badgePicture(badge)}</span>
-    ${badgeName(badge)} ${faces && holders.length ? faceRow(holders) : nothing}
+    ${badgeSquare(badge)} ${badgeName(badge)}
+    ${faces && holders.length ? faceRow(holders) : nothing}
   </button>`;
 }
+
+const tierKey = (): TemplateResult =>
+  html`<p class="badge-key-title">The frame shows how hard a badge is to earn.</p>
+    <ul class="badge-key">
+      ${TIERS.map(
+        (tier) =>
+          html`<li><span class=${`badge-square badge-${tier}`}></span>${TIER_NAMES[tier]}</li>`,
+      )}
+    </ul>`;
 
 export function badgeShelf(options: ShelfOptions): TemplateResult {
   const { held } = options;
@@ -78,6 +95,7 @@ export function badgeShelf(options: ShelfOptions): TemplateResult {
     }
     <details class="badge-all">
       <summary>${`Show all ${BADGES.length} badges`}</summary>
+      ${tierKey()}
       ${BADGE_GROUPS.map(
         (group) =>
           html`<h4 class="badge-group">${group}</h4>
@@ -95,11 +113,12 @@ export const badgeDate = (at: number): string =>
     : "";
 
 export interface SheetOptions {
-  holders: readonly Holder[];
+  /** Everything this player, or this pod, has. */
+  held: Held;
   /** Name each holder (in a pod). Otherwise the sheet is about one player. */
   faces?: boolean;
-  /** How far the signed-in player is, when known. */
-  have?: number;
+  /** How far the signed-in player is towards a badge, when known. */
+  have?(badge: Badge): number | undefined;
   /** Offered when the signed-in player has this badge. */
   useAsAvatar?(): void;
 }
@@ -120,26 +139,57 @@ function holderLine(holder: Holder, faces: boolean): TemplateResult {
 
 const tidy = (value: number): string => String(Math.floor(value * 10) / 10);
 
-function progressLine(badge: Badge, have: number): TemplateResult {
+/** The badges that count the same thing, from easy to hard, with the ones not earned yet in grey. */
+function ladder(badge: Badge, held: Held): TemplateResult | typeof nothing {
+  const steps = ladderOf(badge.id).map((id) => findBadge(id)!);
+  if (!steps.length) return nothing;
+  return html`<ol class="badge-ladder" aria-label="Badges in this series">
+    ${steps.map(
+      (step) =>
+        html`<li
+          class=${held.has(step.id) ? nothing : "badge-locked"}
+          aria-current=${step === badge ? "step" : nothing}
+          aria-label=${`${step.name}, ${step.need}, ${held.has(step.id) ? "earned" : "not earned yet"}`}
+        >
+          ${badgeSquare(step)} <span>${step.name}</span>
+          <span class="badge-need">${step.need}</span>
+        </li>`,
+    )}
+  </ol>`;
+}
+
+/** This badge, or the next one in its series once this one is earned. */
+function nextGoal(badge: Badge, held: Held): Badge | undefined {
+  if (!held.has(badge.id)) return badge;
+  const steps = ladderOf(badge.id);
+  return findBadge(steps.slice(steps.indexOf(badge.id) + 1).find((id) => !held.has(id)));
+}
+
+function progressLine(badge: Badge, have: number, next: boolean): TemplateResult {
   return html`<div class="badge-progress">
     <span class="badge-bar" aria-hidden="true"
       ><i style=${styleMap({ width: `${Math.min(100, (have / badge.need) * 100)}%` })}></i
     ></span>
-    <span>${`You: ${tidy(have)} of ${badge.need}`}</span>
+    <span>${`You: ${tidy(have)} of ${badge.need}${next ? ` for ${badge.name}` : ""}`}</span>
   </div>`;
 }
 
 export function badgeSheet(badge: Badge, options: SheetOptions, close: () => void): TemplateResult {
-  const { holders, faces = false, have, useAsAvatar } = options;
+  const { held, faces = false, useAsAvatar } = options;
+  const holders = held.get(badge.id) || [];
+  const goal = nextGoal(badge, held);
+  const have = goal?.need ? options.have?.(goal) : undefined;
   return html`<button type="button" class="tad-close" @click=${close}>Close ×</button>
     <div class=${`badge-sheet${holders.length ? "" : " badge-locked"}`}>
-      <span class="badge-square badge-large">${badgePicture(badge)}</span>
+      ${badgeSquare(badge, true)}
       <h2 class="badge-sheet-name">${badge.name}</h2>
+      <p class=${`badge-tier badge-tier-${tierOf(badge.id)}`}>${TIER_NAMES[tierOf(badge.id)]}</p>
       <p class="badge-how">
         <b>${badge.need ? "How to earn it" : "Given by a Steward"}</b>
         ${badge.how}.
       </p>
-      ${have !== undefined && badge.need && have < badge.need ? progressLine(badge, have) : nothing}
+      ${ladder(badge, held)}
+      ${goal && have !== undefined && have < goal.need ? progressLine(goal, have, goal !== badge) : nothing}
       ${
         holders.length
           ? html`<ul class="badge-holders">

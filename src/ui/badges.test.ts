@@ -2,8 +2,17 @@
 import { afterEach, expect, it, vi } from "vitest";
 import { avatarArt, avatarFace } from "./avatar";
 import { avatarPicture, parseAvatar } from "./avatar-model";
-import { AWARDS, BADGES, heldBadges, latestBadges, parseAwards, parseBadges } from "./badge-model";
+import {
+  AWARDS,
+  BADGES,
+  findBadge,
+  heldBadges,
+  latestBadges,
+  parseAwards,
+  parseBadges,
+} from "./badge-model";
 import { badgeShelf, openBadgeSheet, type SheetOptions } from "./badge-shelf";
+import { ladderOf, TIERS, tierOf } from "./badge-tiers";
 import { render } from "./html";
 import { closeAllModals } from "./modal";
 
@@ -56,7 +65,7 @@ it("shows the twelve newest, everything in the drop-down, and grey until earned"
   const name = top[0]!.querySelector<HTMLElement>(".badge-name")!;
   expect(name.style.getPropertyValue("--letters")).toBe("16");
   expect(top[0]!.querySelectorAll("pm-avatar")).toHaveLength(2);
-  expect(top[0]!.getAttribute("aria-label")).toBe("Into the dungeon, earned by Ann, Ben");
+  expect(top[0]!.getAttribute("aria-label")).toBe("Into the dungeon, common, earned by Ann, Ben");
   expect(area.querySelectorAll(".badge-all .badge-tile")).toHaveLength(54);
   expect(area.querySelectorAll(".badge-all .badge-locked")).toHaveLength(41);
   top[0]!.click();
@@ -71,16 +80,45 @@ it("tells how a badge is earned, how far along you are, and offers an earned one
     );
     return document.querySelector<HTMLElement>("#badgeOverlay")!;
   };
-  const locked = sheet("regular", { holders: [], have: 7 });
+  const locked = sheet("regular", { held: new Map(), have: () => 7 });
   expect(locked.textContent).toMatch(/Play 10 battles\..*You: 7 of 10.*Not earned yet/s);
   expect(locked.querySelector(".badge-use")).toBeNull();
   const use = vi.fn();
   const award = { uid: "a", name: "Ann", at: 0, byName: "Sam", note: "<b>Pie</b>", pod: "Crew" };
-  const given = sheet("snack-hero", { holders: [award], useAsAvatar: use });
+  const given = sheet("snack-hero", {
+    held: new Map([["snack-hero", [award]]]),
+    useAsAvatar: use,
+  });
   expect(given.textContent).toMatch(/Given by Sam in Crew.*<b>Pie<\/b>.*Just Desserts, art by/s);
   given.querySelector<HTMLButtonElement>(".badge-use")!.click();
   expect(use).toHaveBeenCalledOnce();
   expect(document.querySelector("#badgeOverlay")).toBeNull();
+});
+
+it("frames badges by how hard they are, and shows the next one in a series (166)", () => {
+  const count = (tier: string) => BADGES.filter((badge) => tierOf(badge.id) === tier).length;
+  expect(TIERS.map(count)).toEqual([12, 13, 12, 5, 12]);
+  expect(AWARDS.every((badge) => tierOf(badge.id) === "steward")).toBe(true);
+  // A series gets harder with every step.
+  for (const { id } of BADGES) {
+    const steps = ladderOf(id).map((each) => findBadge(each)!);
+    const needs = steps.map((step) => step.need);
+    expect(needs).toEqual([...new Set(needs)].sort((a, b) => a - b));
+    const tiers = steps.map((step) => TIERS.indexOf(tierOf(step.id)));
+    expect(tiers).toEqual([...new Set(tiers)].sort((a, b) => a - b));
+  }
+  openBadgeSheet(findBadge("regular")!, {
+    held: heldBadges([person("Ann", ["dungeon", "regular"])]),
+    have: (badge) => (badge.id === "veteran" ? 37 : undefined),
+  });
+  const sheet = document.querySelector("#badgeOverlay")!;
+  expect(sheet.querySelector(".badge-tier")!.textContent).toBe("Uncommon");
+  expect(sheet.querySelector(".badge-large.badge-uncommon")).not.toBeNull();
+  expect(sheet.querySelectorAll(".badge-ladder li")).toHaveLength(4);
+  expect(sheet.querySelectorAll(".badge-ladder .badge-locked")).toHaveLength(2);
+  expect(sheet.querySelector(".badge-progress")!.textContent).toContain(
+    "You: 37 of 50 for Veteran",
+  );
 });
 
 it("draws a badge as an avatar, and falls back to initials for one it does not know", async () => {

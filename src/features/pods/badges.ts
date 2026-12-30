@@ -4,7 +4,7 @@ import type { PodMember } from "../../services/cloud/types";
 import { emit } from "../../services/events";
 import { reportError } from "../../services/report-error";
 import { AWARD_NOTE, AWARDS, heldBadges, parseAwards, type Badge } from "../../ui/badge-model";
-import { badgeName, badgePicture, badgeShelf, openBadgeSheet } from "../../ui/badge-shelf";
+import { badgeName, badgeShelf, badgeSquare, openBadgeSheet } from "../../ui/badge-shelf";
 import { html, nothing, render } from "../../ui/html";
 import { openTadOverlay } from "../../ui/tad-modal";
 import { showToast } from "../../ui/toast";
@@ -36,7 +36,7 @@ export function renderPodBadges(
       open(badge) {
         const holders = held.get(badge.id) || [];
         openBadgeSheet(badge, {
-          holders,
+          held,
           faces: true,
           ...(holders.some((holder) => holder.uid === uid)
             ? { useAsAvatar: () => emit("profile:avatar", { badge: badge.id }) }
@@ -102,8 +102,8 @@ export function openGiveBadge(pod: Pod, member: PodMember, changed: () => Promis
         draw();
       }}
     >
-      <span class="badge-square">${badgePicture(badge)}</span>
-      ${badgeName(badge)} ${already ? html`<span class="badge-given">Has it</span>` : nothing}
+      ${badgeSquare(badge)} ${badgeName(badge)}
+      ${already ? html`<span class="badge-given">Has it</span>` : nothing}
     </button>`;
   };
   function draw(): void {

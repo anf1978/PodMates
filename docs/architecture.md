@@ -495,7 +495,8 @@ Each player's own app works out their badges: `src/services/badges.ts` reads the
 `pods/{podId}/members/{uid}`. Podmates read only that copy. Stewards write `awards` on the same member document.
 `src/app/badges.ts` starts the background checks and shows the message; `src/ui/badge-shelf.ts` draws the shelf for My
 profile, player profiles and MyPods. A badge used as an avatar goes through the avatar code as the picture
-`badge:<id>`. See [147](changes/147_feature_badges.md).
+`badge:<id>`. `src/ui/badge-tiers.ts` gives each badge its tier (frame) and series. See
+[147](changes/147_feature_badges.md) and [166](changes/166_feature_badge-tiers.md).
 
 `chronicles` (prefix `chronicles-`) owns the shared pod journal, newest-first Gathering-title grouping,
 historical entries, participant/leader edit visibility, notes, deletion, two-Steward clearing (`clear.ts`, 091) and optional

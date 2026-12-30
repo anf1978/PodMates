@@ -19,8 +19,8 @@ function drawMine(area: HTMLElement, held: Held, progress: Progress = {}): void 
       empty: EMPTY,
       open: (badge) =>
         openBadgeSheet(badge, {
-          holders: held.get(badge.id) || [],
-          have: progress[badge.id]?.have,
+          held,
+          have: ({ id }) => progress[id]?.have,
           ...(held.has(badge.id)
             ? { useAsAvatar: () => emit("profile:avatar", { badge: badge.id }) }
             : {}),
@@ -67,7 +67,7 @@ export async function renderPlayerBadges(
         empty: `${name} has no badges yet.`,
         open: (badge) =>
           openBadgeSheet(badge, {
-            holders: held.get(badge.id) || [],
+            held,
             ...(mine && held.has(badge.id)
               ? { useAsAvatar: () => emit("profile:avatar", { badge: badge.id }) }
               : {}),

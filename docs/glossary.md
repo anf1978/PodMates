@@ -8,6 +8,7 @@ These describe current behaviour, not promises about the refactored architecture
 | Commander                | MTG's singleton multiplayer format; also the legendary card leading a deck and setting its colour identity.                           |
 | Avatar                   | The picture, colour and frame a player chooses in My Profile to stand for them; initials until they choose.                           |
 | Badge                    | A square picture a player earns automatically, or is given by a Steward (an award); grey until earned.                                |
+| Badge tier               | How hard a badge is to earn, shown by its frame: common, uncommon, rare, mythic, or a Steward's award.                                |
 | Pod                      | A playgroup with shared membership, settings and activity; not a single game's seating arrangement.                                   |
 | MyPods                   | The signed-in social area for pods, shared decks and game nights.                                                                     |
 | Gathering                | A scheduled game night with invitations, RSVPs, seats, table formations and live/end states.                                          |

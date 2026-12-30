@@ -276,7 +276,7 @@ export const TIPS: readonly Tip[] = [
     id: "tip-badges",
     when: ".badge-shelf",
     title: "Badges",
-    text: "Earned by playing, winning, building decks and taking part. Tap one to see how. Once it is yours, you can use its art as your avatar.",
+    text: "Earned by playing, winning, building decks and taking part. The frame shows how hard it is: iron, silver, gold, then fiery mythic. Tap one to see how to earn it. Once it is yours, you can use its art as your avatar.",
   },
   {
     id: "tip-player",

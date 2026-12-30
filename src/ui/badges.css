@@ -50,30 +50,108 @@
   text-align: center;
   text-transform: none;
 }
+/* The frame (166): --frame is its material, --edge its thickness. Each tier differs in shape as well as colour. */
 .badge-square {
+  --frame: linear-gradient(160deg, #756b5c, #4d463c);
+  --edge: 2px;
+  position: relative;
   display: block;
   box-sizing: border-box;
   width: 100%;
   aspect-ratio: 1;
-  overflow: hidden;
-  border: 2px solid var(--gold);
-  border-radius: 4px;
-  background: var(--bg-slot);
-  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.45);
+  padding: var(--edge);
+}
+.badge-square::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--round, 3px);
+  background: var(--frame);
+  clip-path: var(--cut, none);
 }
 .badge-art {
+  position: relative;
   display: block;
   width: 100%;
   height: 100%;
+  border-radius: 2px;
+  background: var(--bg-slot);
   object-fit: cover;
   object-position: 50% 25%;
+  clip-path: var(--cut, none);
+}
+/* Silver, with a second line inside. */
+.badge-uncommon {
+  --frame: linear-gradient(145deg, #f3f7fa, #8d9aa5 45%, #dde5ea 60%, #7b8791);
+  --edge: 3px;
+}
+.badge-uncommon::after {
+  content: "";
+  position: absolute;
+  inset: calc(var(--edge) + 2px);
+  border: 1px solid #dde5ea;
+}
+/* Gold, with its corners cut. */
+.badge-rare {
+  --frame: linear-gradient(145deg, #fff0a8, #c8962b 45%, #ffe07a 60%, #a87414);
+  --edge: 4px;
+  --round: 0;
+  --cut: polygon(12% 0, 88% 0, 100% 12%, 100% 88%, 88% 100%, 12% 100%, 0 88%, 0 12%);
+}
+/* Orange-red and thick, with a gem in each corner and a glow. */
+.badge-mythic {
+  --frame: linear-gradient(145deg, #ffb347, #e2471c 40%, #ff8a3a 60%, #b32a0c);
+  --edge: 5px;
+}
+.badge-mythic::before {
+  box-shadow: 0 0 11px 1px rgba(255, 106, 42, 0.65);
+}
+.badge-mythic::after {
+  --gem: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 0l8 8-8 8-8-8z' fill='%23701704'/%3E%3Cpath d='M8 2v6H2z' fill='%23fff1c9'/%3E%3Cpath d='M8 2l6 6H8z' fill='%23ffb347'/%3E%3Cpath d='M2 8h6v6z' fill='%23ff7a32'/%3E%3Cpath d='M8 8h6l-6 6z' fill='%23d93a12'/%3E%3C/svg%3E");
+  content: "";
+  position: absolute;
+  inset: -4px;
+  background:
+    var(--gem) 0 0,
+    var(--gem) 100% 0,
+    var(--gem) 0 100%,
+    var(--gem) 100% 100%;
+  background-repeat: no-repeat;
+  background-size: 16px 16px;
+}
+/* Teal, with a wax seal: given by a person. */
+.badge-steward {
+  --frame: linear-gradient(145deg, #a6f0ee, #2b8f93 45%, #6fd6d6 60%, #1f6d72);
+  --edge: 3px;
+  --round: 8px;
+}
+.badge-steward .badge-art {
+  border-radius: 6px;
+}
+.badge-steward::after {
+  content: "";
+  position: absolute;
+  right: -3px;
+  bottom: -3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 4l1.8 3.9 4.2.5-3.1 2.9.8 4.2L10 13.4l-3.7 2.1.8-4.2L4 8.4l4.2-.5z' fill='%23e8fffe'/%3E%3C/svg%3E")
+      center / 100%,
+    #1b6b70;
+  box-shadow:
+    0 0 0 1.5px #a6f0ee,
+    0 1px 4px rgba(0, 0, 0, 0.6);
 }
 .badge-locked .badge-square {
-  border-color: var(--line-strong);
+  opacity: 0.5;
+}
+.badge-locked .badge-square::before {
   box-shadow: none;
 }
 .badge-locked .badge-art {
-  filter: grayscale(1) brightness(0.55);
+  filter: grayscale(1) brightness(0.8);
 }
 .badge-tile.badge-locked .badge-name {
   color: var(--text-soft);
@@ -125,10 +203,83 @@
 .badge-large {
   width: min(220px, 70%);
   margin: 0 auto 14px;
-  border-width: 3px;
 }
 .tad-modal .badge-sheet-name {
   margin: 0 0 8px;
+}
+.badge-tier {
+  margin: 0 0 10px;
+  color: #cfc5b3;
+  font-weight: 700;
+}
+.badge-tier-uncommon {
+  color: #dde5ea;
+}
+.badge-tier-rare {
+  color: #ffd75e;
+}
+.badge-tier-mythic {
+  color: #ff9a5c;
+}
+.badge-tier-steward {
+  color: #7fdede;
+}
+/* What the frames mean, above the full list. */
+.badge-key-title {
+  margin: 4px 0 10px;
+  font-size: 13px;
+}
+.badge-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin: 0;
+  padding: 0 4px;
+  list-style: none;
+  font-size: 13px;
+}
+.badge-key li {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.badge-key .badge-square {
+  width: 30px;
+}
+.badge-key .badge-square::before {
+  box-shadow: none;
+}
+/* The badges that count the same thing, easy to hard. */
+.badge-ladder {
+  display: grid;
+  gap: 4px;
+  max-width: 260px;
+  margin: 0 auto 14px;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+.badge-ladder li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 5px 10px;
+  border-radius: 4px;
+  font-size: 14px;
+}
+.badge-ladder [aria-current] {
+  background: var(--bg-slot);
+  font-weight: 700;
+}
+.badge-ladder .badge-locked {
+  color: var(--text-soft);
+}
+.badge-ladder .badge-square {
+  flex: none;
+  width: 40px;
+}
+.badge-need {
+  margin-left: auto;
 }
 .badge-how {
   margin: 0 0 12px;
