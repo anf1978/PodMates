@@ -43,19 +43,22 @@ const person = (uid: string, ids: string[], at = 1) => ({
   badges: Object.fromEntries(ids.map((id, i) => [id, { at: at + i, found: 1 }])),
 });
 
-it("shows the ten newest, everything in the drop-down, and grey until earned", () => {
+it("shows the twelve newest, everything in the drop-down, and grey until earned", () => {
   const auto = BADGES.filter((badge) => badge.need).map((badge) => badge.id);
-  const held = heldBadges([person("Ann", auto.slice(0, 12)), person("Ben", auto.slice(0, 1), 50)]);
+  const held = heldBadges([person("Ann", auto.slice(0, 13)), person("Ben", auto.slice(0, 1), 50)]);
   expect(latestBadges(held)[0]!.id).toBe(auto[0]);
   const open = vi.fn();
   const area = document.body.appendChild(document.createElement("div"));
   render(badgeShelf({ held, faces: true, empty: "None", open }), area);
   const top = area.querySelectorAll<HTMLElement>(".badge-shelf > .badge-grid > .badge-tile");
-  expect(top).toHaveLength(10);
+  expect(top).toHaveLength(12);
+  // The name's length sets its size, so it stays on one line (165).
+  const name = top[0]!.querySelector<HTMLElement>(".badge-name")!;
+  expect(name.style.getPropertyValue("--letters")).toBe("16");
   expect(top[0]!.querySelectorAll("pm-avatar")).toHaveLength(2);
   expect(top[0]!.getAttribute("aria-label")).toBe("Into the dungeon, earned by Ann, Ben");
   expect(area.querySelectorAll(".badge-all .badge-tile")).toHaveLength(54);
-  expect(area.querySelectorAll(".badge-all .badge-locked")).toHaveLength(42);
+  expect(area.querySelectorAll(".badge-all .badge-locked")).toHaveLength(41);
   top[0]!.click();
   expect(open).toHaveBeenCalledWith(BADGES[0]);
 });

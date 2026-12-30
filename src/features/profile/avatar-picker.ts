@@ -21,7 +21,7 @@ import {
 } from "../../ui/avatar-model";
 import { AVATAR_SYMBOLS } from "../../ui/avatar-symbols";
 import { findBadge, latestBadges, type Badge } from "../../ui/badge-model";
-import { badgePicture } from "../../ui/badge-shelf";
+import { badgeName, badgePicture } from "../../ui/badge-shelf";
 import { wireCardSearch } from "../../ui/card-search";
 import { html, nothing, render, styleMap, type TemplateResult } from "../../ui/html";
 import { openTadOverlay } from "../../ui/tad-modal";
@@ -147,7 +147,7 @@ function badgeGrid(state: PickerState, actions: PickerActions) {
           @click=${() => actions.change({ badge: badge.id })}
         >
           <span class="badge-square">${badgePicture(badge)}</span>
-          <span class="badge-name">${badge.name}</span>
+          ${badgeName(badge)}
         </button>`,
     )}
   </div>`;

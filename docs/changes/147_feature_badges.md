@@ -62,3 +62,5 @@ None.
 ## Related
 
 [142](142_feature_player-avatars.md), [139](139_feature_profile-pod-stats.md)
+
+Later changes: [165](165_fix_badge-names-one-line.md) (names on one line, fewer badges in a row, twelve newest)

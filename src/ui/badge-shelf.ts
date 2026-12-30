@@ -1,4 +1,4 @@
-// Badges on screen: the ten earned last, a drop-down with all of them (grey until earned), and the sheet a tapped
+// Badges on screen: the twelve earned last, a drop-down with all of them (grey until earned), and the sheet a tapped
 // badge opens. In a pod, the avatars of everyone who has a badge stand under it.
 import { playerAvatar } from "./avatar.ts";
 import {
@@ -13,7 +13,8 @@ import { emptyNote } from "./deck-art.ts";
 import { html, nothing, render, styleMap, type TemplateResult } from "./html.ts";
 import { openTadOverlay } from "./tad-modal.ts";
 
-const SHOWN = 10;
+/** Fills whole rows of two, three, four or six. */
+const SHOWN = 12;
 const FACES = 3;
 
 export interface ShelfOptions {
@@ -27,6 +28,12 @@ export interface ShelfOptions {
 
 export const badgePicture = (badge: Badge): TemplateResult =>
   html`<img class="badge-art" src=${badge.art} alt="" loading="lazy" draggable="false" />`;
+
+/** The name on one line: badges.css sizes it by its length and the width of the badge. */
+export const badgeName = (badge: Badge): TemplateResult =>
+  html`<span class="badge-name" style=${styleMap({ "--letters": String(badge.name.length) })}
+    >${badge.name}</span
+  >`;
 
 function faceRow(holders: readonly Holder[]) {
   // One face makes room for the count.
@@ -53,8 +60,7 @@ function tile(badge: Badge, { held, faces, open }: ShelfOptions): TemplateResult
     @click=${() => open(badge)}
   >
     <span class="badge-square">${badgePicture(badge)}</span>
-    <span class="badge-name">${badge.name}</span>
-    ${faces && holders.length ? faceRow(holders) : nothing}
+    ${badgeName(badge)} ${faces && holders.length ? faceRow(holders) : nothing}
   </button>`;
 }
 

@@ -17,10 +17,17 @@
   font-size: 14px;
   font-weight: 400;
 }
-.badge-grid {
+.badge-grid,
+.badge-choice {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 12px 8px;
+  grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+  gap: 14px 6px;
+}
+@media (min-width: 600px) {
+  .badge-grid,
+  .badge-choice {
+    grid-template-columns: repeat(auto-fill, minmax(116px, 1fr));
+  }
 }
 .tad-modal .badge-tile {
   display: flex;
@@ -35,9 +42,10 @@
   clip-path: none;
   color: var(--text-primary);
   font-family: inherit;
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 400;
   letter-spacing: 0;
+  container-type: inline-size;
   line-height: 1.2;
   text-align: center;
   text-transform: none;
@@ -70,9 +78,10 @@
 .badge-tile.badge-locked .badge-name {
   color: var(--text-soft);
 }
+/* Always one line: a long name gets smaller letters. No name averages over 0.51 of the font size a letter. */
 .badge-name {
-  max-width: 100%;
-  overflow-wrap: break-word;
+  font-size: min(12px, calc(100cqi / (var(--letters) * 0.51)));
+  white-space: nowrap;
 }
 .badge-faces {
   display: flex;
@@ -185,9 +194,6 @@
 /* The Steward's list of badges to give, and the badge tab of the avatar dialog. */
 .badge-choice {
   clear: both;
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 12px 8px;
   margin-bottom: 14px;
 }
 .badge-tile[aria-pressed="true"] .badge-square {
