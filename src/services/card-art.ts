@@ -77,7 +77,8 @@ export function facePair(
 
 const pending = new Map<string, Promise<string | null>>();
 
-/** One card's image URL, or null when Scryfall has none. Failures are reported, then cached as null.
+/** One card's image URL, or null when Scryfall has none. A failed request is
+ * reported and not cached, so the next ask tries again (173).
  * Requests for the same card that overlap share one lookup. */
 export async function fetchCardImageUrl(
   cardName: string,
@@ -124,7 +125,6 @@ async function lookUpImageUrl(
     }
     return imageCache.get(key) ?? null;
   } catch {
-    imageCache.set(key, null);
     return null;
   }
 }

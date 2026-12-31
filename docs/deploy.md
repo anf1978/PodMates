@@ -152,7 +152,8 @@ The manifest uses NetworkFirst with a three-second timeout and offline fallback,
 on the next online visit. Dataset URLs use StaleWhileRevalidate with the full `?v=<sha256>` as the cache
 key, a stable cache name across code releases and a 64-entry cap. The SW sends cached ETags explicitly
 and reuses cached bodies on HTTP 304, even if the browser HTTP cache was cleared. Scryfall card images
-alone use CacheFirst (250 images, 30 days).
+alone use CacheFirst (250 images, 30 days). They are requested with CORS and only status 200 is
+kept: a plain image request hides its status, so a failed picture would be kept as well.
 There is **no catch-all runtime route**: Firestore, Auth, deck-sync Worker, Scryfall API and other external
 requests are never SW-cached. The DB web worker script is excluded too; offline boot uses the existing
 main-thread decoder. Online boot keeps the web worker.

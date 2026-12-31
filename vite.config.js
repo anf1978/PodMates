@@ -196,8 +196,11 @@ export default defineConfig({
             urlPattern: ({ url }) => url.origin === "https://cards.scryfall.io",
             handler: "CacheFirst",
             options: {
-              cacheName: "pm-card-art",
-              cacheableResponse: { statuses: [0, 200] },
+              cacheName: "pm-card-art-2",
+              // Asked for with CORS so a failure is visible: a plain image request hides its status (0),
+              // and one failed picture was then kept, blank, for 30 days (173).
+              fetchOptions: { mode: "cors", credentials: "omit" },
+              cacheableResponse: { statuses: [200] },
               expiration: { maxEntries: 250, maxAgeSeconds: 30 * 24 * 60 * 60 },
             },
           },

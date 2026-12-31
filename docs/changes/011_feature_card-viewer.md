@@ -65,4 +65,4 @@ so keep requests batched. Roll back with `git revert`.
 
 `004`, `005` (Deck Chart emits `chart:commanders` and holds the charted deck).
 
-Later changes: 047, 131
+Later changes: 047, 131, 173

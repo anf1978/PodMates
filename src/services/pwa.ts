@@ -4,6 +4,9 @@ let ready: Promise<void> | undefined;
 /** How long the app may have been away before a return looks for a new version. */
 const RECHECK_MS = 5 * 60_000;
 
+/** Pictures saved before 173, which may include failed ones. */
+const OLD_ART_CACHE = "pm-card-art";
+
 /** Bound first-install waiting: a broken SW must not block ordinary online boot. */
 export function prepareOffline(): Promise<void> {
   if (!import.meta.env.PROD || !("serviceWorker" in navigator)) return Promise.resolve();
@@ -21,6 +24,7 @@ export function prepareOffline(): Promise<void> {
       });
       finish();
     }, 5000);
+    if (typeof caches !== "undefined") void caches.delete(OLD_ART_CACHE).catch(() => {});
     void Promise.resolve()
       .then(() =>
         navigator.serviceWorker.register(`${import.meta.env.BASE_URL}sw.js`, {

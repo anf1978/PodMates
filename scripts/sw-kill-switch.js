@@ -5,7 +5,7 @@ self.addEventListener("install", (event) => {
 self.addEventListener("activate", (event) => {
   event.waitUntil(
     (async () => {
-      const owned = new Set(["pm-data-manifest", "pm-datasets", "pm-card-art"]);
+      const owned = new Set(["pm-data-manifest", "pm-datasets", "pm-card-art", "pm-card-art-2"]);
       for (const name of await caches.keys()) {
         if (
           owned.has(name) ||
