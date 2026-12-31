@@ -3,7 +3,7 @@
 // loaded deck library and card knowledge. Features receive it through their ports; nothing here
 // is published on `window`.
 import type { LookupIndexes } from "../cards/lookup";
-import { matchDecklist } from "../cards/lookup";
+import { matchDecklist, normalizeName } from "../cards/lookup";
 import { parseDecklist } from "../cards/parse-decklist";
 import { cardPopularity, searchCards, type SearchOptions } from "../cards/search";
 import type { CardRecord } from "../cards/tuple";
@@ -156,7 +156,7 @@ export async function searchPageCards(
 }
 
 export function findPageCard(name: string): CardRecord | undefined {
-  return indexes ? indexes.byExactName.get(String(name).toLowerCase()) : undefined;
+  return indexes ? indexes.byExactName.get(normalizeName(String(name))) : undefined;
 }
 
 export const pageRankingsLoaded = (): boolean => !!library;

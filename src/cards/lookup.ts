@@ -33,8 +33,12 @@ export interface MatchedDecklist {
   fuzzyMatches: { typed: string; matched: string }[];
 }
 
-/** The index key for a card name: lookups are case-insensitive, nothing else changes. */
-export const normalizeName = (name: string): string => name.toLowerCase();
+/**
+ * The index key for a card name: case doesn't matter, nor do the curly apostrophes phones and some sites
+ * write ("Night’s" for "Night's").
+ */
+export const normalizeName = (name: string): string =>
+  name.toLowerCase().replace(/[\u2018\u2019\u02BC]/g, "'");
 
 /** "Fire / Ice" and "Fire/Ice" are how other deckbuilders write Scryfall's "Fire // Ice". */
 export const normalizeSplitName = (name: string): string =>
@@ -130,7 +134,7 @@ export function fuzzyFindCard(
     const maxAllowedDist = lower.length > 12 ? 3 : 2;
 
     for (const card of db) {
-      const candidateName = normalizeName(card.n.split(" // ")[0]);
+      const candidateName = card.n.split(" // ")[0].toLowerCase(); // runs per card, and ours are straight
       // Quick length-based pre-filter to skip obviously-mismatched candidates
       if (Math.abs(candidateName.length - lower.length) > maxAllowedDist) continue;
       const dist = levenshtein(lower, candidateName);

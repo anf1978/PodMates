@@ -1,5 +1,6 @@
 // Works out which badges the signed-in player has earned and saves the new ones. Each player's own app does this
 // for them; podmates only read the result from the pod's member list. A badge, once earned, is never taken away.
+import { normalizeName } from "../cards/lookup.ts";
 import { detectCommander } from "../engine/commanders";
 import { parseAvatar, rememberAvatars } from "../ui/avatar-model";
 import {
@@ -114,7 +115,7 @@ function deckFact(deck: SavedDeck): DeckFact | null {
     bracket: found.bracket.bracketKey,
     combo: found.winCons[0]?.label === "Infinite combo",
     colors: found.commanders
-      .map((name) => indexes.byExactName.get(name.toLowerCase())?.ci || "")
+      .map((name) => indexes.byExactName.get(normalizeName(name))?.ci || "")
       .join(""),
     cards: (found.agg.deckCardNames || []).filter((name) => !landNames.has(name)),
     lands: lands.reduce((sum, card) => sum + card.qty, 0),

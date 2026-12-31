@@ -1,4 +1,5 @@
 // A pod's profile: opens at once, then fills in as battles, decks and card art arrive.
+import { normalizeName } from "../../../cards/lookup.ts";
 import { artCredit, fetchCardImagesBatch } from "../../../services/card-art.ts";
 import { loadAllChronicles } from "../../../services/cloud/chronicles.ts";
 import { loadPodMembers } from "../../../services/cloud/members.ts";
@@ -268,7 +269,7 @@ async function loadDecks(
   const { colorMap, owners } = assignPlayerColors(analyzed);
   const indexes = runtime.getIndexes();
   const identityOf = (name: string): string | undefined => {
-    const key = name.trim().toLowerCase();
+    const key = normalizeName(name.trim());
     const card = indexes?.byExactName.get(key) || indexes?.byFrontFaceName.get(key);
     return card ? card.ci || "" : undefined;
   };

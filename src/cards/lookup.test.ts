@@ -20,6 +20,7 @@ const indexes = buildLookupIndexes(db);
 
 it("normalises case and single-slash split names", () => {
   expect(normalizeName("Sol RING")).toBe("sol ring");
+  expect(normalizeName("Y’shtola, Night’s Blessed")).toBe("y'shtola, night's blessed");
   expect(normalizeSplitName("Fire/Ice")).toBe("fire // ice");
   expect(normalizeSplitName("Fire / Ice")).toBe("fire // ice");
 });

@@ -35,6 +35,10 @@ describe("readForm", () => {
     );
     expect(readForm("", "Tymna the W", find)).toMatchObject({ commanders: [], copies: 0 });
   });
+  it("knows a commander typed with a phone's curly apostrophe", () => {
+    const reading = readForm("99 Forest", "Kraum, Ludevic’s Opus", find);
+    expect(reading.commanders.map((c) => c.n)).toEqual(["Kraum, Ludevic's Opus"]);
+  });
   it("guesses by colours only when nothing names the commander, and says which it was", () => {
     const list = "1 Tymna the Weaver\n1 Fire // Ice\n1 Kraum, Ludevic's Opus";
     expect(readForm(list, "", find)).toMatchObject({ source: "guess", copies: 3 });

@@ -1,6 +1,7 @@
 // Card art, fetched on demand from Scryfall and never stored. Scryfall sets CORS headers for every
 // request, so the browser calls it directly. URLs are cached in memory for this page load only:
 // art changes with reprints, so a stale persisted URL would be worse than asking again.
+import { normalizeName as cardKey } from "../cards/lookup.ts";
 import { badgeOfArt } from "../ui/badge-model";
 import { fetchScryfallJson } from "./scryfall";
 
@@ -28,9 +29,7 @@ const artistCache = new Map<string, string>();
 /** One Scryfall answer holds every size, so both sizes the Deck Chart shows are kept from it. */
 const SHARED_SIZES: readonly CardImageSize[] = ["normal", "art_crop"];
 
-function normalizeName(name: string | undefined): string {
-  return (name || "").trim().toLowerCase();
-}
+const normalizeName = (name: string | undefined): string => cardKey((name || "").trim());
 
 function pick(uris: ScryfallFace["image_uris"], size: CardImageSize): string | null {
   return (uris && (uris[size] || uris.normal)) || null;

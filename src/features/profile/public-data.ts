@@ -1,3 +1,4 @@
+import { normalizeName } from "../../cards/lookup.ts";
 import { loadPodmateDecks } from "../../services/cloud/decks.ts";
 import { loadAllChronicles } from "../../services/cloud/chronicles.ts";
 import { loadPodMembers } from "../../services/cloud/members.ts";
@@ -157,7 +158,7 @@ export async function computeMostUsedCommander(
   const colorPct = Object.fromEntries(colors.map((color) => [color.color, color.pct]));
   const indexes = publicProfileRuntime().getIndexes();
   const score = (name: string) => {
-    const card = indexes?.byExactName.get(name.toLowerCase());
+    const card = indexes?.byExactName.get(normalizeName(name));
     return (card?.ci || "").split("").reduce((sum, color) => sum + (colorPct[color] || 0), 0);
   };
   tied.sort((a, b) => score(b) - score(a));
